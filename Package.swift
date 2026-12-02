@@ -12,6 +12,7 @@ let package = Package(
         .library(name: "Picture Metal", targets: ["Picture Metal"]),
         .library(name: "Picture WebGPU", targets: ["Picture WebGPU"]),
         .library(name: "Picture PNG", targets: ["Picture PNG"]),
+        .library(name: "Picture ISO 18004", targets: ["Picture ISO 18004"]),
         .library(name: "Picture Store", targets: ["Picture Store"]),
         .library(name: "Picture Test Support", targets: ["Picture Test Support"]),
     ],
@@ -34,6 +35,7 @@ let package = Package(
             enabledTraits: ["CPU", "Drawing"]
         ),
         .trait(name: "PNG", description: "Picture PNG: a drawn raster as a PNG image of swift-w3c-png, and back"),
+        .trait(name: "ISO_18004", description: "Picture ISO 18004: a QR code symbol drawn in ink, as dots and framed corner marks"),
         .trait(
             name: "Store",
             description: "Drawn pictures kept in a file cache under a key of what decides their pixels",
@@ -72,6 +74,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/witnesses", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main", traits: ["Pixel"]),
         .package(url: "https://github.com/rule-codes/iso-14496-22", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-18004", branch: "main"),
         .package(url: "https://github.com/rule-codes/typesetting", branch: "main", traits: ["File"]),
         .package(url: "https://github.com/rule-codes/pixel", branch: "main"),
         .package(url: "https://github.com/rule-codes/raster", branch: "main", traits: ["CoreGraphics", "Pixel"]),
@@ -199,6 +202,13 @@ let package = Package(
             ]
         ),
         .target(
+            name: "Picture ISO 18004",
+            dependencies: [
+                .target(name: "Picture"),
+                .product(name: "ISO 18004", package: "iso-18004"),
+            ]
+        ),
+        .target(
             name: "Picture Store",
             dependencies: [
                 .target(name: "Picture"),
@@ -278,6 +288,12 @@ let package = Package(
                 .target(name: "Picture Store"),
                 .target(name: "Picture CPU"),
                 .product(name: "File Cache", package: "file-cache"),
+            ]
+        ),
+        .testTarget(
+            name: "Picture ISO 18004 Tests",
+            dependencies: [
+                .target(name: "Picture ISO 18004")
             ]
         ),
         .testTarget(
