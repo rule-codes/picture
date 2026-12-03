@@ -77,7 +77,7 @@ extension Shader.Model {
         }
         let portion = tone.z * abs(tone.w - place.x)
         guard portion > 0 else { return pixel }
-        let linear = Color_Standard::Color.Oklab.linear(l: place.x + (tone.w - place.x) * portion, a: place.y, b: place.z)
+        let linear = Bottosson.Oklab.linear(l: place.x + (tone.w - place.x) * portion, a: place.y, b: place.z)
         return Shader.Pixel(
             color: W3C.Compositing.Color(red: linear.red, green: linear.green, blue: linear.blue)
                 .map { Swift.min(Swift.max($0, 0), 1) * pixel.alpha },

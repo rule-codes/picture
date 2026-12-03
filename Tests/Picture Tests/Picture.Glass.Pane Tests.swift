@@ -1,4 +1,4 @@
-import Color_Standard
+import Bottosson_Oklab
 import Numeric
 import Picture
 import Testing
@@ -189,7 +189,7 @@ extension `Picture Tests`.`A glass adapts to its backdrop and lights its rim` {
         let toward = Picture.Glass.Adaptation(toward: .white, strength: 0.6)
         let navy = Picture.Color(red: 0.08, green: 0.08, blue: 0.2).pixel
         func oklab(_ pixel: Picture.Pixel) -> (l: Float, a: Float, b: Float) {
-            Color_Standard::Color.Oklab.coordinates(red: pixel.color.red, green: pixel.color.green, blue: pixel.color.blue)
+            Bottosson.Oklab.coordinates(red: pixel.color.red, green: pixel.color.green, blue: pixel.color.blue)
         }
         let before = oklab(navy)
         let after = oklab(toward.pixel(navy))

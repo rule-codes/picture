@@ -1,6 +1,6 @@
 #if CPU
     import Bounding
-    import Color_Standard
+    import Color
     package import Picture
 
     extension Picture.Renderer.CPU {

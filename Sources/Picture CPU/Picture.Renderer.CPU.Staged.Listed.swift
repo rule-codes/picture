@@ -1,6 +1,6 @@
 #if CPU
     import Bounding
-    import Color_Standard
+    import Color
     import Picture
 
     extension Picture.Renderer.CPU.Staged {

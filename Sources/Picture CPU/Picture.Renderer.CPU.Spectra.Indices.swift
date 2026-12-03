@@ -1,5 +1,5 @@
 #if CPU
-    import Color_Standard
+    import Color
     import Picture
     import Refraction
 

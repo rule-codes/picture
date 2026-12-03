@@ -1,5 +1,5 @@
 #if CPU
-    import Color_Standard
+    import Color
     import Picture
     import Refraction
 
@@ -14,8 +14,8 @@
         static let limit: Cardinal = 32
 
         /// The spectra of every count up to the limit, made once.
-        static let table: [Color_Standard::Color.Spectrum] = (0...limit.rawValue).map { count in
-            Color_Standard::Color.Spectrum(
+        static let table: [Color::Color.Spectrum] = (0...limit.rawValue).map { count in
+            Color::Color.Spectrum(
                 sampling: range.lowerBound.nanometres...range.upperBound.nanometres,
                 count: Cardinal(count),
                 observer: .analytic
