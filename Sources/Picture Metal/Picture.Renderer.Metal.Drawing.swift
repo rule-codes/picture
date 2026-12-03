@@ -195,7 +195,9 @@
         /// where there is one it fits, else from the pool.
         mutating func buffer(_ length: Int) throws(Picture.Renderer.Error) -> any MTLBuffer {
             let size = Int(bitPattern: Shader.Metal.Pool.size(Cardinal(UInt(length))))
-            if let fitting = spare[size] == nil ? Shader.Metal.Pool.fitting(Cardinal(UInt(size)), among: spare.keys.lazy.map { Cardinal(UInt($0)) }).map({ Int(bitPattern: $0) }) : size, let reused = spare[fitting]?.popLast() {
+            if let fitting = spare[size] == nil ? Shader.Metal.Pool.fitting(Cardinal(UInt(size)), among: spare.keys.lazy.map { Cardinal(UInt($0)) }).map({ Int(bitPattern: $0) }) : size,
+                let reused = spare[fitting]?.popLast()
+            {
                 if spare[fitting]?.isEmpty == true { spare[fitting] = nil }
                 retired.remove(ObjectIdentifier(reused))
                 return reused

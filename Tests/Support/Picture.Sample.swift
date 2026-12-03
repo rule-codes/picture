@@ -1,5 +1,5 @@
-public import Picture
 import Numeric
+public import Picture
 
 extension Picture {
     /// Pictures that hold a GPU renderer to the renderer in pure Swift, and the measures they are held by: what
@@ -214,7 +214,6 @@ extension Picture.Sample {
             ("a layer keeping only what is behind inside it", Picture(backdrop + [layer(.normal, .destinationIn)])),
         ]
     }
-
 
     /// Pictures of what a watercolour is made of beyond `ported`: grains alone, one after another and after a
     /// blur, on a layer that multiplies, and a layer cut by another through a part of a picture. Each is held to

@@ -1,5 +1,5 @@
-public import Pixel
 import IEC_61966_Pixel
+public import Pixel
 public import W3C_Compositing
 
 extension W3C.Compositing.Premultiplied where Scalar == Float {

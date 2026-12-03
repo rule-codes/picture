@@ -1,4 +1,5 @@
 import Matrix
+
 extension Shader {
     /// Grains applied in turn to each pixel of a sheet.
     package struct Grain: Shader.Kernel {

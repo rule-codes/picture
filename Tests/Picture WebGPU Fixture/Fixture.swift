@@ -151,7 +151,7 @@
             for (name, picture, _) in Picture.Sample.ported { cover("coverage of \(name)", picture) }
             for (name, picture) in Picture.Sample.strokes { cover("coverage of stroke \(name)", picture) }
             for (name, picture, tolerance) in Picture.Sample.ported {
-                                hold(name, picture) { cpu, gpu in
+                hold(name, picture) { cpu, gpu in
                     let distance = Picture.Sample.distance(cpu, gpu)
                     let agreement = Picture.Sample.agree(cpu, gpu)
                     return agreement.agree || distance <= tolerance ? nil : "\(agreement.worst) levels apart, \(agreement.beyond) pixels beyond one; differs by \(distance)"

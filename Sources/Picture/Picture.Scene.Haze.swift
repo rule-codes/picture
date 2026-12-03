@@ -1,5 +1,4 @@
 internal import Attenuation
-
 import Numeric
 
 extension Picture.Scene {
