@@ -67,7 +67,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/studio", branch: "main"),
         .package(url: "https://github.com/rule-codes/bounding", branch: "main"),
         .package(url: "https://github.com/rule-codes/cache", branch: "main"),
-        .package(url: "https://github.com/rule-codes/hash-table", branch: "main"),
+        .package(url: "https://github.com/rule-codes/hash", branch: "main"),
         .package(url: "https://github.com/rule-codes/renderer", branch: "main"),
         .package(url: "https://github.com/rule-codes/threefry", branch: "main"),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
@@ -179,7 +179,7 @@ let package = Package(
                 .target(name: "Picture Drawing"),
                 .product(name: "Cache", package: "cache"),
                 .product(name: "Thread Executor", package: "thread"),
-                .product(name: "Hash Table Primitive", package: "hash-table"),
+                .product(name: "Hash", package: "hash"),
                 .product(name: "Shader", package: "shader"),
                 .product(name: "Shader Metal", package: "shader"),
             ]

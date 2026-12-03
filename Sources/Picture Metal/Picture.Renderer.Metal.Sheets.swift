@@ -1,6 +1,6 @@
 #if Metal && canImport(Metal)
     import Cache
-    import Hash_Table_Primitive
+    import Hash
     import Metal
     import Picture
     import Picture_CPU
