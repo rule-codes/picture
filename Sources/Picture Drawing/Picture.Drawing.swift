@@ -1,5 +1,5 @@
 #if Drawing
-    public import Interface_Macro
+    public import Interface
     public import Picture
 
     extension Picture {

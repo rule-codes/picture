@@ -141,7 +141,7 @@ let package = Package(
                 .target(name: "Picture"),
                 .product(name: "Dependencies", package: "dependencies"),
                 .product(name: "Interface Dependencies", package: "interface"),
-                .product(name: "Interface Macro", package: "interface"),
+                .product(name: "Interface", package: "interface"),
             ]
         ),
         .target(
