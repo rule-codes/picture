@@ -1,4 +1,5 @@
 // institute shader (WGSL): Picture Shader, Picture.Renderer.WebGPU.kernels, WebGPU
+// swift-format-ignore-file
 #if WebGPU
     import Picture
 
