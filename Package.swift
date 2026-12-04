@@ -87,7 +87,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/fips-180-4", branch: "main"),
     ],
     targets: [
-        // What the GPU runs too: light, and Embedded Swift, so that `institute shader` can compile it.
+        // What the GPU runs too: light, and Embedded Swift, so that `rule shader` can compile it.
         .target(
             name: "Picture Shader",
             dependencies: [

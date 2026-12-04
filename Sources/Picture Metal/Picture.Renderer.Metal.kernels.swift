@@ -1,4 +1,4 @@
-// institute shader: Picture Shader, Picture.Renderer.Metal.kernels, Metal && canImport(Metal)
+// rule shader: Picture Shader, Picture.Renderer.Metal.kernels, Metal && canImport(Metal)
 // swift-format-ignore-file
 #if Metal && canImport(Metal)
     import Picture
