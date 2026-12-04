@@ -1,5 +1,5 @@
 #if Metal && canImport(Metal)
-    import Executors
+    import Thread_Executor
     public import Metal
     public import Shader
     public import Shader_Metal
