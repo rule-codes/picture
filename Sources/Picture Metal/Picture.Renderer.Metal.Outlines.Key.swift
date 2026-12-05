@@ -60,7 +60,7 @@
             guard lhs.subpaths.count == rhs.subpaths.count else { return false }
             for (left, right) in zip(lhs.subpaths, rhs.subpaths) {
                 guard left.isClosed == right.isClosed, left.segments.count == right.segments.count,
-                    same(left.startPoint, right.startPoint)
+                    same(left.start, right.start)
                 else { return false }
                 for (a, b) in zip(left.segments, right.segments) {
                     switch (a, b) {

@@ -19,7 +19,7 @@ extension `Picture CPU Tests` {
             let sides = zip(points, points.dropFirst()).map { start, end in
                 Picture.Plane.Path.Segment.line(.init(start: start, end: end))
             }
-            return Picture.Plane.Path(subpaths: [.init(startPoint: points[0], segments: sides, isClosed: false)])
+            return Picture.Plane.Path(subpaths: [.init(start: points[0], segments: sides, isClosed: false)])
         }
 
         @Test

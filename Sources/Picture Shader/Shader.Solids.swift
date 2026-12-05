@@ -26,7 +26,7 @@ extension Shader.Solids {
         var v: Float = 0
         var triangle: Int32 = -1
         let reach = Bounding.Hierarchy<Float>.walk(
-            from: Int(root),
+            from: Ordinal(UInt(clamping: Int(root))),
             origin: origin,
             inverse: inverse,
             box: { Bounding.Box(lower: Self.triple(nodes[2 &* Int32(truncatingIfNeeded: $0)]), upper: Self.triple(nodes[2 &* Int32(truncatingIfNeeded: $0) &+ 1])) },

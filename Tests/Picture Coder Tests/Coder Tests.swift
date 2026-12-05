@@ -13,7 +13,7 @@ import Testing
             let sides = zip(corners, corners.dropFirst() + corners.prefix(1)).map { start, end in
                 Picture.Plane.Path.Segment.line(.init(start: start, end: end))
             }
-            return Picture.Plane.Path(subpaths: [.init(startPoint: corners[0], segments: sides, isClosed: true)])
+            return Picture.Plane.Path(subpaths: [.init(start: corners[0], segments: sides, isClosed: true)])
         }()
 
         /// A path with a segment of every kind and an open subpath.
@@ -21,21 +21,20 @@ import Testing
             let segments: [Picture.Plane.Path.Segment] = [
                 .line(.init(start: .init([0, 0]), end: .init([3, 0.125]))),
                 .bezier(.init(controlPoints: [.init([3, 0.125]), .init([4, 2]), .init([5, -1]), .init([6, 0])])),
-                .arc(.init(center: .init([6, 3]), radius: .init(_unchecked: 3), startAngle: .init(_unchecked: -0.5), endAngle: .init(_unchecked: 1.25))),
+                .arc(.init(center: .init([6, 3]), radius: .init(_unchecked: 3), start: .init(_unchecked: -0.5), end: .init(_unchecked: 1.25))),
                 .ellipticalArc(
                     .init(
                         center: .init([2, 2]),
-                        semiMajor: .init(_unchecked: 4),
-                        semiMinor: .init(_unchecked: 1.5),
+                        semiaxes: .init(major: .init(_unchecked: 4), minor: .init(_unchecked: 1.5)),
                         rotation: .init(_unchecked: 0.3),
-                        startAngle: .init(_unchecked: 0),
-                        endAngle: .init(_unchecked: 2)
+                        start: .init(_unchecked: 0),
+                        end: .init(_unchecked: 2)
                     )
                 ),
             ]
             return Picture.Plane.Path(subpaths: [
-                .init(startPoint: .init([0, 0]), segments: segments, isClosed: false),
-                .init(startPoint: .init([-1, -1]), segments: [], isClosed: true),
+                .init(start: .init([0, 0]), segments: segments, isClosed: false),
+                .init(start: .init([-1, -1]), segments: [], isClosed: true),
             ])
         }()
 
@@ -188,10 +187,10 @@ import Testing
         @Test func `a picture's whole form is these bytes`() throws {
             let path = Picture.Plane.Path(subpaths: [
                 .init(
-                    startPoint: .init([0, 0]),
+                    start: .init([0, 0]),
                     segments: [
                         .line(.init(start: .init([0, 0]), end: .init([1, 0]))),
-                        .arc(.init(center: .init([0, 0]), radius: .init(_unchecked: 1), startAngle: .init(_unchecked: 0), endAngle: .init(_unchecked: 0.5))),
+                        .arc(.init(center: .init([0, 0]), radius: .init(_unchecked: 1), start: .init(_unchecked: 0), end: .init(_unchecked: 0.5))),
                     ],
                     isClosed: true
                 )

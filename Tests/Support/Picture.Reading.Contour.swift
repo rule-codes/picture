@@ -20,7 +20,7 @@ extension Picture.Reading.Contour {
             }
         }
         if let known, !known.contains(kinds) { return nil }
-        var points = [subpath.startPoint[0], subpath.startPoint[1]]
+        var points = [subpath.start[0], subpath.start[1]]
         points.reserveCapacity(2 + 2 * kinds.reduce(0, +))
         for segment in subpath.segments {
             switch segment {

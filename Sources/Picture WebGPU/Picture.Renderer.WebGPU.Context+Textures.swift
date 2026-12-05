@@ -33,7 +33,7 @@
 
         /// A texture of a canvas's size that no canvas's pixels are in.
         mutating func spare(for box: Picture.Renderer.CPU.Box) -> Shader.WebGPU.Texture {
-            pool[SIMD2(Int32(clamping: box.width), Int32(clamping: box.height))]?.popLast() ?? Shader.WebGPU.Texture(columns: box.width, rows: box.height)
+            pool[SIMD2(Int32(clamping: box.width), Int32(clamping: box.height))]?.popLast() ?? Shader.WebGPU.Texture.init(columns: Cardinal(UInt(clamping: box.width)), rows: Cardinal(UInt(clamping: box.height)))
         }
 
         /// The texture that holds a canvas's pixels: the one that holds them already, or one they are put into
@@ -86,7 +86,7 @@
             over box: Picture.Renderer.CPU.Box,
             _ bound: Picture.Renderer.WebGPU.Bound
         ) throws(Picture.Renderer.Error) -> Shader.WebGPU.Texture {
-            let texture = Shader.WebGPU.Texture(columns: box.width, rows: box.height)
+            let texture = Shader.WebGPU.Texture.init(columns: Cardinal(UInt(clamping: box.width)), rows: Cardinal(UInt(clamping: box.height)))
             Shader.WebGPU.Pass.begin(texture, clear: .zero)
             try draw(.init(vertex: "whole", fragment: fragment), vertices: 3, bound)
             Shader.WebGPU.Pass.end()
@@ -100,7 +100,7 @@
             if let texture = sheets[place] ?? lasting[place], one.clear != nil || !one.draws.isEmpty {
                 Shader.WebGPU.Pass.begin(texture, clear: one.clear)
                 for draw in one.draws {
-                    draw.stage.draw(vertices: draw.vertices, instances: 1, bases: draw.bases, textures: draw.textures, within: draw.within)
+                    draw.stage.draw(vertices: Cardinal(UInt(clamping: draw.vertices)), instances: 1, bases: draw.bases, textures: draw.textures, within: draw.within)
                 }
                 Shader.WebGPU.Pass.end()
             }
@@ -184,7 +184,7 @@
             within area: SIMD4<Int32>? = nil
         ) throws(Picture.Renderer.Error) {
             let stage = try pipelines.stage(drawing)
-            stage.draw(vertices: vertices, instances: instances, bases: try bases(bound), textures: textures, within: area)
+            stage.draw(vertices: Cardinal(UInt(clamping: vertices)), instances: Cardinal(UInt(clamping: instances)), bases: try bases(bound), textures: textures, within: area)
         }
 
         /// Pixels sent the whole way a drawn picture goes: from the heap into a texture, drawn from it into a
@@ -199,7 +199,7 @@
         ) throws(Picture.Renderer.Error) {
             let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: width, bottom: height)
             guard box.area > 0, pixels.count == box.area else { throw .unsupported }
-            heap.reset(to: mark)
+            heap.reset(to: Ordinal(UInt(clamping: mark)))
             taken = [:]
             spare = [:]
             let words = pixels.flatMap { pixel -> [UInt32] in
@@ -207,8 +207,8 @@
                 return [UInt32(lanes.x.bitPattern) | UInt32(lanes.y.bitPattern) << 16, UInt32(lanes.z.bitPattern) | UInt32(lanes.w.bitPattern) << 16]
             }
             let source = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words))
-            let first = Shader.WebGPU.Texture(columns: width, rows: height)
-            let second = Shader.WebGPU.Texture(columns: width, rows: height)
+            let first = Shader.WebGPU.Texture.init(columns: Cardinal(UInt(clamping: width)), rows: Cardinal(UInt(clamping: height)))
+            let second = Shader.WebGPU.Texture.init(columns: Cardinal(UInt(clamping: width)), rows: Cardinal(UInt(clamping: height)))
             try raise(source, into: first)
             Shader.WebGPU.Pass.begin(second, clear: .zero)
             var bound = Picture.Renderer.WebGPU.Bound()
@@ -219,9 +219,9 @@
             first.release()
             second.release()
             Shader.WebGPU.submit()
-            Shader.WebGPU.read(at: canvas.place, words: box.area * Picture.Renderer.WebGPU.Canvas.words) { words in
+            Shader.WebGPU.read(at: canvas.place, words: Cardinal(UInt(clamping: box.area * Picture.Renderer.WebGPU.Canvas.words)), { words in
                 landed(words.map(Picture.Renderer.WebGPU.Canvas.pixels))
-            }
+            })
         }
     }
 #endif

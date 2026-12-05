@@ -24,7 +24,7 @@
         /// A part shown once, as one that changes with every frame is, is never kept. Once the kept sheets take
         /// half the heap, all are let go of.
         mutating func keep(_ plan: Picture.Renderer.Plan) throws(Picture.Renderer.Error) {
-            heap.reset(to: mark)
+            heap.reset(to: Ordinal(UInt(clamping: mark)))
             taken = [:]
             spare = [:]
             parts = []
@@ -41,12 +41,12 @@
             let coming = wanted.filter { shown.contains($0.key) && kept[$0.key] == nil }
             shown = listed
             guard !coming.isEmpty else { return }
-            if mark - base > heap.capacity / 2 {
+            if mark - base > Int(bitPattern: heap.capacity) / 2 {
                 kept = [:]
                 for texture in lasting.values { texture.release() }
                 lasting = [:]
                 mark = base
-                heap.reset(to: base)
+                heap.reset(to: Ordinal(UInt(clamping: base)))
             }
             var jobs: [Job] = []
             var queued: Set<Picture.Renderer.CPU.Cache.Key> = []
@@ -56,11 +56,11 @@
                 guard let sheet = parts.first(where: { $0.key == key })?.sheet else { continue }
                 kept[key] = sheet
                 // WHY: A paint reads a part's sheet as a texture, so a kept sheet is put into one once.
-                let texture = Shader.WebGPU.Texture(columns: sheet.box.width, rows: sheet.box.height)
+                let texture = Shader.WebGPU.Texture.init(columns: Cardinal(UInt(clamping: sheet.box.width)), rows: Cardinal(UInt(clamping: sheet.box.height)))
                 try raise(sheet, into: texture)
                 lasting[sheet.place] = texture
             }
-            mark = heap.top
+            mark = Int(bitPattern: heap.top)
             taken = [:]
             spare = [:]
             parts = []

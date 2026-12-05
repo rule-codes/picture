@@ -45,7 +45,7 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
 
     static func corners(_ path: Picture.Plane.Path) -> [[[Double]]] {
         path.subpaths.map { subpath in
-            [[subpath.startPoint[0], subpath.startPoint[1]]]
+            [[subpath.start[0], subpath.start[1]]]
                 + subpath.segments.compactMap { segment in
                     guard case .line(let line) = segment else { return nil }
                     return [line.end[0], line.end[1]]

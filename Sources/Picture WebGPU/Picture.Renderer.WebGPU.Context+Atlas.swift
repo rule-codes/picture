@@ -83,13 +83,13 @@
         mutating func cover(_ atlas: Picture.Renderer.WebGPU.Atlas, onto numbers: [Int]) throws(Picture.Renderer.Error) {
             let size = SIMD4<Float>(Float(atlas.columns), Float(atlas.rows), 0, 0)
             // WHY: A paint binds a page even where its shape is a rectangle, which reads none.
-            if pages.isEmpty { pages.append(Shader.WebGPU.Texture(columns: atlas.columns, rows: atlas.rows, format: .rg16float)) }
+            if pages.isEmpty { pages.append(Shader.WebGPU.Texture.init(columns: Cardinal(UInt(clamping: atlas.columns)), rows: Cardinal(UInt(clamping: atlas.rows)), format: .rg16float)) }
             for (number, page) in zip(numbers, atlas.pages) {
                 if number < pages.count, pages[number].columns != atlas.columns || pages[number].rows != atlas.rows {
                     pages[number].release()
-                    pages[number] = Shader.WebGPU.Texture(columns: atlas.columns, rows: atlas.rows, format: .rg16float)
+                    pages[number] = Shader.WebGPU.Texture.init(columns: Cardinal(UInt(clamping: atlas.columns)), rows: Cardinal(UInt(clamping: atlas.rows)), format: .rg16float)
                 } else if number >= pages.count {
-                    pages.append(Shader.WebGPU.Texture(columns: atlas.columns, rows: atlas.rows, format: .rg16float))
+                    pages.append(Shader.WebGPU.Texture.init(columns: Cardinal(UInt(clamping: atlas.columns)), rows: Cardinal(UInt(clamping: atlas.rows)), format: .rg16float))
                 }
                 Shader.WebGPU.Pass.begin(pages[number], clear: .zero)
                 if !page.ends.isEmpty {
@@ -125,7 +125,7 @@
             let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: width, bottom: height)
             guard box.area > 0 else { throw .unsupported }
             let plan = try Picture.Renderer.Plan(picture, transform: .identity, studio: .dark, over: box)
-            heap.reset(to: mark)
+            heap.reset(to: Ordinal(UInt(clamping: mark)))
             taken = [:]
             spare = [:]
             var all: [Picture.Renderer.WebGPU.Covered] = []
@@ -162,7 +162,7 @@
             let spots = atlas.spots
             let wanted = expected
             let columns = atlas.columns
-            Shader.WebGPU.read(at: place, words: atlas.pages.count * words) { words in
+            Shader.WebGPU.read(at: place, words: Cardinal(UInt(clamping: atlas.pages.count * words)), { words in
                 guard let words else { return landed(nil) }
                 let sums = Picture.Renderer.WebGPU.Canvas.pixels(words).map { $0.color.red + $0.color.green }
                 var worst: Float = 0
@@ -187,7 +187,7 @@
                     }
                 }
                 landed((worst, held))
-            }
+            })
         }
     }
 #endif

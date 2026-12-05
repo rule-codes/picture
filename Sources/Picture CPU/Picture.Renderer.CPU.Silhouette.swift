@@ -29,15 +29,15 @@
             found.reserveCapacity(columns * rows)
             (0..<rows).forEach { row in
                 (0..<columns).forEach { column in
-                    found.append(Raster<Bool>.steps(row: row, rows: rows, reach: steps) { inside[$0 * columns + column] })
+                    found.append(Raster<Bool>.steps(row: Ordinal(UInt(row)), rows: Cardinal(UInt(rows)), reach: Cardinal(UInt(steps)), inside: { inside[$0 * columns + column] }))
                 }
             }
             let scale = Float(fine)
             let distances = (0..<(columns * rows)).map { index -> Float in
                 let row = index / columns
-                let distance: Float = Raster<Bool>.outline(column: index % columns, columns: columns, reach: steps, inside: inside[index]) { column in
+                let distance: Float = Raster<Bool>.outline(column: Ordinal(UInt(index % columns)), columns: Cardinal(UInt(columns)), reach: Cardinal(UInt(steps)), coverage: inside[index] ? .covered : .uncovered, steps: { column in
                     found[row * columns + column]
-                }
+                })
                 return distance / scale
             }
             self.init(box: box, columns: columns, rows: rows, distances: distances)

@@ -16,7 +16,7 @@ extension Picture.Sample {
         let sides = zip(corners, corners.dropFirst() + corners.prefix(1)).map { start, end in
             Picture.Plane.Path.Segment.line(.init(start: start, end: end))
         }
-        return Picture.Plane.Path(subpaths: [.init(startPoint: corners[0], segments: sides, isClosed: true)])
+        return Picture.Plane.Path(subpaths: [.init(start: corners[0], segments: sides, isClosed: true)])
     }
 
     public static func rectangle(_ x: Double, _ y: Double, _ width: Double, _ height: Double) -> Picture.Plane.Path {
@@ -149,7 +149,7 @@ extension Picture.Sample {
     public static var strokes: [(name: String, picture: Picture)] {
         let zigzag = Picture.Plane.Path(subpaths: [
             .init(
-                startPoint: at(4, 30),
+                start: at(4, 30),
                 segments: [
                     .line(.init(start: at(4, 30), end: at(14, 8))),
                     .line(.init(start: at(14, 8), end: at(22, 32))),

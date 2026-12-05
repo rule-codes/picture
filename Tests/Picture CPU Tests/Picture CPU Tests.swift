@@ -85,7 +85,7 @@ enum `Picture CPU Tests` {}
             let sides = zip(corners, corners.dropFirst() + corners.prefix(1)).map { start, end in
                 Picture.Plane.Path.Segment.line(.init(start: start, end: end))
             }
-            return Picture.Plane.Path(subpaths: [.init(startPoint: corners[0], segments: sides, isClosed: true)])
+            return Picture.Plane.Path(subpaths: [.init(start: corners[0], segments: sides, isClosed: true)])
         }
 
         static func fill(_ path: Picture.Plane.Path, _ color: Picture.Color, rule: Direction::Direction.Winding.Rule = .nonzero) -> Picture.Element {

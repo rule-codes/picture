@@ -17,8 +17,8 @@
                 bytes.append(Self.level(straight.alpha))
             }
             try self.init(
-                width: Int(clamping: raster.width),
-                height: Int(clamping: raster.height),
+                width: raster.width,
+                height: raster.height,
                 colorType: .rgba,
                 bitDepth: 8,
                 rawPixels: bytes,

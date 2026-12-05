@@ -76,10 +76,10 @@
                 case .path(let path):
                     let start = edges.count
                     for subpath in path.subpaths {
-                        let first = place(subpath.startPoint)
+                        let first = place(subpath.start)
                         var previous = first
                         for segment in subpath.segments {
-                            guard let end = segment.endPoint else { continue }
+                            guard let end = segment.end else { continue }
                             edges.append(SIMD4(lowHalf: previous, highHalf: place(end)))
                             previous = place(end)
                         }

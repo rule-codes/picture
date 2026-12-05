@@ -34,7 +34,7 @@ extension Shader.Gradients {
     ) -> Float {
         let noise = Noise<3, Float>(seed: Threefry.Key(first, second))
         return noise.value(at: Point([x, y, z])) { cell, corner in
-            let lattice = Noise<3, Float>.corner(corner, of: cell)
+            let lattice = Noise<3, Float>.corner(Ordinal(UInt(corner)), of: cell)
             let x = lattice[0] &- left
             let y = lattice[1] &- top
             let z = lattice[2] &- near

@@ -18,12 +18,12 @@ extension `Picture Tests`.`A pose and a model move between two placements, and a
         #expect(start.interpolated(to: end, at: 1) == end)
         let quarter = start.interpolated(to: end, at: 0.25)
         let expected = Picture.Scene.Camera.Pose(at: Point([0.5, 1, -1.5]), yaw: Angle.Radian.Value(0.35))
-        #expect((0..<9).allSatisfy { abs(quarter.rotation[$0 / 3, $0 % 3] - expected.rotation[$0 / 3, $0 % 3]) < 1e-12 })
+        #expect((0..<9).allSatisfy { abs(quarter.rotation.rows[$0 / 3][$0 % 3] - expected.rotation.rows[$0 / 3][$0 % 3]) < 1e-12 })
         #expect((0..<3).allSatisfy { abs(quarter.place[Ordinal(UInt($0))] - expected.place[Ordinal(UInt($0))]) < 1e-12 })
         // The camera's view mix is the pose's.
         let lens = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(0.9), aspect: 1, near: 0.5, far: 100, depth: .unit)
         let mixed = Picture.Scene.Camera(projection: lens, pose: start).interpolated(to: Picture.Scene.Camera(projection: lens, pose: end), at: 0.25)
-        #expect((0..<16).allSatisfy { abs(mixed.view[$0 / 4, $0 % 4] - quarter.view[$0 / 4, $0 % 4]) < 1e-12 })
+        #expect((0..<16).allSatisfy { abs(mixed.view.rows[$0 / 4][$0 % 4] - quarter.view.rows[$0 / 4][$0 % 4]) < 1e-12 })
         // A pose whose rotation is not one mixes entry by entry.
         let stretched = Picture.Scene.Camera.Pose(rotation: Matrix<3, 3, Double>(rows: [[2, 0, 0], [0, 1, 0], [0, 0, 1]]), place: Point([0, 0, 0]))
         let half = stretched.interpolated(to: Picture.Scene.Camera.Pose(at: Point([2, 0, 0])), at: 0.5)

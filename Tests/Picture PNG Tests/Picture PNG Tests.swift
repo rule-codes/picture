@@ -116,10 +116,10 @@ enum `Picture PNG Tests` {}
             gamma: W3C.PNG.Gamma? = nil
         ) throws(W3C.PNG.Image.Error) -> W3C.PNG.Image {
             try W3C.PNG.Image(
-                width: width,
-                height: height,
+                width: Cardinal(UInt(clamping: width)),
+                height: Cardinal(UInt(clamping: height)),
                 colorType: colorType,
-                bitDepth: bitDepth,
+                bitDepth: Cardinal(UInt(clamping: bitDepth)),
                 rawPixels: bytes.map { Byte($0) },
                 palette: palette,
                 cicp: cicp,

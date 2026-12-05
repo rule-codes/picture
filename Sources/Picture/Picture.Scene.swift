@@ -80,7 +80,7 @@ extension Picture.Scene {
         let flat = try path.flattened(tolerance: tolerance)
         var subpaths: [Picture.Plane.Path.Subpath] = []
         for subpath in flat.subpaths {
-            var vertices = [subpath.startPoint]
+            var vertices = [subpath.start]
             for segment in subpath.segments {
                 guard case .line(let line) = segment else { continue }
                 vertices.append(line.end)
@@ -94,7 +94,7 @@ extension Picture.Scene {
                 Picture.Plane.Path.Segment.line(.init(start: from, end: to))
             }
             guard let start = points.first else { continue }
-            subpaths.append(Picture.Plane.Path.Subpath(startPoint: start, segments: lines, isClosed: subpath.isClosed))
+            subpaths.append(Picture.Plane.Path.Subpath(start: start, segments: lines, isClosed: subpath.isClosed))
         }
         return Picture.Plane.Path(subpaths: subpaths)
     }
@@ -160,7 +160,7 @@ extension Picture.Scene {
         guard let start = Matrix<4, 4, Double>.Rigid(first, within: 1e-6), let end = Matrix<4, 4, Double>.Rigid(second, within: 1e-6) else {
             return Matrix<4, 4, Double>(
                 rows: InlineArray { row in
-                    InlineArray { column in first[row, column] + (second[row, column] - first[row, column]) * share }
+                    InlineArray { column in first.rows[row][column] + (second.rows[row][column] - first.rows[row][column]) * share }
                 }
             )
         }

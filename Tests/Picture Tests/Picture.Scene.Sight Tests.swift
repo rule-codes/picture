@@ -62,9 +62,9 @@ extension `Picture Tests`.`A camera sees a point at a place with its distance, t
         #expect(start.interpolated(to: end, at: 1) == end)
         #expect(start.interpolated(to: start, at: 0.37) == start)
         let half = start.interpolated(to: end, at: 0.5)
-        let rotation = Matrix<3, 3, Double>(rows: InlineArray { row in InlineArray { column in half.view[row, column] } })
+        let rotation = Matrix<3, 3, Double>(rows: InlineArray { row in InlineArray { column in half.view.rows[row][column] } })
         let product = rotation.multiplied(by: rotation.transposed)
-        #expect([0, 1, 2].allSatisfy { row in [0, 1, 2].allSatisfy { column in abs(product[row, column] - (row == column ? 1 : 0)) < 1e-12 } })
+        #expect([0, 1, 2].allSatisfy { (row: Int) in [0, 1, 2].allSatisfy { (column: Int) in abs(product.rows[row][column] - (row == column ? 1 : 0)) < 1e-12 } })
         let place = rotation.transposed.applied(to: Vector([half.view[0, 3], half.view[1, 3], half.view[2, 3]]))
         #expect(Tests.close(-place[0], 1, within: 1e-12) && Tests.close(-place[1], 1, within: 1e-12) && Tests.close(-place[2], -3, within: 1e-12))
         let quarter = start.interpolated(to: end, at: 0.25)
@@ -74,7 +74,7 @@ extension `Picture Tests`.`A camera sees a point at a place with its distance, t
         let yawed = try Self.camera(at: Point([0, 0, 0]), yaw: 0.8)
         let between = yawing.interpolated(to: yawed, at: 0.25)
         let expected = try Self.camera(at: Point([0, 0, 0]), yaw: 0.35)
-        #expect((0..<16).allSatisfy { abs(between.view[$0 / 4, $0 % 4] - expected.view[$0 / 4, $0 % 4]) < 1e-12 })
+        #expect((0..<16).allSatisfy { abs(between.view.rows[$0 / 4][$0 % 4] - expected.view.rows[$0 / 4][$0 % 4]) < 1e-12 })
     }
 
     @Test
@@ -122,7 +122,12 @@ extension `Picture Tests`.`A camera sees a point at a place with its distance, t
         let start = Picture.Scene.Camera(projection: lens, view: stretched)
         let end = Picture.Scene.Camera(projection: lens, view: moved)
         let quarter = start.interpolated(to: end, at: 0.25)
-        #expect((0..<16).allSatisfy { quarter.view[$0 / 4, $0 % 4] == stretched[$0 / 4, $0 % 4] + (moved[$0 / 4, $0 % 4] - stretched[$0 / 4, $0 % 4]) * 0.25 })
+        #expect(
+            (0..<16).allSatisfy { (index: Int) -> Bool in
+                let (row, column) = (index / 4, index % 4)
+                return quarter.view.rows[row][column] == stretched.rows[row][column] + (moved.rows[row][column] - stretched.rows[row][column]) * 0.25
+            }
+        )
         for other in [flat, symmetric] {
             let away = Picture.Scene.Camera(projection: other, view: moved)
             #expect(start.interpolated(to: away, at: 0.5).projection == lens)

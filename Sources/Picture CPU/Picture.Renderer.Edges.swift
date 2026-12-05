@@ -166,9 +166,9 @@
             of subpath: Picture.Plane.Path.Subpath,
             tolerance: Double
         ) throws(Picture.Renderer.Error) -> [(point: (x: Double, y: Double), smooth: Bool)] {
-            var vertices: [(point: (x: Double, y: Double), smooth: Bool)] = [((subpath.startPoint[0], subpath.startPoint[1]), false)]
+            var vertices: [(point: (x: Double, y: Double), smooth: Bool)] = [((subpath.start[0], subpath.start[1]), false)]
             for segment in subpath.segments {
-                guard let start = segment.startPoint else { continue }
+                guard let start = segment.start else { continue }
                 if case .line(let line) = segment {
                     vertices.append(((line.start[0], line.start[1]), false))
                     vertices.append(((line.end[0], line.end[1]), false))
@@ -176,7 +176,7 @@
                 }
                 let flat: Picture.Plane.Path
                 do throws(Picture.Plane.Path.Error) {
-                    flat = try Picture.Plane.Path(subpaths: [.init(startPoint: start, segments: [segment], isClosed: false)]).flattened(tolerance: .quantized(tolerance))
+                    flat = try Picture.Plane.Path(subpaths: [.init(start: start, segments: [segment], isClosed: false)]).flattened(tolerance: .quantized(tolerance))
                 } catch {
                     throw .path(error)
                 }
@@ -190,7 +190,7 @@
 
         /// The points of a flattened subpath: its start and the end of each piece.
         static func points(of subpath: Picture.Plane.Path.Subpath) -> [(x: Double, y: Double)] {
-            var points: [(x: Double, y: Double)] = [(subpath.startPoint[0], subpath.startPoint[1])]
+            var points: [(x: Double, y: Double)] = [(subpath.start[0], subpath.start[1])]
             for segment in subpath.segments {
                 guard case .line(let line) = segment else { continue }
                 points.append((line.end[0], line.end[1]))

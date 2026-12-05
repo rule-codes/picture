@@ -78,13 +78,13 @@
             /// A context with a heap of so many words on the page's device; nil where the heap does not hold what
             /// stays.
             public init?(words: Int = 1 << 24) {
-                var heap = Shader.WebGPU.Heap(words: words)
+                var heap = Shader.WebGPU.Heap.init(words: Cardinal(UInt(clamping: words)))
                 guard let levels = heap.take(Picture.Renderer.levels), let empty = heap.take([UInt32](repeating: 0, count: 16)) else { return nil }
                 self.heap = heap
                 self.levels = levels
                 self.empty = empty
-                self.base = heap.top
-                self.mark = heap.top
+                self.base = Int(bitPattern: heap.top)
+                self.mark = Int(bitPattern: heap.top)
             }
         }
     }
@@ -155,10 +155,10 @@
             let canvas = try drawn(picture, width: width, height: height, over: background)
             try settle(canvas)
             Shader.WebGPU.submit()
-            Shader.WebGPU.read(at: canvas.place, words: canvas.box.area * Picture.Renderer.WebGPU.Canvas.words) { words in
+            Shader.WebGPU.read(at: canvas.place, words: Cardinal(UInt(clamping: canvas.box.area * Picture.Renderer.WebGPU.Canvas.words)), { words in
                 guard let words else { return landed(nil) }
                 landed(try? Raster(width: width, height: height, pixels: Picture.Renderer.WebGPU.Canvas.pixels(words)))
-            }
+            })
         }
 
         /// Draws a picture over a background of `width` by `height` pixels, encodes each pixel on the GPU as
@@ -175,7 +175,7 @@
             let area = canvas.box.area
             let target = try encoded(canvas)
             Shader.WebGPU.submit()
-            Shader.WebGPU.read(at: target, words: area) { words in
+            Shader.WebGPU.read(at: target, words: Cardinal(UInt(clamping: area)), { words in
                 guard let words else { return landed(nil) }
                 let pixels = words.compactMap { word in
                     Pixel::Pixel.BGRA(
@@ -187,7 +187,7 @@
                 }
                 guard pixels.count == words.count else { return landed(nil) }
                 landed(try? Raster(width: width, height: height, pixels: pixels))
-            }
+            })
         }
     }
 
@@ -260,7 +260,7 @@
         mutating func take<Value>(_ values: [Value]) throws(Picture.Renderer.Error) -> UInt32 {
             guard !values.isEmpty else { return empty }
             guard let place = heap.take(values) else { throw .device(.init("Shader.WebGPU.Heap.take(_:)", reason: "the heap is full")) }
-            peak = Swift.max(peak, heap.top)
+            peak = Swift.max(peak, Int(bitPattern: heap.top))
             return place
         }
 
@@ -278,9 +278,9 @@
         mutating func take(words: Int) throws(Picture.Renderer.Error) -> UInt32 {
             let words = Self.size(words)
             if let place = spare[words]?.popLast() { return place }
-            guard let place = heap.take(words) else { throw .device(.init("Shader.WebGPU.Heap.take(_:)", reason: "the heap is full")) }
+            guard let place = heap.take(Cardinal(UInt(clamping: words))) else { throw .device(.init("Shader.WebGPU.Heap.take(_:)", reason: "the heap is full")) }
             taken[place] = words
-            peak = Swift.max(peak, heap.top)
+            peak = Swift.max(peak, Int(bitPattern: heap.top))
             return place
         }
 
@@ -303,7 +303,7 @@
             guard columns > 0, rows > 0 else { return }
             guard rows <= 65_535, columns <= Self.row else { throw .unsupported }
             let kernel = try pipelines.kernel(name)
-            kernel.dispatch(columns: columns, rows: rows, bases: try bases(bound), textures: textures)
+            kernel.dispatch(columns: Cardinal(UInt(clamping: columns)), rows: Cardinal(UInt(clamping: rows)), bases: try bases(bound), textures: textures)
         }
 
         /// The place on the heap of each argument a command binds, its small values written to the heap in one

@@ -196,7 +196,7 @@
                 let start = try reader.point()
                 let closed = try reader.bool()
                 let segments = try reader.many(least: 9) { (reader: inout Self) throws(Picture.Coder.Error) in try reader.segment() }
-                return Picture.Plane.Path.Subpath(startPoint: start, segments: segments, isClosed: closed)
+                return Picture.Plane.Path.Subpath(start: start, segments: segments, isClosed: closed)
             }
             return Picture.Plane.Path(subpaths: subpaths)
         }
@@ -216,7 +216,7 @@
                 let radius: Picture.Plane.Radius = try tagged()
                 let start: Angle.Radian.Value<Double> = try tagged()
                 let end: Angle.Radian.Value<Double> = try tagged()
-                return .arc(.init(center: center, radius: radius, startAngle: start, endAngle: end))
+                return .arc(.init(center: center, radius: radius, start: start, end: end))
 
             case 3:
                 let center = try point()
@@ -226,7 +226,7 @@
                 let start: Angle.Radian.Value<Double> = try tagged()
                 let end: Angle.Radian.Value<Double> = try tagged()
                 return .ellipticalArc(
-                    .init(center: center, semiMajor: major, semiMinor: minor, rotation: rotation, startAngle: start, endAngle: end)
+                    .init(center: center, semiaxes: .init(major: major, minor: minor), rotation: rotation, start: start, end: end)
                 )
 
             case let other:

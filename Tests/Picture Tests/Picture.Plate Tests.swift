@@ -25,7 +25,7 @@ extension `Picture Tests`.`A plate is a surface inside corners, with a coat and 
         let corners = Picture.Corners.continuous(20, exponent: 5)
         let region = corners.region(frame)
         for segment in corners.path(frame).subpaths[0].segments {
-            guard let start = segment.startPoint else { continue }
+            guard let start = segment.start else { continue }
             #expect(Swift.abs(region.distance(to: start)) < 1e-9)
         }
     }

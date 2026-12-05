@@ -191,7 +191,7 @@
         public mutating func path(_ value: Picture.Plane.Path) {
             count(Cardinal(UInt(value.subpaths.count)))
             for subpath in value.subpaths {
-                point(subpath.startPoint)
+                point(subpath.start)
                 bool(subpath.isClosed)
                 count(Cardinal(UInt(subpath.segments.count)))
                 for segment in subpath.segments { self.segment(segment) }
@@ -214,17 +214,17 @@
                 tag(2)
                 point(arc.center)
                 tagged(arc.radius)
-                tagged(arc.startAngle)
-                tagged(arc.endAngle)
+                tagged(arc.start)
+                tagged(arc.end)
 
             case .ellipticalArc(let arc):
                 tag(3)
                 point(arc.center)
-                tagged(arc.semiMajor)
-                tagged(arc.semiMinor)
+                tagged(arc.semiaxes.major)
+                tagged(arc.semiaxes.minor)
                 tagged(arc.rotation)
-                tagged(arc.startAngle)
-                tagged(arc.endAngle)
+                tagged(arc.start)
+                tagged(arc.end)
             }
         }
 

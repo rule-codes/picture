@@ -322,7 +322,7 @@
             var maskBox = state.mask.map { Picture.Renderer.Metal.Canvas.corners($0.box) } ?? .zero
             var sheetBox = sheet.corners
             var modes = SIMD2<Int32>(state.mask == nil ? 0 : 1, 0)
-            var values: [SIMD4<Float>] = (0..<3).map { row in SIMD4(Float(map[row, 0]), Float(map[row, 1]), Float(map[row, 2]), 0) } + [.zero]
+            var values: [SIMD4<Float>] = (0..<3).map { row in SIMD4(Float(map.rows[row][0]), Float(map.rows[row][1]), Float(map.rows[row][2]), 0) } + [.zero]
             switch image.edge {
             case .constant(let pixel): values[3] = Self.lanes(pixel)
             case .extend: modes.y = 1

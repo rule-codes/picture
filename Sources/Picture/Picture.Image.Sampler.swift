@@ -57,13 +57,13 @@ extension Picture.Image {
             var entries = InlineArray<9, Double>(repeating: 0)
             (0..<3).forEach { row in
                 (0..<3).forEach { column in
-                    entries[row * 3 + column] = matrix[row, column]
+                    entries[row * 3 + column] = matrix[Ordinal(UInt(row)), Ordinal(UInt(column))]
                 }
             }
             if let affine {
                 (0..<2).forEach { row in
                     (0..<3).forEach { column in
-                        entries[row * 3 + column] = affine[row, column]
+                        entries[row * 3 + column] = affine[Ordinal(UInt(row)), Ordinal(UInt(column))]
                     }
                 }
             }

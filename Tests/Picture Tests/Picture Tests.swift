@@ -44,7 +44,7 @@ extension `Picture Tests` {
     static func square(_ side: Double) -> Picture.Plane.Path {
         Picture.Plane.Path(subpaths: [
             .init(
-                startPoint: at(0, 0),
+                start: at(0, 0),
                 segments: [
                     .line(.init(start: at(0, 0), end: at(side, 0))),
                     .line(.init(start: at(side, 0), end: at(side, side))),

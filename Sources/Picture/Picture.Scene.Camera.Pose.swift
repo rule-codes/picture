@@ -41,7 +41,7 @@ extension Picture.Scene.Camera.Pose {
         let turn = Matrix<4, 4, Double>.rotation(aboutZ: -roll.underlying)
             .multiplied(by: .rotation(aboutX: -pitch.underlying))
             .multiplied(by: .rotation(aboutY: -yaw.underlying))
-        self.init(rotation: Matrix<3, 3, Double>(rows: InlineArray { row in InlineArray { column in turn[row, column] } }), place: place)
+        self.init(rotation: Matrix<3, 3, Double>(rows: InlineArray { row in InlineArray { column in turn.rows[row][column] } }), place: place)
     }
 
     /// An eye turned as `init(at:yaw:pitch:roll:)` turns it and standing `distance` back along its own line of
@@ -74,7 +74,7 @@ extension Picture.Scene.Camera.Pose {
             from: Vector([place[0], place[1], place[2]]),
             up: up
         )
-        self.init(rotation: Matrix<3, 3, Double>(rows: InlineArray { row in InlineArray { column in view[row, column] } }), place: place)
+        self.init(rotation: Matrix<3, 3, Double>(rows: InlineArray { row in InlineArray { column in view.rows[row][column] } }), place: place)
     }
 }
 
@@ -108,7 +108,7 @@ extension Picture.Scene.Camera.Pose {
             return Self(
                 rotation: Matrix<3, 3, Double>(
                     rows: InlineArray { row in
-                        InlineArray { column in rotation[row, column] + (other.rotation[row, column] - rotation[row, column]) * share }
+                        InlineArray { column in rotation.rows[row][column] + (other.rotation.rows[row][column] - rotation.rows[row][column]) * share }
                     }
                 ),
                 place: place.interpolated(to: other.place, at: share)

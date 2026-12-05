@@ -34,22 +34,22 @@ extension `Picture CPU Tests` {
                 try renderer.render(Self.picture, into: &raster)
                 #expect(raster == expected)
             }
-            try Witness.Context.withTest { _ in
-            } operation: { () throws(Picture.Renderer.Error) in
+            try Witness.Context.with(mode: .test, { _ in
+            }, operation: { () throws(Picture.Renderer.Error) in
                 var raster = Self.backdrop
                 try Witness.Context[Picture.Renderer.self].render(Self.picture, into: &raster)
                 #expect(raster == expected)
-            }
+            })
         }
 
         @Test
         func `A renderer set with withWitnesses is the one drawn with inside the scope, and only there`() throws {
             var raster = Tests.canvas(3, 2)
-            try withWitnesses {
+            try Witness.Context.with({
                 $0[Picture.Renderer.self] = Self.counting
-            } operation: { () throws(Picture.Renderer.Error) in
+            }, operation: { () throws(Picture.Renderer.Error) in
                 try Witness.Context[Picture.Renderer.self].render(Self.picture, into: &raster)
-            }
+            })
             #expect(raster.pixels.map(\.alpha) == [1, 1, 0, 0, 0, 0])
             var drawn = Self.backdrop
             try Witness.Context[Picture.Renderer.self].render(Self.picture, into: &drawn)

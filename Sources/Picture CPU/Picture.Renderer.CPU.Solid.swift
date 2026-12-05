@@ -7,7 +7,7 @@
     extension Picture.Renderer.CPU {
         struct Solid {
             let hierarchy: Bounding.Hierarchy<Double>
-            let triangles: [Ngon<3, Point<3, Double>>]
+            let triangles: [Polygon<Point<3, Double>>.Ngon<3>]
             let normals: [InlineArray<3, Vector<3, Double>>]
             let epsilon: Double
         }
@@ -15,12 +15,12 @@
 
     extension Picture.Renderer.CPU.Solid {
         init(_ surfaces: [Picture.Renderer.CPU.Surface], eye: Matrix<4, 4, Double>) {
-            var triangles: [Ngon<3, Point<3, Double>>] = []
+            var triangles: [Polygon<Point<3, Double>>.Ngon<3>] = []
             var normals: [InlineArray<3, Vector<3, Double>>] = []
             var boxes: [Bounding.Box<Double>] = []
             for surface in surfaces {
                 let places = surface.corners.places
-                triangles.append(Ngon(Point(coordinates: places[0]), Point(coordinates: places[1]), Point(coordinates: places[2])))
+                triangles.append(Polygon<Point<3, Double>>.Ngon<3>(Point(coordinates: places[0]), Point(coordinates: places[1]), Point(coordinates: places[2])))
                 normals.append([
                     Picture.Scene.Camera.direction(surface.corners.normals[0], through: eye),
                     Picture.Scene.Camera.direction(surface.corners.normals[1], through: eye),
@@ -39,7 +39,7 @@
 
         func next(from origin: Vector<3, Double>, along direction: Vector<3, Double>, on side: Picture.Glass.Trace.Side) -> Picture.Glass.Trace.Interface? {
             let ray: Ray<Point<3, Double>, Vector<3, Double>>
-            do throws(Line<Point<3, Double>, Vector<3, Double>>.ValidationError) {
+            do throws(Line<Point<3, Double>, Vector<3, Double>>.Error) {
                 ray = try Ray(origin: Point(coordinates: origin), direction: direction)
             } catch {
                 return nil

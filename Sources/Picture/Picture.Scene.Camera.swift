@@ -69,7 +69,7 @@ extension Picture.Scene.Camera {
     @inlinable
     public static func direction(_ vector: Vector<3, Double>, through eye: Matrix<4, 4, Double>) -> Vector<3, Double> {
         func row(_ row: Int) -> Double {
-            0 + eye[row, 0] * vector[0] + eye[row, 1] * vector[1] + eye[row, 2] * vector[2] + eye[row, 3] * 0
+            0 + eye[Ordinal(UInt(row)), 0] * vector[0] + eye[Ordinal(UInt(row)), 1] * vector[1] + eye[Ordinal(UInt(row)), 2] * vector[2] + eye[Ordinal(UInt(row)), 3] * 0
         }
         let moved = (row(0), row(1), row(2))
         let length = (moved.0 * moved.0 + moved.1 * moved.1 + moved.2 * moved.2).squareRoot()
@@ -347,7 +347,7 @@ extension Picture.Scene.Camera {
         guard let start = Matrix<4, 4, Double>.Rigid(first, within: 1e-6), let end = Matrix<4, 4, Double>.Rigid(second, within: 1e-6) else {
             return Matrix<4, 4, Double>(
                 rows: InlineArray { row in
-                    InlineArray { column in first[row, column] + (second[row, column] - first[row, column]) * share }
+                    InlineArray { column in first.rows[row][column] + (second.rows[row][column] - first.rows[row][column]) * share }
                 }
             )
         }

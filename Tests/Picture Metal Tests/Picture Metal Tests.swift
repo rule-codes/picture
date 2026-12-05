@@ -108,8 +108,8 @@ struct `Metal Tests` {}
         @Test
         func `A dot, a subpath of no length under a round cap, is drawn by the GPU as a disc near the CPU's`() throws {
             let dots = Picture.Plane.Path(subpaths: [
-                .init(startPoint: Self.at(12, 14), segments: [], isClosed: false),
-                .init(startPoint: Self.at(26, 22), segments: [.line(.init(start: Self.at(26, 22), end: Self.at(26, 22)))], isClosed: false),
+                .init(start: Self.at(12, 14), segments: [], isClosed: false),
+                .init(start: Self.at(26, 22), segments: [.line(.init(start: Self.at(26, 22), end: Self.at(26, 22)))], isClosed: false),
             ])
             let picture = Picture(Self.backdrop + [.stroke(dots, .solid(Self.blue), pen: Picture.Plane.Path.Stroke(width: 7, join: .round, cap: .round))])
             guard let drawn = try Self.drawn(picture) else { return }

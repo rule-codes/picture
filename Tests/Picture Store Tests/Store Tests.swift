@@ -13,7 +13,7 @@ import Testing
             let sides = zip(corners, corners.dropFirst() + corners.prefix(1)).map { start, end in
                 Picture.Plane.Path.Segment.line(.init(start: start, end: end))
             }
-            let path = Picture.Plane.Path(subpaths: [.init(startPoint: corners[0], segments: sides, isClosed: true)])
+            let path = Picture.Plane.Path(subpaths: [.init(start: corners[0], segments: sides, isClosed: true)])
             return .shape(Picture.Shape(path, fill: .init(.solid(color))))
         }
 

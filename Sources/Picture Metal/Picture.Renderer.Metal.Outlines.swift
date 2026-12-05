@@ -43,8 +43,8 @@
                 let segments = subpath.segments
                 hasher.combine(segments.count)
                 hasher.combine(subpath.isClosed)
-                hasher.combine(subpath.startPoint[0].bitPattern)
-                hasher.combine(subpath.startPoint[1].bitPattern)
+                hasher.combine(subpath.start[0].bitPattern)
+                hasher.combine(subpath.start[1].bitPattern)
                 let step = Swift.max(segments.count / 4, 1)
                 var index = step - 1
                 while index < segments.count {
