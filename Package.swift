@@ -62,7 +62,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/projection", branch: "main"),
         .package(url: "https://github.com/rule-codes/quaternion", branch: "main"),
         .package(url: "https://github.com/rule-codes/refraction", branch: "main"),
-        .package(url: "https://github.com/rule-codes/shader", branch: "main"),
+        .package(url: "https://github.com/rule-codes/shader", branch: "main", traits: ["Cardinal", "WebGPU"]),
         .package(url: "https://github.com/rule-codes/attenuation", branch: "main"),
         .package(url: "https://github.com/rule-codes/studio", branch: "main"),
         .package(url: "https://github.com/rule-codes/bounding", branch: "main"),
