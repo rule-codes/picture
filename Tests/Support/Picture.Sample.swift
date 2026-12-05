@@ -23,7 +23,7 @@ extension Picture.Sample {
         polygon([at(x, y), at(x + width, y), at(x + width, y + height), at(x, y + height)])
     }
 
-    public static func fill(_ path: Picture.Plane.Path, _ color: Picture.Color, rule: Winding.Rule = .nonzero) -> Picture.Element {
+    public static func fill(_ path: Picture.Plane.Path, _ color: Picture.Color, rule: Direction::Direction.Winding.Rule = .nonzero) -> Picture.Element {
         .shape(Picture.Shape(path, fill: .init(.solid(color), rule: rule)))
     }
 
@@ -91,8 +91,8 @@ extension Picture.Sample {
             (
                 "curved fill",
                 Picture([
-                    fill(Picture.Plane.Path(Picture.Plane.Circle(center: at(19.3, 21.7), radius: .init(13.6))), red),
-                    fill(Picture.Plane.Path(Picture.Plane.Circle(center: at(22, 17), radius: .init(6.25))), blue, rule: .evenodd),
+                    fill(Picture.Plane.Path(Picture.Plane.Circle(center: at(19.3, 21.7), radius: .quantized(13.6))), red),
+                    fill(Picture.Plane.Path(Picture.Plane.Circle(center: at(22, 17), radius: .quantized(6.25))), blue, rule: .evenodd),
                 ]), 1e-6
             ),
             ("linear", Picture([.fill(triangle, linear)]), 1e-4),
@@ -166,7 +166,7 @@ extension Picture.Sample {
                 pictures.append(("zigzag \(join) \(cap)", Picture([.stroke(zigzag, .solid(blue), pen: pen)])))
             }
         }
-        let ring = Picture.Plane.Path(Picture.Plane.Circle(center: at(20, 20), radius: .init(12)))
+        let ring = Picture.Plane.Path(Picture.Plane.Circle(center: at(20, 20), radius: .quantized(12)))
         for join in [Picture.Plane.Path.Stroke.Join.round, .bevel, .miter(limit: 4)] {
             pictures.append(("wide ring \(join)", Picture([.stroke(ring, .solid(red), pen: Picture.Plane.Path.Stroke(width: 12, join: join, cap: .butt))])))
         }
@@ -191,7 +191,7 @@ extension Picture.Sample {
 
     /// A part of the content kept as an image at `scale` pixels to a unit, shown under a transform.
     public static func kept(scale: Double, under transform: Picture.Transform) -> Picture.Element {
-        let rectangle = Picture.Plane.Rectangle(llx: .init(0), lly: .init(0), urx: .init(40), ury: .init(40))
+        let rectangle = Picture.Plane.Rectangle(llx: .quantized(0), lly: .quantized(0), urx: .quantized(40), ury: .quantized(40))
         return .group(Picture.Group([.image(content, in: rectangle, scale: scale)], transform: transform))
     }
 
@@ -230,7 +230,7 @@ extension Picture.Sample {
         let fine = Picture.Effect.grain(.init(seed: .init(3, 4), amount: 0.25, size: 1.2))
         let coarse = Picture.Effect.grain(.init(seed: .init(5, 6), amount: 0.1, size: 4.5))
         let turned = Picture.Transform(rows: [[0.9, 0.3, 4], [-0.3, 0.9, 6]])
-        let rectangle = Picture.Plane.Rectangle(llx: .init(-10), lly: .init(-10), urx: .init(50), ury: .init(50))
+        let rectangle = Picture.Plane.Rectangle(llx: .quantized(-10), lly: .quantized(-10), urx: .quantized(50), ury: .quantized(50))
         let mask = Picture.Element.layer(
             Picture.Layer([.image(Picture([.layer(Picture.Layer([fill(triangle, .white)], effects: [.blur(.init(deviation: 2))]))]), in: rectangle, scale: 1)], operator: .destinationIn)
         )

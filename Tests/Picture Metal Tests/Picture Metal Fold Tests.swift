@@ -9,7 +9,7 @@ import Testing
         /// A layer that keeps only what is behind it inside a soft-edged image, as a vignette's mask does.
         static var veil: Picture.Element {
             let soft = Picture.Layer([fill(rectangle(6, 5, 27, 29), .white)], effects: [.blur(.init(deviation: 2.5))])
-            let rectangle = Picture.Plane.Rectangle(llx: .init(-10), lly: .init(-10), urx: .init(50), ury: .init(50))
+            let rectangle = Picture.Plane.Rectangle(llx: .quantized(-10), lly: .quantized(-10), urx: .quantized(50), ury: .quantized(50))
             return .layer(Picture.Layer([.image(Picture([.layer(soft)]), in: rectangle, scale: 1)], operator: .destinationIn))
         }
 
@@ -71,7 +71,7 @@ import Testing
         /// A painting as a watercolour sheet lays it out: an image of paper, then passes under one transform, each a
         /// layer ending on a mask, some multiplied, blurred or grained, all under grains of the whole.
         static func painting(operator: W3C.Compositing.Operator = .sourceOver, opacity: Float = 1, grained: Bool = true) -> Picture.Layer {
-            let rectangle = Picture.Plane.Rectangle(llx: .init(0), lly: .init(0), urx: .init(40), ury: .init(40))
+            let rectangle = Picture.Plane.Rectangle(llx: .quantized(0), lly: .quantized(0), urx: .quantized(40), ury: .quantized(40))
             let paper = Picture.Element.image(Picture([fill(self.rectangle(0, 0, 40, 40), cream), fill(self.rectangle(0, 20, 40, 1), .white)]), in: rectangle, scale: 1)
             let lines: Picture = [fill(self.rectangle(4, 6, 30, 1.5), red), fill(self.rectangle(9, 3, 1.2, 33), Picture.Color(red: 0.1, green: 0.1, blue: 0.2))]
             let passes: [Picture.Element] = [

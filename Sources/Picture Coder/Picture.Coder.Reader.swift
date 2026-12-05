@@ -176,7 +176,7 @@
             return Picture.Plane.Rectangle(center: center, halfExtents: .init([across, down]))
         }
 
-        public mutating func rule() throws(Picture.Coder.Error) -> Winding.Rule {
+        public mutating func rule() throws(Picture.Coder.Error) -> Direction::Direction.Winding.Rule {
             switch try tag() {
             case 0: .nonzero
             case 1: .evenodd
@@ -214,17 +214,17 @@
             case 2:
                 let center = try point()
                 let radius: Picture.Plane.Radius = try tagged()
-                let start: Radian<Double> = try tagged()
-                let end: Radian<Double> = try tagged()
+                let start: Angle.Radian.Value<Double> = try tagged()
+                let end: Angle.Radian.Value<Double> = try tagged()
                 return .arc(.init(center: center, radius: radius, startAngle: start, endAngle: end))
 
             case 3:
                 let center = try point()
                 let major: Picture.Plane.Length = try tagged()
                 let minor: Picture.Plane.Length = try tagged()
-                let rotation: Radian<Double> = try tagged()
-                let start: Radian<Double> = try tagged()
-                let end: Radian<Double> = try tagged()
+                let rotation: Angle.Radian.Value<Double> = try tagged()
+                let start: Angle.Radian.Value<Double> = try tagged()
+                let end: Angle.Radian.Value<Double> = try tagged()
                 return .ellipticalArc(
                     .init(center: center, semiMajor: major, semiMinor: minor, rotation: rotation, startAngle: start, endAngle: end)
                 )

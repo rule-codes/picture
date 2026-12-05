@@ -231,7 +231,7 @@ extension `Picture CPU Tests` {
                     .kaleidoscope(.init(center: centre, segments: 3, seam: .init(.white, width: 0.5), spokes: Picture.Color(red: 0, green: 0, blue: 0, alpha: 0.5)))
                 ),
                 "displacement": under(.displacement(.init(seed: .init(1, 2), frequency: 0.2, amplitude: 2))),
-                "swirl": under(.swirl(.init(center: centre, radius: 10, angle: Radian(1.2)))),
+                "swirl": under(.swirl(.init(center: centre, radius: 10, angle: Angle.Radian.Value(1.2)))),
                 "grain": under(.grain(.init(seed: .init(3, 4), amount: 0.3, size: 1.5))),
                 "threshold": under(.threshold(.init(level: 0.3, knee: 0.2))),
                 "blur wide": under(.blur(.init(deviation: 3))),

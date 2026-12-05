@@ -88,7 +88,7 @@ enum `Picture CPU Tests` {}
             return Picture.Plane.Path(subpaths: [.init(startPoint: corners[0], segments: sides, isClosed: true)])
         }
 
-        static func fill(_ path: Picture.Plane.Path, _ color: Picture.Color, rule: Winding.Rule = .nonzero) -> Picture.Element {
+        static func fill(_ path: Picture.Plane.Path, _ color: Picture.Color, rule: Direction::Direction.Winding.Rule = .nonzero) -> Picture.Element {
             .shape(Picture.Shape(path, fill: .init(.solid(color), rule: rule)))
         }
 

@@ -4,14 +4,14 @@ import Testing
 
 extension `Picture Tests`.`A scene places points of a model in the picture` {
     static func near(_ a: Vector<3, Double>, _ b: Vector<3, Double>) -> Bool {
-        (0..<3).allSatisfy { abs(a[$0] - b[$0]) < 1e-9 }
+        (0..<3).allSatisfy { abs(a[Ordinal(UInt($0))] - b[Ordinal(UInt($0))]) < 1e-9 }
     }
 
     @Test
     func `A camera's pose says where its eye stands and which way it looks`() throws {
-        let projection = try Projection<Double>.perspective(fieldOfView: Radian(1), aspect: 1, near: 1, far: 100, depth: .unit)
+        let projection = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(1), aspect: 1, near: 1, far: 100, depth: .unit)
         let place = Point<3, Double>([1, 2, 3])
-        let quarter = Radian<Double>(Double.pi / 2)
+        let quarter = Angle.Radian.Value<Double>(Double.pi / 2)
         let pose = try #require(Picture.Scene.Camera(projection: projection, at: place, yaw: quarter).pose)
         #expect(Self.near(Vector([pose.place[0], pose.place[1], pose.place[2]]), Vector([1, 2, 3])))
         #expect(Self.near(pose.direction, Vector([-1, 0, 0])))
@@ -19,9 +19,9 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
         let up = Picture.Scene.Camera.Pose(at: place, pitch: quarter)
         #expect(Self.near(up.direction, Vector([0, 1, 0])))
         #expect(Picture.Scene.Camera(projection: projection, view: .scale(Vector([1, 2, 1]))).pose == nil)
-        let orbit = Picture.Scene.Camera.Pose(around: Point([0, 0, -10]), distance: 4, yaw: Radian(0.3), pitch: Radian(-0.2))
+        let orbit = Picture.Scene.Camera.Pose(around: Point([0, 0, -10]), distance: 4, yaw: Angle.Radian.Value(0.3), pitch: Angle.Radian.Value(-0.2))
         #expect(
-            Picture.Scene.Camera(projection: projection, pose: orbit) == Picture.Scene.Camera(projection: projection, around: Point([0, 0, -10]), distance: 4, yaw: Radian(0.3), pitch: Radian(-0.2))
+            Picture.Scene.Camera(projection: projection, pose: orbit) == Picture.Scene.Camera(projection: projection, around: Point([0, 0, -10]), distance: 4, yaw: Angle.Radian.Value(0.3), pitch: Angle.Radian.Value(-0.2))
         )
         let toward = Vector<3, Double>([0 - orbit.place[0], 0 - orbit.place[1], -10 - orbit.place[2]])
         #expect(Self.near(orbit.direction, Vector([toward[0] / 4, toward[1] / 4, toward[2] / 4])))
@@ -33,10 +33,10 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
     @Test
     func `An orbit swings round its target and its pose looks at it`() {
         typealias Orbit = Picture.Scene.Camera.Orbit
-        let (start, end) = (Orbit(around: Point([0, 0, 0]), distance: 4), Orbit(around: Point([2, 0, 0]), distance: 8, yaw: Radian(1), pitch: Radian(0.5), roll: Radian(-1)))
+        let (start, end) = (Orbit(around: Point([0, 0, 0]), distance: 4), Orbit(around: Point([2, 0, 0]), distance: 8, yaw: Angle.Radian.Value(1), pitch: Angle.Radian.Value(0.5), roll: Angle.Radian.Value(-1)))
         let half = start.interpolated(to: end, at: 0.5)
-        #expect(half == Orbit(around: Point([1, 0, 0]), distance: 6, yaw: Radian(0.5), pitch: Radian(0.25), roll: Radian(-0.5)))
-        #expect(Picture.Scene.Camera.Pose(half) == Picture.Scene.Camera.Pose(around: Point([1, 0, 0]), distance: 6, yaw: Radian(0.5), pitch: Radian(0.25), roll: Radian(-0.5)))
+        #expect(half == Orbit(around: Point([1, 0, 0]), distance: 6, yaw: Angle.Radian.Value(0.5), pitch: Angle.Radian.Value(0.25), roll: Angle.Radian.Value(-0.5)))
+        #expect(Picture.Scene.Camera.Pose(half) == Picture.Scene.Camera.Pose(around: Point([1, 0, 0]), distance: 6, yaw: Angle.Radian.Value(0.5), pitch: Angle.Radian.Value(0.25), roll: Angle.Radian.Value(-0.5)))
     }
 
     @Test
@@ -48,8 +48,8 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
         let aside = try #require(focal.sight(of: Point([1, 0, 4]), viewport: viewport))
         #expect(abs(aside.position.point[0] - middle.position.point[0] - 80) < 1e-9)
         #expect(abs(middle.position.point[0] - 100) < 1e-9 && abs(middle.position.point[1] - 50) < 1e-9)
-        let field = try Picture.Scene.Camera(fieldOfView: Radian(1), aspect: 2, near: 0.1, far: 100, depth: .unit, pose: pose)
-        #expect(field == (try Picture.Scene.Camera(fieldOfView: Radian(1), aspect: 2, near: 0.1, far: 100, depth: .unit, view: pose.view)))
+        let field = try Picture.Scene.Camera(fieldOfView: Angle.Radian.Value(1), aspect: 2, near: 0.1, far: 100, depth: .unit, pose: pose)
+        #expect(field == (try Picture.Scene.Camera(fieldOfView: Angle.Radian.Value(1), aspect: 2, near: 0.1, far: 100, depth: .unit, view: pose.view)))
         let scaled = try Picture.Scene.Camera(distance: 5, scale: 16, viewport: viewport, near: 0.1, far: 100, depth: .unit)
         #expect(scaled == (try Picture.Scene.Camera(focal: 80, viewport: viewport, near: 0.1, far: 100, depth: .unit, pose: pose)))
     }

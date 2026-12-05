@@ -12,16 +12,16 @@ extension `Picture Tests`.`A pose and a model move between two placements, and a
 
     @Test
     func `A pose mixed toward another keeps both ends, goes straight and turns evenly`() throws {
-        let start = Picture.Scene.Camera.Pose(at: Point([0, 1, 0]), yaw: Radian(0.2))
-        let end = Picture.Scene.Camera.Pose(at: Point([2, 1, -6]), yaw: Radian(0.8))
+        let start = Picture.Scene.Camera.Pose(at: Point([0, 1, 0]), yaw: Angle.Radian.Value(0.2))
+        let end = Picture.Scene.Camera.Pose(at: Point([2, 1, -6]), yaw: Angle.Radian.Value(0.8))
         #expect(start.interpolated(to: end, at: 0) == start)
         #expect(start.interpolated(to: end, at: 1) == end)
         let quarter = start.interpolated(to: end, at: 0.25)
-        let expected = Picture.Scene.Camera.Pose(at: Point([0.5, 1, -1.5]), yaw: Radian(0.35))
+        let expected = Picture.Scene.Camera.Pose(at: Point([0.5, 1, -1.5]), yaw: Angle.Radian.Value(0.35))
         #expect((0..<9).allSatisfy { abs(quarter.rotation[$0 / 3, $0 % 3] - expected.rotation[$0 / 3, $0 % 3]) < 1e-12 })
-        #expect((0..<3).allSatisfy { abs(quarter.place[$0] - expected.place[$0]) < 1e-12 })
+        #expect((0..<3).allSatisfy { abs(quarter.place[Ordinal(UInt($0))] - expected.place[Ordinal(UInt($0))]) < 1e-12 })
         // The camera's view mix is the pose's.
-        let lens = try Projection<Double>.perspective(fieldOfView: Radian(0.9), aspect: 1, near: 0.5, far: 100, depth: .unit)
+        let lens = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(0.9), aspect: 1, near: 0.5, far: 100, depth: .unit)
         let mixed = Picture.Scene.Camera(projection: lens, pose: start).interpolated(to: Picture.Scene.Camera(projection: lens, pose: end), at: 0.25)
         #expect((0..<16).allSatisfy { abs(mixed.view[$0 / 4, $0 % 4] - quarter.view[$0 / 4, $0 % 4]) < 1e-12 })
         // A pose whose rotation is not one mixes entry by entry.
@@ -34,7 +34,7 @@ extension `Picture Tests`.`A pose and a model move between two placements, and a
     func `A similarity takes the anchor to the place, scaling lengths and turning angles`() {
         let anchor = Tests.at(3, -2)
         let place = Tests.at(10, 20)
-        let transform = Picture.Transform(placing: anchor, at: place, scale: 2.5, turn: Radian(0.7))
+        let transform = Picture.Transform(placing: anchor, at: place, scale: 2.5, turn: Angle.Radian.Value(0.7))
         let moved = transform.applied(to: Vector([anchor[0], anchor[1]]))
         #expect(Tests.close(Tests.at(moved[0], moved[1]), place, within: 1e-12))
         let other = transform.applied(to: Vector([anchor[0] + 1, anchor[1]]))
@@ -45,7 +45,7 @@ extension `Picture Tests`.`A pose and a model move between two placements, and a
     @Test
     func `A placing that faces the other way mirrors across the place, and turns the other way`() {
         let place = Tests.at(10, 20)
-        let facing = Picture.Transform(at: place, scale: 2, facing: -1, turn: Radian(Double.pi / 2))
+        let facing = Picture.Transform(at: place, scale: 2, facing: -1, turn: Angle.Radian.Value(Double.pi / 2))
         let moved = facing.applied(to: Vector([3, 0]))
         #expect(Tests.close(Tests.at(moved[0], moved[1]), Tests.at(10, 26), within: 1e-12))
         let level = Picture.Transform(at: place, scale: 2, facing: -1).applied(to: Vector([3, 1]))
@@ -56,8 +56,8 @@ extension `Picture Tests`.`A pose and a model move between two placements, and a
     func `The trapping forms of a camera are the throwing ones`() throws {
         let viewport = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 200, ury: 100)
         #expect(
-            Picture.Scene.Camera.perspective(fieldOfView: Radian(0.6), aspect: 2, near: 1, far: 60, depth: .unit)
-                == (try Picture.Scene.Camera(fieldOfView: Radian(0.6), aspect: 2, near: 1, far: 60, depth: .unit))
+            Picture.Scene.Camera.perspective(fieldOfView: Angle.Radian.Value(0.6), aspect: 2, near: 1, far: 60, depth: .unit)
+                == (try Picture.Scene.Camera(fieldOfView: Angle.Radian.Value(0.6), aspect: 2, near: 1, far: 60, depth: .unit))
         )
         #expect(
             Picture.Scene.Camera.perspective(focal: 80, viewport: viewport, near: 0.1, far: 100, depth: .unit)
@@ -67,7 +67,7 @@ extension `Picture Tests`.`A pose and a model move between two placements, and a
             Picture.Scene.Camera.perspective(distance: 10, scale: 20, viewport: viewport, near: 0.1, far: 100, depth: .unit)
                 == (try Picture.Scene.Camera(distance: 10, scale: 20, viewport: viewport, near: 0.1, far: 100, depth: .unit))
         )
-        let lens = try Projection<Double>.perspective(fieldOfView: Radian(0.6), aspect: 2, near: 1, far: 60, depth: .unit)
+        let lens = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(0.6), aspect: 2, near: 1, far: 60, depth: .unit)
         #expect(
             Picture.Scene.Camera.looking(at: Point([0, 0, -5]), from: Point([1, 2, 3]), projection: lens)
                 == (try Picture.Scene.Camera(projection: lens, at: Point([1, 2, 3]), looking: Point([0, 0, -5])))

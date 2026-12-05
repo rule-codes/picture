@@ -8,9 +8,9 @@ extension Picture.Effect {
     public struct Swirl: Sendable, Hashable {
         public var center: Picture.Plane.Point<2>
         public var radius: Double
-        public var angle: Radian<Double>
+        public var angle: Angle.Radian.Value<Double>
 
-        public init(center: Picture.Plane.Point<2>, radius: Double, angle: Radian<Double>) {
+        public init(center: Picture.Plane.Point<2>, radius: Double, angle: Angle.Radian.Value<Double>) {
             self.center = center
             self.radius = radius
             self.angle = angle
@@ -21,10 +21,10 @@ extension Picture.Effect {
 extension Picture.Effect.Swirl {
     /// How far a point at a distance from the centre is turned: `angle` times the square of what is left
     /// of the radius as a share of it, so the turn falls to nothing at the radius with no kink.
-    public func turn(at distance: Double) -> Radian<Double> {
+    public func turn(at distance: Double) -> Angle.Radian.Value<Double> {
         guard radius > 0, distance < radius else { return .zero }
         let rest = 1 - distance / radius
-        return Radian(angle.underlying * rest * rest)
+        return Angle.Radian.Value(angle.underlying * rest * rest)
     }
 
     /// The point of the sheet read for `point`: the point turned back about the centre by the turn at its distance,

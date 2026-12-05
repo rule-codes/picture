@@ -82,7 +82,7 @@ extension Picture.Scene.Camera {
     /// A camera through a symmetric perspective lens: `Projection.perspective(fieldOfView:aspect:near:far:depth:)`
     /// of swift-projection, with its failure, and a view.
     public init(
-        fieldOfView: Radian<Double>,
+        fieldOfView: Angle.Radian.Value<Double>,
         aspect: Double,
         near: Double,
         far: Double,
@@ -96,7 +96,7 @@ extension Picture.Scene.Camera {
     /// A camera through a symmetric perspective lens, `init(fieldOfView:aspect:near:far:depth:view:)`, with the
     /// view of a pose.
     public init(
-        fieldOfView: Radian<Double>,
+        fieldOfView: Angle.Radian.Value<Double>,
         aspect: Double,
         near: Double,
         far: Double,
@@ -155,9 +155,9 @@ extension Picture.Scene.Camera {
     public init(
         projection: Projection<Double>,
         at place: Point::Point<3, Double>,
-        yaw: Radian<Double> = .zero,
-        pitch: Radian<Double> = .zero,
-        roll: Radian<Double> = .zero
+        yaw: Angle.Radian.Value<Double> = .zero,
+        pitch: Angle.Radian.Value<Double> = .zero,
+        roll: Angle.Radian.Value<Double> = .zero
     ) {
         self.init(projection: projection, pose: Pose(at: place, yaw: yaw, pitch: pitch, roll: roll))
     }
@@ -194,7 +194,7 @@ extension Picture.Scene.Camera {
     /// field of view the projection refuses, and the bounds of the near and far planes.
     public init(
         distance: Double,
-        fieldOfView: Radian<Double>,
+        fieldOfView: Angle.Radian.Value<Double>,
         viewport: Picture.Plane.Rectangle,
         near: Double,
         far: Double,
@@ -219,9 +219,9 @@ extension Picture.Scene.Camera {
         projection: Projection<Double>,
         around target: Point::Point<3, Double>,
         distance: Double,
-        yaw: Radian<Double> = .zero,
-        pitch: Radian<Double> = .zero,
-        roll: Radian<Double> = .zero
+        yaw: Angle.Radian.Value<Double> = .zero,
+        pitch: Angle.Radian.Value<Double> = .zero,
+        roll: Angle.Radian.Value<Double> = .zero
     ) {
         self.init(projection: projection, pose: Pose(around: target, distance: distance, yaw: yaw, pitch: pitch, roll: roll))
     }
@@ -385,7 +385,7 @@ extension Picture.Scene.Camera {
     /// `init(fieldOfView:aspect:near:far:depth:view:)` for numbers written in source: a lens the projection
     /// refuses traps. A camera built at run time goes through the initializer, which throws.
     public static func perspective(
-        fieldOfView: Radian<Double>,
+        fieldOfView: Angle.Radian.Value<Double>,
         aspect: Double,
         near: Double,
         far: Double,
@@ -437,7 +437,7 @@ extension Picture.Scene.Camera {
     /// refuses traps. A camera built at run time goes through the initializer, which throws.
     public static func perspective(
         distance: Double,
-        fieldOfView: Radian<Double>,
+        fieldOfView: Angle.Radian.Value<Double>,
         viewport: Picture.Plane.Rectangle,
         near: Double,
         far: Double,

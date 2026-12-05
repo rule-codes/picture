@@ -14,7 +14,7 @@ extension `Picture Tests`.`Short forms are the long forms they stand for` {
         #expect(Picture.Transform.translation(x: 3, y: -4) == Picture.Transform(rows: [[1, 0, 3], [0, 1, -4]]))
         let (factor, x, y) = (1.37, 812.4, -33.9)
         #expect(Picture.Transform.scale(factor, about: Tests.at(x, y)) == Picture.Transform(rows: [[factor, 0, x - factor * x], [0, factor, y - factor * y]]))
-        let turn = Picture.Transform.rotation(Radian(Double.pi / 2), about: Tests.at(10, 20))
+        let turn = Picture.Transform.rotation(Angle.Radian.Value(Double.pi / 2), about: Tests.at(10, 20))
         let kept = turn.applied(to: Vector([10, 20]))
         #expect(Tests.close(kept[0], 10) && Tests.close(kept[1], 20))
         let moved = turn.applied(to: Vector([11, 20]))

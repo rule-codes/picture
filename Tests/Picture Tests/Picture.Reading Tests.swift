@@ -13,14 +13,14 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
         let fill = Picture.Shape.Fill(.solid(.white))
         let text = try Typesetting.Text("AV BA", font: Self.font(), size: 24)
         #expect(reading.lines(in: [text.placed(fill, at: Tests.at(100, 50))]) == ["AV BA"])
-        let turned = Picture.Transform.rotation(Radian(0.7), about: Tests.at(10, 10)).multiplied(by: .scale(3, about: Tests.at(0, 0)))
+        let turned = Picture.Transform.rotation(Angle.Radian.Value(0.7), about: Tests.at(10, 10)).multiplied(by: .scale(3, about: Tests.at(0, 0)))
         #expect(reading.lines(in: [.group(Picture.Group([text.placed(fill, at: Tests.at(100, 50))], transform: turned))]) == ["AV BA"])
         let below = try Typesetting.Text("BAV", font: Self.font(), size: 12)
         let both: Picture = [text.placed(fill, at: Tests.at(0, 0)), below.placed(fill, at: Tests.at(40, 80))]
         #expect(Set(reading.lines(in: both)) == ["AV BA", "BAV"])
         #expect(reading.reads("BA", in: both) && reading.reads("BAV", in: both) && !reading.reads("VB", in: both))
         let level = text.placed(fill, at: Tests.at(100, 50))
-        let swung: Picture = [level, .group(Picture.Group([level], transform: .rotation(Radian(0.7), about: Tests.at(0, 0))))]
+        let swung: Picture = [level, .group(Picture.Group([level], transform: .rotation(Angle.Radian.Value(0.7), about: Tests.at(0, 0))))]
         #expect(reading.lines(in: swung) == ["AV BA", "AV BA"])
     }
 

@@ -173,7 +173,7 @@
             double(value.halfExtents[1])
         }
 
-        public mutating func rule(_ value: Winding.Rule) {
+        public mutating func rule(_ value: Direction::Direction.Winding.Rule) {
             switch value {
             case .nonzero: tag(0)
             case .evenodd: tag(1)

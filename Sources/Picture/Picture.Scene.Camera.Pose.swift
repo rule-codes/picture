@@ -37,7 +37,7 @@ extension Picture.Scene.Camera.Pose {
     /// axis, then `pitch` about the eye's own x axis, then `roll` about its own line of sight, each by the
     /// right-hand rule, so a positive yaw looks to the left, a positive pitch looks up, and a positive roll banks
     /// the eye to the left. Unturned it looks along −z with y up.
-    public init(at place: Point::Point<3, Double>, yaw: Radian<Double> = .zero, pitch: Radian<Double> = .zero, roll: Radian<Double> = .zero) {
+    public init(at place: Point::Point<3, Double>, yaw: Angle.Radian.Value<Double> = .zero, pitch: Angle.Radian.Value<Double> = .zero, roll: Angle.Radian.Value<Double> = .zero) {
         let turn = Matrix<4, 4, Double>.rotation(aboutZ: -roll.underlying)
             .multiplied(by: .rotation(aboutX: -pitch.underlying))
             .multiplied(by: .rotation(aboutY: -yaw.underlying))
@@ -51,9 +51,9 @@ extension Picture.Scene.Camera.Pose {
     public init(
         around target: Point::Point<3, Double>,
         distance: Double,
-        yaw: Radian<Double> = .zero,
-        pitch: Radian<Double> = .zero,
-        roll: Radian<Double> = .zero
+        yaw: Angle.Radian.Value<Double> = .zero,
+        pitch: Angle.Radian.Value<Double> = .zero,
+        roll: Angle.Radian.Value<Double> = .zero
     ) {
         let (across, along) = (yaw.underlying, pitch.underlying)
         let back = (x: Double.sin(across) * Double.cos(along), y: -Double.sin(along), z: Double.cos(across) * Double.cos(along))

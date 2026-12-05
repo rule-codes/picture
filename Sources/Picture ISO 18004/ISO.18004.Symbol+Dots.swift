@@ -29,19 +29,19 @@
                 ]
                 for block in blocks {
                     let box = Picture.Plane.Rectangle(
-                        x: .init(x + block.dx * module),
-                        y: .init(y + block.dy * module),
-                        width: .init(block.width * module),
-                        height: .init(block.height * module)
+                        x: .quantized(x + block.dx * module),
+                        y: .quantized(y + block.dy * module),
+                        width: .quantized(block.width * module),
+                        height: .quantized(block.height * module)
                     )
-                    elements.append(.fill(Picture.Plane.Path(box, radius: .init(block.radius * module)), .solid(ink)))
+                    elements.append(.fill(Picture.Plane.Path(box, radius: .quantized(block.radius * module)), .solid(ink)))
                 }
             }
             for row in 0..<size {
                 for column in 0..<size where modules[row][column] && !bare(column, row) {
                     guard !marks.contains(where: { column >= $0.column && column < $0.column + 7 && row >= $0.row && row < $0.row + 7 }) else { continue }
                     let centre = Picture.Plane.Point<2>([left + (Double(column) + 0.5) * module, top + (Double(row) + 0.5) * module])
-                    elements.append(.fill(Picture.Plane.Path(Picture.Plane.Circle(center: centre, radius: .init(0.47 * module))), .solid(ink)))
+                    elements.append(.fill(Picture.Plane.Path(Picture.Plane.Circle(center: centre, radius: .quantized(0.47 * module))), .solid(ink)))
                 }
             }
             return elements

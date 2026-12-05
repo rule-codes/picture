@@ -30,12 +30,12 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
 
     @Test
     func `The point under a picture point at a distance is seen there at that distance`() throws {
-        let perspective = try Projection<Double>.perspective(fieldOfView: Radian(1.1), aspect: 16 / 9, near: 0.3, far: 4000, depth: .symmetric)
+        let perspective = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(1.1), aspect: 16 / 9, near: 0.3, far: 4000, depth: .symmetric)
         let orthographic = try Projection<Double>.orthographic(width: 32, height: 18, near: -10, far: 100, depth: .unit)
         let cameras = [
             try Picture.Scene.Camera(distance: 14, scale: 196, viewport: Self.frame, near: 0.5, far: 100, depth: .unit),
-            Picture.Scene.Camera(projection: perspective, at: Point([3, -2, 40]), yaw: Radian(0.4), pitch: Radian(-0.3), roll: Radian(0.2)),
-            Picture.Scene.Camera(projection: orthographic, at: Point([1, 2, 3]), yaw: Radian(-1.2), pitch: Radian(0.5)),
+            Picture.Scene.Camera(projection: perspective, at: Point([3, -2, 40]), yaw: Angle.Radian.Value(0.4), pitch: Angle.Radian.Value(-0.3), roll: Angle.Radian.Value(0.2)),
+            Picture.Scene.Camera(projection: orthographic, at: Point([1, 2, 3]), yaw: Angle.Radian.Value(-1.2), pitch: Angle.Radian.Value(0.5)),
         ]
         for camera in cameras {
             for (x, y, distance) in [(960.0, 540.0, 14.0), (0, 0, 2), (1700.5, 77.25, 300), (412, 1003, 0.9)] {
@@ -57,10 +57,10 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
 
     @Test
     func `An orbiting eye looks at its target from its distance, swung by yaw and pitch`() throws {
-        let projection = try Projection<Double>.perspective(fieldOfView: Radian(1.15), aspect: 16 / 9, near: 0.3, far: 4000, depth: .symmetric)
+        let projection = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(1.15), aspect: 16 / 9, near: 0.3, far: 4000, depth: .symmetric)
         let target = Point::Point<3, Double>([4, 26, -12])
         for (yaw, pitch, roll) in [(0.0, 0.0, 0.0), (0.4, -0.2, 0.1), (-2.5, 0.7, -0.3), (1.2, 1.1, 0)] {
-            let camera = Picture.Scene.Camera(projection: projection, around: target, distance: 31, yaw: Radian(yaw), pitch: Radian(pitch), roll: Radian(roll))
+            let camera = Picture.Scene.Camera(projection: projection, around: target, distance: 31, yaw: Angle.Radian.Value(yaw), pitch: Angle.Radian.Value(pitch), roll: Angle.Radian.Value(roll))
             let sight = try #require(camera.sight(of: target, viewport: Self.frame))
             #expect(Self.near(sight.position.point, Picture.Plane.Point<2>([960, 540]), within: 1e-8))
             #expect(abs(sight.distance - 31) < 1e-9)
@@ -71,7 +71,7 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
                 target[1] + 31 * Double.sin(above),
                 target[2] + 31 * Double.cos(yaw) * Double.cos(above),
             ])
-            let standing = Picture.Scene.Camera(projection: projection, at: place, yaw: Radian(yaw), pitch: Radian(pitch), roll: Radian(roll))
+            let standing = Picture.Scene.Camera(projection: projection, at: place, yaw: Angle.Radian.Value(yaw), pitch: Angle.Radian.Value(pitch), roll: Angle.Radian.Value(roll))
             (0..<4).forEach { row in
                 (0..<4).forEach { column in #expect(abs(camera.view[row, column] - standing.view[row, column]) < 1e-12) }
             }
@@ -80,7 +80,7 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
 
     @Test
     func `An eye looking at a target sees it in the middle, with up toward the top`() throws {
-        let projection = try Projection<Double>.perspective(fieldOfView: Radian(1), aspect: 16 / 9, near: 0.1, far: 100, depth: .unit)
+        let projection = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(1), aspect: 16 / 9, near: 0.1, far: 100, depth: .unit)
         let camera = try Picture.Scene.Camera(projection: projection, at: Point([3, 4, 5]), looking: Point([-1, 0, 2]))
         let sight = try #require(camera.sight(of: Point([-1, 0, 2]), viewport: Self.frame))
         #expect(Self.near(sight.position.point, Picture.Plane.Point<2>([960, 540]), within: 1e-8))

@@ -16,7 +16,7 @@ extension Picture.Transform {
 
     /// A turn by an angle about a point, which stays where it is: `rotation(_:about:)` of swift-matrix. A
     /// positive angle turns x toward y, which on a screen, with y down, is clockwise.
-    public static func rotation(_ angle: Radian<Double>, about point: Picture.Plane.Point<2>) -> Self {
+    public static func rotation(_ angle: Angle.Radian.Value<Double>, about point: Picture.Plane.Point<2>) -> Self {
         .rotation(angle.underlying, about: Vector([point[0], point[1]]))
     }
 }
@@ -34,7 +34,7 @@ extension Picture.Transform {
         at place: Picture.Plane.Point<2>,
         scale: Double = 1,
         facing: Double = 1,
-        turn angle: Radian<Double> = .zero
+        turn angle: Angle.Radian.Value<Double> = .zero
     ) {
         let (cosine, sine) = (scale * Double.cos(angle.underlying), scale * Double.sin(angle.underlying))
         let linear = Matrix<2, 2, Double>(rows: [[facing * cosine, -facing * sine], [sine, cosine]])

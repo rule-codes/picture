@@ -124,8 +124,8 @@ extension `Picture CPU Tests` {
         @Test
         func `Two panes that come close join by a neck that follows their distance`() throws {
             func drawn(_ gap: Double) throws -> Tests.Canvas {
-                let a = Picture.Plane.Region.ball(.init(center: Tests.at(40 - 10 - gap / 2, 30), radius: .init(10)))
-                let b = Picture.Plane.Region.ball(.init(center: Tests.at(40 + 10 + gap / 2, 30), radius: .init(10)))
+                let a = Picture.Plane.Region.ball(.init(center: Tests.at(40 - 10 - gap / 2, 30), radius: .quantized(10)))
+                let b = Picture.Plane.Region.ball(.init(center: Tests.at(40 + 10 + gap / 2, 30), radius: .quantized(10)))
                 let glass = Picture.Glass(.body(.init(index: 1)), tint: Picture.Color(red: 1, green: 0, blue: 0, alpha: 1))
                 let pane = Picture.Glass.Pane(.union([a, b], radius: 12), glass: glass, thickness: 4, rim: 4)
                 return try Tests.drawn([Tests.fill(Tests.rectangle(0, 0, 80, 60), .white), .pane(pane)], on: Tests.canvas(80, 60))

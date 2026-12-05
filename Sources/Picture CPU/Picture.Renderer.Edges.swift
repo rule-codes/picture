@@ -116,7 +116,7 @@
         package static func filling(_ path: Picture.Plane.Path) throws(Picture.Renderer.Error) -> Rings {
             let flat: Picture.Plane.Path
             do throws(Picture.Plane.Path.Error) {
-                flat = try path.flattened(tolerance: .init(Picture.Renderer.CPU.tolerance))
+                flat = try path.flattened(tolerance: .quantized(Picture.Renderer.CPU.tolerance))
             } catch {
                 throw .path(error)
             }
@@ -176,7 +176,7 @@
                 }
                 let flat: Picture.Plane.Path
                 do throws(Picture.Plane.Path.Error) {
-                    flat = try Picture.Plane.Path(subpaths: [.init(startPoint: start, segments: [segment], isClosed: false)]).flattened(tolerance: .init(tolerance))
+                    flat = try Picture.Plane.Path(subpaths: [.init(startPoint: start, segments: [segment], isClosed: false)]).flattened(tolerance: .quantized(tolerance))
                 } catch {
                     throw .path(error)
                 }

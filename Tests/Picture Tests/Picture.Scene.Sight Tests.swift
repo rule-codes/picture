@@ -11,8 +11,8 @@ extension `Picture Tests`.`A camera sees a point at a place with its distance, t
     typealias Tests = `Picture Tests`
 
     static func camera(at place: Point::Point<3, Double>, yaw: Double = 0, pitch: Double = 0) throws -> Picture.Scene.Camera {
-        let projection = try Projection<Double>.perspective(fieldOfView: Radian(0.9), aspect: 16 / 9, near: 0.5, far: 200, depth: .unit)
-        return Picture.Scene.Camera(projection: projection, at: place, yaw: Radian(yaw), pitch: Radian(pitch))
+        let projection = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(0.9), aspect: 16 / 9, near: 0.5, far: 200, depth: .unit)
+        return Picture.Scene.Camera(projection: projection, at: place, yaw: Angle.Radian.Value(yaw), pitch: Angle.Radian.Value(pitch))
     }
 
     static let viewport = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 1920, ury: 1080)
@@ -114,9 +114,9 @@ extension `Picture Tests`.`A camera sees a point at a place with its distance, t
 extension `Picture Tests`.`A camera sees a point at a place with its distance, through haze, and mixes toward another` {
     @Test
     func `A view that is not rigid mixes entry by entry, and lenses of another kind switch at a share of one`() throws {
-        let lens = try Projection<Double>.perspective(fieldOfView: Radian(0.9), aspect: 16 / 9, near: 0.5, far: 200, depth: .unit)
+        let lens = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(0.9), aspect: 16 / 9, near: 0.5, far: 200, depth: .unit)
         let flat = try Projection<Double>.orthographic(width: 4, height: 3, near: 0, far: 100, depth: .unit)
-        let symmetric = try Projection<Double>.perspective(fieldOfView: Radian(0.9), aspect: 16 / 9, near: 0.5, far: 200, depth: .symmetric)
+        let symmetric = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(0.9), aspect: 16 / 9, near: 0.5, far: 200, depth: .symmetric)
         let stretched = Matrix<4, 4, Double>.scale(Vector([2, 1, 1]))
         let moved = Matrix<4, 4, Double>.translation(Vector([1, -2, 3]))
         let start = Picture.Scene.Camera(projection: lens, view: stretched)

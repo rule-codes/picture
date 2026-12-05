@@ -7,7 +7,7 @@
         /// clip around it.
         package struct Clip: Hashable, Sendable {
             package var path: Picture.Plane.Path
-            package var rule: Winding.Rule
+            package var rule: Direction::Direction.Winding.Rule
             package var area: Picture.Renderer.CPU.Box
             package var outer: Clipping
         }

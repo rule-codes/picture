@@ -25,10 +25,10 @@
             for sprite in sprites.sprites where sprite.radius > 0 {
                 let lit = Lit(x: sprite.center[0], y: sprite.center[1], radius: sprite.radius, reach: sprite.radius > 0 ? sprite.radius * sprite.radius : 0, pixel: sprite.color.pixel)
                 let square = Picture.Plane.Rectangle(
-                    llx: .init(sprite.center[0] - sprite.radius),
-                    lly: .init(sprite.center[1] - sprite.radius),
-                    urx: .init(sprite.center[0] + sprite.radius),
-                    ury: .init(sprite.center[1] + sprite.radius)
+                    llx: .quantized(sprite.center[0] - sprite.radius),
+                    lly: .quantized(sprite.center[1] - sprite.radius),
+                    urx: .quantized(sprite.center[0] + sprite.radius),
+                    ury: .quantized(sprite.center[1] + sprite.radius)
                 )
                 let reach = Picture.Renderer.CPU.Box(square, transform).expanded(1, 1).intersection(box)
                 guard reach.area > 0 else { continue }

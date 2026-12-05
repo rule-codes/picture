@@ -37,7 +37,7 @@ struct `Metal Tests` {}
             Picture.Sample.rectangle(x, y, width, height)
         }
 
-        static func fill(_ path: Picture.Plane.Path, _ color: Picture.Color, rule: Winding.Rule = .nonzero) -> Picture.Element {
+        static func fill(_ path: Picture.Plane.Path, _ color: Picture.Color, rule: Direction::Direction.Winding.Rule = .nonzero) -> Picture.Element {
             Picture.Sample.fill(path, color, rule: rule)
         }
 

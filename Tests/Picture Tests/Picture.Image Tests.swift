@@ -17,7 +17,7 @@ extension `Picture Tests`.`A picture kept as an image is drawn once, at a scale,
     })
 
     static func rectangle(_ x: Double, _ y: Double, _ width: Double, _ height: Double) -> Picture.Plane.Rectangle {
-        Picture.Plane.Rectangle(llx: .init(x), lly: .init(y), urx: .init(x + width), ury: .init(y + height))
+        Picture.Plane.Rectangle(llx: .quantized(x), lly: .quantized(y), urx: .quantized(x + width), ury: .quantized(y + height))
     }
 
     @Test

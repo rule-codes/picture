@@ -17,10 +17,10 @@
             }
             guard reach.isFinite else { return .empty }
             let grown = Picture.Plane.Rectangle(
-                llx: .init(rectangle.llx.underlying - reach),
-                lly: .init(rectangle.lly.underlying - reach),
-                urx: .init(rectangle.urx.underlying + reach),
-                ury: .init(rectangle.ury.underlying + reach)
+                llx: .quantized(rectangle.llx.underlying - reach),
+                lly: .quantized(rectangle.lly.underlying - reach),
+                urx: .quantized(rectangle.urx.underlying + reach),
+                ury: .quantized(rectangle.ury.underlying + reach)
             )
             return Picture.Renderer.CPU.Box(grown, transform).expanded(1, 1)
         }

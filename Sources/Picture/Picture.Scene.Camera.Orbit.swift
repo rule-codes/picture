@@ -13,16 +13,16 @@ extension Picture.Scene.Camera {
 
         /// How far round the target, how far over it, and how far about its line of sight the eye is turned, as
         /// `Pose.init(around:distance:yaw:pitch:roll:)` turns it.
-        public var yaw: Radian<Double>
-        public var pitch: Radian<Double>
-        public var roll: Radian<Double>
+        public var yaw: Angle.Radian.Value<Double>
+        public var pitch: Angle.Radian.Value<Double>
+        public var roll: Angle.Radian.Value<Double>
 
         public init(
             around target: Point::Point<3, Double>,
             distance: Double,
-            yaw: Radian<Double> = .zero,
-            pitch: Radian<Double> = .zero,
-            roll: Radian<Double> = .zero
+            yaw: Angle.Radian.Value<Double> = .zero,
+            pitch: Angle.Radian.Value<Double> = .zero,
+            roll: Angle.Radian.Value<Double> = .zero
         ) {
             self.target = target
             self.distance = distance
@@ -37,8 +37,8 @@ extension Picture.Scene.Camera.Orbit {
     /// The orbit a share of the way to another, every one of its measures going straight: the angles by their
     /// numbers, so a turn of more than half a circle goes the long way it is written.
     public func interpolated(to other: Self, at share: Double) -> Self {
-        func angle(_ start: Radian<Double>, _ end: Radian<Double>) -> Radian<Double> {
-            Radian(start.underlying + (end.underlying - start.underlying) * share)
+        func angle(_ start: Angle.Radian.Value<Double>, _ end: Angle.Radian.Value<Double>) -> Angle.Radian.Value<Double> {
+            Angle.Radian.Value(start.underlying + (end.underlying - start.underlying) * share)
         }
         return Self(
             around: target.interpolated(to: other.target, at: share),

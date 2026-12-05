@@ -5,7 +5,7 @@ import Testing
 extension `Picture Tests`.`A scene places points of a model in the picture` {
     @Test
     func `A lens is the perspective projection of the same arguments`() throws {
-        let field = Radian(0.6)
+        let field = Angle.Radian.Value(0.6)
         let camera = try Picture.Scene.Camera(fieldOfView: field, aspect: 16 / 9, near: 1, far: 60, depth: .unit)
         let projection = try Projection<Double>.perspective(fieldOfView: field, aspect: 16 / 9, near: 1, far: 60, depth: .unit)
         #expect(camera == Picture.Scene.Camera(projection: projection))
@@ -21,7 +21,7 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
         #expect(still.view == .identity)
         let placed = Picture.Scene.Camera(projection: projection, at: Point([1, 2, 3]))
         #expect(placed.view == .translation(Vector([-1, -2, -3])))
-        let quarter = Radian(Double.pi / 2)
+        let quarter = Angle.Radian.Value(Double.pi / 2)
         func ahead(_ camera: Picture.Scene.Camera, _ point: Point::Point<3, Double>) -> Vector<4, Double> {
             camera.view.applied(to: Vector([point[0], point[1], point[2], 1]))
         }
@@ -39,7 +39,7 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
     @Test
     func `A camera at a distance with a field of view stands on +z and fills the field at that distance`() throws {
         let viewport = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 1600, ury: 900)
-        let field = Radian(0.6)
+        let field = Angle.Radian.Value(0.6)
         let camera = try Picture.Scene.Camera(distance: 10, fieldOfView: field, viewport: viewport, near: 0.05, far: 100, depth: .unit)
         let lens = try Picture.Scene.Camera(fieldOfView: field, aspect: 1600.0 / 900, near: 0.05, far: 100, depth: .unit)
         #expect(camera == Picture.Scene.Camera(projection: lens.projection, view: .translation(Vector([0, 0, -10]))))
@@ -59,7 +59,7 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
     @Test
     func `A place is where the camera shows a point ahead of it, beyond a nearest distance`() throws {
         let viewport = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 1600, ury: 900)
-        let camera = try Picture.Scene.Camera(distance: 10, fieldOfView: Radian(0.6), viewport: viewport, near: 0.05, far: 100, depth: .unit)
+        let camera = try Picture.Scene.Camera(distance: 10, fieldOfView: Angle.Radian.Value(0.6), viewport: viewport, near: 0.05, far: 100, depth: .unit)
         for point: Point::Point<3, Double> in [Point([0, 0, 0]), Point([2, -1, 3]), Point([-4, 3, -20])] {
             #expect(camera.place(of: point, viewport: viewport) == camera.sight(of: point, viewport: viewport)?.position.point)
         }
@@ -81,7 +81,7 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
         #expect(focus.blur(at: 5) == 8)
         #expect(focus.blur(at: -1) == 0)
         let viewport = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 1600, ury: 900)
-        let camera = try Picture.Scene.Camera(distance: 10, fieldOfView: Radian(0.6), viewport: viewport, near: 0.05, far: 100, depth: .unit)
+        let camera = try Picture.Scene.Camera(distance: 10, fieldOfView: Angle.Radian.Value(0.6), viewport: viewport, near: 0.05, far: 100, depth: .unit)
         let point = Point::Point<3, Double>([1, 0.5, -10])
         let sharp = try #require(camera.sight(of: point, viewport: viewport))
         let blurred = try #require(camera.sight(of: point, viewport: viewport, focus: focus))

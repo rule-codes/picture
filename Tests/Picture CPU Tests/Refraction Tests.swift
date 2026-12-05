@@ -296,11 +296,11 @@ extension `Picture CPU Tests` {
         @Test
         func `A glow that spares a mask leaves the picture as drawn where the mask is opaque, and glows elsewhere`() throws {
             let ring = Picture.Plane.Path(
-                subpaths: Picture.Plane.Path(Picture.Plane.Circle(center: Tests.at(24, 16), radius: .init(12))).subpaths
-                    + Picture.Plane.Path(Picture.Plane.Circle(center: Tests.at(24, 16), radius: .init(8))).subpaths
+                subpaths: Picture.Plane.Path(Picture.Plane.Circle(center: Tests.at(24, 16), radius: .quantized(12))).subpaths
+                    + Picture.Plane.Path(Picture.Plane.Circle(center: Tests.at(24, 16), radius: .quantized(8))).subpaths
             )
             let picture: Picture = [Tests.fill(ring, .white, rule: .evenodd)]
-            let mask: Picture = [Tests.fill(Picture.Plane.Path(Picture.Plane.Circle(center: Tests.at(24, 16), radius: .init(6))), .black)]
+            let mask: Picture = [Tests.fill(Picture.Plane.Path(Picture.Plane.Circle(center: Tests.at(24, 16), radius: .quantized(6))), .black)]
             let plain = try Self.drawn(picture)
             let glow = try Self.drawn(picture.glow(deviation: 3, strength: 0.8))
             let spared = try Self.drawn(picture.glow(deviation: 3, strength: 0.8, sparing: mask))

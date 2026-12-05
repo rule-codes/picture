@@ -56,13 +56,13 @@
         @Test
         func `The GPU draws panes of every region, frosted and clear, near the CPU's`() throws {
             let rectangle = Picture.Plane.Rectangle(llx: 6, lly: 7, urx: 33, ury: 31)
-            let circle = Picture.Plane.Circle(center: Self.at(20, 20), radius: .init(13))
+            let circle = Picture.Plane.Circle(center: Self.at(20, 20), radius: .quantized(13))
             let regions: [(String, Picture.Plane.Region)] = [
                 ("ball", .ball(circle)),
                 ("rectangle", .rectangle(rectangle, radius: 7)),
                 ("superellipse", .superellipse(.init(rectangle, radius: 9, exponent: 4))),
                 ("path", .path(Self.polygon([Self.at(6, 8), Self.at(33, 10), Self.at(20, 33)]))),
-                ("union", .union([.ball(.init(center: Self.at(13, 20), radius: .init(8))), .ball(.init(center: Self.at(26, 20), radius: .init(8)))], radius: 6)),
+                ("union", .union([.ball(.init(center: Self.at(13, 20), radius: .quantized(8))), .ball(.init(center: Self.at(26, 20), radius: .quantized(8)))], radius: 6)),
             ]
             let turned = Picture.Transform(rows: [[0.95, 0.2, -2], [-0.2, 0.95, 4]])
             for (name, region) in regions {
@@ -115,8 +115,8 @@
                 ("sprites", Picture(Self.backdrop + [.group(.init([.sprites(sprites)], transform: turned))])),
                 ("chromatic", under(.chromatic(.init(red: Vector([1.5, 0.5]), blue: Vector([-1.5, 0]))))),
                 ("zoom", under(.zoom(.init(center: Self.at(20, 18), amount: 0.4)))),
-                ("swirl", under(.swirl(.init(center: Self.at(20, 18), radius: 18, angle: Radian(1.5))))),
-                ("kaleidoscope", under(.kaleidoscope(.init(center: Self.at(19.3, 18.2), segments: 5, rotation: Radian(0.3), seam: .init(.white, width: 1), spokes: Self.red)))),
+                ("swirl", under(.swirl(.init(center: Self.at(20, 18), radius: 18, angle: Angle.Radian.Value(1.5))))),
+                ("kaleidoscope", under(.kaleidoscope(.init(center: Self.at(19.3, 18.2), segments: 5, rotation: Angle.Radian.Value(0.3), seam: .init(.white, width: 1), spokes: Self.red)))),
             ]
             for (name, picture) in pictures {
                 guard let drawn = try Self.drawn(picture) else { return }

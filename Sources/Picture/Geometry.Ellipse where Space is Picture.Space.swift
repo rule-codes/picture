@@ -16,7 +16,7 @@ extension Geometry.Ellipse where Scalar == Double, Space == Picture.Space {
         let total = Int(bitPattern: count)
         guard total > 0 else { return [] }
         if turn == 0 {
-            return Self(center: center, semiMajor: .init(rx), semiMinor: .init(ry)).vertices(count: count)
+            return Self(center: center, semiMajor: .quantized(rx), semiMinor: .quantized(ry)).vertices(count: count)
         }
         return (0..<total).map { index in
             let angle = turn + 2 * Double.pi * Double(index) / Double(total)

@@ -40,12 +40,12 @@ extension `Picture CPU Tests` {
                     Picture.Scene.Model(try box(Vertex([1.6, -1, z - 2]), Vertex([3, 2 - 0.25 * Double(step % 3), z - 0.5])), material: .flat(colour)),
                 ]
             }
-            return Picture.Scene(camera: camera, viewport: .init(llx: 0, lly: 0, urx: .init(width), ury: .init(height)), models: models, haze: haze)
+            return Picture.Scene(camera: camera, viewport: .init(llx: 0, lly: 0, urx: .quantized(width), ury: .quantized(height)), models: models, haze: haze)
         }
 
         static func camera(at place: Vertex, yaw: Double = 0) throws -> Picture.Scene.Camera {
-            let projection = try Projection<Double>.perspective(fieldOfView: Radian(1.0), aspect: 16 / 9, near: 0.3, far: 80, depth: .unit)
-            return Picture.Scene.Camera(projection: projection, at: place, yaw: Radian(yaw))
+            let projection = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(1.0), aspect: 16 / 9, near: 0.3, far: 80, depth: .unit)
+            return Picture.Scene.Camera(projection: projection, at: place, yaw: Angle.Radian.Value(yaw))
         }
 
         static func drawn(_ picture: Picture) throws -> Tests.Canvas {
@@ -139,7 +139,7 @@ extension `Picture CPU Tests` {
             let kaleidoscope = Picture.Effect.Kaleidoscope(
                 center: Tests.at(80, 45),
                 segments: 6,
-                rotation: Radian(0.2),
+                rotation: Angle.Radian.Value(0.2),
                 seam: .init(.init(red: 1, green: 1, blue: 1), width: 1.5),
                 spokes: .init(red: 0, green: 0, blue: 0)
             )

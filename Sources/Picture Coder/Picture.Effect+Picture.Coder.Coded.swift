@@ -83,7 +83,7 @@
             case 4:
                 let center = try reader.point()
                 let segments = try reader.cardinal()
-                let rotation: Radian<Double> = try reader.tagged()
+                let rotation: Angle.Radian.Value<Double> = try reader.tagged()
                 let seam = try reader.optional { (reader: inout Picture.Coder.Reader) throws(Picture.Coder.Error) in
                     let color = try reader.color()
                     return Kaleidoscope.Seam(color, width: try reader.double())

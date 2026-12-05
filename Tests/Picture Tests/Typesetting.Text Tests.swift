@@ -91,7 +91,7 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
     func `A placed text's bounds hold its ink and move with it`() throws {
         let text = try Typesetting.Text("AV B\nVA", font: Self.font(), size: 10)
         let point = Picture.Plane.Point<2>([100, 50])
-        for anchor: Horizontal.Alignment in [.leading, .center, .trailing] {
+        for anchor: Direction::Direction.Horizontal.Alignment in [.leading, .center, .trailing] {
             for level: Typesetting.Level in [.baseline, .cap(0.5), .ascent] {
                 let bounds = try #require(text.bounds(at: point, anchor: anchor, level: level))
                 guard case .group(let group) = text.placed(.init(.solid(.white)), at: point, anchor: anchor, level: level) else {
@@ -148,7 +148,7 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
     @Test
     func `Glyphs wrapped round a band stand on its circle, upright, facing out`() throws {
         let text = try Typesetting.Text("HH", font: Self.typeset(), size: 10)
-        let models = text.wrapped(radius: 20, start: Radian(0.3), level: .cap(0.5))
+        let models = text.wrapped(radius: 20, start: Angle.Radian.Value(0.3), level: .cap(0.5))
         #expect(models.count == 2)
         for (model, glyph) in zip(models, text.glyphs) {
             let middle = model.applied(to: Vector([glyph.advance / 2, 0, 0, 1]))
@@ -166,7 +166,7 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
 
     @Test
     func `A flat path in a model is drawn through the scene's camera, vertex by vertex`() throws {
-        let camera = try Picture.Scene.Camera(fieldOfView: Radian(0.8), aspect: 1, near: 1, far: 100, depth: .unit)
+        let camera = try Picture.Scene.Camera(fieldOfView: Angle.Radian.Value(0.8), aspect: 1, near: 1, far: 100, depth: .unit)
         let viewport = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 400, ury: 400)
         let model = Matrix<4, 4, Double>.translation(Vector([0, 0, -10])).multiplied(by: .rotation(aboutY: 0.7))
         let scene = Picture.Scene(camera: camera, viewport: viewport, models: [])

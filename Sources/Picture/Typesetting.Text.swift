@@ -16,7 +16,7 @@ extension Typesetting.Text {
     public func placed(
         _ fill: Picture.Shape.Fill,
         at point: Picture.Plane.Point<2>,
-        anchor: Horizontal.Alignment = .leading,
+        anchor: Direction::Direction.Horizontal.Alignment = .leading,
         level: Typesetting.Level = .baseline
     ) -> Picture.Element {
         .group(Picture.Group([.shape(shape(fill))], transform: move(to: point, anchor: anchor, level: level)))
@@ -27,14 +27,14 @@ extension Typesetting.Text {
     /// advance around it. Nil for a text that draws nothing, as one of spaces.
     public func bounds(
         at point: Picture.Plane.Point<2>,
-        anchor: Horizontal.Alignment = .leading,
+        anchor: Direction::Direction.Horizontal.Alignment = .leading,
         level: Typesetting.Level = .baseline
     ) -> Picture.Plane.Rectangle? {
         Picture.Plane.Path(path).transformed(by: move(to: point, anchor: anchor, level: level)).boundingBox
     }
 
     /// The move `placed(_:at:anchor:level:)` makes.
-    func move(to point: Picture.Plane.Point<2>, anchor: Horizontal.Alignment, level: Typesetting.Level) -> Picture.Transform {
+    func move(to point: Picture.Plane.Point<2>, anchor: Direction::Direction.Horizontal.Alignment, level: Typesetting.Level) -> Picture.Transform {
         let anchored = self.point(at: anchor, level: level)
         return .translation(x: point[0] - anchored[0], y: point[1] + anchored[1])
     }
@@ -46,7 +46,7 @@ extension Typesetting.Text {
     public func centered(
         _ fill: Picture.Shape.Fill,
         at point: Picture.Plane.Point<2>,
-        anchor: Horizontal.Alignment = .leading,
+        anchor: Direction::Direction.Horizontal.Alignment = .leading,
         top: Typesetting.Level = .cap(1)
     ) -> Picture.Element {
         let anchored = self.point(at: anchor)
@@ -69,8 +69,8 @@ extension Typesetting.Text {
     /// positive and finite gives no matrices.
     public func wrapped(
         radius: Double,
-        start: Radian<Double> = .zero,
-        anchor: Horizontal.Alignment = .leading,
+        start: Angle.Radian.Value<Double> = .zero,
+        anchor: Direction::Direction.Horizontal.Alignment = .leading,
         level: Typesetting.Level = .baseline
     ) -> [Matrix<4, 4, Double>] {
         guard radius > 0, radius.isFinite else { return [] }

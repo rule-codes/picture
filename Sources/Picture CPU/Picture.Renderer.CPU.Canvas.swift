@@ -165,12 +165,12 @@
         /// For each pixel of a box, the share of its square inside a path of raster space under a rule.
         package static func coverage(
             of path: Picture.Plane.Path,
-            rule: Winding.Rule,
+            rule: Direction::Direction.Winding.Rule,
             in box: Picture.Renderer.CPU.Box
         ) throws(Picture.Renderer.Error) -> [Float] {
             let moved = path.transformed(by: .translation(Vector([-Double(box.left), -Double(box.top)])))
             do throws(Picture.Plane.Path.Error) {
-                return try Raster<Float>.coverage(of: moved, rule: rule, in: box.region, tolerance: .init(Picture.Renderer.CPU.tolerance)).pixels
+                return try Raster<Float>.coverage(of: moved, rule: rule, in: box.region, tolerance: .quantized(Picture.Renderer.CPU.tolerance)).pixels
             } catch {
                 throw .path(error)
             }
@@ -204,19 +204,19 @@
         package static func paints(
             of shape: Picture.Shape,
             _ state: Picture.Renderer.CPU.State
-        ) throws(Picture.Renderer.Error) -> [(path: Picture.Plane.Path, rule: Winding.Rule, paint: Picture.Paint)] {
+        ) throws(Picture.Renderer.Error) -> [(path: Picture.Plane.Path, rule: Direction::Direction.Winding.Rule, paint: Picture.Paint)] {
             var outline: Picture.Plane.Path?
             if let stroke = shape.stroke {
                 let stretch = Picture.Renderer.CPU.stretch(state.transform)
                 let tolerance = stretch > 0 && stretch.isFinite ? Picture.Renderer.CPU.tolerance / stretch : Picture.Renderer.CPU.tolerance
                 do throws(Picture.Plane.Path.Error) {
-                    outline = try stroke.outline(of: shape.path, tolerance: .init(tolerance))
+                    outline = try stroke.outline(of: shape.path, tolerance: .quantized(tolerance))
                 } catch {
                     throw .path(error)
                 }
             }
             guard state.inverse != nil else { return [] }
-            var paints: [(path: Picture.Plane.Path, rule: Winding.Rule, paint: Picture.Paint)] = []
+            var paints: [(path: Picture.Plane.Path, rule: Direction::Direction.Winding.Rule, paint: Picture.Paint)] = []
             if let fill = shape.fill {
                 paints.append((shape.path.transformed(by: state.transform), fill.rule, fill.paint))
             }
@@ -229,7 +229,7 @@
         /// Puts a paint over what is behind, at each pixel by the share of it a path of raster space covers.
         mutating func paint(
             _ path: Picture.Plane.Path,
-            _ rule: Winding.Rule,
+            _ rule: Direction::Direction.Winding.Rule,
             _ paint: Picture.Paint,
             _ inverse: Picture.Transform,
             _ state: Picture.Renderer.CPU.State
@@ -433,10 +433,10 @@
                 }
                 guard reach.isFinite else { return nil }
                 let grown = Picture.Plane.Rectangle(
-                    llx: .init(rectangle.llx.underlying - reach),
-                    lly: .init(rectangle.lly.underlying - reach),
-                    urx: .init(rectangle.urx.underlying + reach),
-                    ury: .init(rectangle.ury.underlying + reach)
+                    llx: .quantized(rectangle.llx.underlying - reach),
+                    lly: .quantized(rectangle.lly.underlying - reach),
+                    urx: .quantized(rectangle.urx.underlying + reach),
+                    ury: .quantized(rectangle.ury.underlying + reach)
                 )
                 return Picture.Renderer.CPU.Box(grown, transform).expanded(1, 1)
 
@@ -444,10 +444,10 @@
                 var total = Picture.Renderer.CPU.Box.empty
                 for sprite in sprites.sprites where sprite.radius > 0 {
                     let square = Picture.Plane.Rectangle(
-                        llx: .init(sprite.center[0] - sprite.radius),
-                        lly: .init(sprite.center[1] - sprite.radius),
-                        urx: .init(sprite.center[0] + sprite.radius),
-                        ury: .init(sprite.center[1] + sprite.radius)
+                        llx: .quantized(sprite.center[0] - sprite.radius),
+                        lly: .quantized(sprite.center[1] - sprite.radius),
+                        urx: .quantized(sprite.center[0] + sprite.radius),
+                        ury: .quantized(sprite.center[1] + sprite.radius)
                     )
                     total = total.union(Picture.Renderer.CPU.Box(square, transform).expanded(1, 1))
                 }
@@ -559,7 +559,7 @@
             var levelLeaves: [Picture.Glass.Trace.Leaf] = []
             if let index = pane.glass.body?.index {
                 let slab = Picture.Glass.Pane(
-                    .ball(.init(center: .init([0, 0]), radius: .init(1e9))),
+                    .ball(.init(center: .init([0, 0]), radius: .quantized(1e9))),
                     glass: pane.glass,
                     thickness: thickness,
                     rim: pane.rim,

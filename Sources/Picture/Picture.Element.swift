@@ -28,7 +28,7 @@ extension Picture {
 
 extension Picture.Element {
     /// A path filled with a paint under a rule: a shape with a fill and no stroke.
-    public static func fill(_ path: Picture.Plane.Path, _ paint: Picture.Paint, rule: Winding.Rule = .nonzero) -> Self {
+    public static func fill(_ path: Picture.Plane.Path, _ paint: Picture.Paint, rule: Direction::Direction.Winding.Rule = .nonzero) -> Self {
         .shape(Picture.Shape(path, fill: Picture.Shape.Fill(paint, rule: rule)))
     }
 
@@ -45,7 +45,7 @@ extension Picture.Element {
         join: Picture.Plane.Path.Stroke.Join,
         cap: Picture.Plane.Path.Stroke.Cap
     ) -> Self {
-        stroke(path, paint, pen: Picture.Plane.Path.Stroke(width: .init(width), join: join, cap: cap))
+        stroke(path, paint, pen: Picture.Plane.Path.Stroke(width: .quantized(width), join: join, cap: cap))
     }
 }
 
@@ -61,7 +61,7 @@ extension Picture.Element {
     ) -> Self {
         let (x, y): (Double, Double) = (center[0], center[1])
         let (left, top, right, bottom): (Double, Double, Double, Double) = (x - radius, y - radius, x + radius, y + radius)
-        let rectangle = Picture.Plane.Rectangle(llx: .init(left), lly: .init(top), urx: .init(right), ury: .init(bottom))
+        let rectangle = Picture.Plane.Rectangle(llx: .quantized(left), lly: .quantized(top), urx: .quantized(right), ury: .quantized(bottom))
         let square = Picture.Plane.Path(rectangle)
         return .fill(square, .falloff(color, center: center, radius: radius, core: core))
     }

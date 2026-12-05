@@ -27,15 +27,15 @@ extension Picture.Corners {
     public func path(_ rectangle: Picture.Plane.Rectangle) -> Picture.Plane.Path {
         switch self {
         case .circular(let radius):
-            return Picture.Plane.Path(rectangle, radius: .init(radius))
+            return Picture.Plane.Path(rectangle, radius: .quantized(radius))
 
         case .continuous(let radius, let exponent):
-            return Picture.Plane.Path(Picture.Plane.Superellipse(rectangle, radius: radius, exponent: exponent), tolerance: .init(Self.tolerance))
+            return Picture.Plane.Path(Picture.Plane.Superellipse(rectangle, radius: radius, exponent: exponent), tolerance: .quantized(Self.tolerance))
 
         case .capsule:
             let tall = Swift.abs(rectangle.ury.underlying - rectangle.lly.underlying)
             let wide = Swift.abs(rectangle.urx.underlying - rectangle.llx.underlying)
-            return Picture.Plane.Path(rectangle, radius: .init(Swift.min(tall, wide) / 2))
+            return Picture.Plane.Path(rectangle, radius: .quantized(Swift.min(tall, wide) / 2))
         }
     }
 }

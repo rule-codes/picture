@@ -37,7 +37,7 @@ extension Picture.Plate {
             Picture.Shape.Fill(.linear(.init(from: Picture.Plane.Point<2>([0, top]), to: Picture.Plane.Point<2>([0, foot]), coat)))
         }
         let stroke = edge.map { edge in
-            Picture.Shape.Stroke(.solid(edge.color), pen: .init(width: .init(edge.pen), join: .round, cap: .round))
+            Picture.Shape.Stroke(.solid(edge.color), pen: .init(width: .quantized(edge.pen), join: .round, cap: .round))
         }
         return surface + [.shape(Picture.Shape(outline, fill: fill, stroke: stroke))]
     }

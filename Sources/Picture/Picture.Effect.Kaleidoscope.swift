@@ -10,14 +10,14 @@ extension Picture.Effect {
     public struct Kaleidoscope: Sendable, Hashable {
         public var center: Picture.Plane.Point<2>
         public var segments: Cardinal
-        public var rotation: Radian<Double>
+        public var rotation: Angle.Radian.Value<Double>
         public var seam: Seam?
         public var spokes: Picture.Color?
 
         public init(
             center: Picture.Plane.Point<2>,
             segments: Cardinal,
-            rotation: Radian<Double> = .zero,
+            rotation: Angle.Radian.Value<Double> = .zero,
             seam: Seam? = nil,
             spokes: Picture.Color? = nil
         ) {
