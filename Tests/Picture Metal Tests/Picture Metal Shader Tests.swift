@@ -140,14 +140,17 @@ import Testing
     }
 
     extension `Metal Tests` {
-        /// Kernels compiled from a text.
+        /// Kernels compiled from a text, on a physical GPU: a virtual machine's "Apple Paravirtual device" fails
+        /// to compile some cases and draws others a channel off, a different case each run (#8).
         struct Compiled {
             let device: any MTLDevice
             let queue: any MTLCommandQueue
             let library: any MTLLibrary
 
             init?(_ text: String) throws {
-                guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue() else { return nil }
+                guard let device = MTLCreateSystemDefaultDevice(), !device.name.contains("Paravirtual"),
+                    let queue = device.makeCommandQueue()
+                else { return nil }
                 let options = MTLCompileOptions()
                 options.mathMode = .relaxed
                 self.device = device
