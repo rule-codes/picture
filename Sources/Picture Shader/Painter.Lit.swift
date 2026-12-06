@@ -49,7 +49,7 @@ extension Painter.Lit {
         }
         guard light.x != 0 || light.y != 0 || light.z != 0 || light.w != 0 else { return }
         canvas.update(x, y) { old in
-            var put = Shader.Pixel(light + old.vector)
+            var put = Painter.Pixel(light + old.vector)
             if put.alpha > 1 { put.alpha = 1 }
             return put
         }

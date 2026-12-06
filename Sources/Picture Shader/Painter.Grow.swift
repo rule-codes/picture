@@ -28,8 +28,8 @@ extension Painter.Grow {
         let below = Swift.min(top &+ 1, grid.w &- 1)
         let across = u - Float(left)
         @inline(always)
-        func line(_ row: Int32) -> Shader.Pixel {
-            Shader.Pixel(reduced[row &* grid.z &+ left]).interpolated(to: Shader.Pixel(reduced[row &* grid.z &+ right]), at: across)
+        func line(_ row: Int32) -> Painter.Pixel {
+            Painter.Pixel(reduced[row &* grid.z &+ left]).interpolated(to: Painter.Pixel(reduced[row &* grid.z &+ right]), at: across)
         }
         target[within: x, y] = line(top).interpolated(to: line(below), at: v - Float(top))
     }

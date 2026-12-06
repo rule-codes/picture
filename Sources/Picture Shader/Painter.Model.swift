@@ -13,7 +13,7 @@ extension Painter.Model {
 
 extension Painter.Model {
     @inline(always)
-    var tint: Shader.Pixel { Shader.Pixel(self[0]) }
+    var tint: Painter.Pixel { Painter.Pixel(self[0]) }
     /// The gain, the saturation, how strongly adapted, and the lightness it is adapted toward.
     @inline(always)
     var tone: SIMD4<Float> { self[1] }
@@ -52,7 +52,7 @@ extension Painter.Model {
 
     /// A pixel over the tint that light goes through for a length, in thicknesses.
     @inline(always)
-    func coated(_ pixel: Shader.Pixel, through: Float) -> Shader.Pixel {
+    func coated(_ pixel: Painter.Pixel, through: Float) -> Painter.Pixel {
         let alpha = self[0].w
         guard alpha > 0, through > 0 else { return pixel }
         let taken = alpha < 1 ? 1 - Shader.Math.exp(through * body.x) : 1
@@ -61,7 +61,7 @@ extension Painter.Model {
 
     /// What is behind, with its tone changed and moved toward a lightness.
     @inline(always)
-    func adapted(_ read: Shader.Pixel) -> Shader.Pixel {
+    func adapted(_ read: Painter.Pixel) -> Painter.Pixel {
         let tone = tone
         var pixel = read
         if tone.x != 1 || tone.y != 1 {
@@ -73,12 +73,12 @@ extension Painter.Model {
         var place = SIMD4<Float>.zero
         if pixel.alpha > 0 {
             let color = pixel.color.map { Swift.min(Swift.max($0 / pixel.alpha, 0), 1) }
-            place = Shader.oklab(color)
+            place = Painter.oklab(color)
         }
         let portion = tone.z * abs(tone.w - place.x)
         guard portion > 0 else { return pixel }
         let linear = Bottosson.Oklab.linear(l: place.x + (tone.w - place.x) * portion, a: place.y, b: place.z)
-        return Shader.Pixel(
+        return Painter.Pixel(
             color: W3C.Compositing.Color(red: linear.red, green: linear.green, blue: linear.blue)
                 .map { Swift.min(Swift.max($0, 0), 1) * pixel.alpha },
             alpha: pixel.alpha

@@ -7,7 +7,7 @@ extension Painter {
         let stage: Painter.Stage
         let canvas: Painter.Canvas
         let laid: Laid
-        let color: Shader.Pixel
+        let color: Painter.Pixel
         let cast: Cast
 
         @inline(always)
@@ -15,7 +15,7 @@ extension Painter {
             stage = Painter.Stage(arguments, 1)
             canvas = stage.canvas(arguments, 0, clip: 6)
             laid = Laid(arguments, region: 2, 3)
-            color = Shader.Pixel(arguments[4][0] as SIMD4<Float>)
+            color = Painter.Pixel(arguments[4][0] as SIMD4<Float>)
             cast = Cast(values: arguments[5][0])
         }
     }

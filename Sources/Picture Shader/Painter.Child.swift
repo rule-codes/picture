@@ -53,7 +53,7 @@ extension Painter.Child {
 
     /// A pixel after the grains.
     @inline(always)
-    func grained(_ pixel: Shader.Pixel, _ x: Int32, _ y: Int32) -> Shader.Pixel {
+    func grained(_ pixel: Painter.Pixel, _ x: Int32, _ y: Int32) -> Painter.Pixel {
         let count = counts.y
         guard count > 0 else { return pixel }
         let point = grainMap.centre(x, y)
@@ -76,10 +76,10 @@ extension Painter.Child {
     /// The pixel as the child's sheet would hold it after the mask and the grains were passed over it, rounded to a
     /// sheet's half floats where each pass would store it.
     @inline(always)
-    func folded(_ sheet: Shader.Buffer<SIMD4<Float16>>, veil: Shader.Buffer<SIMD4<Float16>>, cover: Shader.Buffer<Float>, _ x: Int32, _ y: Int32) -> Shader.Pixel {
+    func folded(_ sheet: Shader.Buffer<SIMD4<Float16>>, veil: Shader.Buffer<SIMD4<Float16>>, cover: Shader.Buffer<Float>, _ x: Int32, _ y: Int32) -> Painter.Pixel {
         let box = box
         guard box.contains(x, y) else { return .transparent }
-        var pixel = Shader.Pixel(sheet[box.index(x, y)])
+        var pixel = Painter.Pixel(sheet[box.index(x, y)])
         if counts.x != 0 {
             let part = Painter.Part(coverage: Painter.Coverage(cover, coverBox), sheet: Painter.Sheet(veil, maskBox), map: maskMap)
             pixel = part.put(over: .transparent, x, y).composited(over: pixel, operator: .destinationIn).stored
@@ -91,7 +91,7 @@ extension Painter.Child {
     /// part by its coverage, or a layer's sheet with its mask and grains, only within its own box when its operator
     /// keeps what is under a transparent sheet.
     @inline(always)
-    func put(over under: Shader.Pixel, _ sheet: Shader.Buffer<SIMD4<Float16>>, veil: Shader.Buffer<SIMD4<Float16>>, cover: Shader.Buffer<Float>, _ x: Int32, _ y: Int32) -> Shader.Pixel {
+    func put(over under: Painter.Pixel, _ sheet: Shader.Buffer<SIMD4<Float16>>, veil: Shader.Buffer<SIMD4<Float16>>, cover: Shader.Buffer<Float>, _ x: Int32, _ y: Int32) -> Painter.Pixel {
         let modes = modes
         if modes.z == 1 {
             return Painter.Part(coverage: Painter.Coverage(cover, coverBox), sheet: Painter.Sheet(sheet, box), map: map).put(over: under, x, y)

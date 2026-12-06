@@ -11,7 +11,6 @@ import Testing
         func `A blur spread straight over its box holds the pixels of one spread over the padded box and cut to it`() throws {
             guard var context = Picture.Renderer.Metal.Context() else { return }
             try context.drawing(
-                done: { _, _ in },
                 { (drawing: inout Picture.Renderer.Metal.Drawing) throws(Picture.Renderer.Error) in
                     let source = Picture.Renderer.CPU.Box(left: -3, top: 2, right: 41, bottom: 37)
                     let pixels = (0..<source.area).map { index in
@@ -34,7 +33,8 @@ import Testing
                         #expect(fast.box == box)
                         #expect(fast.pixels == plain.pixels, "\(deviations)")
                     }
-                }
+                },
+                done: { _, _ in }
             )
         }
 

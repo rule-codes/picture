@@ -21,7 +21,7 @@ extension Painter.Encode {
     package func run(at place: Shader.Place) {
         let index = Int32(bitPattern: place.column)
         guard index < count else { return }
-        let bgra = levels.encoded(Shader.Pixel(canvas[index]))
+        let bgra = levels.encoded(Painter.Pixel(canvas[index]))
         target[index] = bgra.x | bgra.y &<< 8 | bgra.z &<< 16 | bgra.w &<< 24
     }
 }

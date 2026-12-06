@@ -42,21 +42,21 @@ extension W3C.Compositing.Premultiplied where Scalar == Float {
 extension Painter.Sheet {
     /// The pixel there, transparent beyond the box.
     @inline(always)
-    subscript(x: Int32, y: Int32) -> Shader.Pixel {
-        box.contains(x, y) ? Shader.Pixel(pixels[box.index(x, y)]) : .transparent
+    subscript(x: Int32, y: Int32) -> Painter.Pixel {
+        box.contains(x, y) ? Painter.Pixel(pixels[box.index(x, y)]) : .transparent
     }
 
     /// The pixel there, which lies in the box.
     @inline(always)
-    subscript(within x: Int32, y: Int32) -> Shader.Pixel {
-        get { Shader.Pixel(pixels[box.index(x, y)]) }
+    subscript(within x: Int32, y: Int32) -> Painter.Pixel {
+        get { Painter.Pixel(pixels[box.index(x, y)]) }
         nonmutating set { pixels[box.index(x, y)] = newValue.half }
     }
 
     /// The sheet read bilinearly at a point of raster space.
     @inline(always)
-    func sample(_ x: Float, _ y: Float) -> Shader.Pixel {
-        Shader.Pixel(Self.sample(pixels, box.left, box.top, box.right, box.bottom, x, y))
+    func sample(_ x: Float, _ y: Float) -> Painter.Pixel {
+        Painter.Pixel(Self.sample(pixels, box.left, box.top, box.right, box.bottom, x, y))
     }
 
     @inline(never)
@@ -72,8 +72,8 @@ extension Painter.Sheet {
         guard x.isFinite, y.isFinite, right > left, bottom > top else { return .zero }
         let columns = right &- left
         let rows = bottom &- top
-        return Shader.bilinear(x - Float(left) - 0.5, y - Float(top) - 0.5) { column, row in
-            column >= 0 && column < columns && row >= 0 && row < rows ? Shader.Pixel(pixels[row &* columns &+ column]) : .transparent
+        return Painter.bilinear(x - Float(left) - 0.5, y - Float(top) - 0.5) { column, row in
+            column >= 0 && column < columns && row >= 0 && row < rows ? Painter.Pixel(pixels[row &* columns &+ column]) : .transparent
         }
         .vector
     }

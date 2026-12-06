@@ -71,9 +71,9 @@ extension Painter.Solids {
 extension Painter {
     /// A pixel whose alpha lies between none and one, and whose colours lie between none and its alpha.
     @inline(always)
-    static func held(_ vector: SIMD4<Float>) -> Shader.Pixel {
+    static func held(_ vector: SIMD4<Float>) -> Painter.Pixel {
         let alpha = Swift.min(Swift.max(vector.w, 0), 1)
-        return Shader.Pixel(color: Shader.Pixel(vector).color.map { Swift.min(Swift.max($0, 0), alpha) }, alpha: alpha)
+        return Painter.Pixel(color: Painter.Pixel(vector).color.map { Swift.min(Swift.max($0, 0), alpha) }, alpha: alpha)
     }
 
     @inline(always)
@@ -91,7 +91,7 @@ extension Painter {
         frosting: Float,
         normal: Vector<3, Float>,
         _ point: Point<2, Float>
-    ) -> Shader.Pixel {
+    ) -> Painter.Pixel {
         let bend = model.body.z
         let x = bend * normal[0]
         let y = bend * -normal[1]

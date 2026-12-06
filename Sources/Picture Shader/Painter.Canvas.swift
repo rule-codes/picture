@@ -17,7 +17,7 @@ extension Painter {
 extension Painter.Canvas {
     /// Puts in place of a pixel what `change` makes of it, by the clip's share.
     @inline(always)
-    func update(_ x: Int32, _ y: Int32, _ change: (Shader.Pixel) -> Shader.Pixel) {
+    func update(_ x: Int32, _ y: Int32, _ change: (Painter.Pixel) -> Painter.Pixel) {
         let old = sheet[within: x, y]
         let pixel = change(old)
         guard clipped else {
@@ -36,7 +36,7 @@ extension Painter.Canvas {
 
     /// Puts a layer's pixel down as its composite says.
     @inline(always)
-    func put(_ pixel: Shader.Pixel, _ x: Int32, _ y: Int32, _ mode: Painter.Mode) {
+    func put(_ pixel: Painter.Pixel, _ x: Int32, _ y: Int32, _ mode: Painter.Mode) {
         update(x, y) { mode.put(pixel, over: $0) }
     }
 }

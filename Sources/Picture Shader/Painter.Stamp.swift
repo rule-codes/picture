@@ -7,7 +7,7 @@ extension Painter {
         let canvas: Painter.Canvas
         let visit: Painter.Box
         let coverage: Painter.Coverage
-        let color: Shader.Pixel
+        let color: Painter.Pixel
         let mode: Painter.Mode
 
         @inline(always)
@@ -20,7 +20,7 @@ extension Painter {
             )
             visit = Painter.Box(arguments[2][0])
             coverage = Painter.Coverage(arguments[3], Painter.Box(arguments[4][0]))
-            color = Shader.Pixel(arguments[5][0] as SIMD4<Float>)
+            color = Painter.Pixel(arguments[5][0] as SIMD4<Float>)
             mode = Painter.Mode(modes.x, modes.y, arguments[9][0])
         }
     }

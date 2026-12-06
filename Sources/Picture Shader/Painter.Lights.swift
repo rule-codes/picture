@@ -9,7 +9,7 @@ extension Painter {
 extension Painter.Lights {
     /// What a direction sees of the studio.
     @inline(always)
-    func mirrored(_ direction: Vector<3, Float>) -> Shader.Pixel {
+    func mirrored(_ direction: Vector<3, Float>) -> Painter.Pixel {
         @inline(always)
         func triple(_ vector: SIMD4<Float>) -> Vector<3, Float> { Vector([vector.x, vector.y, vector.z]) }
         let floor = stage.floor
@@ -44,6 +44,6 @@ extension Painter.Lights {
             }
             if share > 0 { seen = seen.interpolated(to: light.radiance, at: share) }
         }
-        return Shader.Pixel(color: .init(red: seen[0], green: seen[1], blue: seen[2]), alpha: 1)
+        return Painter.Pixel(color: .init(red: seen[0], green: seen[1], blue: seen[2]), alpha: 1)
     }
 }

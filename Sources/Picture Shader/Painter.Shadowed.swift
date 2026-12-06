@@ -8,7 +8,7 @@ extension Painter {
         let canvas: Painter.Canvas
         let distances: Shader.Buffer<Float>
         let box: Painter.Box
-        let color: Shader.Pixel
+        let color: Painter.Pixel
         let cast: Cast
 
         @inline(always)
@@ -17,7 +17,7 @@ extension Painter {
             canvas = stage.canvas(arguments, 0, clip: 6)
             distances = arguments[2]
             box = Painter.Box(arguments[3][0])
-            color = Shader.Pixel(arguments[4][0] as SIMD4<Float>)
+            color = Painter.Pixel(arguments[4][0] as SIMD4<Float>)
             cast = Cast(values: arguments[5][0])
         }
     }

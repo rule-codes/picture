@@ -39,7 +39,7 @@ extension Painter.Displaced {
     @inline(always)
     package func run(at place: Shader.Place) {
         guard let (x, y) = visit.pixel(place) else { return }
-        var pixel = Shader.Pixel.transparent
+        var pixel = Painter.Pixel.transparent
         if shown.contains(x, y) {
             let read = displacement.place(x, y)
             pixel = sheet.sample(read[0], read[1])

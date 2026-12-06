@@ -21,7 +21,7 @@ extension Painter.Levels {
     /// each colour divided by alpha and given its sRGB level, then multiplied by alpha's level over 255, rounded
     /// halves up.
     @inline(always)
-    func encoded(_ pixel: Shader.Pixel) -> SIMD4<UInt32> {
+    func encoded(_ pixel: Painter.Pixel) -> SIMD4<UInt32> {
         let alpha = pixel.alpha > 0 ? Swift.min(pixel.alpha, 1) : 0
         let cover = UInt32((alpha * 255 + 0.5).rounded(.down))
         @inline(always)

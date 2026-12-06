@@ -28,9 +28,9 @@ extension Painter.Grained {
         let row = Int32(point.y.rounded(.down))
         let x = frame.left &+ column
         let y = frame.top &+ row
-        var pixel = Shader.Pixel.transparent
+        var pixel = Painter.Pixel.transparent
         if box.contains(x, y) {
-            pixel = Shader.Pixel(source.read(at: Shader.Place(column: UInt32(bitPattern: x &- box.left), row: UInt32(bitPattern: y &- box.top))))
+            pixel = Painter.Pixel(source.read(at: Shader.Place(column: UInt32(bitPattern: x &- box.left), row: UInt32(bitPattern: y &- box.top))))
         }
         let change = changes.read(at: Shader.Place(column: UInt32(bitPattern: column), row: UInt32(bitPattern: row)))
         if count > 0 { pixel = Noise<2, Float>.Grain.pixel(pixel, change: change.x) }

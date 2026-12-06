@@ -35,7 +35,7 @@ extension Painter.Seeing {
     }
 
     @inline(always)
-    func seen(_ at: Point<2, Float>) -> Shader.Pixel { model.adapted(behind.read(level, at[0], at[1], frosting: frosting)) }
+    func seen(_ at: Point<2, Float>) -> Painter.Pixel { model.adapted(behind.read(level, at[0], at[1], frosting: frosting)) }
 
     /// Adds a ray that leaves the glass.
     @inline(always)
@@ -69,7 +69,7 @@ extension Painter.Seeing {
     @inline(always)
     func contribution(_ own: Painter.Gathered, at place: Point<2, Float>) -> SIMD4<Float> {
         let seen = seen(place)
-        let mixed = own.portion < 1 ? Shader.Pixel(own.mirror).interpolated(to: seen, at: own.portion) : seen
+        let mixed = own.portion < 1 ? Painter.Pixel(own.mirror).interpolated(to: seen, at: own.portion) : seen
         return SIMD4(repeating: own.weight) * model.coated(mixed, through: own.coat).vector
     }
 
@@ -90,11 +90,11 @@ extension Painter.Seeing {
         guard cosine(brief) > 0.995, cosine(extent) > 0.995 else { return false }
         let acrossX = extent.place[0] - brief.place[0]
         let acrossY = extent.place[1] - brief.place[1]
-        let reach = Shader.length(acrossX, acrossY)
+        let reach = Painter.length(acrossX, acrossY)
         let offsetX = own.place[0] - brief.place[0]
         let offsetY = own.place[1] - brief.place[1]
         let along = reach > 0 ? (offsetX * acrossX + offsetY * acrossY) / reach : 0
-        let aside = reach > 0 ? abs(offsetX * acrossY - offsetY * acrossX) / reach : Shader.length(offsetX, offsetY)
+        let aside = reach > 0 ? abs(offsetX * acrossY - offsetY * acrossX) / reach : Painter.length(offsetX, offsetY)
         return along >= -0.5 && along <= reach + 0.5 && aside <= 0.25 * reach + 0.5
     }
 }

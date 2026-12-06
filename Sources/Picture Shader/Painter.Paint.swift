@@ -46,8 +46,8 @@ extension Painter.Paint {
 
     /// The paint's colour at a pixel.
     @inline(always)
-    func source(_ x: Int32, _ y: Int32) -> Shader.Pixel {
-        guard kind != 0 else { return Shader.Pixel(color) }
+    func source(_ x: Int32, _ y: Int32) -> Painter.Pixel {
+        guard kind != 0 else { return Painter.Pixel(color) }
         let point = Matrix<2, 3, Float>(color, gradient).centre(x, y)
         return stops.pixel(at: kind == 1 ? point[1] : (point[0] * point[0] + point[1] * point[1]).squareRoot())
     }

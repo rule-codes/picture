@@ -45,14 +45,14 @@ extension Painter.Projected {
         let w = dot(2)
         let u = dot(0) / w - 0.5
         let v = dot(1) / w - 0.5
-        var source = Shader.Pixel.transparent
+        var source = Painter.Pixel.transparent
         if u.isFinite, v.isFinite {
             let across = Swift.min(Swift.max(u, -1e8), 1e8)
             let down = Swift.min(Swift.max(v, -1e8), 1e8)
             let left = across.rounded(.down)
             let top = down.rounded(.down)
             @inline(always)
-            func line(_ step: Int32) -> Shader.Pixel {
+            func line(_ step: Int32) -> Painter.Pixel {
                 pixel(Int32(left), Int32(top) &+ step).interpolated(to: pixel(Int32(left) &+ 1, Int32(top) &+ step), at: across - left)
             }
             source = line(0).interpolated(to: line(1), at: down - top)
@@ -62,11 +62,11 @@ extension Painter.Projected {
 
     /// The sheet's pixel at a place, beyond its edge as the image says.
     @inline(always)
-    func pixel(_ column: Int32, _ row: Int32) -> Shader.Pixel {
+    func pixel(_ column: Int32, _ row: Int32) -> Painter.Pixel {
         let columns = sheet.box.columns
         let rows = sheet.box.rows
-        if edge == 0, column < 0 || row < 0 || column >= columns || row >= rows { return Shader.Pixel(map[3]) }
-        return Shader.Pixel(sheet.pixels[Self.held(row, rows, edge) &* columns &+ Self.held(column, columns, edge)])
+        if edge == 0, column < 0 || row < 0 || column >= columns || row >= rows { return Painter.Pixel(map[3]) }
+        return Painter.Pixel(sheet.pixels[Self.held(row, rows, edge) &* columns &+ Self.held(column, columns, edge)])
     }
 
     @inline(never)

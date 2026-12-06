@@ -28,7 +28,7 @@ extension Painter.Chain {
         let x = Int32(bitPattern: place.column)
         let y = Int32(bitPattern: place.row)
         guard x < shape.x, y < shape.y else { return }
-        var result = Shader.Pixel.transparent
+        var result = Painter.Pixel.transparent
         var tap: Int32 = 0
         while tap < shape.w {
             let offset = offsets[tap]

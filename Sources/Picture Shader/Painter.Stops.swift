@@ -14,8 +14,8 @@ extension Painter {
 extension Painter.Stops {
     /// The pixel at a parameter, held to the first stop's before it and the last one's after it.
     @inline(always)
-    func pixel(at parameter: Float) -> Shader.Pixel {
-        Shader.Pixel(Self.pixel(bounds, reciprocals, pixels, start, count, parameter))
+    func pixel(at parameter: Float) -> Painter.Pixel {
+        Painter.Pixel(Self.pixel(bounds, reciprocals, pixels, start, count, parameter))
     }
 
     @inline(never)
@@ -34,7 +34,7 @@ extension Painter.Stops {
             bound: { bounds[start &+ $0] },
             reciprocal: { reciprocals[start &+ $0] },
             value: { pixels[start &+ $0] },
-            mixing: { Shader.Pixel($0).interpolated(to: Shader.Pixel($1), at: $2).vector }
+            mixing: { Painter.Pixel($0).interpolated(to: Painter.Pixel($1), at: $2).vector }
         )
     }
 }

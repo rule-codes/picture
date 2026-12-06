@@ -31,7 +31,7 @@ extension Painter.Resolve {
     @inline(always)
     package func run(at place: Shader.Place) {
         guard let (x, y) = visit.pixel(place) else { return }
-        var pixel = Shader.Pixel.transparent
+        var pixel = Painter.Pixel.transparent
         if parent.box.contains(x, y) {
             pixel = put(0, over: pixel, x, y)
             pixel = put(1, over: pixel, x, y)
@@ -48,7 +48,7 @@ extension Painter.Resolve {
 
     /// A child over what lies under it, when there are that many.
     @inline(always)
-    func put(_ number: Int32, over under: Shader.Pixel, _ x: Int32, _ y: Int32) -> Shader.Pixel {
+    func put(_ number: Int32, over under: Painter.Pixel, _ x: Int32, _ y: Int32) -> Painter.Pixel {
         guard count > number else { return under }
         return Painter.Child(arguments, 4, number: number)
             .put(over: under, arguments[5 &+ number], veil: arguments[13 &+ number], cover: arguments[21 &+ number], x, y)

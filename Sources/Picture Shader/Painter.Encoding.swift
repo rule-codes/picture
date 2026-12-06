@@ -23,7 +23,7 @@ extension Painter.Encoding {
         let column = Int32(bitPattern: place.column)
         let row = Int32(bitPattern: place.row)
         guard column < size.x, row < size.y else { return }
-        let bgra = levels.encoded(Shader.Pixel(source.read(at: place)))
+        let bgra = levels.encoded(Painter.Pixel(source.read(at: place)))
         target[row &* size.x &+ column] = bgra.x | bgra.y &<< 8 | bgra.z &<< 16 | bgra.w &<< 24
     }
 }

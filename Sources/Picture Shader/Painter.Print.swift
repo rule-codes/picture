@@ -33,9 +33,9 @@ extension Painter.Print {
         let columns = pictured.part.sheet.box.columns
         let rows = pictured.part.sheet.box.bottom &- pictured.part.sheet.box.top
         guard read[0].isFinite, read[1].isFinite, columns > 0, rows > 0 else { return .zero }
-        let pixel = Shader.bilinear(read[0] - 0.5, read[1] - 0.5) { column, row in
+        let pixel = Painter.bilinear(read[0] - 0.5, read[1] - 0.5) { column, row in
             guard column >= 0, column < columns, row >= 0, row < rows else { return .transparent }
-            return Shader.Pixel(source.read(at: Shader.Place(column: UInt32(bitPattern: column), row: UInt32(bitPattern: row))))
+            return Painter.Pixel(source.read(at: Shader.Place(column: UInt32(bitPattern: column), row: UInt32(bitPattern: row))))
         }
         return pixel.composited(over: .transparent, coverage: covered).vector
     }

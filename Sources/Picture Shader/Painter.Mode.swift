@@ -16,7 +16,7 @@ extension Painter {
 
 extension Painter.Mode {
     /// A pixel over what was there; light added to light holds its alpha to one.
-    func put(_ pixel: Shader.Pixel, over backdrop: Shader.Pixel) -> Shader.Pixel {
+    func put(_ pixel: Painter.Pixel, over backdrop: Painter.Pixel) -> Painter.Pixel {
         var put = pixel.composited(over: backdrop, operator: `operator`, blend: blend, coverage: opacity)
         if `operator` == .lighter, put.alpha > 1 { put.alpha = 1 }
         return put

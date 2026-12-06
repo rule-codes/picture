@@ -21,5 +21,5 @@ extension Painter {
 
 extension Painter.Gathered {
     @inline(always)
-    var pixel: Shader.Pixel { Shader.held(total > 0 ? sum / SIMD4(repeating: total) : sum) }
+    var pixel: Painter.Pixel { Painter.held(total > 0 ? sum / SIMD4(repeating: total) : sum) }
 }

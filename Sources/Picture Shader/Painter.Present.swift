@@ -27,7 +27,7 @@ extension Painter.Present {
         let column = Int32(bitPattern: place.column)
         let row = Int32(bitPattern: place.row)
         guard column < size.x, row < size.y else { return }
-        let bgra = levels.encoded(Shader.Pixel(canvas[row &* size.x &+ column]))
+        let bgra = levels.encoded(Painter.Pixel(canvas[row &* size.x &+ column]))
         surface.write(SIMD4(Float(bgra.z), Float(bgra.y), Float(bgra.x), Float(bgra.w)) / SIMD4(repeating: 255), at: place)
     }
 }

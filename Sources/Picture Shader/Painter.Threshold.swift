@@ -20,6 +20,6 @@ extension Painter.Threshold {
     package func run(at place: Shader.Place) {
         let index = Int32(bitPattern: place.column)
         guard index < count else { return }
-        sheet[index] = Shader.Pixel(sheet[index]).above(level.x, knee: level.y).half
+        sheet[index] = Painter.Pixel(sheet[index]).above(level.x, knee: level.y).half
     }
 }

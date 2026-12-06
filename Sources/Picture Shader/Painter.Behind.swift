@@ -12,30 +12,30 @@ extension Painter {
 
 extension Painter.Behind {
     @inline(always)
-    private func pixel(_ which: Int32, _ place: Int32) -> Shader.Pixel {
+    private func pixel(_ which: Int32, _ place: Int32) -> Painter.Pixel {
         switch which {
-        case 0: Shader.Pixel(first[place])
-        case 1: Shader.Pixel(second[place])
-        case 2: Shader.Pixel(third[place])
-        case 3: Shader.Pixel(fourth[place])
-        default: Shader.Pixel(before.pixels[place])
+        case 0: Painter.Pixel(first[place])
+        case 1: Painter.Pixel(second[place])
+        case 2: Painter.Pixel(third[place])
+        case 3: Painter.Pixel(fourth[place])
+        default: Painter.Pixel(before.pixels[place])
         }
     }
 
     /// A sheet read bilinearly, the nearest pixel beyond its edge.
     @inline(always)
-    private func extended(_ which: Int32, _ columns: Int32, _ rows: Int32, _ x: Float, _ y: Float) -> Shader.Pixel {
+    private func extended(_ which: Int32, _ columns: Int32, _ rows: Int32, _ x: Float, _ y: Float) -> Painter.Pixel {
         guard columns > 0, rows > 0 else { return .transparent }
         let across = Swift.min(Swift.max(x - 0.5, -1), Float(columns))
         let down = Swift.min(Swift.max(y - 0.5, -1), Float(rows))
         @inline(always)
         func held(_ place: Int32, _ count: Int32) -> Int32 { Swift.min(Swift.max(place, 0), count &- 1) }
-        return Shader.bilinear(across, down) { column, row in pixel(which, held(row, rows) &* columns &+ held(column, columns)) }
+        return Painter.bilinear(across, down) { column, row in pixel(which, held(row, rows) &* columns &+ held(column, columns)) }
     }
 
     /// What is behind at a place, by a level's frost, as much of it as `frosting`.
     @inline(always)
-    func read(_ level: Int32, _ x: Float, _ y: Float, frosting: Float) -> Shader.Pixel {
+    func read(_ level: Int32, _ x: Float, _ y: Float, frosting: Float) -> Painter.Pixel {
         guard level >= 0, x.isFinite, y.isFinite else { return .transparent }
         let box = levels[3 &* level]
         let valid = levels[3 &* level &+ 1]

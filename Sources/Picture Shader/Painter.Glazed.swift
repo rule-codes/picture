@@ -71,7 +71,7 @@ extension Painter.Glazed {
                 }
                 point &+= 1
             }
-            return Shader.Pixel(sparse ? sum : sum / SIMD4(repeating: 16))
+            return Painter.Pixel(sparse ? sum : sum / SIMD4(repeating: 16))
         }
     }
 
@@ -110,7 +110,7 @@ extension Painter.Glazed {
 
     /// The glass's pixel at a point of a triangle.
     @inline(always)
-    private func pixel(_ triangle: Int32, at place: (x: Float, y: Float), seen: (x: Float, y: Float)) -> Shader.Pixel {
+    private func pixel(_ triangle: Int32, at place: (x: Float, y: Float), seen: (x: Float, y: Float)) -> Painter.Pixel {
         let third = SIMD4<Float>(repeating: 1.0 / 3)
         let weights = glass.weights(triangle, place.x, place.y) ?? third
         let shares = glass.shares(triangle, weights) ?? third
@@ -146,6 +146,6 @@ extension Painter.Glazed {
                 solids.next(root: Int32(tree.x), least: tree.z, ray)
             }
         }
-        return Shader.bent(model, stage, behind, level: level, frosting: frosting, normal: normal, point)
+        return Painter.bent(model, stage, behind, level: level, frosting: frosting, normal: normal, point)
     }
 }

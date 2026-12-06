@@ -63,18 +63,18 @@ extension Painter.PaneGlazed {
                 }
                 number &+= 1
             }
-            return Shader.Pixel(sum / SIMD4(repeating: Float(samples &* samples)))
+            return Painter.Pixel(sum / SIMD4(repeating: Float(samples &* samples)))
         }
     }
 
     /// The glass's pixel at a point of the pane.
     @inline(always)
-    private func pixel(_ sample: Painter.Region.Sample, _ at: Point<2, Float>, _ point: Point<2, Float>) -> Shader.Pixel {
+    private func pixel(_ sample: Painter.Region.Sample, _ at: Point<2, Float>, _ point: Point<2, Float>) -> Painter.Pixel {
         let pane = laid.pane
         let normal = pane.profile.normal(sample)
         let frosting = Swift.min(Swift.max(abs(normal[2]), 0), 1).squareRoot()
         guard model.body.y != 0 else {
-            return Shader.bent(model, stage, behind, level: 0, frosting: frosting, normal: normal, point)
+            return Painter.bent(model, stage, behind, level: 0, frosting: frosting, normal: normal, point)
         }
         let entry = Vector<3, Float>([at[0], -at[1], pane.profile.height(-sample.distance)])
         let seeing = Painter.Seeing(

@@ -26,7 +26,7 @@ extension Painter.Warp {
     package func run(at place: Shader.Place) {
         guard let (x, y) = target.box.pixel(place) else { return }
         let at = Point<2, Float>(x: Float(x) + 0.5, y: Float(y) + 0.5)
-        let result: Shader.Pixel =
+        let result: Painter.Pixel =
             switch kind.x {
             case 0: parted(at)
             case 1: zoomed(at)
@@ -40,11 +40,11 @@ extension Painter.Warp {
 
     /// The three colours read apart.
     @inline(always)
-    func parted(_ at: Point<2, Float>) -> Shader.Pixel {
+    func parted(_ at: Point<2, Float>) -> Painter.Pixel {
         let red = sheet.sample(at[0] - values[0].x, at[1] - values[0].y)
         let green = sheet.sample(at[0] - values[0].z, at[1] - values[0].w)
         let blue = sheet.sample(at[0] - values[1].x, at[1] - values[1].y)
-        return Shader.Pixel(
+        return Painter.Pixel(
             color: .init(red: red.color.red, green: green.color.green, blue: blue.color.blue),
             alpha: Swift.max(red.alpha, Swift.max(green.alpha, blue.alpha))
         )
@@ -52,7 +52,7 @@ extension Painter.Warp {
 
     /// The mean toward a centre.
     @inline(always)
-    func zoomed(_ at: Point<2, Float>) -> Shader.Pixel {
+    func zoomed(_ at: Point<2, Float>) -> Painter.Pixel {
         let centre = values[0]
         let across = at[0] - centre.x
         let down = at[1] - centre.y
@@ -65,12 +65,12 @@ extension Painter.Warp {
             sum += sheet.sample(centre.x + across * part, centre.y + down * part).vector
             step &+= 1
         }
-        return Shader.Pixel(sum / SIMD4(repeating: Float(count)))
+        return Painter.Pixel(sum / SIMD4(repeating: Float(count)))
     }
 
     /// The weighted mean of scalings about a centre.
     @inline(always)
-    func scaled(_ at: Point<2, Float>) -> Shader.Pixel {
+    func scaled(_ at: Point<2, Float>) -> Painter.Pixel {
         let centre = values[0]
         var sum = SIMD4<Float>.zero
         var total: Float = 0
@@ -83,7 +83,7 @@ extension Painter.Warp {
             scale *= centre.z
             step &+= 1
         }
-        return Shader.Pixel(sum / SIMD4(repeating: total))
+        return Painter.Pixel(sum / SIMD4(repeating: total))
     }
 
     /// From raster space to the effect's, about its centre.
@@ -94,7 +94,7 @@ extension Painter.Warp {
     var forth: Matrix<2, 3, Float> { Matrix<2, 3, Float>(values[2], values[3]) }
 
     @inline(always)
-    func swirled(_ at: Point<2, Float>) -> Shader.Pixel {
+    func swirled(_ at: Point<2, Float>) -> Painter.Pixel {
         let point = back(at[0], at[1])
         guard let moved = Painter.Effect.swirled(point[0], point[1], radius: values[4].x, angle: values[4].y) else {
             return sheet.sample(at[0], at[1])
@@ -108,7 +108,7 @@ extension Painter.Warp {
 
     /// A kaleidoscope's fold: where a pixel's own wedge is read, leaving out taps that lie beyond the wedge.
     @inline(always)
-    func folded(_ at: Point<2, Float>) -> Shader.Pixel {
+    func folded(_ at: Point<2, Float>) -> Painter.Pixel {
         let segments = Int(values[4].y)
         var read = at
         if let place = place(at) {
@@ -138,7 +138,7 @@ extension Painter.Warp {
 
     /// A kaleidoscope's spokes and seams over a pixel.
     @inline(always)
-    func seamed(_ at: Point<2, Float>, _ pixel: Shader.Pixel) -> Shader.Pixel {
+    func seamed(_ at: Point<2, Float>, _ pixel: Painter.Pixel) -> Painter.Pixel {
         let footprint = values[4].z
         let place = place(at)
         let point = back(at[0], at[1])
@@ -148,11 +148,11 @@ extension Painter.Warp {
         var pixel = pixel
         if kind.y != 0 {
             let odd = place.map { $0.within >= $0.sector / 2 } ?? false
-            pixel = pixel.interpolated(to: Shader.Pixel(values[5]), at: Painter.Effect.spoke(distance: distance, odd: odd, footprint: footprint))
+            pixel = pixel.interpolated(to: Painter.Pixel(values[5]), at: Painter.Effect.spoke(distance: distance, odd: odd, footprint: footprint))
         }
         if kind.z != 0 {
             let portion = Painter.Effect.seam(distance: distance, width: values[4].w, footprint: footprint)
-            pixel = Shader.Pixel(values[6]).composited(over: pixel, coverage: portion)
+            pixel = Painter.Pixel(values[6]).composited(over: pixel, coverage: portion)
         }
         return pixel
     }

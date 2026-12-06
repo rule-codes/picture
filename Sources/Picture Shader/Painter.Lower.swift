@@ -16,6 +16,6 @@ extension Painter.Lower {
     @inline(always)
     package func run(at place: Shader.Place) {
         guard let (x, y) = target.box.pixel(place) else { return }
-        target[within: x, y] = Shader.Pixel(source.read(at: place))
+        target[within: x, y] = Painter.Pixel(source.read(at: place))
     }
 }

@@ -319,7 +319,7 @@ import Testing
             let dots: Picture = [.fill(Self.square, .image(Picture.Image(Dots(count: 3), placement: Matrix<3, 3, Double>.identity)))]
             let bytes = try dots.bytes()
             #expect(throws: Picture.Coder.Error.drawing("Coder Tests.Dots")) { try Picture(bytes: bytes) }
-            #expect(try Picture(bytes: bytes, drawings: [Dots.self]) == dots)
+            #expect(try Picture(bytes: bytes, drawings: Dots.self) == dots)
             let unwritten: Picture = [.fill(Self.square, .image(Picture.Image(Unwritten(), placement: Matrix<3, 3, Double>.identity)))]
             #expect(throws: Picture.Coder.Error.self) { try unwritten.bytes() }
             var buffer: [Byte] = [Byte(bitPattern: 7)]

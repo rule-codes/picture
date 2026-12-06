@@ -51,15 +51,15 @@ extension Painter.Staged {
                 }
                 point &+= 1
             }
-            return any ? Shader.Pixel(sum / SIMD4(repeating: 16)) : old
+            return any ? Painter.Pixel(sum / SIMD4(repeating: 16)) : old
         }
     }
 
     /// A triangle's colour at a point: its own, or its shade's at how much light falls there.
     @inline(always)
-    func color(_ triangle: Int32, _ x: Float, _ y: Float) -> Shader.Pixel {
+    func color(_ triangle: Int32, _ x: Float, _ y: Float) -> Painter.Pixel {
         let shade = Int32(facets.row(triangle, 3).w)
-        guard shade >= 0 else { return Shader.Pixel(facets.row(triangle, 6)) }
+        guard shade >= 0 else { return Painter.Pixel(facets.row(triangle, 6)) }
         let lamp = shades[2 &* shade]
         let sheen = shades[2 &* shade &+ 1]
         var light: Float = 0

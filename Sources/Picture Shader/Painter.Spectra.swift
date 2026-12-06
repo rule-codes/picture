@@ -19,7 +19,7 @@ extension Painter.Spectra {
         entering: Refraction.Trace<Float>.Ray,
         normal: Vector<3, Float>,
         next: (Refraction.Trace<Float>.Ray) -> Refraction.Trace<Float>.Surface?
-    ) -> Shader.Pixel {
+    ) -> Painter.Pixel {
         let model = seeing.model
         let index = model.index
         var first = Painter.Gathered()
@@ -38,14 +38,14 @@ extension Painter.Spectra {
                 first = here
                 guard index.w != 0, here.seen, index.x > 1 else { return here.pixel }
                 let parting = (index.y - index.z) / (index.x - 1)
-                let far = Shader.length(here.place[0] - seeing.point[0], here.place[1] - seeing.point[1])
+                let far = Painter.length(here.place[0] - seeing.point[0], here.place[1] - seeing.point[1])
                 guard far * parting >= 0.25 else { return here.pixel }
             } else if pass == 1 {
                 brief = here
                 guard here.seen else { return first.pixel }
             } else if pass == 2 {
                 guard here.seen else { return first.pixel }
-                let spread = Shader.length(brief.place[0] - here.place[0], brief.place[1] - here.place[1])
+                let spread = Painter.length(brief.place[0] - here.place[0], brief.place[1] - here.place[1])
                 let count: Int32 =
                     !spread.isFinite
                     ? 32 : !(spread > 0.25) ? 1 : Swift.min(Swift.max(Int32(Swift.min(spread, 64).rounded(.up)) &+ 2, 3), 32)
@@ -63,11 +63,11 @@ extension Painter.Spectra {
             }
             pass &+= 1
         }
-        return Shader.Pixel(SIMD4(total.x, total.y, total.z, total.w / Float(wavelengths)))
+        return Painter.Pixel(SIMD4(total.x, total.y, total.z, total.w / Float(wavelengths)))
     }
 
     @inline(always)
-    private func weighted(_ place: Int32, _ pixel: Shader.Pixel) -> SIMD4<Float> {
+    private func weighted(_ place: Int32, _ pixel: Painter.Pixel) -> SIMD4<Float> {
         let weight = weights[place]
         return SIMD4(weight.x, weight.y, weight.z, 1) * pixel.vector
     }
@@ -98,7 +98,7 @@ extension Painter.Spectra {
                 x: l0 * brief.place[0] + l1 * own.place[0] + l2 * extent.place[0],
                 y: l0 * brief.place[1] + l1 * own.place[1] + l2 * extent.place[1]
             )
-            let pixel = Shader.held((rest + seeing.contribution(own, at: at)) / SIMD4(repeating: own.total))
+            let pixel = Painter.held((rest + seeing.contribution(own, at: at)) / SIMD4(repeating: own.total))
             total += weighted(start &+ number, pixel)
             number &+= 1
         }

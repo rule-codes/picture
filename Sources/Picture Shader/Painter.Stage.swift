@@ -34,7 +34,7 @@ extension Painter.Stage {
     @inline(always)
     var depth: SIMD4<Float> { words[5] }
     @inline(always)
-    var haze: Shader.Pixel { Shader.Pixel(words[6]) }
+    var haze: Painter.Pixel { Painter.Pixel(words[6]) }
     @inline(always)
     var linear: SIMD4<Float> { words[7] }
     /// The studio's floor, and how wide its horizon's band is.
@@ -63,7 +63,7 @@ extension Painter.Stage {
 
     /// A colour with the haze of its depth over it.
     @inline(always)
-    func hazed(_ color: Shader.Pixel, depth at: Float) -> Shader.Pixel {
+    func hazed(_ color: Painter.Pixel, depth at: Float) -> Painter.Pixel {
         let depth = depth
         guard depth.y > 0 else { return color }
         let far = depth.w != 0 ? (at == 0 ? Float.infinity : depth.z / at) : at * depth.z

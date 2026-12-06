@@ -30,9 +30,9 @@ extension Painter.Shifted {
         guard across.isFinite, down.isFinite, box.columns > 0, box.rows > 0 else { return .zero }
         let columns = box.columns
         let rows = box.rows
-        return Shader.bilinear(across - Float(box.left) - 0.5, down - Float(box.top) - 0.5) { column, row in
+        return Painter.bilinear(across - Float(box.left) - 0.5, down - Float(box.top) - 0.5) { column, row in
             guard column >= 0, column < columns, row >= 0, row < rows else { return .transparent }
-            return Shader.Pixel(source.read(at: Shader.Place(column: UInt32(bitPattern: column), row: UInt32(bitPattern: row))))
+            return Painter.Pixel(source.read(at: Shader.Place(column: UInt32(bitPattern: column), row: UInt32(bitPattern: row))))
         }
         .vector
     }

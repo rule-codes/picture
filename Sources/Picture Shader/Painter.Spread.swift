@@ -28,15 +28,15 @@ extension Painter.Spread {
     package func run(at point: SIMD2<Float>, _ handed: Shader.Handed) -> SIMD4<Float> {
         let x = frame.left &+ Int32(point.x.rounded(.down))
         let y = frame.top &+ Int32(point.y.rounded(.down))
-        var result = Shader.Pixel.transparent
+        var result = Painter.Pixel.transparent
         var tap: Int32 = 0
         while tap < shape.w {
             let offset = offsets[tap]
             let column = shape.z != 0 ? x : x &+ offset
             let row = shape.z != 0 ? y &+ offset : y
-            var pixel = Shader.Pixel.transparent
+            var pixel = Painter.Pixel.transparent
             if box.contains(column, row) {
-                pixel = Shader.Pixel(source.read(at: Shader.Place(column: UInt32(bitPattern: column &- box.left), row: UInt32(bitPattern: row &- box.top))))
+                pixel = Painter.Pixel(source.read(at: Shader.Place(column: UInt32(bitPattern: column &- box.left), row: UInt32(bitPattern: row &- box.top))))
             }
             result = tap == 0 ? pixel : result.interpolated(to: pixel, at: parameters[tap])
             tap &+= 1
