@@ -80,7 +80,7 @@ extension Picture.Reveal {
         return (0..<points).map { step in
             let angle = 2 * Double.pi * Double(step) / Double(points)
             var rough = 0.0
-            (2...Swift.max(harmonics, 2)).forEach { harmonic in
+            for harmonic in (2...Swift.max(harmonics, 2)) {
                 let h = UInt64(harmonic)
                 let drawn = Threefry.Key(key.first &* 31 &+ place &* 977 &+ h, key.second)
                 let phase = 2 * Double.pi * Threefry.Draws(key: drawn, item: h).unit(at: 0, as: Double.self)

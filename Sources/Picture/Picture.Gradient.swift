@@ -96,7 +96,7 @@ extension Picture.Gradient {
         var result: [Stop] = [first]
         var previous = first
         var floor = first.offset
-        stops.dropFirst().forEach { stop in
+        for stop in stops.dropFirst() {
             let offset = Swift.max(stop.offset, floor)
             if offset > floor {
                 let (from, low) = (previous.color, floor)

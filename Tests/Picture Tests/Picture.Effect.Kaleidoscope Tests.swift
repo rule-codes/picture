@@ -41,7 +41,7 @@ extension `Picture Tests`.`A kaleidoscope of n mirrors is symmetric under them, 
             for point in Self.points {
                 let source = kaleidoscope.source(of: point)
                 #expect(Tests.close(kaleidoscope.source(of: Self.turned(point, by: sector)), source, within: 1e-9))
-                (0..<count).forEach { mirror in
+                for mirror in (0..<count) {
                     let line = 0.4 + Double(mirror) * sector / 2
                     #expect(Tests.close(kaleidoscope.source(of: Self.mirrored(point, in: line)), source, within: 1e-9), "\(count) mirrors, mirror \(mirror)")
                 }
@@ -54,7 +54,7 @@ extension `Picture Tests`.`A kaleidoscope of n mirrors is symmetric under them, 
         for count in [1, 3, 6, 7] {
             let kaleidoscope = Kaleidoscope(center: Self.center, segments: Cardinal(UInt(count)))
             let wedge = Double.pi / Double(count)
-            (0..<(2 * count)).forEach { index in
+            for index in (0..<(2 * count)) {
                 let point = Self.turned(Tests.at(Self.center[0] + 5, Self.center[1]), by: (Double(index) + 0.5) * wedge)
                 #expect(kaleidoscope.wedge(of: point) == Ordinal(UInt(index)))
                 #expect(kaleidoscope.spoke(at: point, footprint: 0) == (index % 2 == 1 ? 1 : 0))
@@ -89,7 +89,7 @@ extension `Picture Tests`.`A kaleidoscope of n mirrors is symmetric under them, 
     @Test
     func `The seam lies on the mirror edges, full there and gone half a footprint past its half width`() {
         let kaleidoscope = Kaleidoscope(center: Self.center, segments: 8, rotation: Angle.Radian.Value(0.1), seam: .init(.init(red: 1, green: 1, blue: 1), width: 3))
-        (0..<16).forEach { edge in
+        for edge in (0..<16) {
             for radius in [2.0, 10, 50] {
                 let on = Self.turned(Tests.at(Self.center[0] + radius, Self.center[1]), by: 0.1 + Double(edge) * Double.pi / 8)
                 #expect(Tests.close(kaleidoscope.distance(of: on), 0, within: 1e-9))

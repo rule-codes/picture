@@ -85,7 +85,7 @@
                     test.bind(first + 4, SIMD4<Float>(0.07, 5.5, 1.3, 0))
                     test.bind(first + 5, seeds)
                     let origin = SIMD4<UInt32>(0, 0, 0, 0)
-                    (0..<2).forEach { table in
+                    for table in (0..<2) {
                         var made: [SIMD4<Float>] = []
                         var block = Case("gradients", Shader.Lattice.self, columns: 8 * 8 * 3, rows: 1)
                         block.bind(0, [SIMD4<Float>](repeating: .zero, count: 8 * 8 * 3))
@@ -375,7 +375,7 @@
                             + child(SIMD4(6, 0, 0, 0), mask: 1, grains: 1) + child(SIMD4(3, 0, 0, 0), mask: 0, grains: 0)
                             + child(SIMD4(3, 0, 0, 0), mask: 0, grains: 0) + child(SIMD4(3, 0, 0, 0), mask: 0, grains: 0)
                     )
-                    (0..<8).forEach { number in
+                    for number in (0..<8) {
                         test.bind(5 + number, random.sheet(number < 5 ? innerCount : 1))
                         test.bind(13 + number, random.sheet(number < 5 ? innerCount : 1))
                         test.bind(21 + number, random.shares(number < 5 ? count : 1))
@@ -413,7 +413,7 @@
                     for _ in 0..<3 {
                         made.append(SIMD4(x + random.float(-40...60), y + random.float(-40...60), random.unit(), 0.7 + random.unit()))
                     }
-                    (0..<3).forEach { corner in
+                    for corner in (0..<3) {
                         made.append(SIMD4(random.float(-0.4...0.4), random.float(-0.4...0.4), 1, corner == 0 ? Float(Int(random.unit() * 3) - 1) : 0))
                     }
                     if stride == 7 { made.append(random.color()) }

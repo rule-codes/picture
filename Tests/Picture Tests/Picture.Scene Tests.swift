@@ -81,7 +81,7 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
         let eye = scene.camera.view.multiplied(by: moved.transform).applied(to: Vector([0.3, -0.2, 0.1, 1]))
         let clip = scene.camera.clip(point, in: moved.transform)
         let direct = scene.camera.projection.clip(Point([eye[0], eye[1], eye[2]]))
-        (0..<4).forEach { index in #expect(Tests.close(clip[Ordinal(UInt(index))], direct[Ordinal(UInt(index))])) }
+        for index in (0..<4) { #expect(Tests.close(clip[Ordinal(UInt(index))], direct[Ordinal(UInt(index))])) }
         #expect(clip[3] == 1)
     }
 

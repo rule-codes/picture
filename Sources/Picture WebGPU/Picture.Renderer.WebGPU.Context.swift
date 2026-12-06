@@ -155,10 +155,14 @@
             let canvas = try drawn(picture, width: width, height: height, over: background)
             try settle(canvas)
             Shader.WebGPU.submit()
-            Shader.WebGPU.read(at: canvas.place, words: Cardinal(UInt(clamping: canvas.box.area * Picture.Renderer.WebGPU.Canvas.words)), { words in
-                guard let words else { return landed(nil) }
-                landed(try? Raster(width: width, height: height, pixels: Picture.Renderer.WebGPU.Canvas.pixels(words)))
-            })
+            Shader.WebGPU.read(
+                at: canvas.place,
+                words: Cardinal(UInt(clamping: canvas.box.area * Picture.Renderer.WebGPU.Canvas.words)),
+                { words in
+                    guard let words else { return landed(nil) }
+                    landed(try? Raster(width: width, height: height, pixels: Picture.Renderer.WebGPU.Canvas.pixels(words)))
+                }
+            )
         }
 
         /// Draws a picture over a background of `width` by `height` pixels, encodes each pixel on the GPU as
@@ -175,19 +179,23 @@
             let area = canvas.box.area
             let target = try encoded(canvas)
             Shader.WebGPU.submit()
-            Shader.WebGPU.read(at: target, words: Cardinal(UInt(clamping: area)), { words in
-                guard let words else { return landed(nil) }
-                let pixels = words.compactMap { word in
-                    Pixel::Pixel.BGRA(
-                        blue: UInt8(truncatingIfNeeded: word),
-                        green: UInt8(truncatingIfNeeded: word >> 8),
-                        red: UInt8(truncatingIfNeeded: word >> 16),
-                        alpha: UInt8(truncatingIfNeeded: word >> 24)
-                    )
+            Shader.WebGPU.read(
+                at: target,
+                words: Cardinal(UInt(clamping: area)),
+                { words in
+                    guard let words else { return landed(nil) }
+                    let pixels = words.compactMap { word in
+                        Pixel::Pixel.BGRA(
+                            blue: UInt8(truncatingIfNeeded: word),
+                            green: UInt8(truncatingIfNeeded: word >> 8),
+                            red: UInt8(truncatingIfNeeded: word >> 16),
+                            alpha: UInt8(truncatingIfNeeded: word >> 24)
+                        )
+                    }
+                    guard pixels.count == words.count else { return landed(nil) }
+                    landed(try? Raster(width: width, height: height, pixels: pixels))
                 }
-                guard pixels.count == words.count else { return landed(nil) }
-                landed(try? Raster(width: width, height: height, pixels: pixels))
-            })
+            )
         }
     }
 

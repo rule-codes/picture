@@ -26,10 +26,5 @@
             guard first.x == first.z, second.x == second.z, first.y == second.w, first.w == second.y, first.x != second.x else { return nil }
             return SIMD4(Swift.min(first.x, second.x), Swift.min(first.y, first.w), Swift.max(first.x, second.x), Swift.max(first.y, first.w))
         }
-
-        enum Coverage {
-            case computed([Float])
-            case edges(Picture.Renderer.Edges)
-        }
     }
 #endif

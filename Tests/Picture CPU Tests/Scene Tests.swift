@@ -206,7 +206,7 @@ extension `Picture CPU Tests` {
                 state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
                 return low + ((high - low) * 16 * Double(state >> 40) / 16_777_216).rounded(.down) / 16
             }
-            (0..<40).forEach { _ in
+            for _ in (0..<40) {
                 let start = Vertex([sixteenths(-70, 40), sixteenths(-20, 70), sixteenths(-10, -1)])
                 let end = Vertex([sixteenths(-70, 40), sixteenths(-20, 70), sixteenths(-10, -1)])
                 corners.append([start, end, Vertex([end[0] + sixteenths(-1, 1), end[1] + sixteenths(-1, 1), end[2]])])
@@ -238,7 +238,7 @@ extension `Picture CPU Tests` {
             let expected = Tests.Canvas(width: 96, height: 80) { x, y in
                 var samples: [Tests.Pixel] = []
                 var changed = false
-                (0..<16).forEach { point in
+                for point in (0..<16) {
                     let column = Int(bitPattern: x)
                     let row = Int(bitPattern: y)
                     let winner = winners[x: Ordinal(UInt(column * 4 + point % 4)), y: Ordinal(UInt(row * 4 + point / 4))]

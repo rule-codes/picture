@@ -39,7 +39,8 @@
                 centre.2 += vertex[2] / count
             }
             func stretch(_ column: Int) -> Double {
-                (eye[0, Ordinal(UInt(column))] * eye[0, Ordinal(UInt(column))] + eye[1, Ordinal(UInt(column))] * eye[1, Ordinal(UInt(column))] + eye[2, Ordinal(UInt(column))] * eye[2, Ordinal(UInt(column))]).squareRoot()
+                (eye[0, Ordinal(UInt(column))] * eye[0, Ordinal(UInt(column))] + eye[1, Ordinal(UInt(column))] * eye[1, Ordinal(UInt(column))] + eye[2, Ordinal(UInt(column))]
+                    * eye[2, Ordinal(UInt(column))]).squareRoot()
             }
             let sides = [(upper.0 - lower.0) * stretch(0), (upper.1 - lower.1) * stretch(1), (upper.2 - lower.2) * stretch(2)]
             let positive = sides.filter { $0 > 0 && $0.isFinite }

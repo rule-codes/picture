@@ -45,12 +45,12 @@
                 let last = Int(Swift.min(Swift.max(high.rounded(.up) - 1, -1), Double(rows - 1)))
                 spans.append((first, last))
                 if first <= last {
-                    (first...last).forEach { row in counts[row] += 1 }
+                    for row in (first...last) { counts[row] += 1 }
                 }
             }
             var offsets = [Int32](repeating: 0, count: rows + 1)
             var total: Int32 = 0
-            (0..<rows).forEach { row in
+            for row in (0..<rows) {
                 offsets[row] = total
                 total += counts[row]
             }
@@ -58,7 +58,7 @@
             var next = offsets
             var indices = [Int32](repeating: 0, count: Int(total))
             for (index, span) in spans.enumerated() where span.first <= span.last {
-                (span.first...span.last).forEach { row in
+                for row in (span.first...span.last) {
                     indices[Int(next[row])] = Int32(index)
                     next[row] += 1
                 }
@@ -248,7 +248,7 @@
                 let length = ((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)).squareRoot()
                 return abs((crossing.x - points[vertex].x) * (b.x - a.x) / length + (crossing.y - points[vertex].y) * (b.y - a.y) / length)
             }
-            (0..<pieces).forEach { piece in
+            for piece in (0..<pieces) {
                 let start = piece
                 let end = (piece + 1) % count
                 let a = points[start]
@@ -259,7 +259,7 @@
                 }
             }
             var bands: [Polygon] = []
-            (0..<pieces).forEach { piece in
+            for piece in (0..<pieces) {
                 let start = piece
                 let end = (piece + 1) % count
                 let a = points[start]
@@ -396,7 +396,7 @@
                 let cosine = Swift.min(Swift.max((from.0 * to.0 + from.1 * to.1) / (radius * radius), -1), 1)
                 let angle = Double.math.acos(cosine) * (from.0 * to.1 - from.1 * to.0 < 0 ? -1 : 1)
                 let sides = Swift.min(Swift.max(Int((abs(angle) / step).rounded(.up)), 1), 512)
-                (1...sides).forEach { index in
+                for index in (1...sides) {
                     let turn = angle * Double(index) / Double(sides)
                     let c = Double.math.cos(turn)
                     let s = Double.math.sin(turn)

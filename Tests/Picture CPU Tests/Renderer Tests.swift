@@ -21,7 +21,7 @@ extension `Picture CPU Tests` {
 
         /// A stand-in renderer: it writes one pixel per element along the first row.
         static let counting = Picture.Renderer(render: { (picture: borrowing Picture, raster: inout Tests.Canvas) throws(Picture.Renderer.Error) in
-            picture.elements.indices.forEach { index in
+            for index in picture.elements.indices {
                 raster[x: Ordinal(UInt(index)), y: .zero] = Tests.pixel(1, 1, 1, 1)
             }
         })
@@ -34,22 +34,29 @@ extension `Picture CPU Tests` {
                 try renderer.render(Self.picture, into: &raster)
                 #expect(raster == expected)
             }
-            try Witness.Context.with(mode: .test, { _ in
-            }, operation: { () throws(Picture.Renderer.Error) in
-                var raster = Self.backdrop
-                try Witness.Context[Picture.Renderer.self].render(Self.picture, into: &raster)
-                #expect(raster == expected)
-            })
+            try Witness.Context.with(
+                mode: .test,
+                { _ in
+                },
+                operation: { () throws(Picture.Renderer.Error) in
+                    var raster = Self.backdrop
+                    try Witness.Context[Picture.Renderer.self].render(Self.picture, into: &raster)
+                    #expect(raster == expected)
+                }
+            )
         }
 
         @Test
         func `A renderer set with withWitnesses is the one drawn with inside the scope, and only there`() throws {
             var raster = Tests.canvas(3, 2)
-            try Witness.Context.with({
-                $0[Picture.Renderer.self] = Self.counting
-            }, operation: { () throws(Picture.Renderer.Error) in
-                try Witness.Context[Picture.Renderer.self].render(Self.picture, into: &raster)
-            })
+            try Witness.Context.with(
+                {
+                    $0[Picture.Renderer.self] = Self.counting
+                },
+                operation: { () throws(Picture.Renderer.Error) in
+                    try Witness.Context[Picture.Renderer.self].render(Self.picture, into: &raster)
+                }
+            )
             #expect(raster.pixels.map(\.alpha) == [1, 1, 0, 0, 0, 0])
             var drawn = Self.backdrop
             try Witness.Context[Picture.Renderer.self].render(Self.picture, into: &drawn)

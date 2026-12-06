@@ -42,7 +42,7 @@ extension `Picture Tests`.`A glass brightens, saturates, frosts and casts shadow
     func `A shadow's edge stands within a hundredth of a Gaussian-blurred edge`() {
         for softness in [0.5, 2, 16] {
             let shadow = Picture.Glass.Shadow(softness: softness)
-            (-400...400).forEach { step in
+            for step in (-400...400) {
                 let distance = Double(step) / 50 * softness
                 let gaussian = Double.math.erfc(distance / (softness * 2.0.squareRoot())) / 2
                 #expect(abs(shadow.share(at: distance) - gaussian) < 0.01, "softness \(softness), distance \(distance)")

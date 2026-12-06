@@ -15,7 +15,7 @@ extension `Picture Tests`.`A renderer is a value that draws a picture into a ras
     /// A stand-in renderer: it writes one pixel per element along the first row.
     static let counting = Picture.Renderer(render: { (picture: borrowing Picture, raster: inout Canvas) throws(Picture.Renderer.Error) in
         guard picture.elements.count <= Int(clamping: raster.width) else { throw .unsupported }
-        picture.elements.indices.forEach { index in
+        for index in picture.elements.indices {
             raster[x: Ordinal(UInt(index)), y: .zero] = Tests.pixel(1, 1, 1, 1)
         }
     })

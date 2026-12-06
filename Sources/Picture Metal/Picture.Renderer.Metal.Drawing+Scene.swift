@@ -215,7 +215,7 @@
                 }
                 encoder.setBuffer(state.mask?.buffer ?? empty, offset: 0, index: 15)
                 encoder.setBuffer(before.buffer, offset: 0, index: 16)
-                (0..<4).forEach { index in encoder.setBuffer(index < shown.count ? shown[index] : empty, offset: 0, index: 17 + index) }
+                for index in (0..<4) { encoder.setBuffer(index < shown.count ? shown[index] : empty, offset: 0, index: 17 + index) }
                 encoder.setBuffer(frosts, offset: 0, index: 21)
             }
             for buffer in [models, nodes, solids, indices, weights, places, lamps, frosts, before.buffer] { retire(buffer) }
@@ -338,13 +338,13 @@
             let columns = (area.width + side - 1) / side
             let tiles = columns * ((area.height + side - 1) / side)
             func each(_ reach: Picture.Renderer.CPU.Box, _ body: (Int) -> Void) {
-                ((reach.top - area.top) / side...(reach.bottom - 1 - area.top) / side).forEach { row in
-                    ((reach.left - area.left) / side...(reach.right - 1 - area.left) / side).forEach { column in body(row * columns + column) }
+                for row in ((reach.top - area.top) / side...(reach.bottom - 1 - area.top) / side) {
+                    for column in ((reach.left - area.left) / side...(reach.right - 1 - area.left) / side) { body(row * columns + column) }
                 }
             }
             var offsets = [Int32](repeating: 0, count: tiles + 1)
             for reach in reaches { each(reach) { offsets[$0 + 1] += 1 } }
-            (0..<tiles).forEach { tile in offsets[tile + 1] += offsets[tile] }
+            for tile in (0..<tiles) { offsets[tile + 1] += offsets[tile] }
             var next = offsets
             var numbers = [Int32](repeating: 0, count: Int(offsets[tiles]))
             for (number, reach) in reaches.enumerated() {

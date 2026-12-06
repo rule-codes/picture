@@ -84,7 +84,7 @@
             pixels.withUnsafeMutableBufferPointer { buffer in
                 guard let base = buffer.baseAddress else { return }
                 let shared = unsafe Pixels(base: base)
-                (0..<bands).forEach { part in
+                for part in (0..<bands) {
                     let pixel = make()
                     var y = area.top + part * band
                     let end = Swift.min(y + band, area.bottom)
@@ -117,7 +117,7 @@
             pixels.withUnsafeMutableBufferPointer { buffer in
                 guard let base = buffer.baseAddress else { return }
                 let shared = unsafe Pixels(base: base)
-                (0..<bands).forEach { part in
+                for part in (0..<bands) {
                     var y = area.top + part * band
                     let end = Swift.min(y + band, area.bottom)
                     while y < end {
@@ -930,7 +930,7 @@
             pixels.withUnsafeMutableBufferPointer { buffer in
                 guard let base = buffer.baseAddress else { return }
                 let shared = unsafe Pixels(base: base)
-                (0..<count).forEach { part in unsafe body(shared, box, part) }
+                for part in (0..<count) { unsafe body(shared, box, part) }
             }
         }
     }

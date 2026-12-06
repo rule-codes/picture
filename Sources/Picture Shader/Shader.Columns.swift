@@ -24,9 +24,14 @@ extension Shader.Columns {
         let x = Int32(bitPattern: place.column)
         let y = Int32(bitPattern: place.row)
         guard x < shape.x, y < shape.y else { return }
-        let (within, without) = Raster<Float>.steps(row: Ordinal(UInt(Int(y))), rows: Cardinal(UInt(Int(shape.y))), reach: Cardinal(UInt(Int(shape.z))), inside: { row in
-            inner[Int32(truncatingIfNeeded: row) &* shape.x &+ x] != 0
-        })
+        let (within, without) = Raster<Float>.steps(
+            row: Ordinal(UInt(Int(y))),
+            rows: Cardinal(UInt(Int(shape.y))),
+            reach: Cardinal(UInt(Int(shape.z))),
+            inside: { row in
+                inner[Int32(truncatingIfNeeded: row) &* shape.x &+ x] != 0
+            }
+        )
         target[y &* shape.x &+ x] = SIMD2(Int16(truncatingIfNeeded: within), Int16(truncatingIfNeeded: without))
     }
 }

@@ -135,12 +135,12 @@
         }
 
         public mutating func vector<let N: Int>(_ value: Vector<N, Double>) {
-            (0..<N).forEach { index in double(value.components[index]) }
+            for index in (0..<N) { double(value.components[index]) }
         }
 
         public mutating func matrix<let Rows: Int, let Columns: Int>(_ value: Matrix<Rows, Columns, Double>) {
-            (0..<Rows).forEach { row in
-                (0..<Columns).forEach { column in double(value.rows[row][column]) }
+            for row in (0..<Rows) {
+                for column in (0..<Columns) { double(value.rows[row][column]) }
             }
         }
 

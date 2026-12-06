@@ -55,14 +55,14 @@ extension Picture.Image {
             if case .pixels = image.stored { self.reads = inverse != nil } else { self.reads = false }
             let matrix = inverse ?? .identity
             var entries = InlineArray<9, Double>(repeating: 0)
-            (0..<3).forEach { row in
-                (0..<3).forEach { column in
+            for row in (0..<3) {
+                for column in (0..<3) {
                     entries[row * 3 + column] = matrix[Ordinal(UInt(row)), Ordinal(UInt(column))]
                 }
             }
             if let affine {
-                (0..<2).forEach { row in
-                    (0..<3).forEach { column in
+                for row in (0..<2) {
+                    for column in (0..<3) {
                         entries[row * 3 + column] = affine[Ordinal(UInt(row)), Ordinal(UInt(column))]
                     }
                 }

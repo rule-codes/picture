@@ -35,7 +35,7 @@
             if case .skin(let bend) = pane.glass.surface { largest = abs(bend) }
             let start = 0.5 / scale
             let steps = 64
-            (0...steps).forEach { step in
+            for step in (0...steps) {
                 let inward = start + (Swift.max(pane.rim, start) - start) * Double(step) / Double(steps)
                 let normal = pane.normal(for: .init(distance: -inward, gradient: Vector([1, 0])))
                 let index = pane.glass.body?.index(at: Picture.Renderer.CPU.Spectra.range.lowerBound) ?? .vacuum

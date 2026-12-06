@@ -22,8 +22,8 @@
             let columns = (box.width + step - 1) / step + 1
             let rows = (box.height + step - 1) / step + 1
             var distances = [Double](repeating: 0, count: columns * rows)
-            (0..<rows).forEach { row in
-                (0..<columns).forEach { column in
+            for row in (0..<rows) {
+                for column in (0..<columns) {
                     let x = Double(box.left + column * step) + 0.5
                     let y = Double(box.top + row * step) + 0.5
                     distances[row * columns + column] = region.distance(to: Picture.Renderer.CPU.point(inverse, x, y)) * scale

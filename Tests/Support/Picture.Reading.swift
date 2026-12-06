@@ -155,7 +155,7 @@ extension Picture.Reading {
         guard model.points.count == seen.points.count, model.points.count >= 4 else { return nil }
         var widest = (axis: 0, index: 0, span: 0.0)
         for index in stride(from: 0, to: model.points.count, by: 2) {
-            (0..<2).forEach { axis in
+            for axis in (0..<2) {
                 let span = abs(model.points[index + axis] - model.points[axis])
                 if span > widest.span { widest = (axis, index, span) }
             }

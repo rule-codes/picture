@@ -31,7 +31,7 @@ extension `Picture Tests`.`A pane is a slab of glass with a rounded rim` {
         cube.profile = 3
         var general = cube
         general.profile = 3.000000000001
-        (1..<250).forEach { step in
+        for step in (1..<250) {
             let inward = Double(step) / 10
             #expect(Tests.close(cube.height(at: inward), general.height(at: inward), within: 1e-9))
             #expect(Tests.close(cube.slope(at: inward), general.slope(at: inward), within: 1e-9 * Swift.max(1, general.slope(at: inward))))
@@ -49,7 +49,7 @@ extension `Picture Tests`.`A pane is a slab of glass with a rounded rim` {
         #expect(pane.slope(at: 40) == 0)
         #expect(pane.slope(at: 0) == .infinity)
         var previous = 0.0
-        (1..<250).forEach { step in
+        for step in (1..<250) {
             let inward = Double(step) / 10
             let height = pane.height(at: inward)
             #expect(height > previous)
@@ -151,7 +151,7 @@ extension `Picture Tests`.`A pane is a slab of glass with a rounded rim` {
         let shadow = Picture.Glass.Shadow(softness: 10)
         #expect(shadow.share(at: 0) == 0.5)
         var previous = 1.0
-        (-50...50).forEach { step in
+        for step in (-50...50) {
             let share = shadow.share(at: Double(step))
             #expect(share < previous || share == 0)
             #expect(Tests.close(share + shadow.share(at: -Double(step)), 1, within: 1e-12))

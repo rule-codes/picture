@@ -33,7 +33,8 @@
 
         /// A texture of a canvas's size that no canvas's pixels are in.
         mutating func spare(for box: Picture.Renderer.CPU.Box) -> Shader.WebGPU.Texture {
-            pool[SIMD2(Int32(clamping: box.width), Int32(clamping: box.height))]?.popLast() ?? Shader.WebGPU.Texture.init(columns: Cardinal(UInt(clamping: box.width)), rows: Cardinal(UInt(clamping: box.height)))
+            pool[SIMD2(Int32(clamping: box.width), Int32(clamping: box.height))]?.popLast()
+                ?? Shader.WebGPU.Texture.init(columns: Cardinal(UInt(clamping: box.width)), rows: Cardinal(UInt(clamping: box.height)))
         }
 
         /// The texture that holds a canvas's pixels: the one that holds them already, or one they are put into
@@ -219,9 +220,13 @@
             first.release()
             second.release()
             Shader.WebGPU.submit()
-            Shader.WebGPU.read(at: canvas.place, words: Cardinal(UInt(clamping: box.area * Picture.Renderer.WebGPU.Canvas.words)), { words in
-                landed(words.map(Picture.Renderer.WebGPU.Canvas.pixels))
-            })
+            Shader.WebGPU.read(
+                at: canvas.place,
+                words: Cardinal(UInt(clamping: box.area * Picture.Renderer.WebGPU.Canvas.words)),
+                { words in
+                    landed(words.map(Picture.Renderer.WebGPU.Canvas.pixels))
+                }
+            )
         }
     }
 #endif

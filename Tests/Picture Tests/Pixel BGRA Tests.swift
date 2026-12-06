@@ -8,7 +8,7 @@ extension `Picture Tests` {
 
 extension `Picture Tests`.`An encoded pixel is a working pixel in eight bits` {
     @Test func `an opaque encoded pixel is its levels' linear light, within a millionth of its colour's; any other is its colour's`() throws {
-        try (UInt8.min...UInt8.max).forEach { level in
+        for level in (UInt8.min...UInt8.max) {
             let opaque = try #require(Pixel::Pixel.BGRA(blue: level, green: 255 - level, red: level / 2, alpha: 255))
             let working = Picture.Pixel(opaque)
             let colour = Picture.Color(opaque).pixel
@@ -23,7 +23,7 @@ extension `Picture Tests`.`An encoded pixel is a working pixel in eight bits` {
     }
 
     @Test func `an opaque encoded pixel becomes a working pixel and comes back as itself`() throws {
-        try (UInt8.min...UInt8.max).forEach { level in
+        for level in (UInt8.min...UInt8.max) {
             let pixel = try #require(Pixel::Pixel.BGRA(blue: level, green: level, red: level, alpha: 255))
             #expect(Pixel::Pixel.BGRA(Picture.Pixel(pixel)) == pixel)
         }

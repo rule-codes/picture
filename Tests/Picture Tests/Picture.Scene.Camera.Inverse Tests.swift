@@ -72,8 +72,8 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
                 target[2] + 31 * Double.cos(yaw) * Double.cos(above),
             ])
             let standing = Picture.Scene.Camera(projection: projection, at: place, yaw: Angle.Radian.Value(yaw), pitch: Angle.Radian.Value(pitch), roll: Angle.Radian.Value(roll))
-            (0..<4).forEach { row in
-                (0..<4).forEach { column in #expect(abs(camera.view.rows[row][column] - standing.view.rows[row][column]) < 1e-12) }
+            for row in (0..<4) {
+                for column in (0..<4) { #expect(abs(camera.view.rows[row][column] - standing.view.rows[row][column]) < 1e-12) }
             }
         }
     }

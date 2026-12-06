@@ -58,7 +58,7 @@ extension `Picture CPU Tests` {
         func `The rim lenses the picture while the level middle shows it in place`() throws {
             let plain = try Tests.drawn(Picture(Self.stripes), on: Tests.canvas(80, 60))
             let through = try Tests.drawn(Picture(Self.stripes + [Self.pane(Picture.Glass(.body(.init(index: 1.5))), distance: 10)]), on: Tests.canvas(80, 60))
-            (UInt(30)..<50).forEach { x in #expect(Tests.close(Tests.at(through, x, 30), Tests.passed(Tests.at(plain, x, 30)), within: 1e-5)) }
+            for x in (UInt(30)..<50) { #expect(Tests.close(Tests.at(through, x, 30), Tests.passed(Tests.at(plain, x, 30)), within: 1e-5)) }
             let changed = (UInt(11)..<18).contains { x in !Tests.close(Tests.at(through, x, 30), Tests.at(plain, x, 30), within: 1e-2) }
             #expect(changed)
         }
@@ -112,7 +112,7 @@ extension `Picture CPU Tests` {
                 let pane = Picture.Glass.Pane(.rectangle(.init(llx: 20, lly: 15, urx: 100, ury: 65), radius: 8), glass: glass, thickness: 6, rim: 10)
                 let frosted = try Tests.drawn(Picture(step + [.pane(pane)]), on: Tests.canvas(120, 80))
                 let blurred = try Tests.drawn([.layer(Picture.Layer(Picture(step), effects: [.blur(.init(deviation: deviation))]))], on: Tests.canvas(120, 80))
-                (UInt(32)..<88).forEach { x in
+                for x in (UInt(32)..<88) {
                     for y: UInt in [32, 40, 48] {
                         let apart = abs(Tests.at(frosted, x, y).color.red - Tests.at(blurred, x, y).color.red)
                         #expect(apart <= 0.01, "deviation \(deviation) at (\(x), \(y)): \(apart)")

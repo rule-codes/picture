@@ -19,7 +19,7 @@ extension `Picture Tests`.`An effect reads the sheet at a point it names` {
     static func sine(_ x: Double) -> Double {
         var term = x
         var sum = x
-        (1...24).forEach { step in
+        for step in (1...24) {
             term *= -x * x / Double((2 * step) * (2 * step + 1))
             sum += term
         }
@@ -29,7 +29,7 @@ extension `Picture Tests`.`An effect reads the sheet at a point it names` {
     static func cosine(_ x: Double) -> Double {
         var term = 1.0
         var sum = 1.0
-        (1...24).forEach { step in
+        for step in (1...24) {
             term *= -x * x / Double((2 * step - 1) * (2 * step))
             sum += term
         }
@@ -107,7 +107,7 @@ extension `Picture Tests`.`An effect reads the sheet at a point it names` {
     @Test
     func `A swirl keeps every point's distance from its centre`() {
         let swirl = Picture.Effect.Swirl(center: Tests.at(3, -2), radius: 12, angle: Angle.Radian.Value(-2.5))
-        [(10.0, 1.0), (-4.0, 7.5), (3.0, -9.0), (3.5, -2.25), (20.0, 20.0)].forEach { x, y in
+        for (x, y) in [(10.0, 1.0), (-4.0, 7.5), (3.0, -9.0), (3.5, -2.25), (20.0, 20.0)] {
             let point = Tests.at(x, y)
             let source = swirl.source(of: point)
             let before = ((point[0] - 3) * (point[0] - 3) + (point[1] + 2) * (point[1] + 2)).squareRoot()
@@ -138,7 +138,7 @@ extension `Picture Tests`.`An effect reads the sheet at a point it names` {
     @Test
     func `A kaleidoscope keeps the distance from its centre and reads its own result unchanged`() {
         let five = Picture.Effect.Kaleidoscope(center: Tests.at(3, -2), segments: 5, rotation: Angle.Radian.Value(0.3))
-        [(10.0, 1.0), (-4.0, 7.5), (3.0, -9.0), (-20.0, -20.0), (3.5, -2.25)].forEach { x, y in
+        for (x, y) in [(10.0, 1.0), (-4.0, 7.5), (3.0, -9.0), (-20.0, -20.0), (3.5, -2.25)] {
             let point = Tests.at(x, y)
             let source = five.source(of: point)
             let before = ((point[0] - 3) * (point[0] - 3) + (point[1] + 2) * (point[1] + 2)).squareRoot()
@@ -170,7 +170,7 @@ extension `Picture Tests`.`An effect reads the sheet at a point it names` {
         let field = Picture.Effect.Displacement(seed: Threefry.Key(7, 11), frequency: 0.05, amplitude: 12)
         #expect(field.phase == 0)
         var moved = false
-        [(0.5, 0.5), (13.25, 40.75), (-7.5, 3.125), (250.5, -19.5), (999.25, 1000.5)].forEach { x, y in
+        for (x, y) in [(0.5, 0.5), (13.25, 40.75), (-7.5, 3.125), (250.5, -19.5), (999.25, 1000.5)] {
             let point = Tests.at(x, y)
             let offset = field.offset(at: point)
             #expect(abs(offset[0]) <= 12)

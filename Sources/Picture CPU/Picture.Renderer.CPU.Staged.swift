@@ -128,8 +128,8 @@
                     }
                     shade = Float(shadeOf[facet.ramp])
                 }
-                (0..<3).forEach { side in opaque.rows.append(corner(triangle[side], facet?.divisors[side] ?? 1)) }
-                (0..<3).forEach { side in
+                for side in (0..<3) { opaque.rows.append(corner(triangle[side], facet?.divisors[side] ?? 1)) }
+                for side in (0..<3) {
                     opaque.rows.append(facet.map { row(turned($0.normals[side], $0.eye), side == 0 ? shade : 0) } ?? SIMD4(0, 0, 0, side == 0 ? -1 : 0))
                 }
                 opaque.rows.append(Picture.Renderer.CPU.components(stage.colors[number]))
@@ -182,8 +182,8 @@
                 }
                 for (position, primitive) in solid.hierarchy.order.enumerated() {
                     placed[numbers[number][primitive]] = first + position
-                    (0..<3).forEach { side in solids.append(row(own[primitive].corners.places[side] - centre)) }
-                    (0..<3).forEach { side in solids.append(row(solid.normals[primitive][side])) }
+                    for side in (0..<3) { solids.append(row(own[primitive].corners.places[side] - centre)) }
+                    for side in (0..<3) { solids.append(row(solid.normals[primitive][side])) }
                 }
                 models.append(SIMD4(Float(shading.through), 1, 0, Float(measure.thickness)))
                 models.append(row(centre, Float(measure.plane - centre[2])))
@@ -198,8 +198,8 @@
             var glass = Listed()
             for (number, triangle) in stage.glass.enumerated() {
                 let surface = stage.surfaces[number]
-                (0..<3).forEach { side in glass.rows.append(corner(triangle[side], surface.corners.divisors[side])) }
-                (0..<3).forEach { side in
+                for side in (0..<3) { glass.rows.append(corner(triangle[side], surface.corners.divisors[side])) }
+                for side in (0..<3) {
                     let last = side == 0 ? Float(surface.model) : (side == 1 ? Float(placed[number]) : 0)
                     glass.rows.append(row(turned(surface.corners.normals[side], eyes[surface.model]), last))
                 }

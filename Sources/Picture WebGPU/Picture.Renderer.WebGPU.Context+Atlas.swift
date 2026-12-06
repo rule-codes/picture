@@ -162,32 +162,36 @@
             let spots = atlas.spots
             let wanted = expected
             let columns = atlas.columns
-            Shader.WebGPU.read(at: place, words: Cardinal(UInt(clamping: atlas.pages.count * words)), { words in
-                guard let words else { return landed(nil) }
-                let sums = Picture.Renderer.WebGPU.Canvas.pixels(words).map { $0.color.red + $0.color.green }
-                var worst: Float = 0
-                var held = 0
-                for (spot, expected) in zip(spots, wanted) {
-                    guard let expected else { continue }
-                    held += 1
-                    guard let spot else {
-                        worst = Swift.max(worst, expected.max() ?? 0)
-                        continue
-                    }
-                    for row in 0..<spot.area.height {
-                        for column in 0..<spot.area.width {
-                            guard let number = spot.page else {
-                                worst = Swift.max(worst, abs(spot.share(column: column, row: row) - expected[row * spot.area.width + column]))
-                                continue
+            Shader.WebGPU.read(
+                at: place,
+                words: Cardinal(UInt(clamping: atlas.pages.count * words)),
+                { words in
+                    guard let words else { return landed(nil) }
+                    let sums = Picture.Renderer.WebGPU.Canvas.pixels(words).map { $0.color.red + $0.color.green }
+                    var worst: Float = 0
+                    var held = 0
+                    for (spot, expected) in zip(spots, wanted) {
+                        guard let expected else { continue }
+                        held += 1
+                        guard let spot else {
+                            worst = Swift.max(worst, expected.max() ?? 0)
+                            continue
+                        }
+                        for row in 0..<spot.area.height {
+                            for column in 0..<spot.area.width {
+                                guard let number = spot.page else {
+                                    worst = Swift.max(worst, abs(spot.share(column: column, row: row) - expected[row * spot.area.width + column]))
+                                    continue
+                                }
+                                let winding = abs(sums[(number * page.height + spot.top + row) * columns + spot.left + column])
+                                let share = spot.evenOdd ? abs(winding - 2 * (winding / 2).rounded(.toNearestOrEven)) : Swift.min(winding, 1)
+                                worst = Swift.max(worst, abs(share - expected[row * spot.area.width + column]))
                             }
-                            let winding = abs(sums[(number * page.height + spot.top + row) * columns + spot.left + column])
-                            let share = spot.evenOdd ? abs(winding - 2 * (winding / 2).rounded(.toNearestOrEven)) : Swift.min(winding, 1)
-                            worst = Swift.max(worst, abs(share - expected[row * spot.area.width + column]))
                         }
                     }
+                    landed((worst, held))
                 }
-                landed((worst, held))
-            })
+            )
         }
     }
 #endif

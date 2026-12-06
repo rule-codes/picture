@@ -21,7 +21,8 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
         #expect(Picture.Scene.Camera(projection: projection, view: .scale(Vector([1, 2, 1]))).pose == nil)
         let orbit = Picture.Scene.Camera.Pose(around: Point([0, 0, -10]), distance: 4, yaw: Angle.Radian.Value(0.3), pitch: Angle.Radian.Value(-0.2))
         #expect(
-            Picture.Scene.Camera(projection: projection, pose: orbit) == Picture.Scene.Camera(projection: projection, around: Point([0, 0, -10]), distance: 4, yaw: Angle.Radian.Value(0.3), pitch: Angle.Radian.Value(-0.2))
+            Picture.Scene.Camera(projection: projection, pose: orbit)
+                == Picture.Scene.Camera(projection: projection, around: Point([0, 0, -10]), distance: 4, yaw: Angle.Radian.Value(0.3), pitch: Angle.Radian.Value(-0.2))
         )
         let toward = Vector<3, Double>([0 - orbit.place[0], 0 - orbit.place[1], -10 - orbit.place[2]])
         #expect(Self.near(orbit.direction, Vector([toward[0] / 4, toward[1] / 4, toward[2] / 4])))
@@ -33,10 +34,15 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
     @Test
     func `An orbit swings round its target and its pose looks at it`() {
         typealias Orbit = Picture.Scene.Camera.Orbit
-        let (start, end) = (Orbit(around: Point([0, 0, 0]), distance: 4), Orbit(around: Point([2, 0, 0]), distance: 8, yaw: Angle.Radian.Value(1), pitch: Angle.Radian.Value(0.5), roll: Angle.Radian.Value(-1)))
+        let (start, end) = (
+            Orbit(around: Point([0, 0, 0]), distance: 4), Orbit(around: Point([2, 0, 0]), distance: 8, yaw: Angle.Radian.Value(1), pitch: Angle.Radian.Value(0.5), roll: Angle.Radian.Value(-1))
+        )
         let half = start.interpolated(to: end, at: 0.5)
         #expect(half == Orbit(around: Point([1, 0, 0]), distance: 6, yaw: Angle.Radian.Value(0.5), pitch: Angle.Radian.Value(0.25), roll: Angle.Radian.Value(-0.5)))
-        #expect(Picture.Scene.Camera.Pose(half) == Picture.Scene.Camera.Pose(around: Point([1, 0, 0]), distance: 6, yaw: Angle.Radian.Value(0.5), pitch: Angle.Radian.Value(0.25), roll: Angle.Radian.Value(-0.5)))
+        #expect(
+            Picture.Scene.Camera.Pose(half)
+                == Picture.Scene.Camera.Pose(around: Point([1, 0, 0]), distance: 6, yaw: Angle.Radian.Value(0.5), pitch: Angle.Radian.Value(0.25), roll: Angle.Radian.Value(-0.5))
+        )
     }
 
     @Test

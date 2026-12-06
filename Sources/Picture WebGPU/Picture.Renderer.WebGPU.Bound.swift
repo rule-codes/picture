@@ -11,10 +11,6 @@
     }
 
     extension Picture.Renderer.WebGPU.Bound {
-        enum Slot {
-            case place(UInt32)
-            case value(Int)
-        }
 
         /// Binds a place of the heap as the next argument.
         mutating func place(_ place: UInt32) {
