@@ -87,7 +87,7 @@
         }
 
         /// A truth value, as one byte: 1 for true.
-        public mutating func bool(_ value: Bool) {
+        package mutating func bool(_ value: Bool) {
             value.bytes(into: &bytes)
             take()
         }
@@ -278,11 +278,11 @@
 
     extension Picture.Coder.Writer {
         public mutating func blend(_ value: W3C.Compositing.BlendMode) {
-            text(value.rawValue)
+            text(value.description)
         }
 
         public mutating func `operator`(_ value: W3C.Compositing.Operator) {
-            text(value.rawValue)
+            text(value.description)
         }
 
         public mutating func raster(_ value: Raster<Picture.Pixel>) {
@@ -311,14 +311,20 @@
         }
 
         public mutating func projection(_ value: Projection<Double>) {
-            text(value.kind.rawValue)
+            switch value.kind {
+            case .perspective: text("perspective")
+            case .orthographic: text("orthographic")
+            }
             double(value.left)
             double(value.right)
             double(value.bottom)
             double(value.top)
             double(value.near)
             double(value.far)
-            text(value.depth.rawValue)
+            switch value.depth {
+            case .symmetric: text("symmetric")
+            case .unit: text("unit")
+            }
         }
 
         public mutating func mesh(_ value: Mesh<Point::Point<3, Double>>) {

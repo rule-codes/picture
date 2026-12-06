@@ -1,7 +1,7 @@
 #if WebGPU
     import Picture
     import Picture_CPU
-    import Picture_Test_Support
+    import Picture_Sample
     import Picture_WebGPU
 
     /// The pictures of `Picture.Sample` drawn by `Picture.Renderer.cpu` and by a `Picture.Renderer.WebGPU.Context`
@@ -23,7 +23,8 @@
     }
 
     extension Fixture {
-        /// The one fixture of the module. A module in a page runs on one thread.
+        // The one fixture of the module.
+        // SAFETY: a WebAssembly module in a page runs on one thread, so nothing reaches the fixture from another.
         nonisolated(unsafe) static let shared = Fixture()
 
         static let side: Cardinal = 40
@@ -211,10 +212,13 @@
                 }
             }
             // The control: a picture held to the CPU's raster of another must not agree, or the measures hold nothing.
-            if let other = try? Self.expected(Picture.Sample.ported[1].picture) {
+            do throws(Picture.Renderer.Error) {
+                let other = try Self.expected(Picture.Sample.ported[1].picture)
                 hold("control", Picture.Sample.ported[0].picture) { _, gpu in
                     Picture.Sample.agree(other, gpu).agree ? "a picture agreed with the CPU's raster of another" : nil
                 }
+            } catch {
+                fail("control", "the CPU did not draw the other picture: \(error)")
             }
             print("kernels: \(context.kernels.joined(separator: " "))")
         }
@@ -224,7 +228,7 @@
         /// Sends every picture to the GPU; zero where the module has no context.
         @_expose(wasm, "picture_webgpu_fixture_run")
         @_cdecl("picture_webgpu_fixture_run")
-        public func pictureWebGPUFixtureRun() -> Int32 {
+        public func run() -> Int32 {
             guard let fixture = unsafe Fixture.shared else { return 0 }
             fixture.run()
             return 1
@@ -233,12 +237,12 @@
         /// The pictures whose pixels have not come back yet.
         @_expose(wasm, "picture_webgpu_fixture_waiting")
         @_cdecl("picture_webgpu_fixture_waiting")
-        public func pictureWebGPUFixtureWaiting() -> Int32 { Int32(unsafe Fixture.shared?.waiting ?? 0) }
+        public func waiting() -> Int32 { Int32(unsafe Fixture.shared?.waiting ?? 0) }
 
         /// The pictures that did not agree, or -1 where the module has no context.
         @_expose(wasm, "picture_webgpu_fixture_failed")
         @_cdecl("picture_webgpu_fixture_failed")
-        public func pictureWebGPUFixtureFailed() -> Int32 {
+        public func failed() -> Int32 {
             guard let fixture = unsafe Fixture.shared else { return -1 }
             print("coverage of \(fixture.held) paints \(fixture.apart) apart at worst")
             print("\(fixture.passed) passed, \(fixture.failed) failed")

@@ -12,8 +12,8 @@ enum `Picture ISO 18004 Tests` {}
     extension `Picture ISO 18004 Tests`.`A symbol is drawn as dots and three framed corner marks` {
         static let ink = Picture.Color(hex: 0x202020)
 
-        static func symbol() throws -> ISO.`18004`.Symbol {
-            try #require(ISO.`18004`.Symbol(Array("https://example.com/a".utf8), level: .high))
+        static func symbol() -> ISO.`18004`.Symbol? {
+            ISO.`18004`.Symbol(Array("https://example.com/a".utf8), level: .high)
         }
 
         /// The dark modules outside the three corner marks.
@@ -29,13 +29,13 @@ enum `Picture ISO 18004 Tests` {}
         }
 
         @Test func `every dark module outside the marks is one dot, and each mark is five blocks`() throws {
-            let symbol = try Self.symbol()
+            let symbol = try #require(Self.symbol())
             let dots = symbol.dots(at: .init([0, 0]), side: 100, ink: Self.ink)
             #expect(dots.count == 15 + Self.dark(symbol))
         }
 
         @Test func `a bare module is not drawn`() throws {
-            let symbol = try Self.symbol()
+            let symbol = try #require(Self.symbol())
             let middle = symbol.size / 2
             let dots = symbol.dots(at: .init([0, 0]), side: 100, ink: Self.ink) { column, row in abs(column - middle) < 3 && abs(row - middle) < 3 }
             #expect(dots.count == 15 + Self.dark(symbol) { column, row in !(abs(column - middle) < 3 && abs(row - middle) < 3) })

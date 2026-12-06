@@ -1,4 +1,4 @@
-public import Typesetting
+public import Picture
 
 extension Picture {
     /// The words a picture shows, read from its value rather than its pixels: every shape whose contours are a

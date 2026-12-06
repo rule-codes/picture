@@ -416,7 +416,7 @@
             _ y: Double,
             _ holds: (_ x: Double, _ y: Double) -> Bool
         ) -> Picture.Pixel? {
-            Shader.Effect.folded(x, y, holds: holds, value: { sheet[$0, $1] }, mixing: { $0.interpolated(to: $1, at: Float($2)) })
+            Painter.Effect.folded(x, y, holds: holds, value: { sheet[$0, $1] }, mixing: { $0.interpolated(to: $1, at: Float($2)) })
         }
     }
 #endif

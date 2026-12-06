@@ -1,4 +1,4 @@
-#if Store
+#if FileCache
     public import File_Cache
     public import Picture
     import Picture_Coder

@@ -28,9 +28,9 @@ extension Picture.Effect.Swirl {
     }
 
     /// The point of the sheet read for `point`: the point turned back about the centre by the turn at its distance,
-    /// by `Shader.Effect.swirled`.
+    /// by `Painter.Effect.swirled`.
     public func source(of point: Picture.Plane.Point<2>) -> Picture.Plane.Point<2> {
-        guard let read = Shader.Effect.swirled(point[0] - center[0], point[1] - center[1], radius: radius, angle: angle.underlying) else {
+        guard let read = Painter.Effect.swirled(point[0] - center[0], point[1] - center[1], radius: radius, angle: angle.underlying) else {
             return point
         }
         return Picture.Plane.Point<2>([center[0] + read.across, center[1] + read.down])

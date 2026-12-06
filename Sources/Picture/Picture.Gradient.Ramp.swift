@@ -36,11 +36,11 @@ extension Picture.Gradient {
 
 extension Picture.Gradient.Ramp {
     /// Where a parameter falls among the stops: the stop it goes from, the stop it goes to and how far it is
-    /// between them, as `Shader.Ramp.value` reads them; a stop alone has itself as both ends and no way to go.
+    /// between them, as `Painter.Ramp.value` reads them; a stop alone has itself as both ends and no way to go.
     /// Nil when there are no stops.
     public func place(of parameter: Float) -> (from: Int, to: Int, fraction: Float)? {
         guard !pixels.isEmpty else { return nil }
-        return Shader.Ramp.value(
+        return Painter.Ramp.value(
             at: parameter,
             count: Int32(pixels.count),
             empty: (from: 0, to: 0, fraction: Float(0)),
@@ -53,7 +53,7 @@ extension Picture.Gradient.Ramp {
 
     /// The pixel at a parameter.
     public func pixel(at parameter: Float) -> Picture.Pixel {
-        Shader.Ramp.value(
+        Painter.Ramp.value(
             at: parameter,
             count: Int32(pixels.count),
             empty: .transparent,

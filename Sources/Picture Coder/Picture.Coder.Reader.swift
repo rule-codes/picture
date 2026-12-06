@@ -11,16 +11,14 @@
             public var bytes: ArraySlice<Byte>
 
             /// The drawings read back, by kind: `Picture.Image.Part` and those the coder was given.
-            let drawings: [Swift.String: any Drawing.Type]
+            var drawings: [Swift.String: any Drawing.Type] = [Picture.Image.Part.kind: Picture.Image.Part.self]
 
             /// The drawings read in full so far, in the order their forms ended.
             var sources: [Picture.Image.Source] = []
 
-            public init(_ bytes: ArraySlice<Byte>, drawings: [any Drawing.Type] = []) {
+            public init<each Kind: Drawing>(_ bytes: ArraySlice<Byte>, drawings: repeat (each Kind).Type) {
                 self.bytes = bytes
-                var known: [Swift.String: any Drawing.Type] = [Picture.Image.Part.kind: Picture.Image.Part.self]
-                for drawing in drawings { known[drawing.kind] = drawing }
-                self.drawings = known
+                for drawing in repeat each drawings { self.drawings[drawing.kind] = drawing }
             }
         }
     }

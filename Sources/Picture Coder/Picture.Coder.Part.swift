@@ -9,8 +9,8 @@
             /// The kinds of drawing this coder reads back, besides `Picture.Image.Part`.
             public let drawings: [any Drawing.Type]
 
-            public init(drawings: [any Drawing.Type] = []) {
-                self.drawings = drawings
+            public init<each Kind: Drawing>(drawings: repeat (each Kind).Type) {
+                self.drawings = Picture.Coder.kinds(repeat each drawings)
             }
         }
     }
@@ -27,7 +27,8 @@
 
     extension Picture.Coder.Part {
         public borrowing func parse(_ input: inout ArraySlice<Byte>) throws(Picture.Coder.Error) -> Value {
-            var reader = Picture.Coder.Reader(input, drawings: drawings)
+            var reader = Picture.Coder.Reader(input)
+            for drawing in drawings { reader.drawings[drawing.kind] = drawing }
             let value = try Value(from: &reader)
             input = reader.bytes
             return value

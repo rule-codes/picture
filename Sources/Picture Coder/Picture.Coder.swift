@@ -20,9 +20,18 @@
             /// The kinds of drawing this coder reads back, besides `Picture.Image.Part`.
             public let drawings: [any Drawing.Type]
 
-            public init(drawings: [any Drawing.Type] = []) {
-                self.drawings = drawings
+            public init<each Kind: Drawing>(drawings: repeat (each Kind).Type) {
+                self.drawings = Picture.Coder.kinds(repeat each drawings)
             }
+        }
+    }
+
+    extension Picture.Coder {
+        /// The kinds of drawing given, in order, as a list.
+        static func kinds<each Kind: Drawing>(_ drawings: repeat (each Kind).Type) -> [any Drawing.Type] {
+            var kinds: [any Drawing.Type] = []
+            for drawing in repeat each drawings { kinds.append(drawing) }
+            return kinds
         }
     }
 
@@ -38,7 +47,8 @@
 
     extension Picture.Coder {
         public borrowing func parse(_ input: inout ArraySlice<Byte>) throws(Error) -> Picture {
-            var reader = Reader(input, drawings: drawings)
+            var reader = Reader(input)
+            for drawing in drawings { reader.drawings[drawing.kind] = drawing }
             let picture = try Picture(from: &reader)
             input = reader.bytes
             return picture
@@ -61,8 +71,8 @@
         }
 
         /// The picture whose canonical byte form these bytes are, all of them, read with the drawings given.
-        public init(bytes: [Byte], drawings: [any Picture.Coder.Drawing.Type] = []) throws(Picture.Coder.Error) {
-            var reader = Picture.Coder.Reader(bytes[...], drawings: drawings)
+        public init<each Kind: Picture.Coder.Drawing>(bytes: [Byte], drawings: repeat (each Kind).Type) throws(Picture.Coder.Error) {
+            var reader = Picture.Coder.Reader(bytes[...], drawings: repeat each drawings)
             self = try Picture(from: &reader)
             guard reader.bytes.isEmpty else { throw .trailing(reader.bytes.count) }
         }

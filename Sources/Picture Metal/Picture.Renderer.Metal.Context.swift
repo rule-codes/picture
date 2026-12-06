@@ -40,8 +40,8 @@
         /// Lends the stores to one picture's drawing on the next queue in turn and takes them back when `body`
         /// ends; after a failure the commands encoded and not sent are let go of first.
         mutating func drawing<Made>(
-            done: @escaping @Sendable (UInt64, Picture.Renderer.Error.Device?) -> Void,
-            _ body: (inout Picture.Renderer.Metal.Drawing) throws(Picture.Renderer.Error) -> Made
+            _ body: (inout Picture.Renderer.Metal.Drawing) throws(Picture.Renderer.Error) -> Made,
+            done: @escaping @Sendable (UInt64, Picture.Renderer.Error.Device?) -> Void
         ) throws(Picture.Renderer.Error) -> Made {
             let queue = setup.gpu.queues[stores.turn % setup.gpu.queues.count]
             stores.turn += 1
@@ -67,12 +67,15 @@
             over raster: Raster<Picture.Pixel>,
             done: @escaping @Sendable (UInt64, Picture.Renderer.Error.Device?) -> Void
         ) throws(Picture.Renderer.Error) -> UInt64 {
-            try drawing(done: done) { (drawing: inout Picture.Renderer.Metal.Drawing) throws(Picture.Renderer.Error) in
-                let canvas = try drawing.drawn(picture, over: raster)
-                let sent = try drawing.commit()
-                drawing.stores.flights[sent.flight]?.reply = .render(canvas)
-                return sent.flight
-            }
+            try drawing(
+                { (drawing: inout Picture.Renderer.Metal.Drawing) throws(Picture.Renderer.Error) in
+                    let canvas = try drawing.drawn(picture, over: raster)
+                    let sent = try drawing.commit()
+                    drawing.stores.flights[sent.flight]?.reply = .render(canvas)
+                    return sent.flight
+                },
+                done: done
+            )
         }
 
         /// Encodes and sends the commands that draw a picture over a raster's pixels and encode each pixel as
@@ -83,13 +86,16 @@
             over raster: Raster<Picture.Pixel>,
             done: @escaping @Sendable (UInt64, Picture.Renderer.Error.Device?) -> Void
         ) throws(Picture.Renderer.Error) -> UInt64 {
-            try drawing(done: done) { (drawing: inout Picture.Renderer.Metal.Drawing) throws(Picture.Renderer.Error) in
-                let canvas = try drawing.drawn(picture, over: raster)
-                let encoded = try drawing.encoded(canvas)
-                let sent = try drawing.commit()
-                drawing.stores.flights[sent.flight]?.reply = .encode(canvas, encoded, width: raster.width, height: raster.height)
-                return sent.flight
-            }
+            try drawing(
+                { (drawing: inout Picture.Renderer.Metal.Drawing) throws(Picture.Renderer.Error) in
+                    let canvas = try drawing.drawn(picture, over: raster)
+                    let encoded = try drawing.encoded(canvas)
+                    let sent = try drawing.commit()
+                    drawing.stores.flights[sent.flight]?.reply = .encode(canvas, encoded, width: raster.width, height: raster.height)
+                    return sent.flight
+                },
+                done: done
+            )
         }
 
         /// The parts left to the renderer in pure Swift since this was last asked, in the order they were met.
@@ -112,22 +118,25 @@
         ) throws(Picture.Renderer.Error) -> UInt64 {
             let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: Int(clamping: width), bottom: Int(clamping: height))
             guard box.area > 0 else { throw .unsupported }
-            return try drawing(done: done) { (drawing: inout Picture.Renderer.Metal.Drawing) throws(Picture.Renderer.Error) in
-                let resolved = try drawing.resolved(picture, under: .dark)
-                try drawing.resolve(resolved, under: .dark, in: box)
-                let canvas = try drawing.flooded(box, with: background)
-                let state = Picture.Renderer.CPU.State(transform: .identity, mask: nil, studio: .dark)
-                try drawing.draw(resolved, on: canvas, .init(cpu: state, mask: nil), beneath: [])
-                guard encoded else {
+            return try drawing(
+                { (drawing: inout Picture.Renderer.Metal.Drawing) throws(Picture.Renderer.Error) in
+                    let resolved = try drawing.resolved(picture, under: .dark)
+                    try drawing.resolve(resolved, under: .dark, in: box)
+                    let canvas = try drawing.flooded(box, with: background)
+                    let state = Picture.Renderer.CPU.State(transform: .identity, mask: nil, studio: .dark)
+                    try drawing.draw(resolved, on: canvas, .init(cpu: state, mask: nil), beneath: [])
+                    guard encoded else {
+                        let sent = try drawing.commit()
+                        drawing.stores.flights[sent.flight]?.reply = .render(canvas)
+                        return sent.flight
+                    }
+                    let pixels = try drawing.encoded(canvas)
                     let sent = try drawing.commit()
-                    drawing.stores.flights[sent.flight]?.reply = .render(canvas)
+                    drawing.stores.flights[sent.flight]?.reply = .encode(canvas, pixels, width: width, height: height)
                     return sent.flight
-                }
-                let pixels = try drawing.encoded(canvas)
-                let sent = try drawing.commit()
-                drawing.stores.flights[sent.flight]?.reply = .encode(canvas, pixels, width: width, height: height)
-                return sent.flight
-            }
+                },
+                done: done
+            )
         }
 
         /// Encodes and sends the commands that draw a picture over a background of `width` by `height` pixels and
@@ -147,16 +156,19 @@
                 throw .unsupported
             }
             let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: width, bottom: height)
-            return try drawing(done: done) { (drawing: inout Picture.Renderer.Metal.Drawing) throws(Picture.Renderer.Error) in
-                let resolved = try drawing.resolved(picture, under: .dark)
-                try drawing.resolve(resolved, under: .dark, in: box)
-                let canvas = try drawing.flooded(box, with: background)
-                let state = Picture.Renderer.CPU.State(transform: .identity, mask: nil, studio: .dark)
-                try drawing.draw(resolved, on: canvas, .init(cpu: state, mask: nil), beneath: [])
-                try drawing.present(canvas, into: texture)
-                drawing.retire(canvas.buffer)
-                return try drawing.commit().flight
-            }
+            return try drawing(
+                { (drawing: inout Picture.Renderer.Metal.Drawing) throws(Picture.Renderer.Error) in
+                    let resolved = try drawing.resolved(picture, under: .dark)
+                    try drawing.resolve(resolved, under: .dark, in: box)
+                    let canvas = try drawing.flooded(box, with: background)
+                    let state = Picture.Renderer.CPU.State(transform: .identity, mask: nil, studio: .dark)
+                    try drawing.draw(resolved, on: canvas, .init(cpu: state, mask: nil), beneath: [])
+                    try drawing.present(canvas, into: texture)
+                    drawing.retire(canvas.buffer)
+                    return try drawing.commit().flight
+                },
+                done: done
+            )
         }
     }
 

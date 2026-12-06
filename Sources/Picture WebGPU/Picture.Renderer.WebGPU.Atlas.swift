@@ -53,13 +53,14 @@
                     top = 0
                     tall = area.height
                 }
-                let page = pages.count - 1
+                let page = pages.endIndex - 1
                 let part = SIMD4<Int32>(Int32(clamping: left), Int32(clamping: top), Int32(clamping: area.width), Int32(clamping: area.height))
                 switch one.coverage {
                 case .edges(let edges):
                     pages[page].ends += edges.ends
                     pages[page].parts += [SIMD4<Int32>](repeating: part, count: edges.ends.count)
                     spots[index] = Spot(page: page, left: left, top: top, area: area, evenOdd: edges.evenOdd)
+
                 case .computed(let shares):
                     pages[page].patches.append(part)
                     pages[page].starts.append(Int32(clamping: pages[page].values.count))

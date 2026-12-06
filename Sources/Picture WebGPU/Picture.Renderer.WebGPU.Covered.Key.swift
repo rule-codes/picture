@@ -21,24 +21,27 @@
                 self.transform = transform
                 self.reach = reach
                 var one = Hasher()
+                one.combine(shape.path)
+                one.combine(shape.fill?.rule)
+                one.combine(shape.stroke?.pen)
                 var other = Hasher()
                 other.combine(1)
-                for index in 0..<2 {
-                    index == 0 ? one.combine(shape.path) : other.combine(shape.path)
-                    index == 0 ? one.combine(shape.fill?.rule) : other.combine(shape.fill?.rule)
-                    index == 0 ? one.combine(shape.stroke?.pen) : other.combine(shape.stroke?.pen)
-                }
+                other.combine(shape.path)
+                other.combine(shape.fill?.rule)
+                other.combine(shape.stroke?.pen)
                 first = one.finalize()
                 second = other.finalize()
             }
+        }
+    }
 
-            static func == (first: Self, second: Self) -> Bool {
-                first.first == second.first && first.second == second.second && first.reach == second.reach && first.transform == second.transform
-            }
+    extension Picture.Renderer.WebGPU.Covered.Key {
+        static func == (first: Self, second: Self) -> Bool {
+            first.first == second.first && first.second == second.second && first.reach == second.reach && first.transform == second.transform
+        }
 
-            func hash(into hasher: inout Hasher) {
-                hasher.combine(first)
-            }
+        func hash(into hasher: inout Hasher) {
+            hasher.combine(first)
         }
     }
 #endif

@@ -6,7 +6,7 @@ extension Picture.Image {
     /// are equal exactly when their errors are of one type and equal, and they hash as their errors do.
     public struct Failure: Sendable {
         /// The drawing's own error.
-        public let error: any Swift.Error  // swiftlint:disable:this no_any_protocol_existential - erased by design
+        public let error: any Swift.Error
 
         /// Whether another failure's error is of the same type as this one's, and equal to it.
         let same: @Sendable (Picture.Image.Failure) -> Bool

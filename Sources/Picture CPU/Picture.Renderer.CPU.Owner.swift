@@ -41,7 +41,7 @@
             } catch {
                 kept = .failure(error)
             }
-            turns.serving = turn + 1
+            turns.serving += 1
             waiting.removeValue(forKey: turns.serving)?.resume()
             try kept.get()
             return try await Self.drawn(picture, width: width, height: height, over: background, as: form, from: cache)

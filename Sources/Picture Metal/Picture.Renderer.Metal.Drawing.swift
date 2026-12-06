@@ -773,7 +773,7 @@
             }
         }
 
-        /// A ramp's stops as `Shader.Ramp` reads them: its bounds, one over each gap, and its pixels.
+        /// A ramp's stops as `Painter.Ramp` reads them: its bounds, one over each gap, and its pixels.
         mutating func stops(_ ramp: Picture.Gradient.Ramp) throws(Picture.Renderer.Error) -> (bounds: any MTLBuffer, reciprocals: any MTLBuffer, pixels: any MTLBuffer, count: Int) {
             (try buffer(ramp.bounds), try buffer(ramp.reciprocals), try buffer(ramp.pixels), ramp.pixels.count)
         }

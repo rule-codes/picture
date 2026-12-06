@@ -1,5 +1,5 @@
 #if Metal && canImport(Metal)
-    import Thread_Executor
+    import Thread
     public import Metal
     public import Shader
     public import Shader_Metal
@@ -27,7 +27,7 @@
             var claimed: [Images.Key: UInt64] = [:]
             /// The picture whose turn it is, waiting for the GPU to finish some of what is in flight.
             var room: CheckedContinuation<Void, Never>?
-            let thread = Kernel.Thread.Executor()
+            let thread = Thread.Executor()
 
             /// The GPU the owner draws on, for making the textures it draws into.
             nonisolated public let device: any MTLDevice
@@ -189,6 +189,8 @@
                 pass(turn)
                 throw .device(.init("commit()", reason: "the picture's task was cancelled"))
             }
+            // swift-linter:disable:next state split across await
+            // REASON: `made` holds outlines worked out from the picture alone, each under the key that decides it, so they stay right whatever the stores did during the awaits; the stores look up any outline missing from them as before.
             context.stores.prepared = made
             let (finished, sink) = AsyncStream<(number: UInt64, failure: Picture.Renderer.Error.Device?)>.makeStream()
             let first = context.stores.next

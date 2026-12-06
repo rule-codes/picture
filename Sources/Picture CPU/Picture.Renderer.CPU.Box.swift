@@ -122,4 +122,11 @@
             Raster<Float>.Region(x: .zero, y: .zero, width: Cardinal(UInt(width)), height: Cardinal(UInt(height)))
         }
     }
+
+    extension Picture.Renderer.CPU.Box {
+        /// The box as a GPU renderer's kernels read it: left, top, right, bottom.
+        package var corners: SIMD4<Int32> {
+            SIMD4(Int32(clamping: left), Int32(clamping: top), Int32(clamping: right), Int32(clamping: bottom))
+        }
+    }
 #endif

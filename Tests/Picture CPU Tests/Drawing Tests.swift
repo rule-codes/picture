@@ -13,12 +13,13 @@ extension `Picture CPU Tests` {
 
     extension `Picture CPU Tests`.`Drawing answered in pure Swift gives the frames the renderer draws, and keeps the images it drew` {
         typealias Tests = `Picture CPU Tests`
-        typealias Deferred = `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it`
 
         @Test
         func `A frame asked for as working pixels holds what the renderer draws, and as encoded pixels its encoding`() async throws {
             let drawing = Picture.Drawing.cpu
-            for (name, picture) in Deferred.recipes(Deferred.Count()).sorted(by: { $0.key < $1.key }) {
+            for (name, picture) in `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it`.recipes(
+                `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it`.Count()
+            ).sorted(by: { $0.key < $1.key }) {
                 var plain = Tests.canvas(24, 20)
                 try Picture.Renderer.cpu.render(picture, into: &plain)
                 let working = try await drawing.draw(picture, width: 24, height: 20, over: .transparent, as: .working)
@@ -31,9 +32,11 @@ extension `Picture CPU Tests` {
 
         @Test
         func `Frames drawn through one answer, one after another and all at once, draw each distinct source once`() async throws {
-            for recipe in Deferred.recipes(Deferred.Count()).keys.sorted() {
-                let count = Deferred.Count()
-                let picture = Deferred.recipes(count)[recipe] ?? .empty
+            for recipe in `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it`.recipes(
+                `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it`.Count()
+            ).keys.sorted() {
+                let count = `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it`.Count()
+                let picture = `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it`.recipes(count)[recipe] ?? .empty
                 let drawing = Picture.Drawing.cpu
                 let first = try await drawing.draw(picture, width: 24, height: 20, over: .transparent, as: .working)
                 #expect(count.value == 2, "recipe \(recipe) drew its two distinct sources \(count.value) times")

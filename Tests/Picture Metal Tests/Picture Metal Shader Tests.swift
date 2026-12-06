@@ -147,7 +147,7 @@ import Testing
             let queue: any MTLCommandQueue
             let library: any MTLLibrary
 
-            init?(_ text: String) throws {
+            init?(_ text: String) throws(Failure) {
                 guard let device = MTLCreateSystemDefaultDevice(), !device.name.contains("Paravirtual"),
                     let queue = device.makeCommandQueue()
                 else { return nil }
@@ -155,34 +155,59 @@ import Testing
                 options.mathMode = .relaxed
                 self.device = device
                 self.queue = queue
-                library = try device.makeLibrary(source: text, options: options)
+                do {
+                    library = try device.makeLibrary(source: text, options: options)
+                } catch {
+                    throw Failure("makeLibrary(source:options:): \(error)")
+                }
             }
+        }
+    }
 
-            /// What a kernel writes on the GPU, and how long it took there.
-            func made(_ test: Case) throws -> (bytes: [[UInt8]], seconds: Double) {
-                let pipeline = try device.makeComputePipelineState(function: try #require(library.makeFunction(name: test.name)))
-                let commands = try #require(queue.makeCommandBuffer())
-                let encoder = try #require(commands.makeComputeCommandEncoder())
-                encoder.setComputePipelineState(pipeline)
-                var buffers: [Int: any MTLBuffer] = [:]
-                for (number, bytes) in test.arguments {
-                    let buffer = try #require(unsafe device.makeBuffer(bytes: bytes, length: bytes.count))
-                    encoder.setBuffer(buffer, offset: 0, index: number)
-                    buffers[number] = buffer
-                }
-                encoder.dispatchThreads(
-                    MTLSize(width: test.columns, height: test.rows, depth: 1),
-                    threadsPerThreadgroup: MTLSize(width: 32, height: test.rows > 1 ? 8 : 1, depth: 1)
-                )
-                encoder.endEncoding()
-                commands.commit()
-                commands.waitUntilCompleted()
-                let made = try test.written.map { number in
-                    let buffer = try #require(buffers[number])
-                    return unsafe [UInt8](UnsafeRawBufferPointer(start: buffer.contents(), count: buffer.length))
-                }
-                return (made, commands.gpuEndTime - commands.gpuStartTime)
+    extension `Metal Tests`.Compiled {
+        /// Why a kernel could not be compiled or run on the GPU.
+        struct Failure: Swift.Error, CustomStringConvertible {
+            let description: String
+
+            init(_ description: String) {
+                self.description = description
             }
+        }
+    }
+
+    extension `Metal Tests`.Compiled {
+        /// What a kernel writes on the GPU, and how long it took there.
+        func made(_ test: `Metal Tests`.Case) throws(Failure) -> (bytes: [[UInt8]], seconds: Double) {
+            guard let function = library.makeFunction(name: test.name) else { throw Failure("no kernel \(test.name)") }
+            let pipeline: any MTLComputePipelineState
+            do {
+                pipeline = try device.makeComputePipelineState(function: function)
+            } catch {
+                throw Failure("makeComputePipelineState(function:): \(error)")
+            }
+            guard let commands = queue.makeCommandBuffer(), let encoder = commands.makeComputeCommandEncoder() else {
+                throw Failure("no command buffer or encoder")
+            }
+            encoder.setComputePipelineState(pipeline)
+            var buffers: [Int: any MTLBuffer] = [:]
+            for (number, bytes) in test.arguments {
+                guard let buffer = unsafe device.makeBuffer(bytes: bytes, length: bytes.count) else { throw Failure("no buffer \(number)") }
+                encoder.setBuffer(buffer, offset: 0, index: number)
+                buffers[number] = buffer
+            }
+            encoder.dispatchThreads(
+                MTLSize(width: test.columns, height: test.rows, depth: 1),
+                threadsPerThreadgroup: MTLSize(width: 32, height: test.rows > 1 ? 8 : 1, depth: 1)
+            )
+            encoder.endEncoding()
+            commands.commit()
+            commands.waitUntilCompleted()
+            var made: [[UInt8]] = []
+            for number in test.written {
+                guard let buffer = buffers[number] else { throw Failure("no buffer \(number) written") }
+                made.append(unsafe [UInt8](UnsafeRawBufferPointer(start: buffer.contents(), count: buffer.length)))
+            }
+            return (made, commands.gpuEndTime - commands.gpuStartTime)
         }
     }
 

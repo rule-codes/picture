@@ -8,7 +8,7 @@
     extension `Metal Tests` {
         typealias Vertex = Point::Point<3, Double>
 
-        static func scene() throws -> Picture.Scene {
+        static func scene() throws(Projection<Double>.Error) -> Picture.Scene {
             let viewport = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 40, ury: 40)
             let camera = try Picture.Scene.Camera(focal: 40, viewport: viewport, near: 0.1, far: 50, depth: .unit)
             let shade = Picture.Scene.Material.Shade(ramp: Picture.Gradient(evenly: [.black, red, .white]), direction: Vector([0.3, 0.8, 0.5]), sheen: 0.2)

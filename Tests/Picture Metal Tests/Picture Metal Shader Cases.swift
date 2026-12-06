@@ -87,7 +87,7 @@
                     let origin = SIMD4<UInt32>(0, 0, 0, 0)
                     for table in (0..<2) {
                         var made: [SIMD4<Float>] = []
-                        var block = Case("gradients", Shader.Lattice.self, columns: 8 * 8 * 3, rows: 1)
+                        var block = Case("gradients", Painter.Lattice.self, columns: 8 * 8 * 3, rows: 1)
                         block.bind(0, [SIMD4<Float>](repeating: .zero, count: 8 * 8 * 3))
                         block.bind(1, table == 0 ? SIMD2<UInt64>(11, 12) : SIMD2<UInt64>(13, 14))
                         block.bind(2, origin)
@@ -123,7 +123,7 @@
                 }
                 switch name {
                 case "grain":
-                    var test = canvas(Shader.Grain.self)
+                    var test = canvas(Painter.Grain.self)
                     test.bind(2, across)
                     test.bind(3, down)
                     test.bind(4, (0..<4).map { SIMD4<Float>($0 == 3 ? 0 : 0.7 + Float($0) * 1.3, 0.04 + random.unit() * 0.2, 0, 0) })
@@ -133,7 +133,7 @@
                     return test
 
                 case "gradients":
-                    var test = Case(name, Shader.Lattice.self, columns: count, rows: 1)
+                    var test = Case(name, Painter.Lattice.self, columns: count, rows: 1)
                     test.bind(0, [SIMD4<Float>](repeating: .zero, count: count))
                     test.bind(1, SIMD2<UInt64>(11, 12))
                     test.bind(2, SIMD4<UInt32>(0xFFFF_FFF0, 3, 9, 0))
@@ -141,7 +141,7 @@
                     return test
 
                 case "displacement":
-                    var test = Case(name, Shader.Displacing.self, columns: columns, rows: rows)
+                    var test = Case(name, Painter.Displacing.self, columns: columns, rows: rows)
                     test.bind(0, random.sheet(innerCount))
                     test.bind(1, inner)
                     test.bind(2, [SIMD4<Float16>](repeating: .zero, count: count))
@@ -151,7 +151,7 @@
                     return test
 
                 case "displaced":
-                    var test = canvas(Shader.Displaced.self)
+                    var test = canvas(Painter.Displaced.self)
                     test.bind(2, area)
                     test.bind(3, random.sheet(innerCount))
                     test.bind(4, inner)
@@ -164,7 +164,7 @@
                     return test
 
                 case "composite":
-                    var test = canvas(Shader.Composite.self)
+                    var test = canvas(Painter.Composite.self)
                     test.bind(2, area)
                     test.bind(3, random.sheet(innerCount))
                     test.bind(4, inner)
@@ -175,7 +175,7 @@
                     return test
 
                 case "stamp":
-                    var test = canvas(Shader.Stamp.self)
+                    var test = canvas(Painter.Stamp.self)
                     test.bind(2, area)
                     test.bind(3, random.shares(innerCount))
                     test.bind(4, inner)
@@ -187,7 +187,7 @@
                     return test
 
                 case "placed":
-                    var test = canvas(Shader.Placed.self)
+                    var test = canvas(Painter.Placed.self)
                     test.bind(2, area)
                     test.bind(3, random.shares(innerCount))
                     test.bind(4, inner)
@@ -202,20 +202,20 @@
                     return test
 
                 case "copy":
-                    var test = canvas(Shader.Copy.self)
+                    var test = canvas(Painter.Copy.self)
                     test.bind(2, random.sheet(innerCount))
                     test.bind(3, inner)
                     return test
 
                 case "flood":
-                    var test = Case(name, Shader.Flood.self, columns: count, rows: 1)
+                    var test = Case(name, Painter.Flood.self, columns: count, rows: 1)
                     test.bind(0, random.sheet(count))
                     test.bind(1, random.color())
                     test.bind(2, Int32(count - 3))
                     return test
 
                 case "paint":
-                    var test = canvas(Shader.Paint.self)
+                    var test = canvas(Painter.Paint.self)
                     test.bind(2, area)
                     test.bind(3, random.shares(count))
                     test.bind(4, random.shares(innerCount))
@@ -230,7 +230,7 @@
                     return test
 
                 case "pictured":
-                    var test = canvas(Shader.Pictured.self)
+                    var test = canvas(Painter.Pictured.self)
                     test.bind(2, area)
                     test.bind(3, random.shares(count))
                     test.bind(4, random.shares(innerCount))
@@ -243,7 +243,7 @@
                     return test
 
                 case "folding":
-                    var test = canvas(Shader.Folding.self)
+                    var test = canvas(Painter.Folding.self)
                     test.bind(2, area)
                     test.bind(3, random.sheet(innerCount))
                     test.bind(4, random.sheet(innerCount))
@@ -256,7 +256,7 @@
                     return test
 
                 case "chain":
-                    var test = Case(name, Shader.Chain.self, columns: columns, rows: rows)
+                    var test = Case(name, Painter.Chain.self, columns: columns, rows: rows)
                     test.bind(0, random.sheet(innerCount))
                     test.bind(1, [SIMD4<Float16>](repeating: .zero, count: count))
                     test.bind(2, SIMD4<Int32>(Int32(columns), Int32(rows), kind == "down" ? 1 : 0, 7))
@@ -268,14 +268,14 @@
                     return test
 
                 case "threshold":
-                    var test = Case(name, Shader.Threshold.self, columns: count, rows: 1)
+                    var test = Case(name, Painter.Threshold.self, columns: count, rows: 1)
                     test.bind(0, random.sheet(count))
                     test.bind(1, Int32(count - 3))
                     test.bind(2, SIMD2<Float>(0.4, 0.2))
                     return test
 
                 case "shrink":
-                    var test = Case(name, Shader.Shrink.self, columns: columns / 4 + 2, rows: rows / 3 + 2)
+                    var test = Case(name, Painter.Shrink.self, columns: columns / 4 + 2, rows: rows / 3 + 2)
                     test.bind(0, random.sheet(count))
                     test.bind(1, area)
                     test.bind(2, [SIMD4<Float16>](repeating: .zero, count: test.columns * test.rows))
@@ -285,7 +285,7 @@
                     return test
 
                 case "grow":
-                    var test = Case(name, Shader.Grow.self, columns: columns, rows: rows)
+                    var test = Case(name, Painter.Grow.self, columns: columns, rows: rows)
                     let (across, down) = (columns / 4 + 2, rows / 3 + 2)
                     test.bind(0, random.sheet(across * down))
                     test.bind(1, SIMD4<Int32>(Int32(left - 3), Int32(top - 2), Int32(across), Int32(down)))
@@ -296,7 +296,7 @@
                     return test
 
                 case "encode":
-                    var test = Case(name, Shader.Encode.self, columns: count, rows: 1)
+                    var test = Case(name, Painter.Encode.self, columns: count, rows: 1)
                     test.bind(0, random.sheet(count))
                     test.bind(1, [UInt32](repeating: 0, count: count))
                     test.bind(
@@ -311,7 +311,7 @@
                     return test
 
                 case "warped":
-                    var test = Case(name, Shader.Warp.self, columns: columns, rows: rows)
+                    var test = Case(name, Painter.Warp.self, columns: columns, rows: rows)
                     test.bind(0, random.sheet(innerCount))
                     test.bind(1, inner)
                     test.bind(2, [SIMD4<Float16>](repeating: .zero, count: count))
@@ -333,7 +333,7 @@
                     return test
 
                 case "projected":
-                    var test = canvas(Shader.Projected.self)
+                    var test = canvas(Painter.Projected.self)
                     test.bind(2, area)
                     test.bind(3, random.shares(count))
                     test.bind(4, random.shares(innerCount))
@@ -348,7 +348,7 @@
                     return staged(name, columns: columns, rows: rows, &random)
 
                 case "shadowed":
-                    var test = Case(name, Shader.Shadowed.self, columns: columns, rows: rows)
+                    var test = Case(name, Painter.Shadowed.self, columns: columns, rows: rows)
                     test.bind(0, random.sheet(count))
                     test.bind(1, stage(area, inner: inner))
                     test.bind(2, (0..<(4 * count)).map { _ in random.float(-3...6) })
@@ -364,7 +364,7 @@
                     return test
 
                 default:
-                    var test = canvas(Shader.Resolve.self)
+                    var test = canvas(Painter.Resolve.self)
                     test.bind(1, random.shares(innerCount))
                     test.bind(2, [area, area, inner, SIMD4<Int32>(5, 1, 0, 0)])
                     test.bind(3, child(SIMD4(3, 0, 0, 0), mask: 0, grains: 1))
@@ -431,7 +431,7 @@
                 let stage = stage(area, inner: inner)
                 switch name {
                 case "staged":
-                    var test = Case(name, Shader.Staged.self, columns: columns, rows: rows)
+                    var test = Case(name, Painter.Staged.self, columns: columns, rows: rows)
                     let facets = facets(24, stride: 7, columns: columns, rows: rows, &random)
                     test.bind(0, random.sheet(count))
                     test.bind(1, stage)
@@ -447,7 +447,7 @@
                     return test
 
                 case "lit":
-                    var test = Case(name, Shader.Lit.self, columns: columns, rows: rows)
+                    var test = Case(name, Painter.Lit.self, columns: columns, rows: rows)
                     test.bind(0, random.sheet(count))
                     test.bind(1, stage)
                     test.bind(
@@ -463,7 +463,7 @@
                     return test
 
                 case "silhouette":
-                    var test = Case(name, Shader.Silhouette.self, columns: columns * 2, rows: rows * 2)
+                    var test = Case(name, Painter.Silhouette.self, columns: columns * 2, rows: rows * 2)
                     test.bind(0, [UInt8](repeating: 7, count: count * 4))
                     test.bind(1, stage)
                     for (first, stride) in [(2, 6), (5, 7)] {
@@ -481,14 +481,14 @@
                         let (x, y) = (number % columns - columns / 2, number / columns - rows / 2)
                         return x * x + 3 * y * y < rows * rows / 2 ? 1 : 0
                     }
-                    var test = Case("columns", Shader.Columns.self, columns: columns, rows: rows)
+                    var test = Case("columns", Painter.Columns.self, columns: columns, rows: rows)
                     test.bind(0, inner)
                     test.bind(1, [SIMD2<Int16>](repeating: .zero, count: count))
                     test.bind(2, shape)
                     test.written = [1]
                     guard name == "rows" else { return test }
                     let found = test.swift()[0]
-                    var next = Case(name, Shader.Rows.self, columns: columns, rows: rows)
+                    var next = Case(name, Painter.Rows.self, columns: columns, rows: rows)
                     next.bind(0, inner)
                     next.arguments[1] = found
                     next.bind(2, [Float](repeating: 0, count: count))
@@ -497,7 +497,7 @@
                     return next
 
                 default:
-                    var test = Case(name, Shader.Frosted.self, columns: columns / 4, rows: rows / 4)
+                    var test = Case(name, Painter.Frosted.self, columns: columns / 4, rows: rows / 4)
                     test.bind(0, random.sheet(innerCount))
                     test.bind(1, inner)
                     test.bind(2, [SIMD4<Float16>](repeating: .zero, count: test.columns * test.rows))
@@ -541,7 +541,7 @@
                 let small = (columns / 2 + 2) * (rows / 2 + 2)
                 let levels = [area, area, SIMD4<Int32>(Int32(columns / 2 + 2), Int32(rows / 2 + 2), 2, 1)]
                 if name == "glazed" {
-                    var test = Case(name, Shader.Glazed.self, columns: columns, rows: rows)
+                    var test = Case(name, Painter.Glazed.self, columns: columns, rows: rows)
                     test.bind(0, random.sheet(count))
                     test.bind(1, stage)
                     // A pyramid seen from the front, its triangles as the raster shows them and as solids.
@@ -580,7 +580,7 @@
                 }
                 var test =
                     name == "paneShadowed"
-                    ? Case(name, Shader.PaneShadowed.self, columns: columns, rows: rows) : Case(name, Shader.PaneGlazed.self, columns: columns, rows: rows)
+                    ? Case(name, Painter.PaneShadowed.self, columns: columns, rows: rows) : Case(name, Painter.PaneGlazed.self, columns: columns, rows: rows)
                 test.bind(0, random.sheet(count))
                 test.bind(1, stage)
                 // A ball and a rounded box joined.

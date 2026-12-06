@@ -2,7 +2,7 @@ import Testing
 
 @testable import Picture_Store
 
-#if Store
+#if FileCache
     import File_Cache
     import Picture_CPU
 

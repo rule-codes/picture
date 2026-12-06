@@ -37,8 +37,8 @@ let package = Package(
         .trait(name: "PNG", description: "Picture PNG: a drawn raster as a PNG image of swift-w3c-png, and back"),
         .trait(name: "ISO_18004", description: "Picture ISO 18004: a QR code symbol drawn in ink, as dots and framed corner marks"),
         .trait(
-            name: "Store",
-            description: "Drawn pictures kept in a file cache under a key of what decides their pixels",
+            name: "FileCache",
+            description: "Picture Store: drawn pictures kept in a file cache under a key of what decides their pixels",
             enabledTraits: ["CPU", "Coder"]
         ),
     ],
@@ -85,6 +85,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/thread", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-cache", branch: "main"),
         .package(url: "https://github.com/rule-codes/fips-180-4", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
     ],
     targets: [
         // What the GPU runs too: light, and Embedded Swift, so that `rule shader` can compile it.
@@ -102,6 +104,7 @@ let package = Package(
                 .product(name: "Studio", package: "studio"),
                 .product(name: "W3C Compositing", package: "w3c-compositing"),
                 .product(name: "Matrix", package: "matrix"),
+                .product(name: "Numeric", package: "numeric"),
                 .product(name: "Vector", package: "vector"),
             ]
         ),
@@ -111,6 +114,7 @@ let package = Package(
                 .target(name: "Picture Shader"),
                 .product(name: "Attenuation", package: "attenuation"),
                 .product(name: "Angle", package: "angle"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Bottosson Oklab", package: "bottosson-oklab"),
                 .product(name: "Color", package: "color"),
                 .product(name: "Direction", package: "direction"),
@@ -155,7 +159,9 @@ let package = Package(
                 .product(name: "Bounding", package: "bounding"),
                 .product(name: "Cache", package: "cache"),
                 .product(name: "Color", package: "color"),
+                .product(name: "Direction", package: "direction"),
                 .product(name: "Polygon", package: "polygon"),
+                .product(name: "Refraction", package: "refraction"),
                 .product(name: "Ray", package: "ray"),
                 .product(name: "Numeric", package: "numeric"),
             ]
@@ -169,6 +175,7 @@ let package = Package(
                 .product(name: "Coder", package: "coder"),
                 .product(name: "FIPS 180-4", package: "fips-180-4"),
                 .product(name: "FIPS 180-4 Digest", package: "fips-180-4"),
+                .product(name: "Tagged", package: "tagged"),
             ]
         ),
         .target(
@@ -178,7 +185,7 @@ let package = Package(
                 .target(name: "Picture CPU"),
                 .target(name: "Picture Drawing"),
                 .product(name: "Cache", package: "cache"),
-                .product(name: "Thread Executor", package: "thread"),
+                .product(name: "Thread", package: "thread"),
                 .product(name: "Hash", package: "hash"),
                 .product(name: "Shader", package: "shader"),
                 .product(name: "Shader Metal", package: "shader"),
@@ -219,12 +226,20 @@ let package = Package(
                 .product(name: "File Cache", package: "file-cache"),
             ]
         ),
+        // The pictures every GPU renderer is held to the renderer in pure Swift by, for its tests and for the WebGPU fixture.
+        .target(
+            name: "Picture Sample",
+            dependencies: [
+                .target(name: "Picture"),
+                .product(name: "Numeric", package: "numeric"),
+            ]
+        ),
         .target(
             name: "Picture Test Support",
             dependencies: [
                 .target(name: "Picture"),
                 .target(name: "Picture Coder"),
-                .product(name: "Numeric", package: "numeric"),
+                .target(name: "Picture Sample"),
             ],
             path: "Tests/Support"
         ),
@@ -234,7 +249,7 @@ let package = Package(
                 .target(name: "Picture"),
                 .target(name: "Picture CPU"),
                 .target(name: "Picture WebGPU"),
-                .target(name: "Picture Test Support"),
+                .target(name: "Picture Sample"),
                 .product(name: "Shader", package: "shader"),
                 .product(name: "Shader WebGPU", package: "shader"),
             ],
@@ -254,17 +269,20 @@ let package = Package(
         .testTarget(
             name: "Picture CPU Tests",
             dependencies: [
+                .target(name: "Picture"),
                 .target(name: "Picture CPU"),
                 .target(name: "Picture Drawing"),
                 .product(name: "Dependencies", package: "dependencies"),
                 .product(name: "Lock", package: "lock"),
                 .product(name: "ISO 14496-22 Test Support", package: "iso-14496-22"),
                 .product(name: "Numeric", package: "numeric"),
+                .product(name: "Vector", package: "vector"),
             ]
         ),
         .testTarget(
             name: "Picture Metal Tests",
             dependencies: [
+                .target(name: "Picture"),
                 .target(name: "Picture Test Support"),
                 .target(name: "Picture Shader"),
                 .target(name: "Picture Metal"),
@@ -273,6 +291,7 @@ let package = Package(
                 .product(name: "Shader", package: "shader"),
                 .product(name: "Threefry", package: "threefry"),
                 .product(name: "Lock", package: "lock"),
+                .product(name: "Numeric", package: "numeric"),
             ]
         ),
         .testTarget(

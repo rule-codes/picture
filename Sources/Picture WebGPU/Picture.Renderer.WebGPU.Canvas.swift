@@ -17,7 +17,7 @@
 
         /// The working pixels of a canvas's words as the heap holds them.
         static func pixels(_ words: [UInt32]) -> [Picture.Pixel] {
-            stride(from: 0, to: words.count - 1, by: 2).map { index in
+            stride(from: 0, to: words.endIndex - 1, by: 2).map { index in
                 func half(_ word: UInt32, _ shift: UInt32) -> Float { Float(Float16(bitPattern: UInt16(truncatingIfNeeded: word >> shift))) }
                 let first = words[index]
                 let second = words[index + 1]

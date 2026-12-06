@@ -34,7 +34,7 @@ extension Picture.Effect.Kaleidoscope {
     /// The point of the sheet read for `point`: its mirror image in the first wedge.
     public func source(of point: Picture.Plane.Point<2>) -> Picture.Plane.Point<2> {
         guard let place = place(of: point) else { return point }
-        let read = Shader.Effect.folded(radius: place.radius, within: place.within, sector: place.sector, rotation: rotation.underlying)
+        let read = Painter.Effect.folded(radius: place.radius, within: place.within, sector: place.sector, rotation: rotation.underlying)
         return Picture.Plane.Point<2>([center[0] + read.across, center[1] + read.down])
     }
 
@@ -68,7 +68,7 @@ extension Picture.Effect.Kaleidoscope {
             let down = point[1] - center[1]
             return (across * across + down * down).squareRoot()
         }
-        return Shader.Effect.mirror(radius: place.radius, within: place.within, sector: place.sector)
+        return Painter.Effect.mirror(radius: place.radius, within: place.within, sector: place.sector)
     }
 
     /// The share of a square of side `footprint` around a point, taken across the nearest mirror edge, that the
@@ -78,7 +78,7 @@ extension Picture.Effect.Kaleidoscope {
     public func spoke(at point: Picture.Plane.Point<2>, footprint: Double) -> Double {
         guard segments > .zero else { return 0 }
         let odd = place(of: point).map { $0.within >= $0.sector / 2 } ?? false
-        return Shader.Effect.spoke(distance: distance(of: point), odd: odd, footprint: footprint)
+        return Painter.Effect.spoke(distance: distance(of: point), odd: odd, footprint: footprint)
     }
 
     /// The share of a square of side `footprint` around a point, taken across the nearest mirror edge, that the
@@ -88,7 +88,7 @@ extension Picture.Effect.Kaleidoscope {
     /// 0 with no seam and no segments.
     public func seam(at point: Picture.Plane.Point<2>, footprint: Double) -> Double {
         guard let seam, seam.width > 0, segments > .zero else { return 0 }
-        return Shader.Effect.seam(distance: distance(of: point), width: seam.width, footprint: footprint)
+        return Painter.Effect.seam(distance: distance(of: point), width: seam.width, footprint: footprint)
     }
 
     /// The pixel at a point, given the pixel read for it at `source(of:)` and the side of the square a pixel
@@ -122,6 +122,6 @@ extension Picture.Effect.Kaleidoscope {
     /// Where a point lies around the centre: its distance, its angle from `rotation`, that angle within its
     /// sector, from 0 up to a sector, and the sector's angle. Nil with no segments and at the centre.
     func place(of point: Picture.Plane.Point<2>) -> (radius: Double, turned: Double, within: Double, sector: Double)? {
-        Shader.Effect.place(point[0] - center[0], point[1] - center[1], segments: Int(clamping: segments), rotation: rotation.underlying)
+        Painter.Effect.place(point[0] - center[0], point[1] - center[1], segments: Int(clamping: segments), rotation: rotation.underlying)
     }
 }

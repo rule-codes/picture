@@ -41,7 +41,7 @@
             let coming = wanted.filter { shown.contains($0.key) && kept[$0.key] == nil }
             shown = listed
             guard !coming.isEmpty else { return }
-            if mark - base > Int(bitPattern: heap.capacity) / 2 {
+            if (mark - base) * 2 > Int(bitPattern: heap.capacity) {
                 kept = [:]
                 for texture in lasting.values { texture.release() }
                 lasting = [:]
@@ -56,7 +56,7 @@
                 guard let sheet = parts.first(where: { $0.key == key })?.sheet else { continue }
                 kept[key] = sheet
                 // WHY: A paint reads a part's sheet as a texture, so a kept sheet is put into one once.
-                let texture = Shader.WebGPU.Texture.init(columns: Cardinal(UInt(clamping: sheet.box.width)), rows: Cardinal(UInt(clamping: sheet.box.height)))
+                let texture = Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: sheet.box.width)), rows: Cardinal(UInt(clamping: sheet.box.height)))
                 try raise(sheet, into: texture)
                 lasting[sheet.place] = texture
             }
