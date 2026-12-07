@@ -3,7 +3,7 @@
     public import Picture
 
     extension Picture.Drawing {
-        enum Dependency: Dependency::__Dependency.Key {}
+        enum Dependency: Dependency::Dependency<Never>.Key {}
     }
 
     extension Picture.Drawing.Dependency {
@@ -23,7 +23,7 @@
         }
     }
 
-    extension Dependency::__Dependency.Values {
+    extension Dependency::Dependency<Never>.Values {
         /// The answer to "draw this picture" in effect.
         public var drawing: Picture.Drawing {
             get { self[Picture.Drawing.Dependency.self] }
