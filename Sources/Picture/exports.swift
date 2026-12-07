@@ -17,5 +17,4 @@
 @_exported public import Typesetting
 @_exported public import Vector
 @_exported public import W3C_Compositing
-@_exported public import Dependency
 @_exported public import Witness_Macro

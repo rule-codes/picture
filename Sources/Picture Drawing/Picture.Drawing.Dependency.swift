@@ -23,7 +23,7 @@
         }
     }
 
-    extension Dependency.Values {
+    extension Dependencies::Dependency.Values {
         /// The answer to "draw this picture" in effect.
         public var drawing: Picture.Drawing {
             get { self[Picture.Drawing.Dependency.self] }
