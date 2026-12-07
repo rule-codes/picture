@@ -29,37 +29,37 @@ extension `Picture CPU Tests` {
         @Test
         func `The live, preview and test renderers are the CPU renderer`() throws {
             let expected = try Tests.drawn(Self.picture, on: Self.backdrop)
-            for renderer in [Picture.Renderer.liveValue, Picture.Renderer.previewValue, Picture.Renderer.testValue, Witness.Context[Picture.Renderer.self]] {
+            for renderer in [Picture.Renderer.liveValue, Picture.Renderer.previewValue, Picture.Renderer.testValue, Dependency.Scope[Picture.Renderer.self]] {
                 var raster = Self.backdrop
                 try renderer.render(Self.picture, into: &raster)
                 #expect(raster == expected)
             }
-            try Witness.Context.with(
+            try Dependency.Scope.with(
                 mode: .test,
                 { _ in
                 },
                 operation: { () throws(Picture.Renderer.Error) in
                     var raster = Self.backdrop
-                    try Witness.Context[Picture.Renderer.self].render(Self.picture, into: &raster)
+                    try Dependency.Scope[Picture.Renderer.self].render(Self.picture, into: &raster)
                     #expect(raster == expected)
                 }
             )
         }
 
         @Test
-        func `A renderer set with withWitnesses is the one drawn with inside the scope, and only there`() throws {
+        func `A renderer set in a dependency scope is the one drawn with inside the scope, and only there`() throws {
             var raster = Tests.canvas(3, 2)
-            try Witness.Context.with(
+            try Dependency.Scope.with(
                 {
                     $0[Picture.Renderer.self] = Self.counting
                 },
                 operation: { () throws(Picture.Renderer.Error) in
-                    try Witness.Context[Picture.Renderer.self].render(Self.picture, into: &raster)
+                    try Dependency.Scope[Picture.Renderer.self].render(Self.picture, into: &raster)
                 }
             )
             #expect(raster.pixels.map(\.alpha) == [1, 1, 0, 0, 0, 0])
             var drawn = Self.backdrop
-            try Witness.Context[Picture.Renderer.self].render(Self.picture, into: &drawn)
+            try Dependency.Scope[Picture.Renderer.self].render(Self.picture, into: &drawn)
             #expect(drawn == (try Tests.drawn(Self.picture, on: Self.backdrop)))
         }
 

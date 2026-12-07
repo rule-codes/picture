@@ -71,7 +71,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/renderer", branch: "main"),
         .package(url: "https://github.com/rule-codes/threefry", branch: "main"),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
-        .package(url: "https://github.com/rule-codes/witnesses", branch: "main"),
+        .package(url: "https://github.com/rule-codes/witness", branch: "main", traits: ["Macro"]),
+        .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main", traits: ["Pixel"]),
         .package(url: "https://github.com/rule-codes/iso-14496-22", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-18004", branch: "main"),
@@ -138,7 +139,8 @@ let package = Package(
                 .product(name: "Typesetting", package: "typesetting"),
                 .product(name: "Vector", package: "vector"),
                 .product(name: "W3C Compositing", package: "w3c-compositing"),
-                .product(name: "Witnesses", package: "witnesses"),
+                .product(name: "Witness Macro", package: "witness"),
+                .product(name: "Dependency", package: "dependency"),
             ]
         ),
         .target(

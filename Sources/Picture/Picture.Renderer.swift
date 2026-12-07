@@ -2,7 +2,7 @@ public import Pixel
 public import Raster
 public import Renderer
 public import W3C_Compositing
-public import Witnesses
+public import Witness_Macro
 
 extension Picture {
     /// The operation that draws a picture into a raster of working pixels, as a value that can be replaced.

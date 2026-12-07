@@ -1,4 +1,4 @@
-public import Witnesses
+public import Witness_Macro
 
 extension Picture.Renderer {
     /// Why a renderer did not draw a picture.
