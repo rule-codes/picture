@@ -71,7 +71,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/renderer", branch: "main"),
         .package(url: "https://github.com/rule-codes/threefry", branch: "main"),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
-        .package(url: "https://github.com/rule-codes/witness", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main", traits: ["Pixel"]),
         .package(url: "https://github.com/rule-codes/iso-14496-22", branch: "main"),
@@ -139,7 +138,7 @@ let package = Package(
                 .product(name: "Typesetting", package: "typesetting"),
                 .product(name: "Vector", package: "vector"),
                 .product(name: "W3C Compositing", package: "w3c-compositing"),
-                .product(name: "Witness Macro", package: "witness"),
+                .product(name: "Interface", package: "interface"),
                 .product(name: "Dependency", package: "dependency"),
             ]
         ),
@@ -148,7 +147,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Picture"),
                 .product(name: "Dependencies", package: "dependencies"),
-                .product(name: "Interface Dependencies", package: "interface"),
                 .product(name: "Interface", package: "interface"),
             ]
         ),
@@ -158,6 +156,7 @@ let package = Package(
                 .target(name: "Picture"),
                 .target(name: "Picture Shader"),
                 .target(name: "Picture Drawing"),
+                .product(name: "Dependency", package: "dependency"),
                 .product(name: "Bounding", package: "bounding"),
                 .product(name: "Cache", package: "cache"),
                 .product(name: "Color", package: "color"),
@@ -274,6 +273,7 @@ let package = Package(
                 .target(name: "Picture"),
                 .target(name: "Picture CPU"),
                 .target(name: "Picture Drawing"),
+                .product(name: "Dependency", package: "dependency"),
                 .product(name: "Dependencies", package: "dependencies"),
                 .product(name: "Lock", package: "lock"),
                 .product(name: "ISO 14496-22 Test Support", package: "iso-14496-22"),

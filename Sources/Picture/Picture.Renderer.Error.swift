@@ -1,13 +1,8 @@
-public import Witness_Macro
-
 extension Picture.Renderer {
     /// Why a renderer did not draw a picture.
     public enum Error: Swift.Error, Sendable, Hashable {
         /// No renderer is installed.
         case absent
-
-        /// The renderer is a placeholder made by `unimplemented()`.
-        case unimplemented(Witness.Unimplemented.Error)
 
         /// A stroke the geometry refuses: a negative or non-finite width, or a miter limit below 1.
         case path(Picture.Plane.Path.Error)
@@ -23,5 +18,3 @@ extension Picture.Renderer {
         case unsupported
     }
 }
-
-extension Picture.Renderer.Error: Witness.Unimplemented.Representable {}

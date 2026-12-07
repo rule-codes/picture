@@ -34,26 +34,23 @@ extension `Picture Tests`.`A renderer is a value that draws a picture into a ras
     }
 
     @Test
-    func `The closure takes the picture borrowed and the raster inout, and fails with the renderer's error`() throws {
+    func `The operation takes the picture borrowed and the raster inout, and fails with the renderer's error`() throws {
         var raster = Self.blank()
-        try Self.counting.render(Self.picture, &raster)
+        try Self.counting.render(Self.picture, into: &raster)
         #expect(raster.pixels.map(\.alpha) == [1, 1, 0, 0, 0, 0])
         var small = Canvas(width: 1, height: 1, repeating: .transparent)
-        #expect(throws: Picture.Renderer.Error.unsupported) { try Self.counting.render(Self.picture, &small) }
+        #expect(throws: Picture.Renderer.Error.unsupported) { try Self.counting.render(Self.picture, into: &small) }
         #expect(small.pixels == [.transparent])
     }
 
     @Test
-    func `It is a renderer of swift-renderer, and the macro's labelled method stands beside the protocol's`() throws {
+    func `It is a renderer of swift-renderer, and the macro's method is the protocol's`() throws {
         var first = Self.blank()
         try Self.draw(Self.picture, with: Self.counting, into: &first)
         var second = Self.blank()
         try Self.counting.render(Self.picture, into: &second)
-        var third = Self.blank()
-        try Self.counting.render(picture: Self.picture, raster: &third)
         #expect(first.pixels.map(\.alpha) == [1, 1, 0, 0, 0, 0])
         #expect(second == first)
-        #expect(third == first)
         var small = Canvas(width: 1, height: 1, repeating: .transparent)
         #expect(throws: Picture.Renderer.Error.unsupported) { try Self.draw(Self.picture, with: Self.counting, into: &small) }
     }
@@ -64,24 +61,6 @@ extension `Picture Tests`.`A renderer is a value that draws a picture into a ras
         #expect(throws: Picture.Renderer.Error.absent) { try Picture.Renderer.absent.render(Self.picture, into: &raster) }
         #expect(throws: Picture.Renderer.Error.absent) { try Picture.Renderer.absent.render(Picture.empty, into: &raster) }
         #expect(raster.pixels == [Tests.pixel(0, 0, 1, 1), Tests.pixel(0, 0, 1, 1)])
-    }
-
-    @Test
-    func `An unimplemented renderer fails with the witness's own error, naming the operation`() {
-        var raster = Self.blank()
-        var failure: Picture.Renderer.Error?
-        do throws(Picture.Renderer.Error) {
-            try Picture.Renderer.unimplemented().render(Self.picture, into: &raster)
-        } catch {
-            failure = error
-        }
-        guard case .unimplemented(let error) = failure else {
-            Issue.record("An unimplemented renderer fails with .unimplemented, not \(String(describing: failure))")
-            return
-        }
-        #expect(error.witness == "Renderer")
-        #expect(error.operation.hasPrefix("render"))
-        #expect(raster == Self.blank())
     }
 
     @Test
