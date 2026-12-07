@@ -6,7 +6,7 @@ extension `Picture CPU Tests` {
 }
 
 #if CPU && Drawing
-    import Dependencies
+    import Dependency
     import Picture
     import Picture_CPU
     import Picture_Drawing

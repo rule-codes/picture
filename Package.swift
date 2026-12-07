@@ -47,7 +47,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/binary", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/coder", branch: "main"),
-        .package(url: "https://github.com/rule-codes/dependencies", branch: "main"),
         .package(url: "https://github.com/rule-codes/direction", branch: "main"),
         .package(url: "https://github.com/rule-codes/geometry", branch: "main", traits: ["Affine"]),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
@@ -146,7 +145,7 @@ let package = Package(
             name: "Picture Drawing",
             dependencies: [
                 .target(name: "Picture"),
-                .product(name: "Dependencies", package: "dependencies"),
+                .product(name: "Dependency", package: "dependency"),
                 .product(name: "Interface", package: "interface"),
             ]
         ),
@@ -274,7 +273,6 @@ let package = Package(
                 .target(name: "Picture CPU"),
                 .target(name: "Picture Drawing"),
                 .product(name: "Dependency", package: "dependency"),
-                .product(name: "Dependencies", package: "dependencies"),
                 .product(name: "Lock", package: "lock"),
                 .product(name: "ISO 14496-22 Test Support", package: "iso-14496-22"),
                 .product(name: "Numeric", package: "numeric"),

@@ -1,9 +1,9 @@
 #if Drawing
-    public import Dependencies
+    public import Dependency
     public import Picture
 
     extension Picture.Drawing {
-        enum Dependency: Dependencies::Dependency.Key {}
+        enum Dependency: Dependency::__Dependency.Key {}
     }
 
     extension Picture.Drawing.Dependency {
@@ -23,7 +23,7 @@
         }
     }
 
-    extension Dependencies::Dependency.Values {
+    extension Dependency::__Dependency.Values {
         /// The answer to "draw this picture" in effect.
         public var drawing: Picture.Drawing {
             get { self[Picture.Drawing.Dependency.self] }

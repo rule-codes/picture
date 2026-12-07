@@ -1,5 +1,5 @@
 #if Drawing
-    public import Dependencies
+    public import Dependency
     public import Picture
 
     extension Picture.Making {

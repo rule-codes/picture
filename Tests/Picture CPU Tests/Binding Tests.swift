@@ -6,7 +6,7 @@ extension `Picture CPU Tests` {
 }
 
 #if CPU && Drawing
-    import Dependencies
+    import Dependency
     import Picture
     import Picture_Drawing
 
@@ -14,7 +14,7 @@ extension `Picture CPU Tests` {
         typealias Tests = `Picture CPU Tests`
 
         /// The color a test making paints its square in.
-        enum Paint: Dependencies::Dependency.Key {
+        enum Paint: Dependency::__Dependency.Key {
             typealias Value = Picture.Color
 
             static let liveValue = Picture.Color.white
