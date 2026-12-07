@@ -50,7 +50,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/dependencies", branch: "main"),
         .package(url: "https://github.com/rule-codes/direction", branch: "main"),
         .package(url: "https://github.com/rule-codes/geometry", branch: "main", traits: ["Affine"]),
-        .package(url: "https://github.com/rule-codes/interface", branch: "main", traits: ["Dependencies"]),
+        .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/lock", branch: "main"),
         .package(url: "https://github.com/rule-codes/matrix", branch: "main", traits: ["Projection", "Quaternion", "Trigonometry"]),
         .package(url: "https://github.com/rule-codes/mesh", branch: "main"),
