@@ -203,7 +203,7 @@
                         )
                     }
                     guard pixels.count == words.count else { return landed(nil) }
-                    do throws(Raster<Picture.Pixel>.Error) {
+                    do throws(Raster<Pixel::Pixel.BGRA>.Error) {
                         landed(try Raster(width: width, height: height, pixels: pixels))
                     } catch {
                         landed(nil)
