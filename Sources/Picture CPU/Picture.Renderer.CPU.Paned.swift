@@ -3,33 +3,24 @@
     package import Picture
 
     extension Picture.Renderer.CPU {
-        /// A pane made ready for the GPU, as flat rows of single precision, its places counted from the middle of its
-        /// region's box.
         package struct Paned {
-            /// The pixels its glass may change, and those its shadows may.
             package let inside: Box
             package let outer: Box
 
-            /// How far from a pixel its glass reads, and the deviation of its frost, in pixels.
             package let margin: Int
             package let deviation: Double
 
-            /// How far beyond its glass the picture before it is wanted, in pixels.
             package let spread: Int
 
-            /// Two rows a step of its region, then the edges of the region's paths; and how many steps.
             package let region: [SIMD4<Float>]
             package let steps: Int
 
-            /// Ten rows, as the glass kernel's `Model` reads them, and the indices of a body that parts colours.
             package let model: [SIMD4<Float>]
             package let indices: [Float]
 
-            /// The rows from the raster, counted from `outer`'s corner, into the pane's own places.
             package let across: SIMD4<Float>
             package let down: SIMD4<Float>
 
-            /// Its thickness, its rim, its profile, and how many pixels a unit of it is.
             package let shape: SIMD4<Float>
         }
     }
@@ -65,7 +56,7 @@
                 case .ball(let circle):
                     let middle = place(circle.center)
                     steps.append(SIMD4(0, 0, 0, 0))
-                    steps.append(SIMD4(middle.x, middle.y, Float(circle.radius.underlying), 0))
+                    steps.append(SIMD4(middle.x, middle.y, Float(circle.radius.value), 0))
 
                 case .rectangle(let rectangle, let radius):
                     boxed(rectangle, radius, nil)

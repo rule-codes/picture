@@ -6,14 +6,11 @@
     import Tagged
 
     extension Picture.Coder {
-        /// The bytes of a picture's canonical form still to be read, and the kinds of drawing it reads back.
-        public struct Reader: Sendable {
+        @frozen public struct Reader: Sendable {
             public var bytes: ArraySlice<Byte>
 
-            /// The drawings read back, by kind: `Picture.Image.Part` and those the coder was given.
             var drawings: [Swift.String: any Drawing.Type] = [Picture.Image.Part.kind: Picture.Image.Part.self]
 
-            /// The drawings read in full so far, in the order their forms ended.
             var sources: [Picture.Image.Source] = []
 
             public init<each Kind: Drawing>(_ bytes: ArraySlice<Byte>, drawings: repeat (each Kind).Type) {
@@ -24,21 +21,18 @@
     }
 
     extension Picture.Coder.Reader {
-        /// A case byte.
         public mutating func tag() throws(Picture.Coder.Error) -> UInt8 {
             guard let first = bytes.first else { throw .ended }
             bytes.removeFirst()
             return UInt8(bitPattern: first)
         }
 
-        /// A whole number written in eight bytes, little-endian.
         public mutating func number() throws(Picture.Coder.Error) -> UInt64 {
             guard let value = UInt64(bytes: bytes.prefix(8), endianness: .little) else { throw .ended }
             bytes.removeFirst(8)
             return value
         }
 
-        /// A count of things each at least `least` bytes long, which the bytes left must be able to hold.
         public mutating func count(least: Cardinal = 1) throws(Picture.Coder.Error) -> Cardinal {
             do throws(Cardinal.Coder.Error) {
                 return try Cardinal.Coder(least: Swift.max(least, 1)).parse(&bytes)
@@ -80,12 +74,10 @@
             }
         }
 
-        /// A part.
         public mutating func read<Value: Picture.Coder.Coded>(_ type: Value.Type = Value.self) throws(Picture.Coder.Error) -> Value {
             try Value(from: &self)
         }
 
-        /// Parts, written as their count and each one's form.
         public mutating func array<Value: Picture.Coder.Coded>(_ type: Value.Type = Value.self) throws(Picture.Coder.Error) -> [Value] {
             let count = Int(bitPattern: try count())
             var values: [Value] = []
@@ -94,12 +86,10 @@
             return values
         }
 
-        /// A part that may be missing.
         public mutating func optional<Value: Picture.Coder.Coded>(_ type: Value.Type = Value.self) throws(Picture.Coder.Error) -> Value? {
             try optional { (reader: inout Self) throws(Picture.Coder.Error) in try Value(from: &reader) }
         }
 
-        /// A value that may be missing, read by `read` when it is there.
         mutating func optional<Value>(_ read: (inout Self) throws(Picture.Coder.Error) -> Value) throws(Picture.Coder.Error) -> Value? {
             switch try tag() {
             case 0: return nil
@@ -108,7 +98,6 @@
             }
         }
 
-        /// Values written as their count and each one, read by `read`.
         mutating func many<Value>(least: Int = 1, _ read: (inout Self) throws(Picture.Coder.Error) -> Value) throws(Picture.Coder.Error) -> [Value] {
             let count = Int(bitPattern: try count(least: Cardinal(UInt(least))))
             var values: [Value] = []
@@ -207,14 +196,21 @@
 
             case 1:
                 let controls = try many(least: 16) { (reader: inout Self) throws(Picture.Coder.Error) in try reader.point() }
-                return .bezier(.init(controlPoints: controls))
+                do throws(Picture.Plane.Bezier.Error) {
+                    return .bezier(try .init(controlPoints: controls))
+                } catch {
+                    throw .invalid("Path.Segment: a Bézier curve with no control points")
+                }
 
             case 2:
                 let center = try point()
                 let radius: Picture.Plane.Radius = try tagged()
                 let start: Angle.Radian.Value<Double> = try tagged()
                 let end: Angle.Radian.Value<Double> = try tagged()
-                return .arc(.init(center: center, radius: radius, start: start, end: end))
+                guard let arc = Picture.Plane.Arc(center: center, radius: radius, start: start, end: end) else {
+                    throw .invalid("Path.Segment: an arc with a negative radius or no finite sweep")
+                }
+                return .arc(arc)
 
             case 3:
                 let center = try point()
@@ -223,9 +219,24 @@
                 let rotation: Angle.Radian.Value<Double> = try tagged()
                 let start: Angle.Radian.Value<Double> = try tagged()
                 let end: Angle.Radian.Value<Double> = try tagged()
-                return .ellipticalArc(
-                    .init(center: center, semiaxes: .init(major: major, minor: minor), rotation: rotation, start: start, end: end)
-                )
+                let semiaxes: Picture.Plane.Ellipse.Semiaxes
+                do throws(Magnitude<Double>.Error) {
+                    semiaxes = try .init(major: major.underlying, minor: minor.underlying)
+                } catch {
+                    throw .invalid("Path.Segment: an elliptical arc with a negative semiaxis")
+                }
+                guard
+                    let arc = Picture.Plane.Ellipse.Arc(
+                        center: center,
+                        semiaxes: semiaxes,
+                        rotation: rotation,
+                        start: start,
+                        end: end
+                    )
+                else {
+                    throw .invalid("Path.Segment: an elliptical arc with no finite sweep")
+                }
+                return .ellipticalArc(arc)
 
             case let other:
                 throw .unknown(case: other, of: "Path.Segment")
@@ -255,7 +266,12 @@
             switch try tag() {
             case 0:
                 let center = try point()
-                return .ball(.init(center: center, radius: try tagged()))
+                let radius: Picture.Plane.Radius = try tagged()
+                do throws(Magnitude<Double>.Error) {
+                    return .ball(try .init(center: center, radius: radius))
+                } catch {
+                    throw .invalid("Region: a ball with a negative radius")
+                }
 
             case 1:
                 let rectangle = try rectangle()

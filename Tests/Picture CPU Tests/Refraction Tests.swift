@@ -15,7 +15,6 @@ extension `Picture CPU Tests` {
         typealias Vertex = Point<3, Double>
         typealias Glass = Picture.Glass
 
-        /// An orthographic camera over x −2…2 and y −2…2 into a viewport of 40 × 40, depth 0 at z 0 and 1 at z −10.
         static func flat(
             _ models: [Picture.Scene.Model],
             shadows: [Glass.Shadow] = []
@@ -29,7 +28,6 @@ extension `Picture CPU Tests` {
             )
         }
 
-        /// A perspective camera, near plane at 1, a window of −1…1 there, into a viewport of 40 × 40.
         static func deep(_ models: [Picture.Scene.Model]) throws -> Picture.Scene {
             let projection = try Projection<Double>(.perspective, left: -1, right: 1, bottom: -1, top: 1, near: 1, far: 20, depth: .symmetric)
             return Picture.Scene(camera: .init(projection: projection), viewport: .init(llx: 0, lly: 0, urx: 40, ury: 40), models: models)
@@ -39,12 +37,10 @@ extension `Picture CPU Tests` {
             Matrix(rows: [[1, 0, 0, x], [0, 1, 0, y], [0, 0, 1, z], [0, 0, 0, 1]])
         }
 
-        /// A ball of radius 1.5 five units in front of the eye: fifteen pixels of radius around (20, 20).
         static func ball(_ glass: Glass, distance: Double = 1) -> Picture.Scene.Model {
             Picture.Scene.Model(.sphere(radius: 1.5, meridians: 48, parallels: 24), transform: translation(0, 0, -5), material: .glass(glass, distance: distance))
         }
 
-        /// Two squares of side 3 facing each other across a slab one unit thick, the near one at z −4.
         static func slab(_ glass: Glass, distance: Double = 1) throws -> Picture.Scene.Model {
             let h = 1.5
             let mesh = try Mesh(
@@ -57,7 +53,6 @@ extension `Picture CPU Tests` {
             return Picture.Scene.Model(mesh, material: .glass(glass, distance: distance))
         }
 
-        /// Red on the left half and blue on the right, behind everything.
         static let halves: [Picture.Element] = [
             Tests.fill(Tests.rectangle(-40, -40, 60, 120), Tests.red),
             Tests.fill(Tests.rectangle(20, -40, 60, 120), Tests.blue),
@@ -78,12 +73,10 @@ extension `Picture CPU Tests` {
                 let covered = (5..<35).contains(x) && (5..<35).contains(y)
                 #expect(Tests.close(Tests.at(flat, x, y), covered ? Tests.passed(Tests.at(plain, x, y)) : Tests.at(plain, x, y), within: 1e-4))
             }
-            // Through a lens that converges, only the line of sight down the middle meets the slab head-on.
             let deep = try Tests.drawn(Picture(background + [.scene(try Self.deep([slab]))]), on: Tests.canvas(40, 40))
             #expect(Tests.close(Tests.at(deep, 19, 19), Tests.passed(Tests.at(plain, 19, 19)), within: 2e-3))
             #expect(Tests.close(Tests.at(deep, 20, 20), Tests.passed(Tests.at(plain, 20, 20)), within: 2e-3))
             #expect(!Tests.close(Tests.at(deep, 26, 20), Tests.passed(Tests.at(plain, 26, 20)), within: 2e-3))
-            // A ball's rim covers part of a pixel, whose mean is then not the gradient's at its middle.
             let ball = Self.ball(.init(.body(.init(index: 1))), distance: 3)
             let through = try Tests.drawn(Picture(background + [.scene(try Self.flat([ball]))]), on: Tests.canvas(40, 40))
             #expect(Tests.close(through, plain, within: 0.02))
@@ -206,8 +199,6 @@ extension `Picture CPU Tests` {
                 let raster = try Tests.drawn(Picture(line + [.scene(try Self.flat([ball]))]), on: Tests.canvas(40, 40))
                 return (8..<33).map(UInt.init).filter { Tests.at(raster, $0, 20).color.red > 0.25 }
             }
-            // Fifteen pixels of radius: a ball of index 1.5 enlarges three times at no distance, more up to half its
-            // radius, and turns the picture over beyond.
             let touching = try lit(0)
             let near = try lit(3)
             #expect(touching.count >= 2 && touching.allSatisfy { $0 >= 21 && $0 <= 27 })
@@ -241,7 +232,6 @@ extension `Picture CPU Tests` {
     extension `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it` {
         @Test
         func `A ball enlarges the picture behind its middle as the refraction's law says`() throws {
-            // A ramp from red at x 0 to blue at x 40: a pixel's blue in linear light is a fortieth of where it was read.
             let gradient = Picture.Paint.linear(
                 .init(from: Tests.at(0, 0), to: Tests.at(40, 0), .init([.init(offset: 0, color: Tests.red), .init(offset: 1, color: Tests.blue)]))
             )
@@ -257,7 +247,6 @@ extension `Picture CPU Tests` {
                 func read(_ x: UInt) -> Double { 40 * Double(Tests.at(raster, x, 19).color.blue + Tests.at(raster, x, 20).color.blue) / 2 / Tests.passing() }
                 let seen = 5 / (read(22) - read(17))
                 let law = body.enlargement(radius: 15, distance: distance)
-                // The law is paraxial; a read 2.5 pixels off the axis of a ball 15 pixels in radius bends a few per cent more.
                 #expect(abs(seen - law) <= 0.1 * abs(law), "distance \(distance): drawn \(seen), law \(law)")
             }
         }
@@ -266,10 +255,6 @@ extension `Picture CPU Tests` {
     extension `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it` {
         @Test
         func `A coarse ball seen along its poles enlarges as the law says, its first ring leaning no further than the sphere`() throws {
-            // Issue 1: the first ring of vertex normals round a pole leaned a quarter too far, and a 48 × 24 ball at
-            // contact enlarged 4.55 times against the law's 3. Read one pixel across the axis, where the paraxial law
-            // holds to about 1 %; a ring step of π / parallels puts the flat faces up to (π / parallels)² / 8 of the
-            // radius off the sphere, under 1 % at 12 parallels. So 3 % holds the law and leaves room.
             let gradient = Picture.Paint.linear(
                 .init(from: Tests.at(0, 0), to: Tests.at(40, 0), .init([.init(offset: 0, color: Tests.red), .init(offset: 1, color: Tests.blue)]))
             )
@@ -296,11 +281,11 @@ extension `Picture CPU Tests` {
         @Test
         func `A glow that spares a mask leaves the picture as drawn where the mask is opaque, and glows elsewhere`() throws {
             let ring = Picture.Plane.Path(
-                subpaths: Picture.Plane.Path(Picture.Plane.Circle(center: Tests.at(24, 16), radius: .quantized(12))).subpaths
-                    + Picture.Plane.Path(Picture.Plane.Circle(center: Tests.at(24, 16), radius: .quantized(8))).subpaths
+                subpaths: Picture.Plane.Path.circle(center: Tests.at(24, 16), radius: 12).subpaths
+                    + Picture.Plane.Path.circle(center: Tests.at(24, 16), radius: 8).subpaths
             )
             let picture: Picture = [Tests.fill(ring, .white, rule: .evenodd)]
-            let mask: Picture = [Tests.fill(Picture.Plane.Path(Picture.Plane.Circle(center: Tests.at(24, 16), radius: .quantized(6))), .black)]
+            let mask: Picture = [Tests.fill(Picture.Plane.Path.circle(center: Tests.at(24, 16), radius: 6), .black)]
             let plain = try Self.drawn(picture)
             let glow = try Self.drawn(picture.glow(deviation: 3, strength: 0.8))
             let spared = try Self.drawn(picture.glow(deviation: 3, strength: 0.8, sparing: mask))

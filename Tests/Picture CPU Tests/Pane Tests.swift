@@ -19,7 +19,6 @@ extension `Picture CPU Tests` {
             .pane(Picture.Glass.Pane(region, glass: glass, thickness: 8, rim: 10, distance: distance, shadows: shadow.map { [$0] } ?? []))
         }
 
-        /// Black and white stripes four pixels wide.
         static let stripes: [Picture.Element] =
             [Tests.fill(Tests.rectangle(0, 0, 80, 60), .black)]
             + stride(from: 0.0, to: 80, by: 8).map { Tests.fill(Tests.rectangle($0, 0, 4, 60), .white) }
@@ -46,7 +45,6 @@ extension `Picture CPU Tests` {
         func `A clear pane of index one shows the picture as it is, and leaves the outside alone`() throws {
             let plain = try Tests.drawn(Picture(Self.stripes), on: Tests.canvas(80, 60))
             let through = try Tests.drawn(Picture(Self.stripes + [Self.pane(Picture.Glass(.body(.init(index: 1))))]), on: Tests.canvas(80, 60))
-            // Pixels on the boundary and in the outer rim are the mean of points read between pixel centres.
             for (x, y) in Tests.positions(80, 60) {
                 let distance = Self.region.distance(to: Tests.at(Double(x) + 0.5, Double(y) + 0.5))
                 guard distance > 1.5 || distance < -5.5 else { continue }
@@ -101,8 +99,6 @@ extension `Picture CPU Tests` {
 
         @Test
         func `Frost kept coarser from a deviation of 6 on reads as the full blur, within a hundredth of a step`() throws {
-            // A black-to-white step under the level middle, where the whole frost is kept, against the layer blur of
-            // the same deviation. Factors 2, 3, 4 and 8: the coarse raster and its bilinear read stay within 0.01.
             let step: [Picture.Element] = [
                 Tests.fill(Tests.rectangle(-40, -40, 200, 160), .black),
                 Tests.fill(Tests.rectangle(60, -40, 100, 160), .white),
@@ -124,8 +120,8 @@ extension `Picture CPU Tests` {
         @Test
         func `Two panes that come close join by a neck that follows their distance`() throws {
             func drawn(_ gap: Double) throws -> Tests.Canvas {
-                let a = Picture.Plane.Region.ball(.init(center: Tests.at(40 - 10 - gap / 2, 30), radius: .quantized(10)))
-                let b = Picture.Plane.Region.ball(.init(center: Tests.at(40 + 10 + gap / 2, 30), radius: .quantized(10)))
+                let a = Picture.Plane.Region.ball(try .init(center: Tests.at(40 - 10 - gap / 2, 30), radius: .quantized(10)))
+                let b = Picture.Plane.Region.ball(try .init(center: Tests.at(40 + 10 + gap / 2, 30), radius: .quantized(10)))
                 let glass = Picture.Glass(.body(.init(index: 1)), tint: Picture.Color(red: 1, green: 0, blue: 0, alpha: 1))
                 let pane = Picture.Glass.Pane(.union([a, b], radius: 12), glass: glass, thickness: 4, rim: 4)
                 return try Tests.drawn([Tests.fill(Tests.rectangle(0, 0, 80, 60), .white), .pane(pane)], on: Tests.canvas(80, 60))
@@ -177,7 +173,6 @@ extension `Picture CPU Tests` {
             let lit = try Tests.drawn([.group(.init([kept], studio: white))], on: Tests.canvas(80, 60))
             let dark = try Tests.drawn([kept], on: Tests.canvas(80, 60))
             #expect(Tests.close(lit, there, within: 1e-4))
-            // The same image under no studio is another raster: two lights never share one kept entry.
             #expect(Tests.close(dark, try Tests.drawn(scene, on: Tests.canvas(80, 60)), within: 1e-4))
             #expect(Tests.at(lit, 40, 30).color.red > Tests.at(dark, 40, 30).color.red + 0.05)
         }

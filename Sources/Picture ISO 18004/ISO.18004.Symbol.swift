@@ -3,15 +3,10 @@
     public import Picture
 
     extension ISO.`18004`.Symbol {
-        /// Where the three corner marks begin, as a column and a row: each is seven modules across.
         public var marks: [(column: Int, row: Int)] {
             [(0, 0), (size - 7, 0), (0, size - 7)]
         }
 
-        /// The symbol in ink on a square `side` across, its top left at `corner`: a dot for each dark module,
-        /// and each corner mark as a frame around a block. A module for which `bare` holds is left out, as
-        /// under a mark laid over the symbol; the symbol's own correction has to carry what is left out. The
-        /// quiet zone around the symbol is not drawn and is the caller's to keep clear.
         public func dots(
             at corner: Picture.Plane.Point<2>,
             side: Double,
@@ -41,7 +36,7 @@
                 for column in 0..<size where modules[row][column] && !bare(column, row) {
                     guard !marks.contains(where: { column >= $0.column && column < $0.column + 7 && row >= $0.row && row < $0.row + 7 }) else { continue }
                     let centre = Picture.Plane.Point<2>([left + (Double(column) + 0.5) * module, top + (Double(row) + 0.5) * module])
-                    elements.append(.fill(Picture.Plane.Path(Picture.Plane.Circle(center: centre, radius: .quantized(0.47 * module))), .solid(ink)))
+                    elements.append(.fill(Picture.Plane.Path.circle(center: centre, radius: 0.47 * module), .solid(ink)))
                 }
             }
             return elements

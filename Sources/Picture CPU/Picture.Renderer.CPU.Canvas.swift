@@ -3,7 +3,6 @@
     package import Picture
 
     extension Picture.Renderer.CPU {
-        /// Working pixels over a box of raster space: the raster itself, or a layer's sheet.
         package struct Canvas {
             package var box: Box
             package var pixels: [Picture.Pixel]
@@ -16,12 +15,10 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        /// A canvas over a box, every pixel the same.
         package init(_ box: Picture.Renderer.CPU.Box, repeating pixel: Picture.Pixel) {
             self.init(box: box, pixels: [Picture.Pixel](repeating: pixel, count: box.area))
         }
 
-        /// A canvas holding a raster's pixels at the raster's own place.
         package init(_ raster: Raster<Picture.Pixel>) {
             self.init(
                 box: Picture.Renderer.CPU.Box(left: 0, top: 0, right: Int(clamping: raster.width), bottom: Int(clamping: raster.height)),
@@ -29,7 +26,6 @@
             )
         }
 
-        /// The canvas as a raster of its own size, its first pixel being the box's first.
         package var raster: Raster<Picture.Pixel> {
             do throws(Raster<Picture.Pixel>.Error) {
                 return try Raster(width: Cardinal(UInt(box.width)), height: Cardinal(UInt(box.height)), pixels: pixels)
@@ -38,14 +34,11 @@
             }
         }
 
-        /// A canvas over a box whose pixels are a function of their centres in raster space, band by band.
         init(_ box: Picture.Renderer.CPU.Box, _ pixel: (_ x: Double, _ y: Double) -> Picture.Pixel) {
             self.init(box, repeating: .transparent)
             update(box) { x, y, _ in pixel(Double(x) + 0.5, Double(y) + 0.5) }
         }
 
-        /// A canvas over a box whose pixels are a function of their centres, made afresh for each band of rows by
-        /// `make`, so that the function may keep what it learns along a band, such as a cache.
         init(
             _ box: Picture.Renderer.CPU.Box,
             making make: () -> (_ x: Double, _ y: Double) -> Picture.Pixel
@@ -60,8 +53,6 @@
             )
         }
 
-        /// Gives each pixel of an area of the canvas the value `pixel` makes of its position and its pixel as it was,
-        /// band by band of rows.
         mutating func update(
             _ area: Picture.Renderer.CPU.Box,
             _ pixel: (_ x: Int, _ y: Int, _ old: Picture.Pixel) -> Picture.Pixel
@@ -71,7 +62,6 @@
             }
         }
 
-        /// `update(_:_:_:)` with the function made afresh for each band by `make`.
         mutating func update(
             _ area: Picture.Renderer.CPU.Box,
             making make: () -> (_ x: Int, _ y: Int, _ old: Picture.Pixel) -> Picture.Pixel
@@ -102,9 +92,6 @@
             }
         }
 
-        /// Calls `body` for each row of an area of the canvas, in the same bands of rows as `update`, with the row,
-        /// its columns in the area, the canvas's pixels and the index of the row's first pixel there. The area is
-        /// cut to the canvas.
         mutating func rows(
             _ area: Picture.Renderer.CPU.Box,
             _ body: (_ y: Int, _ columns: Range<Int>, _ pixels: Pixels, _ start: Int) -> Void
@@ -128,7 +115,6 @@
             }
         }
 
-        /// Copies another canvas's pixels where the two boxes overlap.
         mutating func copy(_ other: Self) {
             let common = box.intersection(other.box)
             var y = common.top
@@ -142,12 +128,10 @@
             }
         }
 
-        /// The pixel at a position of raster space, transparent outside the box.
         subscript(x: Int, y: Int) -> Picture.Pixel {
             box.contains(x, y) ? pixels[box.index(x, y)] : .transparent
         }
 
-        /// The canvas read at a point of raster space between pixel centres, transparent beyond its box.
         static func sample(
             _ raster: Raster<Picture.Pixel>,
             _ box: Picture.Renderer.CPU.Box,
@@ -162,7 +146,6 @@
             }
         }
 
-        /// For each pixel of a box, the share of its square inside a path of raster space under a rule.
         package static func coverage(
             of path: Picture.Plane.Path,
             rule: Direction::Direction.Winding.Rule,
@@ -176,7 +159,6 @@
             }
         }
 
-        /// The box of whole pixels around a path of raster space, one pixel wider on every side.
         package static func bounds(of path: Picture.Plane.Path) -> Picture.Renderer.CPU.Box {
             guard let rectangle = path.boundingBox else { return .empty }
             return Picture.Renderer.CPU.Box(rectangle, .identity).expanded(1, 1)
@@ -184,13 +166,11 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        /// Draws a picture: its plan is made, and run.
         package mutating func draw(_ picture: Picture, _ state: Picture.Renderer.CPU.State) throws(Picture.Renderer.Error) {
             let plan = try Picture.Renderer.Plan(picture, transform: state.transform, studio: state.studio, over: box, given: state.mask?.box)
             try run(plan, given: state.mask, beneath: state.beneath)
         }
 
-        /// Draws the fill, then the stroke.
         mutating func draw(_ shape: Picture.Shape, _ state: Picture.Renderer.CPU.State) throws(Picture.Renderer.Error) {
             let paints = try Self.paints(of: shape, state)
             guard let inverse = state.inverse else { return }
@@ -199,8 +179,6 @@
             }
         }
 
-        /// What a shape puts down, in order: its fill and then its stroke's outline, each as a path of raster space
-        /// with its rule and paint. None when the transform squashes the plane.
         package static func paints(
             of shape: Picture.Shape,
             _ state: Picture.Renderer.CPU.State
@@ -226,7 +204,6 @@
             return paints
         }
 
-        /// Puts a paint over what is behind, at each pixel by the share of it a path of raster space covers.
         mutating func paint(
             _ path: Picture.Plane.Path,
             _ rule: Direction::Direction.Winding.Rule,
@@ -309,8 +286,6 @@
             }
         }
 
-        /// Where a group's content draws on a canvas of a box: under the group's transform and studio, and with the
-        /// group's clip as a mask, limited to the clips around it.
         package static func inner(
             _ group: Picture.Group,
             _ state: Picture.Renderer.CPU.State,
@@ -342,7 +317,6 @@
             return inner
         }
 
-        /// Puts a layer's sheet onto the canvas over the pixels its composite visits, within a clip's mask.
         mutating func put(
             _ sheet: Self,
             of layer: Picture.Layer,
@@ -385,11 +359,6 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        /// The picture as it stands under what is drawn next, over a box: this canvas put with `sourceOver` onto the
-        /// canvases beneath it, each onto the next, as if every layer it stands in ended here at full strength and
-        /// without its effects. On the raster itself that is the canvas; glass reads it, so that glass in a layer
-        /// shows what lies beneath the layer and the layer's opacity fades the glass's result, not its backdrop.
-        /// The box is cut to the outermost canvas's.
         func seen(over area: Picture.Renderer.CPU.Box, _ state: Picture.Renderer.CPU.State) -> Self {
             guard let outermost = state.beneath.last else { return self }
             let area = area.intersection(outermost.box)
@@ -409,8 +378,6 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        /// A box of raster space outside which a picture under a transform leaves its sheet transparent,
-        /// or nil when no such box is known.
         package static func bounds(of picture: Picture, _ transform: Picture.Transform) -> Picture.Renderer.CPU.Box? {
             var total = Picture.Renderer.CPU.Box.empty
             for element in picture.elements {
@@ -420,7 +387,6 @@
             return total
         }
 
-        /// A box of raster space outside which one element under a transform draws nothing, or nil.
         package static func bounds(of element: Picture.Element, _ transform: Picture.Transform) -> Picture.Renderer.CPU.Box? {
             switch element {
             case .shape(let shape):
@@ -482,10 +448,6 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        /// Draws a pane: its glass's shadows over what is behind, then over the region the glass's pixel of the
-        /// picture as it stood before the shadows, read through the pane. Pixels on the boundary and under the light's
-        /// line take the mean of 3 × 3 points and those in the outer two fifths of the rim, where the bend changes
-        /// fast, of 2 × 2; a point outside the region keeps what was there.
         mutating func draw(_ pane: Picture.Glass.Pane, _ state: Picture.Renderer.CPU.State) {
             guard let inverse = state.inverse else { return }
             let transform = state.transform
@@ -557,9 +519,15 @@
             }
 
             var levelLeaves: [Picture.Glass.Trace.Leaf] = []
-            if let index = pane.glass.body?.index {
+            let level: Picture.Plane.Circle?
+            do throws(Magnitude<Double>.Error) {
+                level = try Picture.Plane.Circle(center: .init([0, 0]), radius: 1e9)
+            } catch {
+                level = nil
+            }
+            if let index = pane.glass.body?.index, let level {
                 let slab = Picture.Glass.Pane(
-                    .ball(.init(center: .init([0, 0]), radius: .quantized(1e9))),
+                    .ball(level),
                     glass: pane.glass,
                     thickness: thickness,
                     rim: pane.rim,
@@ -626,7 +594,6 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        /// Adds the sprites' light to what is behind, read at each pixel's centre, by `Picture.Sprites.composited(_:over:)`.
         mutating func draw(_ sprites: Picture.Sprites, _ state: Picture.Renderer.CPU.State) {
             guard let inverse = state.inverse else { return }
             let tiles = Picture.Renderer.CPU.Tiles(sprites, state.transform, over: state.reach(in: box))
@@ -667,9 +634,6 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        /// Draws a scene straight onto what is behind. Each pixel takes the mean of `samples` × `samples` points,
-        /// each showing the nearest surface there over what was behind; then glass, over the picture as it stood
-        /// after every other model, read at the point plus the glass's offset.
         mutating func draw(_ scene: Picture.Scene, _ state: Picture.Renderer.CPU.State) {
             let samples = Picture.Renderer.CPU.samples
             let stage = Picture.Renderer.CPU.Stage(scene, state.transform, samples: samples)
@@ -846,12 +810,6 @@
             }
         }
 
-        /// For each pixel of a tile, the mean over its `samples` × `samples` points of what `value` gives for the
-        /// pixel as it is at a point that is `taken`, and of the pixel as it is at one that is not (row and column
-        /// count sample points from the tile's corner), put in place by `finish`. A pixel none of whose points is
-        /// taken is left alone and never read, as is one all of whose points give it back unchanged. When `thin`,
-        /// a pixel all of whose points are taken takes its one point at index `samples / 2` along each side, valued as the pixel's centre, since
-        /// inside a surface what changes across a pixel is smooth; a pixel on an edge keeps every point.
         static let smooth = 0.9995
 
         static func central(_ index: Int, _ samples: Int) -> Bool {
@@ -920,8 +878,6 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        /// Calls `body` for each of some tiles of the canvas in order, with the canvas's pixels and box; each call
-        /// writes only the pixels of its own tile.
         mutating func tiles(
             _ count: Int,
             _ body: (_ pixels: Pixels, _ box: Picture.Renderer.CPU.Box, _ part: Int) -> Void
@@ -936,8 +892,6 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        /// The outline of a scene's glass as drawn over a box: at the silhouette's fine points, whether the nearest
-        /// glass is nearer than every opaque model there and within the far plane, and from that the signed distance.
         static func silhouette(
             _ stage: Picture.Renderer.CPU.Stage,
             glass: [(tile: Picture.Renderer.CPU.Box, triangles: [Int])],
@@ -977,8 +931,6 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        /// Runs a plan made for this canvas's box: every command in order, on working pixels in pure Swift. `given`
-        /// is the mask the plan was made within, and `beneath` the canvases beneath this one, nearest first.
         package mutating func run(
             _ plan: Picture.Renderer.Plan,
             given: Picture.Renderer.CPU.Mask? = nil,

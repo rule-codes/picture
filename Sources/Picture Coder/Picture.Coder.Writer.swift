@@ -2,25 +2,18 @@
     import Binary
     public import Byte
     import Coder
-    import FIPS_180_4
+    public import FIPS_180_4
     public import FIPS_180_4_Digest
     public import Picture
     import Tagged
 
     extension Picture.Coder {
-        /// The bytes of a picture's canonical form, written one value after another.
-        ///
-        /// A writer made by `init(_:)` holds every byte written. One made by `digesting()` takes the bytes into a
-        /// SHA-256 digest a block at a time as they are written, so it holds no more than a block of them.
-        public struct Writer: Sendable {
-            /// The bytes written, or those not yet taken into the digest.
+        @frozen public struct Writer: Sendable {
             public var bytes: [Byte]
 
-            /// The digest of the bytes already taken from `bytes`, when the writer makes one.
-            var hasher: NIST.FIPS.`180`.`4`.SHA256.Hasher?
+            @usableFromInline var hasher: NIST.FIPS.`180`.`4`.SHA256.Hasher?
 
-            /// The drawings already written in full, and the place each has among them.
-            var sources: [Picture.Image.Source: Int] = [:]
+            @usableFromInline var sources: [Picture.Image.Source: Int] = [:]
 
             public init(_ bytes: [Byte] = []) {
                 self.bytes = bytes
@@ -29,10 +22,8 @@
     }
 
     extension Picture.Coder.Writer {
-        /// How many bytes a writer that makes a digest holds before they are taken into it.
         static var block: Int { 1 << 16 }
 
-        /// A writer that makes the SHA-256 digest of what is written to it, `digest()`.
         public static func digesting() -> Self {
             var writer = Self()
             writer.hasher = NIST.FIPS.`180`.`4`.SHA256.Hasher()
@@ -40,14 +31,12 @@
             return writer
         }
 
-        /// The SHA-256 digest of everything written.
         public consuming func digest() -> NIST.FIPS.`180`.`4`.Digest {
             var hasher = hasher ?? NIST.FIPS.`180`.`4`.SHA256.Hasher()
             hasher.update(bytes)
             return hasher.finalize()
         }
 
-        /// Takes the bytes held into the digest, when the writer makes one and holds a block of them.
         mutating func take() {
             guard bytes.count >= Self.block, hasher != nil else { return }
             hasher?.update(bytes)
@@ -56,67 +45,56 @@
     }
 
     extension Picture.Coder.Writer {
-        /// A case, as one byte.
         public mutating func tag(_ value: UInt8) {
             bytes.append(Byte(bitPattern: value))
             take()
         }
 
-        /// A whole number, as eight bytes, little-endian.
         public mutating func number(_ value: UInt64) {
             value.bytes(into: &bytes, endianness: .little)
             take()
         }
 
-        /// A count, as `number(_:)`.
         public mutating func count(_ value: Cardinal) {
             Cardinal.Coder().serialize(value, into: &bytes)
             take()
         }
 
-        /// A number in double precision, as its bit pattern in eight bytes, little-endian.
         public mutating func double(_ value: Double) {
             value.bytes(into: &bytes, endianness: .little)
             take()
         }
 
-        /// A number in single precision, as its bit pattern in four bytes, little-endian.
         public mutating func float(_ value: Float) {
             value.bytes(into: &bytes, endianness: .little)
             take()
         }
 
-        /// A truth value, as one byte: 1 for true.
         package mutating func bool(_ value: Bool) {
             value.bytes(into: &bytes)
             take()
         }
 
-        /// A text, as its count of UTF-8 bytes and those bytes.
         public mutating func text(_ value: Swift.String) {
             Swift.String.Coder.Prefixed().serialize(value, into: &bytes)
             take()
         }
 
-        /// A part, as its own form.
         public mutating func write<Value: Picture.Coder.Coded>(_ value: Value) throws(Picture.Coder.Error) {
             try value.write(into: &self)
         }
 
-        /// Parts, as their count and each one's form.
         public mutating func write<Value: Picture.Coder.Coded>(_ values: [Value]) throws(Picture.Coder.Error) {
             count(Cardinal(UInt(values.count)))
             for value in values { try value.write(into: &self) }
         }
 
-        /// A part that may be missing: 0 for nil, or 1 and its form.
         public mutating func write<Value: Picture.Coder.Coded>(_ value: Value?) throws(Picture.Coder.Error) {
             guard let value else { return bool(false) }
             bool(true)
             try value.write(into: &self)
         }
 
-        /// A value that may be missing: 0 for nil, or 1 and what `write` writes of it.
         mutating func optional<Value>(_ value: Value?, _ write: (inout Self, Value) throws(Picture.Coder.Error) -> Void) throws(Picture.Coder.Error) {
             guard let value else { return bool(false) }
             bool(true)
@@ -187,7 +165,6 @@
     }
 
     extension Picture.Coder.Writer {
-        /// A path: its subpaths, each its start, whether it is closed and its segments.
         public mutating func path(_ value: Picture.Plane.Path) {
             count(Cardinal(UInt(value.subpaths.count)))
             for subpath in value.subpaths {
@@ -213,15 +190,15 @@
             case .arc(let arc):
                 tag(2)
                 point(arc.center)
-                tagged(arc.radius)
+                tagged(Picture.Plane.Radius(_unchecked: arc.radius.value))
                 tagged(arc.start)
                 tagged(arc.end)
 
             case .ellipticalArc(let arc):
                 tag(3)
                 point(arc.center)
-                tagged(arc.semiaxes.major)
-                tagged(arc.semiaxes.minor)
+                tagged(Picture.Plane.Length(_unchecked: arc.semiaxes.major.value))
+                tagged(Picture.Plane.Length(_unchecked: arc.semiaxes.minor.value))
                 tagged(arc.rotation)
                 tagged(arc.start)
                 tagged(arc.end)
@@ -250,7 +227,7 @@
             case .ball(let circle):
                 tag(0)
                 point(circle.center)
-                tagged(circle.radius)
+                tagged(Picture.Plane.Radius(_unchecked: circle.radius.value))
 
             case .rectangle(let rectangle, let radius):
                 tag(1)

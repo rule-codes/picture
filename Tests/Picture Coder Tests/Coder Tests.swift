@@ -16,19 +16,24 @@ import Testing
             return Picture.Plane.Path(subpaths: [.init(start: corners[0], segments: sides, isClosed: true)])
         }()
 
-        /// A path with a segment of every kind and an open subpath.
-        static let curves: Picture.Plane.Path = {
+        static func curves() throws -> Picture.Plane.Path {
             let segments: [Picture.Plane.Path.Segment] = [
                 .line(.init(start: .init([0, 0]), end: .init([3, 0.125]))),
-                .bezier(.init(controlPoints: [.init([3, 0.125]), .init([4, 2]), .init([5, -1]), .init([6, 0])])),
-                .arc(.init(center: .init([6, 3]), radius: .init(_unchecked: 3), start: .init(_unchecked: -0.5), end: .init(_unchecked: 1.25))),
+                .bezier(try .init(controlPoints: [.init([3, 0.125]), .init([4, 2]), .init([5, -1]), .init([6, 0])])),
+                .arc(
+                    try #require(
+                        Picture.Plane.Arc(center: .init([6, 3]), radius: .init(_unchecked: 3), start: .init(_unchecked: -0.5), end: .init(_unchecked: 1.25))
+                    )
+                ),
                 .ellipticalArc(
-                    .init(
-                        center: .init([2, 2]),
-                        semiaxes: .init(major: .init(_unchecked: 4), minor: .init(_unchecked: 1.5)),
-                        rotation: .init(_unchecked: 0.3),
-                        start: .init(_unchecked: 0),
-                        end: .init(_unchecked: 2)
+                    try #require(
+                        Picture.Plane.Ellipse.Arc(
+                            center: .init([2, 2]),
+                            semiaxes: try .init(major: 4, minor: 1.5),
+                            rotation: .init(_unchecked: 0.3),
+                            start: .init(_unchecked: 0),
+                            end: .init(_unchecked: 2)
+                        )
                     )
                 ),
             ]
@@ -36,7 +41,7 @@ import Testing
                 .init(start: .init([0, 0]), segments: segments, isClosed: false),
                 .init(start: .init([-1, -1]), segments: [], isClosed: true),
             ])
-        }()
+        }
 
         static let gradient = Picture.Gradient([
             .init(offset: 0, color: .init(red: 1, green: 0.5, blue: 0.25, alpha: 0.75)),
@@ -75,8 +80,8 @@ import Testing
             )
         }
 
-        /// A picture with every kind of part, and every case of each.
         static func everything() throws -> Picture {
+            let curves = try Self.curves()
             let effects: [Picture.Effect] = [
                 .blur(.init(deviation: 2.5)),
                 .zoom(.init(center: .init([4, 4]), amount: 0.25)),
@@ -109,11 +114,11 @@ import Testing
                 .init(width: .init(_unchecked: 1), join: .bevel, cap: .square),
             ]
             let regions: [Picture.Plane.Region] = [
-                .ball(.init(center: .init([1, 2]), radius: .init(_unchecked: 3))),
+                .ball(try .init(center: .init([1, 2]), radius: 3)),
                 .rectangle(.init(llx: 0, lly: 0, urx: 4, ury: 3), radius: 0.5),
                 .superellipse(.init(.init(llx: 1, lly: 1, urx: 5, ury: 6), radius: 1, exponent: 4)),
                 .path(square),
-                .union([.ball(.init(center: .init([0, 0]), radius: .init(_unchecked: 1))), .path(curves)], radius: 0.25),
+                .union([.ball(try .init(center: .init([0, 0]), radius: 1)), .path(curves)], radius: 0.25),
             ]
             var shapes: [Picture.Element] = paints.map { .fill(curves, $0, rule: .evenodd) }
             shapes += zip(pens, paints).map { pen, paint in .stroke(square, paint, pen: pen) }
@@ -175,7 +180,6 @@ import Testing
             let picture: Picture = [.sprites(.init([.init(center: .init([1, -0.0]), radius: 2, color: .white)], profile: .hard))]
             let bytes = try picture.bytes().map { UInt8(bitPattern: $0) }
             let one: [UInt8] = [1, 0, 0, 0, 0, 0, 0, 0]
-            // One element, of case 1, one sprite at (1, -0), radius 2.
             #expect(Array(bytes[0..<8]) == one)
             #expect(bytes[8] == 1)
             #expect(Array(bytes[9..<17]) == one)
@@ -190,7 +194,7 @@ import Testing
                     start: .init([0, 0]),
                     segments: [
                         .line(.init(start: .init([0, 0]), end: .init([1, 0]))),
-                        .arc(.init(center: .init([0, 0]), radius: .init(_unchecked: 1), start: .init(_unchecked: 0), end: .init(_unchecked: 0.5))),
+                        .arc(try #require(Picture.Plane.Arc(center: .init([0, 0]), radius: .init(_unchecked: 1), start: .init(_unchecked: 0), end: .init(_unchecked: 0.5)))),
                     ],
                     isClosed: true
                 )
@@ -294,7 +298,6 @@ import Testing
             let dots: Picture = pass([.fill(Self.square, .solid(.white))], 1)
             let once = try pass(dots, 1).bytes()
             let four = try pass(dots, 4).bytes()
-            // Three more fills, each with a place in place of the part's kind and form.
             #expect(four.count < 2 * once.count + 300)
             let deep = Picture(pass(pass(dots, 4), 4).elements + pass(dots, 1).elements)
             let bytes = try deep.bytes()

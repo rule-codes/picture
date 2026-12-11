@@ -56,13 +56,13 @@
         @Test
         func `The GPU draws panes of every region, frosted and clear, near the CPU's`() throws {
             let rectangle = Picture.Plane.Rectangle(llx: 6, lly: 7, urx: 33, ury: 31)
-            let circle = Picture.Plane.Circle(center: Self.at(20, 20), radius: .quantized(13))
+            let circle = try Picture.Plane.Circle(center: Self.at(20, 20), radius: .quantized(13))
             let regions: [(String, Picture.Plane.Region)] = [
                 ("ball", .ball(circle)),
                 ("rectangle", .rectangle(rectangle, radius: 7)),
                 ("superellipse", .superellipse(.init(rectangle, radius: 9, exponent: 4))),
                 ("path", .path(Self.polygon([Self.at(6, 8), Self.at(33, 10), Self.at(20, 33)]))),
-                ("union", .union([.ball(.init(center: Self.at(13, 20), radius: .quantized(8))), .ball(.init(center: Self.at(26, 20), radius: .quantized(8)))], radius: 6)),
+                ("union", .union([.ball(try .init(center: Self.at(13, 20), radius: .quantized(8))), .ball(try .init(center: Self.at(26, 20), radius: .quantized(8)))], radius: 6)),
             ]
             let turned = Picture.Transform(rows: [[0.95, 0.2, -2], [-0.2, 0.95, 4]])
             for (name, region) in regions {

@@ -2,9 +2,7 @@ import Numeric
 public import Picture
 
 extension Picture {
-    /// Pictures that hold a GPU renderer to the renderer in pure Swift, and the measures they are held by: what
-    /// the tests of every GPU renderer draw, each on 40 × 40 pixels over `cream`.
-    public enum Sample {}
+    @frozen public enum Sample {}
 }
 
 extension Picture.Sample {
@@ -44,7 +42,6 @@ extension Picture.Sample {
         fill(rectangle(15, 2, 3, 30), Picture.Color(red: 0.2, green: 0.9, blue: 0.4, alpha: 0.5)),
     ]
 
-    /// The largest difference of any component of any pixel.
     public static func distance(_ a: Raster<Picture.Pixel>, _ b: Raster<Picture.Pixel>) -> Float {
         zip(a.pixels, b.pixels).reduce(0) { largest, pair in
             let (p, q) = pair
@@ -58,9 +55,6 @@ extension Picture.Sample {
         }
     }
 
-    /// Whether the GPU's drawing agrees with the CPU's as a film shows it: encoded to 8-bit levels, no channel more
-    /// than two levels apart, and at most one pixel in a thousand more than one level apart. The GPU keeps its
-    /// working pixels in half precision, so it is held to this rather than to the CPU's floats.
     public static func agree(_ a: Raster<Picture.Pixel>, _ b: Raster<Picture.Pixel>) -> (agree: Bool, worst: Int, beyond: Int) {
         var worst = 0
         var beyond = 0
@@ -79,7 +73,6 @@ extension Picture.Sample {
         return (worst <= 2 && beyond * 1000 <= a.pixels.count, worst, beyond)
     }
 
-    /// The pictures the GPU draws whole, by name, each with the largest difference from the CPU it is held to.
     public static var ported: [(name: String, picture: Picture, tolerance: Float)] {
         let linear = Picture.Paint.linear(.init(from: at(2, 4), to: at(36, 30), Picture.Gradient(evenly: [red, .white, blue])))
         let radial = Picture.Paint.radial(.init(center: at(18, 21), radius: 17, Picture.Gradient(evenly: [.white, red, .clear])))
@@ -91,8 +84,8 @@ extension Picture.Sample {
             (
                 "curved fill",
                 Picture([
-                    fill(Picture.Plane.Path(Picture.Plane.Circle(center: at(19.3, 21.7), radius: .quantized(13.6))), red),
-                    fill(Picture.Plane.Path(Picture.Plane.Circle(center: at(22, 17), radius: .quantized(6.25))), blue, rule: .evenodd),
+                    fill(Picture.Plane.Path.circle(center: at(19.3, 21.7), radius: 13.6), red),
+                    fill(Picture.Plane.Path.circle(center: at(22, 17), radius: 6.25), blue, rule: .evenodd),
                 ]), 1e-6
             ),
             ("linear", Picture([.fill(triangle, linear)]), 1e-4),
@@ -145,7 +138,6 @@ extension Picture.Sample {
         return pictures
     }
 
-    /// Strokes under every join and cap, on a closed triangle and an open zigzag, one turned and scaled.
     public static var strokes: [(name: String, picture: Picture)] {
         let zigzag = Picture.Plane.Path(subpaths: [
             .init(
@@ -166,7 +158,7 @@ extension Picture.Sample {
                 pictures.append(("zigzag \(join) \(cap)", Picture([.stroke(zigzag, .solid(blue), pen: pen)])))
             }
         }
-        let ring = Picture.Plane.Path(Picture.Plane.Circle(center: at(20, 20), radius: .quantized(12)))
+        let ring = Picture.Plane.Path.circle(center: at(20, 20), radius: 12)
         for join in [Picture.Plane.Path.Stroke.Join.round, .bevel, .miter(limit: 4)] {
             pictures.append(("wide ring \(join)", Picture([.stroke(ring, .solid(red), pen: Picture.Plane.Path.Stroke(width: 12, join: join, cap: .butt))])))
         }
@@ -189,14 +181,11 @@ extension Picture.Sample {
         return pictures
     }
 
-    /// A part of the content kept as an image at `scale` pixels to a unit, shown under a transform.
     public static func kept(scale: Double, under transform: Picture.Transform) -> Picture.Element {
         let rectangle = Picture.Plane.Rectangle(llx: .quantized(0), lly: .quantized(0), urx: .quantized(40), ury: .quantized(40))
         return .group(Picture.Group([.image(content, in: rectangle, scale: scale)], transform: transform))
     }
 
-    /// Pictures that show a kept part: as it stands, moved by a fraction of a pixel, made smaller, and as the
-    /// only content of layers that multiply it onto and cut it out of what is behind.
     public static var shown: [(name: String, picture: Picture)] {
         let moved = Picture.Transform(rows: [[1, 0, 3.3], [0, 1, -2.6]])
         let smaller = Picture.Transform(rows: [[0.8, 0, 4.2], [0, 0.8, 5.1]])
@@ -215,14 +204,6 @@ extension Picture.Sample {
         ]
     }
 
-    /// Pictures of what a watercolour is made of beyond `ported`: grains alone, one after another and after a
-    /// blur, on a layer that multiplies, and a layer cut by another through a part of a picture. Each is held to
-    /// `agree`, but with `beyond` pixels allowed more than one level apart where that is more than one in a thousand.
-    ///
-    /// A grain darkens whole cells, and a GPU renderer finds a pixel's cell in single precision. Under a transform
-    /// that turns the cells, a pixel whose centre maps onto the edge of a cell may so fall in the cell next to the
-    /// one the renderer in pure Swift finds in double precision, and take that cell's share: a few pixels of a
-    /// thousand, each wrong by up to the grain's amount.
     public static var grained: [(name: String, picture: Picture, beyond: Int)] {
         func under(_ effects: [Picture.Effect], opacity: Float = 1, blend: W3C.Compositing.BlendMode = .normal) -> Picture {
             Picture(backdrop + [.layer(Picture.Layer(content, effects: effects, opacity: opacity, blend: blend))])
