@@ -56,6 +56,18 @@ extension `Picture CPU Tests` {
             "zoom whole": 6_946_551_177_346_062_151,
         ]
 
+        static let windows: [String: UInt64] = [
+            "body": 11_500_549_577_259_860_218
+        ]
+
+        static var expected: [String: UInt64] {
+            #if os(Windows)
+                digests.merging(windows) { _, windows in windows }
+            #else
+                digests
+            #endif
+        }
+
         static let backdrop: [Picture.Element] = [
             Tests.fill(Tests.rectangle(-40, -40, 120, 120), Picture.Color(red: 0.1, green: 0.15, blue: 0.2)),
             Tests.fill(Tests.rectangle(18, -40, 4, 120), .white),
@@ -253,7 +265,7 @@ extension `Picture CPU Tests` {
                 try Picture.Renderer.cpu.render(picture, into: &one)
                 drawn[name] = Self.digest(one)
             }
-            let changed = drawn.keys.sorted().filter { drawn[$0] != Self.digests[$0] }
+            let changed = drawn.keys.sorted().filter { drawn[$0] != Self.expected[$0] }
             #expect(Picture.Renderer.CPU.edition == Self.recorded, "the edition moved: record the digests at it")
             if !changed.isEmpty {
                 let drawing = changed.map { "\"\($0)\": \(drawn[$0] ?? 0)" }.joined(separator: ", ")

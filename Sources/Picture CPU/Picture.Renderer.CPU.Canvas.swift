@@ -519,13 +519,8 @@
             }
 
             var levelLeaves: [Picture.Glass.Trace.Leaf] = []
-            let level: Picture.Plane.Circle?
-            do throws(Magnitude<Double>.Error) {
-                level = try Picture.Plane.Circle(center: .init([0, 0]), radius: 1e9)
-            } catch {
-                level = nil
-            }
-            if let index = pane.glass.body?.index, let level {
+            let level = Picture.Plane.Circle(center: .init([0, 0]), radius: 1e9)
+            if let index = pane.glass.body?.index {
                 let slab = Picture.Glass.Pane(
                     .ball(level),
                     glass: pane.glass,

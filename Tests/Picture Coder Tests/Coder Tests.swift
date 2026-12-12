@@ -29,7 +29,7 @@ import Testing
                     try #require(
                         Picture.Plane.Ellipse.Arc(
                             center: .init([2, 2]),
-                            semiaxes: try .init(major: 4, minor: 1.5),
+                            semiaxes: .init(major: 4, minor: 1.5),
                             rotation: .init(_unchecked: 0.3),
                             start: .init(_unchecked: 0),
                             end: .init(_unchecked: 2)
@@ -114,11 +114,11 @@ import Testing
                 .init(width: .init(_unchecked: 1), join: .bevel, cap: .square),
             ]
             let regions: [Picture.Plane.Region] = [
-                .ball(try .init(center: .init([1, 2]), radius: 3)),
+                .ball(.init(center: .init([1, 2]), radius: 3)),
                 .rectangle(.init(llx: 0, lly: 0, urx: 4, ury: 3), radius: 0.5),
                 .superellipse(.init(.init(llx: 1, lly: 1, urx: 5, ury: 6), radius: 1, exponent: 4)),
                 .path(square),
-                .union([.ball(try .init(center: .init([0, 0]), radius: 1)), .path(curves)], radius: 0.25),
+                .union([.ball(.init(center: .init([0, 0]), radius: 1)), .path(curves)], radius: 0.25),
             ]
             var shapes: [Picture.Element] = paints.map { .fill(curves, $0, rule: .evenodd) }
             shapes += zip(pens, paints).map { pen, paint in .stroke(square, paint, pen: pen) }
