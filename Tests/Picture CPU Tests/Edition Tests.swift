@@ -11,17 +11,11 @@ extension `Picture CPU Tests` {
 
     @testable import Picture_CPU
 
-    /// The edition's guard. Each picture below exercises one feature of the renderer on a small raster; the digest of
-    /// what it draws is recorded beside the edition it was recorded at. A change to drawing changes a digest and fails
-    /// this test until the edition is raised and the digests recorded again, so a store keyed by the edition never gives
-    /// back pixels an earlier drawing made. Features not drawn here are not guarded.
     extension `Picture CPU Tests`.`The edition names the drawing: a picture of each feature draws the pixels recorded at it` {
         typealias Tests = `Picture CPU Tests`
 
-        /// The edition the digests were recorded at.
         static let recorded = 14
 
-        /// The digests of the pictures by name, at `recorded`.
         static let digests: [String: UInt64] = [
             "blur": 16_365_094_295_220_398_297,
             "blur wide": 12_362_251_832_773_303_258,
@@ -68,7 +62,6 @@ extension `Picture CPU Tests` {
             Tests.fill(Tests.rectangle(-40, 12, 120, 3), Picture.Color(red: 0.9, green: 0.6, blue: 0.1)),
         ]
 
-        /// A scene seen square-on through an orthographic camera, into a viewport of 24 × 24.
         static func scene(
             _ models: [Picture.Scene.Model],
             shadows: [Picture.Glass.Shadow] = []
@@ -82,13 +75,11 @@ extension `Picture CPU Tests` {
             )
         }
 
-        /// A scene seen through a perspective lens whose window at the near plane 1 is −1…1, into a viewport of 24 × 24.
         static func deep(_ models: [Picture.Scene.Model]) throws -> Picture.Scene {
             let projection = try Projection<Double>(.perspective, left: -1, right: 1, bottom: -1, top: 1, near: 1, far: 20, depth: .symmetric)
             return Picture.Scene(camera: .init(projection: projection), viewport: .init(llx: 0, lly: 0, urx: 24, ury: 24), models: models)
         }
 
-        /// One picture for each feature, drawn on 24 × 24.
         static func pictures() throws -> [String: Picture] {
             let triangle = Tests.polygon([Tests.at(3.3, 4.1), Tests.at(35.7, 9.2), Tests.at(12.4, 33.8)])
             let gradient = Picture.Gradient(evenly: [.white, Picture.Color(red: 0.2, green: 0.4, blue: 0.9), .black])
@@ -132,7 +123,6 @@ extension `Picture CPU Tests` {
             ].merging(Self.more(triangle), uniquingKeysWith: { first, _ in first })
         }
 
-        /// One picture for each feature the first pictures do not reach, drawn on 24 × 24.
         static func more(_ triangle: Picture.Plane.Path) throws -> [String: Picture] {
             let content: Picture = [
                 Tests.fill(triangle, Tests.blue),
@@ -241,7 +231,6 @@ extension `Picture CPU Tests` {
             ]
         }
 
-        /// FNV-1a of every component's bits, in row order.
         static func digest(_ raster: Raster<Picture.Pixel>) -> UInt64 {
             var hash: UInt64 = 0xcbf2_9ce4_8422_2325
             for pixel in raster.pixels {
@@ -265,14 +254,11 @@ extension `Picture CPU Tests` {
                 drawn[name] = Self.digest(one)
             }
             let changed = drawn.keys.sorted().filter { drawn[$0] != Self.digests[$0] }
-            #expect(
-                changed.isEmpty && Picture.Renderer.CPU.edition == Self.recorded,
-                """
-                drawing changed: raise the edition and record the new digests (\(changed.joined(separator: ", ")); \
-                edition \(Picture.Renderer.CPU.edition), recorded at \(Self.recorded)): \
-                \(drawn.keys.sorted().map { "\"\($0)\": \(drawn[$0] ?? 0)" }.joined(separator: ", "))
-                """
-            )
+            #expect(Picture.Renderer.CPU.edition == Self.recorded, "the edition moved: record the digests at it")
+            if !changed.isEmpty {
+                let drawing = changed.map { "\"\($0)\": \(drawn[$0] ?? 0)" }.joined(separator: ", ")
+                Issue.record("drawing changed: raise the edition and record the new digests: \(drawing)")
+            }
         }
     }
 #endif
