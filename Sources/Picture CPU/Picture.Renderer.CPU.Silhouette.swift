@@ -1,10 +1,8 @@
 #if CPU
     import Picture
+    import Standard_Library_Extensions
 
     extension Picture.Renderer.CPU {
-        /// The outline of a scene's glass as drawn, over a box of raster space: at `fine` × `fine` points to a pixel,
-        /// whether glass is the nearest thing there, and from that the signed distance in pixels to the outline,
-        /// negative inside, exact out to a reach, as the GPU finds it.
         struct Silhouette {
             let box: Box
             let columns: Int
@@ -18,8 +16,6 @@
     }
 
     extension Picture.Renderer.CPU.Silhouette {
-        /// The outline's distances over a box, at the fine points `inside` marks, searched out to `reach` pixels as
-        /// the GPU searches them (`Raster.steps` and `Raster.outline`).
         init(_ box: Picture.Renderer.CPU.Box, inside: [Bool], reach: Int) {
             let fine = Self.fine
             let columns = box.width * fine
@@ -49,8 +45,6 @@
             self.init(box: box, columns: columns, rows: rows, distances: distances)
         }
 
-        /// The signed distance in pixels at a point of raster space, read bilinearly between the fine points, each
-        /// held to the box; far outside the box, infinite.
         func distance(_ x: Double, _ y: Double) -> Double {
             guard columns > 0, rows > 0, x.isFinite, y.isFinite else { return .infinity }
             let fine = Double(Self.fine)
@@ -63,7 +57,7 @@
                 value: { column, row in
                     distances[Swift.min(Swift.max(row, 0), rows - 1) * columns + Swift.min(Swift.max(column, 0), columns - 1)]
                 },
-                mixing: { $0 + ($1 - $0) * $2 }
+                mixing: { $0.interpolated(to: $1, at: $2) }
             )
             return Double(distance)
         }

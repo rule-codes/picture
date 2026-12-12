@@ -1,17 +1,15 @@
 public import Geometry
 public import Matrix
 public import Point
+import Standard_Library_Extensions
 
 extension Picture {
-    /// Meshes seen through a camera and drawn into a rectangle of the picture, through an optional haze.
     public struct Scene: Sendable, Hashable {
         public var camera: Camera
         public var viewport: Picture.Plane.Rectangle
         public var models: [Model]
         public var haze: Haze?
 
-        /// The soft shadows the scene's glass casts on the picture around it, from the outline of all its glass as
-        /// drawn, in order, after the opaque models and before the glass.
         public var shadows: [Picture.Glass.Shadow]
 
         public init(
@@ -31,46 +29,30 @@ extension Picture {
 }
 
 extension Picture.Scene {
-    /// Where the scene draws a point of a model: its place in the picture and its depth.
-    /// It is nil for a point in the plane of the eye or behind it.
     public func position(of point: Point::Point<3, Double>, in model: Model) -> Position? {
         position(of: point, through: camera.map(of: model.transform))
     }
 
-    /// Where the scene draws a point after a matrix into clip space, `Camera.map(of:)` of a model's transform,
-    /// so that `position(of:in:)` is this with the product made once per model instead of per point.
     @inlinable
     public func position(of point: Point::Point<3, Double>, through map: Matrix<4, 4, Double>) -> Position? {
         guard let normalized = Camera.normalized(point, through: map) else { return nil }
         return Position(normalized, in: viewport)
     }
 
-    /// The point of the world the scene shows at a point of the picture, at a distance ahead of the eye:
-    /// `Camera.point(under:distance:viewport:)` through this scene's camera and viewport.
     public func point(under point: Picture.Plane.Point<2>, distance: Double) -> Point::Point<3, Double>? {
         camera.point(under: point, distance: distance, viewport: viewport)
     }
 
-    /// The model transform that stands a model's origin at a point of the picture, at a distance ahead of the
-    /// eye: `Camera.placement(at:distance:viewport:)` through this scene's camera and viewport.
     public func placement(at point: Picture.Plane.Point<2>, distance: Double) -> Matrix<4, 4, Double>? {
         camera.placement(at: point, distance: distance, viewport: viewport)
     }
 
-    /// Where the scene draws a point of a model, with its distance ahead of the eye: `Camera.sight(of:in:viewport:)`
-    /// through this scene's camera and viewport.
     public func sight(of point: Point::Point<3, Double>, in model: Model) -> Camera.Sight? {
         camera.sight(of: point, in: model.transform, viewport: viewport)
     }
 }
 
 extension Picture.Scene {
-    /// A flat path lying in a model, as the scene draws it: the path's point (x, y) is the model's point
-    /// (x, y, 0), and the path, flattened to within `tolerance` in the model's units, has each vertex put at
-    /// its `position(of:in:)`. Straight lines stay straight through a perspective, so this is the path's
-    /// picture up to the flattening, magnified as much as the camera magnifies the model there. It is nil
-    /// when a vertex lies in the plane of the eye or behind it. Nothing hides it: depth is not kept, and a
-    /// caller that draws several such paths orders them from far to near.
     public func projected(
         _ path: Picture.Plane.Path,
         in model: Matrix<4, 4, Double>,
@@ -101,18 +83,6 @@ extension Picture.Scene {
 }
 
 extension Picture.Scene {
-    /// The scene through a shutter that was open for the last `shutter` of the way from the same scene a moment
-    /// earlier, blurred by how its camera and its models moved as the exposure says. The earlier scene gives the
-    /// earlier camera and the earlier transform of each model, paired with this scene's models by their place
-    /// in the list; a model past the end of the earlier list stood still. Everything else is this scene's. The
-    /// shutter opened at the scene interpolated from the earlier one at 1 − shutter: the camera as
-    /// `Camera.interpolated(to:at:)` takes it, and
-    /// each model's transform as a rigid motion (`Matrix.Rigid.interpolated(to:at:)`, its origin going straight
-    /// and its turn even) where both transforms are one to within a millionth, and entry by entry where either is
-    /// not. `samples(n)` is `Picture.exposure(samples:_:)` of the scene mixed from the opening to this one at each
-    /// fraction; `bands(n)` draws each band of `bands` as it stood at the opening, in a layer under
-    /// `smear(since:)` of the band against the band at the opening. A shutter that is not positive, a scene that
-    /// did not move, and an exposure of no samples or no bands give the scene itself.
     public func exposure(since earlier: Picture.Scene, shutter: Double = 1, _ exposure: Picture.Exposure) -> Picture {
         guard shutter > 0 else { return [.scene(self)] }
         let opened = interpolated(since: earlier, at: 1 - shutter)
@@ -139,10 +109,6 @@ extension Picture.Scene {
         }
     }
 
-    /// The scene a share of the way from an earlier one: the camera `earlier.camera.interpolated(to: camera, at:)`, and
-    /// each model's transform from its earlier one, paired by place in the list, as a rigid motion where both are
-    /// one to within a millionth and entry by entry otherwise; a model the earlier scene does not list stands
-    /// still. A share of 1 gives this scene's camera and transforms.
     func interpolated(since earlier: Picture.Scene, at share: Double) -> Self {
         var scene = self
         scene.camera = earlier.camera.interpolated(to: camera, at: share)
@@ -152,26 +118,19 @@ extension Picture.Scene {
         return scene
     }
 
-    /// Two model transforms mixed: equal ones kept, the first at a share of 0 and the second at 1, as rigid
-    /// motions where both are one to within a millionth, and entry by entry where either is not.
     static func interpolated(_ first: Matrix<4, 4, Double>, _ second: Matrix<4, 4, Double>, at share: Double) -> Matrix<4, 4, Double> {
         if first == second || share == 0 { return first }
         if share == 1 { return second }
         guard let start = Matrix<4, 4, Double>.Rigid(first, within: 1e-6), let end = Matrix<4, 4, Double>.Rigid(second, within: 1e-6) else {
             return Matrix<4, 4, Double>(
                 rows: InlineArray { row in
-                    InlineArray { column in first.rows[row][column] + (second.rows[row][column] - first.rows[row][column]) * share }
+                    InlineArray { column in first.rows[row][column].interpolated(to: second.rows[row][column], at: share) }
                 }
             )
         }
         return start.interpolated(to: end, at: share).matrix
     }
 
-    /// The places in the list of the scene's models in `count` bands by the distance ahead of the eye of each model's mean vertex, cut
-    /// evenly in one over that distance between the farthest model and the nearest, so that a forward travel
-    /// smears each band about as much more than the one behind it; the bands from far to near, each its models'
-    /// places in their order, empty bands left out. A model with no vertices or a mean vertex not ahead of
-    /// the eye goes with the nearest.
     func members(_ count: Int) -> [[Int]] {
         let nearness: [Double?] = models.map { model in
             let vertices = model.mesh.vertices
@@ -197,14 +156,6 @@ extension Picture.Scene {
         }
     }
 
-    /// The radial blur that best smears the scene along the way its points came on the frame since the same scene
-    /// a moment earlier, each vertex seen then through the earlier scene's camera and the earlier transform of its
-    /// model, paired by place in the list; a model the earlier scene does not list stood still. It is the zoom
-    /// whose read at fraction 1 is, by least squares over every vertex that both scenes see, where the earlier
-    /// scene put the point this one sees there. A zoom reads from a point toward its centre, so it carries the
-    /// frame by a scale about a point; a travel that is a shift alone is taken as a zoom of amount 10⁻⁶ about a
-    /// centre far along the shift. It is nil when fewer than two vertices are seen by both or none moves by a
-    /// millionth of a unit.
     public func smear(since earlier: Picture.Scene) -> Picture.Effect.Zoom? {
         var count = 0.0
         var sums = (px: 0.0, py: 0.0, qx: 0.0, qy: 0.0, pp: 0.0, pq: 0.0)

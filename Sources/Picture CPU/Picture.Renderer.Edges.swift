@@ -1,33 +1,18 @@
 #if CPU
     package import Picture
     import Numeric
+    import Standard_Library_Extensions
 
     extension Picture.Renderer {
-        /// The straight edges of what a paint of a shape covers, in the pixels of the area it reaches, each as its two
-        /// ends (x, y, x, y), for the GPU to work the coverage out from: every edge adds its signed area to the
-        /// pixels of each row it crosses, and a row's running sum is the winding there, held to one under `nonzero`
-        /// and folded under `evenodd`.
-        ///
-        /// A fill's edges are its path flattened in raster space to `Picture.Renderer.CPU.tolerance`, as the CPU
-        /// flattens it. A stroke's are not its outline: they are a quadrilateral along each flattened piece of the
-        /// path, a piece of each join and each cap, all turning the same way, so that `nonzero` takes their union.
-        /// That differs from the outline's exact coverage only in pixels where two pieces overlap partly, and costs
-        /// none of the outline's work.
         package struct Edges: Sendable {
             package var ends: [SIMD4<Float>]
             package var evenOdd: Bool
-            /// Where each row's list of the edges that cross it begins in `indices`, and after the last row where
-            /// the lists end; empty until the edges are binned.
             package var offsets: [Int32] = []
-            /// The edges crossing each row, by their place in `ends`, row after row and in the order of the edges.
             package var indices: [Int32] = []
         }
     }
 
     extension Picture.Renderer.Edges {
-        /// The edges with each of an area's rows listing the edges that cross it, as the coverage kernel reads them:
-        /// a row from `top` to `top + 1` lists an edge whose lower end lies above `top + 1` and whose upper end lies
-        /// below `top`, as the kernel tests, so that it adds the same pieces in the same order as reading them all.
         package func binned(rows: Int) -> Self {
             var binned = self
             let rows = Swift.max(rows, 0)
@@ -70,13 +55,10 @@
     }
 
     extension Picture.Renderer.Edges {
-        /// Closed rings of points, each ring's last point joined back to its first.
         package typealias Rings = [[(x: Double, y: Double)]]
 
-        /// A polygon's corners in shape space, turning counter-clockwise.
         typealias Polygon = [(x: Double, y: Double)]
 
-        /// The edges of rings, under a transform where they are in shape space, in an area's pixels.
         package init(_ rings: Rings, under transform: Picture.Transform? = nil, evenOdd: Bool, in area: Picture.Renderer.CPU.Box) {
             var ends: [SIMD4<Float>] = []
             ends.reserveCapacity(rings.reduce(0) { $0 + $1.count })
@@ -100,8 +82,6 @@
             self.init(ends: ends, evenOdd: evenOdd)
         }
 
-        /// The tolerance in shape space a stroke under a transform is flattened to: the CPU's, in raster space,
-        /// over the transform's stretch rounded up to a quarter of an octave, so that a little zoom keeps it.
         package static func tolerance(_ transform: Picture.Transform) -> Double {
             let stretch = Picture.Renderer.CPU.stretch(transform)
             guard stretch > 0x1p-40, stretch < 0x1p40 else { return Picture.Renderer.CPU.tolerance / Swift.max(stretch, 1) }
@@ -112,7 +92,6 @@
             return Picture.Renderer.CPU.tolerance / Swift.max(rounded, stretch)
         }
 
-        /// The rings of a path of raster space, flattened to `Picture.Renderer.CPU.tolerance` as the CPU flattens it.
         package static func filling(_ path: Picture.Plane.Path) throws(Picture.Renderer.Error) -> Rings {
             let flat: Picture.Plane.Path
             do throws(Picture.Plane.Path.Error) {
@@ -123,9 +102,6 @@
             return flat.subpaths.map { Self.points(of: $0) }.filter { $0.count > 1 }
         }
 
-        /// The pieces of a stroke of a path of shape space flattened to a tolerance in shape space, as rings in
-        /// shape space, or nil for a stroke left to the CPU: one with a subpath that has no length and a square
-        /// cap, which only the CPU's outline gives a direction (a round cap is a disc), or one that turns back on itself (`stroke(_:closed:half:pen:tolerance:into:)`).
         package static func stroking(
             _ path: Picture.Plane.Path,
             with pen: Picture.Plane.Path.Stroke,
@@ -153,15 +129,11 @@
             return polygons
         }
 
-        /// Whether two points are one but for rounding: a flattened closed curve may end a few units in the last
-        /// place from where it began.
         static func same(_ a: (x: Double, y: Double), _ b: (x: Double, y: Double)) -> Bool {
             let scale = Swift.max(1, abs(a.x), abs(a.y), abs(b.x), abs(b.y))
             return abs(a.x - b.x) <= 1e-9 * scale && abs(a.y - b.y) <= 1e-9 * scale
         }
 
-        /// The vertices of a subpath flattened to a tolerance, each with whether flattening put it inside a curve, where
-        /// a stroke joins round whatever its pen says.
         static func vertices(
             of subpath: Picture.Plane.Path.Subpath,
             tolerance: Double
@@ -188,7 +160,6 @@
             return vertices
         }
 
-        /// The points of a flattened subpath: its start and the end of each piece.
         static func points(of subpath: Picture.Plane.Path.Subpath) -> [(x: Double, y: Double)] {
             var points: [(x: Double, y: Double)] = [(subpath.start[0], subpath.start[1])]
             for segment in subpath.segments {
@@ -198,7 +169,6 @@
             return points
         }
 
-        /// An edge in an area's pixels, left out when it is level, since it adds nothing.
         package static func add(_ start: (x: Double, y: Double), _ end: (x: Double, y: Double), in area: Picture.Renderer.CPU.Box, to ends: inout [SIMD4<Float>]) {
             guard start.y != end.y else { return }
             let left = Double(area.left)
@@ -206,12 +176,6 @@
             ends.append(SIMD4(Float(start.x - left), Float(start.y - top), Float(end.x - left), Float(end.y - top)))
         }
 
-        /// The pieces of a stroke of a polyline with no repeated point, which meet without overlapping: along each
-        /// piece the band between its two offset lines, ended at each vertex by the line from the outer offset
-        /// through the vertex to where the inner offset lines of the two pieces cross; the joins between them on
-        /// the outer side; and the caps of an open one. A corner whose crossing lies beyond a piece's other end is
-        /// left uncut, its two pieces ended square across, and their overlap is added turning the other way, so that
-        /// the winding counts it once. False where the path turns back on itself, for a stroke left to the CPU.
         static func stroke(
             _ points: [(x: Double, y: Double)],
             _ smooth: Set<Int>,
@@ -325,8 +289,6 @@
             return true
         }
 
-        /// The piece of a join at a vertex between a piece with one normal and the next with another, on the side
-        /// the path turns away from.
         static func join(
             at vertex: (x: Double, y: Double),
             from first: (x: Double, y: Double),
@@ -375,8 +337,6 @@
             }
         }
 
-        /// The points of an arc of a circle around a centre, from one offset of the radius's length through a
-        /// second to a third, each half of it at most half a turn, with sides within a tolerance of the circle.
         static func arc(
             around center: (x: Double, y: Double),
             from start: (Double, Double),
@@ -406,7 +366,6 @@
             return points
         }
 
-        /// A circle as a polygon whose sides lie within a tolerance of it.
         static func circle(at center: (x: Double, y: Double), radius: Double, tolerance: Double) -> Polygon {
             let step = tolerance < radius ? 2 * Double.math.acos(1 - tolerance / radius) : Double.pi / 4
             let sides = Swift.min(Swift.max(Int((2 * Double.pi / step).rounded(.up)), 8), 1024)
@@ -416,7 +375,6 @@
             }
         }
 
-        /// The part of a convex polygon inside another convex polygon (Sutherland and Hodgman).
         static func clipped(_ subject: Polygon, by clip: Polygon) -> Polygon {
             let turning = area(clip) > 0 ? 1.0 : -1.0
             var output = subject
@@ -433,7 +391,7 @@
                     let side = dx * (p.y - a.y) - dy * (p.x - a.x)
                     let other = dx * (q.y - a.y) - dy * (q.x - a.x)
                     let t = side / (side - other)
-                    return (p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t)
+                    return (p.x.interpolated(to: q.x, at: t), p.y.interpolated(to: q.y, at: t))
                 }
                 let input = output
                 output = []
@@ -456,7 +414,6 @@
             return output
         }
 
-        /// A polygon's area, positive when it turns counter-clockwise.
         static func area(_ polygon: Polygon) -> Double {
             var total = 0.0
             for index in polygon.indices {
@@ -467,14 +424,12 @@
             return total / 2
         }
 
-        /// Adds a polygon turning clockwise, so that its winding takes away what two others counted twice.
         static func subtract(_ polygon: Polygon, from polygons: inout [Polygon]) {
             let total = area(polygon)
             guard total != 0, total.isFinite else { return }
             polygons.append(total < 0 ? polygon : polygon.reversed())
         }
 
-        /// Adds a polygon turning counter-clockwise, reversed when it turns the other way, and none with no area.
         static func add(_ polygon: Polygon, to polygons: inout [Polygon]) {
             var area = 0.0
             for index in polygon.indices {

@@ -1,10 +1,9 @@
 #if CPU
     import Numeric
     import Picture
+    import Standard_Library_Extensions
 
     extension Picture.Renderer.CPU {
-        /// A scene made ready for sampling: triangles in raster space with a depth at each corner, the colour
-        /// each opaque one draws or, for a shaded one, how it is shaded, and for each glass one the surface it shows.
         struct Stage {
             var opaque: [InlineArray<3, Point<3, Double>>] = []
             var colors: [Picture.Pixel] = []
@@ -18,8 +17,6 @@
     }
 
     extension Picture.Renderer.CPU.Stage {
-        /// The scene's models as triangles in raster space under a transform from the scene's space, with
-        /// points drawn as discs fine enough for a raster sampled `samples` times along each side of a pixel.
         init(_ scene: Picture.Scene, _ transform: Picture.Transform, samples: Int) {
             self.init()
             let lower = scene.camera.projection.depth.range.lowerBound
@@ -140,7 +137,6 @@
             }
         }
 
-        /// An opaque triangle in raster space and its colour, or how it is shaded.
         mutating func add(_ triangle: [Point<3, Double>], _ pixel: Picture.Pixel, _ shaded: Picture.Renderer.CPU.Facet? = nil) {
             opaque.append([triangle[0], triangle[1], triangle[2]])
             colors.append(pixel)
@@ -148,7 +144,6 @@
             widen(triangle)
         }
 
-        /// Grows the box around everything the stage draws to hold a triangle.
         mutating func widen(_ triangle: [Point<3, Double>]) {
             let across = triangle.map { $0[0] }
             let down = triangle.map { $0[1] }
@@ -157,15 +152,13 @@
             bounds = bounds.union(box.expanded(1, 1))
         }
 
-        /// A position of the scene's space, with its depth, moved into raster space.
         static func moved(_ position: Picture.Scene.Position, _ transform: Picture.Transform) -> Point<3, Double> {
             let moved = transform.applied(to: Vector([position.point[0], position.point[1]]))
             return Point<3, Double>([moved[0], moved[1], position.depth])
         }
 
-        /// The corner a fraction of the way from one corner to another, every quantity moved along a line.
         static func mix(_ a: Corner, _ b: Corner, _ fraction: Double) -> Corner {
-            func along(_ x: Double, _ y: Double) -> Double { x + (y - x) * fraction }
+            func along(_ x: Double, _ y: Double) -> Double { x.interpolated(to: y, at: fraction) }
             return Corner(
                 point: Point<3, Double>([along(a.point[0], b.point[0]), along(a.point[1], b.point[1]), along(a.point[2], b.point[2])]),
                 distance: along(a.distance, b.distance),
@@ -175,7 +168,6 @@
             )
         }
 
-        /// The part of a convex polygon in front of the near plane, cut where it crosses.
         static func clipped(_ corners: [Corner]) -> [Corner] {
             var kept: [Corner] = []
             for (a, b) in zip(corners, corners.dropFirst() + corners.prefix(1)) {
@@ -187,7 +179,6 @@
             return kept
         }
 
-        /// The part of an edge in front of the near plane, or nil when none of it is.
         static func clipped(_ a: Corner, _ b: Corner) -> (Corner, Corner)? {
             switch (a.distance >= 0, b.distance >= 0) {
             case (true, true): return (a, b)
@@ -197,13 +188,11 @@
             }
         }
 
-        /// A polygon as triangles fanning from its first corner.
         static func fan(_ polygon: [Corner]) -> [(Corner, Corner, Corner)] {
             guard let first = polygon.first else { return [] }
             return zip(polygon.dropFirst(), polygon.dropFirst(2)).map { (first, $0, $1) }
         }
 
-        /// The two triangles of a line `width` wide from one position to another, each end at its own depth.
         static func line(_ a: Picture.Scene.Position, _ b: Picture.Scene.Position, width: Double) -> [[Picture.Scene.Position]] {
             let across = b.point[0] - a.point[0]
             let down = b.point[1] - a.point[1]
@@ -219,7 +208,6 @@
             return [[corner(a, 1), corner(b, 1), corner(b, -1)], [corner(a, 1), corner(b, -1), corner(a, -1)]]
         }
 
-        /// A disc of a radius around a position as triangles fanning from its centre, all at its depth.
         static func disc(_ centre: Picture.Scene.Position, radius: Double, sides: Int) -> [[Picture.Scene.Position]] {
             let rim = (0...sides).map { step in
                 let angle = 2 * Double.pi * Double(step % sides) / Double(sides)
@@ -233,18 +221,12 @@
     }
 
     extension Picture.Renderer.CPU {
-        /// The sample points of a scene along each side of a pixel: a pixel takes the mean of `samples` × `samples`.
         static let samples: Int = 4
 
-        /// The side of the square tiles a scene is sampled in, in pixels.
         static let tile: Int = 32
     }
 
     extension Picture.Renderer.CPU.Stage {
-        /// For each tile of a box, in row order, the tile and the numbers of the triangles that can reach it, in
-        /// their original order, so that a tie in depth goes to the same triangle as over the whole box. A
-        /// triangle is listed for the tiles its box reaches, but for those that one of its edges clears: a long
-        /// thin triangle is listed along its length, not over the whole of its box.
         static func tiles(
             _ triangles: [InlineArray<3, Point<3, Double>>],
             over box: Picture.Renderer.CPU.Box
@@ -281,9 +263,6 @@
             }
         }
 
-        /// Whether a box of raster space lies wholly beyond one edge of a triangle, so that the triangle has no
-        /// point in it. Each corner of the box must lie beyond the edge by more than rounding can account for,
-        /// here or where the triangle is sampled; a triangle without area, or one too large to measure, clears nothing.
         static func clears(_ triangle: InlineArray<3, Point<3, Double>>, _ box: Picture.Renderer.CPU.Box) -> Bool {
             let turn = (triangle[1][0] - triangle[0][0]) * (triangle[2][1] - triangle[0][1]) - (triangle[1][1] - triangle[0][1]) * (triangle[2][0] - triangle[0][0])
             guard turn > 0 || turn < 0 else { return false }
@@ -296,7 +275,6 @@
                 let end = triangle[(edge + 1) % 3]
                 edge += 1
                 let run = (x: end[0] - start[0], y: end[1] - start[1])
-                /// Whether a point lies beyond the edge, on the side away from the triangle.
                 func beyond(_ x: Double, _ y: Double) -> Bool {
                     let slack = (abs(run.x) * (abs(y) + abs(start[1])) + abs(run.y) * (abs(x) + abs(start[0]))) * 0x1p-40
                     return sign * (run.x * (y - start[1]) - run.y * (x - start[0])) < -slack
@@ -306,7 +284,6 @@
             return false
         }
 
-        /// Some triangles moved to a tile's sample points, `samples` to a pixel along each side.
         static func fine(
             _ triangles: [InlineArray<3, Point<3, Double>>],
             _ numbers: [Int],
@@ -323,7 +300,6 @@
             }
         }
 
-        /// The nearest of some triangles at each sample point of a tile, `samples` × `samples` to a pixel, row by row.
         static func hits(
             _ triangles: [InlineArray<3, Point<3, Double>>],
             _ numbers: [Int],
@@ -338,7 +314,6 @@
             }.pixels
         }
 
-        /// As `hits`, for a surface that needs no weights: which triangle is nearest at each sample point, and its depth.
         static func nearest(
             _ triangles: [InlineArray<3, Point<3, Double>>],
             _ numbers: [Int],

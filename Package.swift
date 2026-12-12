@@ -62,6 +62,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/quaternion", branch: "main"),
         .package(url: "https://github.com/rule-codes/refraction", branch: "main"),
         .package(url: "https://github.com/rule-codes/shader", branch: "main", traits: ["Cardinal", "WebGPU"]),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(url: "https://github.com/rule-codes/attenuation", branch: "main"),
         .package(url: "https://github.com/rule-codes/studio", branch: "main"),
         .package(url: "https://github.com/rule-codes/bounding", branch: "main"),
@@ -110,6 +111,7 @@ let package = Package(
         .target(
             name: "Picture",
             dependencies: [
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .target(name: "Picture Shader"),
                 .product(name: "Attenuation", package: "attenuation"),
                 .product(name: "Angle", package: "angle"),
@@ -152,6 +154,7 @@ let package = Package(
         .target(
             name: "Picture CPU",
             dependencies: [
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .target(name: "Picture"),
                 .target(name: "Picture Shader"),
                 .target(name: "Picture Drawing"),
