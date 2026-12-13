@@ -3,9 +3,6 @@
     package import Picture
 
     extension Picture.Renderer.CPU {
-        /// The kept images a renderer has drawn, as a value: whoever renders a run of pictures holds it and lends it
-        /// to each render. It keeps the images asked for in the last two spans of half of
-        /// `bound` pixels.
         package struct Cache: Sendable {
             let bound: Int
             var kept: __CacheSpans<Key, Kept>
@@ -22,7 +19,6 @@
             kept.value(for: key).map { ($0.raster, $0.hash) }
         }
 
-        /// Whether a raster is kept under a key.
         package func holds(_ key: Key) -> Bool {
             kept.contains(key)
         }
@@ -33,7 +29,6 @@
             kept.keep(Kept(raster: raster, hash: hash), for: key, cost: Cardinal(UInt(size)))
         }
 
-        /// A raster drawn for a key, hashed and kept.
         @discardableResult
         package mutating func keep(_ raster: Raster<Picture.Pixel>, for key: Key) -> (raster: Raster<Picture.Pixel>, hash: Int) {
             var hasher = Hasher()
@@ -43,8 +38,6 @@
             return (raster, hash)
         }
 
-        /// The kept images a picture names, each once, in the order the picture first names them, and for each
-        /// image in the picture's order the place of its key.
         package static func keys(
             of picture: Picture,
             under studio: Picture.Studio,
@@ -67,7 +60,6 @@
             return (keys, order)
         }
 
-        /// The kept images a picture names that this cache does not hold.
         package func missing(
             _ picture: Picture,
             under studio: Picture.Studio = .dark,
@@ -76,8 +68,6 @@
             Self.keys(of: picture, under: studio, leaving: leaving).keys.filter { !holds($0) }
         }
 
-        /// The picture with each kept image it names holding its pixels: found in this cache, or drawn now by
-        /// `draw` and kept.
         package mutating func resolved<E: Swift.Error>(
             _ picture: Picture,
             under studio: Picture.Studio = .dark,
@@ -106,9 +96,6 @@
     }
 
     extension Picture.Renderer.CPU.Cache {
-        /// Adds the source of every image a picture paints with to a set, and the sources their drawings' pictures
-        /// name, as deep as they go, each under the studio it is drawn under: the one in effect where its image
-        /// stands, starting from `studio`.
         package static func sources(of picture: Picture, under studio: Picture.Studio, into named: inout Set<Key>) {
             var found: [Key] = []
             Picture.Renderer.CPU.images(of: picture, under: studio) { image, studio in
@@ -123,10 +110,6 @@
     }
 
     extension Picture.Renderer.CPU {
-        /// Calls `body` with every image a picture paints with and the studio in effect where it stands, the
-        /// nearest enclosing group's or else `studio`, in the order `mapped(_:_:)` meets them: an element's fill
-        /// before its stroke, and a group's or a layer's content where the group or layer stands. The picture an
-        /// image names as its source is not looked into.
         static func images(of picture: Picture, under studio: Picture.Studio, _ body: (Picture.Image, Picture.Studio) -> Void) {
             for element in picture.elements {
                 switch element {
@@ -143,8 +126,6 @@
             }
         }
 
-        /// A picture with every image it paints with replaced by what `change` makes of it, in the order
-        /// `images(of:_:)` meets them.
         static func mapped(_ picture: Picture, _ change: (Picture.Image) -> Picture.Image) -> Picture {
             Picture(
                 picture.elements.map { element in

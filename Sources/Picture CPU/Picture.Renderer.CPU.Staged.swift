@@ -4,63 +4,41 @@
     package import Picture
 
     extension Picture.Renderer.CPU {
-        /// A scene made ready for the GPU: what the glass pass and the pass before it read, as flat rows of single
-        /// precision. Places in the raster count from the area's corner, places in eye space from their model's
-        /// centre, and depths from the depth at infinity, so that single precision keeps what it can.
         package struct Staged {
-            /// The pixels the scene may change.
             package let area: Box
 
-            /// How far a surface may lie, how the haze thickens (its density, then what a depth is taken into a
-            /// distance by), and whether depths are those of a perspective lens.
             package let depth: SIMD4<Float>
             package let haze: SIMD4<Float>
 
-            /// Seven rows a triangle: its corners in the raster with their divisors, its corners' normals (the first
-            /// with the number of its shade, or -1), and its colour.
             package let opaque: Listed
 
-            /// Two rows a shade: the direction of its light with that direction's length, then its sheen, its power,
-            /// and where its ramp begins and how many stops it has.
             package let shades: [SIMD4<Float>]
             package let ramps: [Picture.Gradient.Ramp]
 
-            /// Six rows a triangle: its corners in the raster with their divisors, then its corners' normals, the
-            /// first with its model and the second with its place among the solids.
             package let glass: Listed
 
-            /// Ten rows a model, as the glass kernel's `Model` reads them.
             package let models: [SIMD4<Float>]
 
-            /// The trees of the bodies' triangles, two rows a node, and the triangles they hold, six rows each.
             package let nodes: [SIMD4<Float>]
             package let solids: [SIMD4<Float>]
 
-            /// The indices of the bodies that part colours, at every wavelength of every spectrum.
             package let indices: [Float]
 
-            /// The deviations of the frosts, in pixels.
             package let frosts: [Double]
 
-            /// How far aside the glass reads.
             package let aside: Int
 
-            /// The box the shadows fall in and how far from the outline they reach, in pixels.
             package let outlined: Box
             package let reach: Int
         }
     }
 
     extension Picture.Renderer.CPU.Staged {
-        /// The sample points along each side of a pixel, and the side of a tile.
         package static var samples: Int { Picture.Renderer.CPU.samples }
         package static var side: Int { Picture.Renderer.CPU.tile }
 
-        /// How many points a silhouette has along each side of a pixel.
         package static var fine: Int { Picture.Renderer.CPU.Silhouette.fine }
 
-        /// How far the weights of every spectrum go: for each count where its own begin and how many there are, and
-        /// the weights of red, green and blue one after another.
         package static let spectra: (places: [SIMD2<Int32>], weights: [SIMD4<Float>]) = {
             var places: [SIMD2<Int32>] = []
             var weights: [SIMD4<Float>] = []
@@ -71,7 +49,6 @@
             return (places, weights)
         }()
 
-        /// The distinct frosts of a scene's glasses.
         package static func levels(_ scene: Picture.Scene) -> [Double] {
             var levels: [Double] = []
             for model in scene.models {
@@ -83,7 +60,6 @@
     }
 
     extension Picture.Renderer.CPU.Staged {
-        /// A scene under a state on a canvas of a box, or nil where it draws nothing there.
         package init?(_ scene: Picture.Scene, _ state: Picture.Renderer.CPU.State, in box: Picture.Renderer.CPU.Box) {
             let stage = Picture.Renderer.CPU.Stage(scene, state.transform, samples: Self.samples)
             let area = stage.bounds.intersection(state.reach(in: box))
@@ -239,8 +215,6 @@
     }
 
     extension Picture.Renderer.CPU.Lens {
-        /// The map from a place in eye space, counted from a centre, to the raster, counted from a box's corner, as
-        /// rows of x, of y and of what both are divided by; all zero where there is no viewport.
         func rows(around centre: Vector<3, Double>, from box: Picture.Renderer.CPU.Box) -> [SIMD4<Float>] {
             guard let viewport else { return [.zero, .zero, .zero] }
             let clip = projection.coefficients

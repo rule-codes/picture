@@ -1,15 +1,7 @@
 extension Painter {
-    /// One rectangle to an edge of a shape, in the part of a texture that holds the shape's coverage: the pixels of
-    /// the rows the edge crosses, from the edge's left end to the part's right side. Six corners to an instance,
-    /// an edge to an instance.
-    ///
-    /// An edge is its two ends in pixels counted from the part's corner. With every edge of a shape drawn so, and
-    /// what `Painter.Swept` gives added up, a pixel holds the shape's winding there.
     package struct Sweep: Shader.Vertex {
         let ends: Shader.Buffer<SIMD4<Float>>
-        /// For each edge, the corner of its shape's part in the texture, and the part's columns and rows.
         let parts: Shader.Buffer<SIMD4<Int32>>
-        /// The texture's columns and rows.
         let size: SIMD4<Float>
 
         @inline(always)

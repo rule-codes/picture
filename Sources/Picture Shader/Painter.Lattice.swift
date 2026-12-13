@@ -1,7 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// The gradients of a block of lattice points, laid out x fastest, then y, then z.
     package struct Lattice: Shader.Kernel {
         let table: Shader.Buffer<SIMD4<Float>>
         let seed: SIMD2<UInt64>

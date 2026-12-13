@@ -5,26 +5,16 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Drawing {
-        /// What a layer's composite does itself in place of passes over the layer's sheet: the mask the layer's
-        /// content ends on and the grains its effects end on, all of them or none, with the layer whose sheet is still drawn.
         struct Fold {
-            /// The layer without what is folded: its sheet is drawn, and kept, as any layer's.
             var inner: Picture.Layer
 
-            /// The image a mask the content ends on puts on with destination-in, or nil.
             var veil: Picture.Shape?
 
-            /// The grains the effects end on, in order.
             var grains: [Picture.Effect.Grain]
         }
 
-        /// The most grains a composite applies itself.
-        ///
-        /// `Child` holds as many.
         static let grains = 4
 
-        /// Whether an effect under a transform leaves a sheet as it is: a blur whose spreads read only each
-        /// pixel's own, as a blur far narrower than a pixel does.
         static func still(_ effect: Picture.Effect, _ transform: Picture.Transform, _ inverse: Picture.Transform) throws(Picture.Renderer.Error) -> Bool {
             guard case .blur = effect else { return false }
             for step in try Picture.Renderer.CPU.Step.steps(effect, transform, inverse) {
@@ -33,10 +23,6 @@
             return true
         }
 
-        /// What of a layer under a transform its composite does itself, or nil when that is nothing. Grains are
-        /// taken from the end of the effects. A mask is taken when the content ends on a layer that puts one image
-        /// on with destination-in and every effect before the grains leaves the sheet as it is, so that putting
-        /// the mask on after them gives the same pixels; those effects are then left out.
         static func fold(_ layer: Picture.Layer, under transform: Picture.Transform) throws(Picture.Renderer.Error) -> Fold? {
             guard let inverse = Picture.Renderer.CPU.State(transform: transform, mask: nil).inverse else { return nil }
             var effects = layer.effects
@@ -67,8 +53,6 @@
             return Fold(inner: Picture.Layer(content, effects: effects), veil: veil, grains: grains)
         }
 
-        /// A sheet as the kernels that fold read it, with the buffers of its mask: the image's sheet and the share
-        /// of each pixel of `area` the image's shape covers. The coverage is given up by the caller.
         mutating func child(
             _ sheet: Picture.Renderer.Metal.Canvas,
             of layer: Picture.Layer,
@@ -113,8 +97,6 @@
             return (child, veil, coverage)
         }
 
-        /// Puts a layer down with its last mask and grains applied by the composite itself, pixel for pixel as the
-        /// passes over its sheet would leave it; false for a layer with neither.
         mutating func folded(
             _ layer: Picture.Layer,
             on canvas: Picture.Renderer.Metal.Canvas,

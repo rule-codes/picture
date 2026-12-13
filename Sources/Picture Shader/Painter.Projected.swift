@@ -2,8 +2,6 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// An image's sheet put on a shape through a map in perspective, read beyond its edge as the image says: 0 one
-    /// colour, 1 its nearest pixel, 2 again from the other side, 3 mirrored.
     package struct Projected: Shader.Kernel {
         let canvas: Painter.Canvas
         let area: Painter.Box
@@ -60,7 +58,6 @@ extension Painter.Projected {
         canvas.update(x, y) { source.composited(over: $0, coverage: covered) }
     }
 
-    /// The sheet's pixel at a place, beyond its edge as the image says.
     @inline(always)
     func pixel(_ column: Int32, _ row: Int32) -> Painter.Pixel {
         let columns = sheet.box.columns

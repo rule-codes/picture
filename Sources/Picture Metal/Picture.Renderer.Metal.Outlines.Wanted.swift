@@ -5,35 +5,23 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Outlines {
-        /// The outlines a picture's shapes will ask for that depend on no canvas: a fill's flattened rings under
-        /// its transform, and a stroke's pieces. They are a pure function of the picture, so they are listed and
-        /// worked out away from the context, by whoever is about to draw the picture, and handed to it before it
-        /// draws; the context then finds them where it would have made them.
         struct Wanted: Sendable {
             var items: [Item] = []
-            /// The parts the picture paints with, each once, and for each the part it stands in.
             var parts: [(key: Picture.Renderer.Metal.Images.Key, within: Int?)] = []
         }
     }
 
     extension Picture.Renderer.Metal.Outlines.Wanted {
-        /// The parts a picture drawn under the dark studio over a box paints with, as deep as they go, and no
-        /// outlines: what a context is asked about first, to say which it keeps.
         init(parts picture: Picture, in box: Picture.Renderer.CPU.Box) {
             var seen: [Picture.Renderer.Metal.Images.Key: Int] = [:]
             gather(picture, .identity, .dark, in: box, within: nil, &seen, kept: nil)
         }
 
-        /// The outlines a picture drawn under the dark studio over a box will ask for, as deep as its parts go,
-        /// but for the parts `kept` says a context keeps, by their place among `parts`: their sheets are read
-        /// and their pictures not drawn.
         init(_ picture: Picture, in box: Picture.Renderer.CPU.Box, kept: [Bool]) {
             var seen: [Picture.Renderer.Metal.Images.Key: Int] = [:]
             gather(picture, .identity, .dark, in: box, within: nil, &seen, kept: kept)
         }
 
-        /// Walks a picture as the context's drawing does. Without `kept` it lists parts alone; with it, it lists
-        /// the outlines too and stays out of the parts kept.
         mutating func gather(
             _ picture: Picture,
             _ transform: Picture.Transform,
@@ -101,8 +89,6 @@
             }
         }
 
-        /// Whether a path under a transform may reach into a box: whether the box of its own bounds does, taken
-        /// through the transform, which never says no for a path that reaches in.
         static func reaches(_ path: Picture.Plane.Path, _ transform: Picture.Transform, _ box: Picture.Renderer.CPU.Box) -> Bool {
             guard let bounds = path.boundingBox else { return false }
             var left = Double.infinity
@@ -124,8 +110,6 @@
             return right >= Double(box.left) - 1 && left <= Double(box.right) + 1 && bottom >= Double(box.top) - 1 && top <= Double(box.bottom) + 1
         }
 
-        /// The outlines worked out, by their keys; one that cannot be made is left out, for the context to meet
-        /// the failure where it draws the shape.
         func made() -> [Picture.Renderer.Metal.Outlines.Key: Picture.Renderer.Metal.Outlines.Outline] {
             var made: [Picture.Renderer.Metal.Outlines.Key: Picture.Renderer.Metal.Outlines.Outline] = [:]
             made.reserveCapacity(items.count)
@@ -145,9 +129,6 @@
     }
 
     extension Picture.Renderer.Metal.Stores {
-        /// For each part a picture paints with, whether this context will read its sheet without drawing its
-        /// picture: it keeps the part, or a picture drawn before this one `claimed` it, or it stands in such a
-        /// part. The parts neither kept nor claimed are given too, for their picture to claim.
         func kept(
             _ wanted: Picture.Renderer.Metal.Outlines.Wanted,
             claimed: (Picture.Renderer.Metal.Images.Key) -> Bool

@@ -3,12 +3,10 @@ import Numeric
 import Raster
 
 extension Painter {
-    /// A scene's opaque models over what is behind, the mean of each pixel's points.
     package struct Staged: Shader.Kernel {
         let stage: Painter.Stage
         let canvas: Painter.Canvas
         let facets: Painter.Facets
-        /// Each shade's lamp and sheen.
         let shades: Shader.Buffer<SIMD4<Float>>
         let bounds: Shader.Buffer<Float>
         let reciprocals: Shader.Buffer<Float>
@@ -55,7 +53,6 @@ extension Painter.Staged {
         }
     }
 
-    /// A triangle's colour at a point: its own, or its shade's at how much light falls there.
     @inline(always)
     func color(_ triangle: Int32, _ x: Float, _ y: Float) -> Painter.Pixel {
         let shade = Int32(facets.row(triangle, 3).w)

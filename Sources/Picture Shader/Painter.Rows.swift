@@ -2,7 +2,6 @@ import Numeric
 import Raster
 
 extension Painter {
-    /// The signed distance in pixels to the outline from what the columns found, up to a reach.
     package struct Rows: Shader.Kernel {
         let inner: Shader.Buffer<UInt8>
         let found: Shader.Buffer<SIMD2<Int16>>

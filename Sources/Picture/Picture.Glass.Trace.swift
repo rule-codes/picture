@@ -12,7 +12,6 @@ extension Picture.Glass.Trace {
 
     public static let branch = 1.0 / 16
 
-    /// Follows light that meets a glass at a surface, by `Refraction.Trace` of swift-refraction, the GPU's trace too.
     public static func run(
         entering surface: Interface,
         along sight: Vector<3, Double>,

@@ -2,7 +2,6 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// Where a pane lies: the map from the area's pixels to its plane, its profile, and its region's steps.
     struct Laid {
         let map: Matrix<2, 3, Float>
         let pane: Painter.Pane

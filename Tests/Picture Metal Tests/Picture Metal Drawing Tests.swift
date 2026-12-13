@@ -14,7 +14,6 @@ extension `Metal Tests` {
     extension `Metal Tests`.`Drawing answered on the GPU gives the frames a fresh Metal renderer draws, and keeps what it shares between them` {
         typealias Tests = `Metal Tests`
 
-        /// A picture's working pixels on 40 × 40 over cream, as a renderer that keeps nothing draws them.
         static func fresh(_ picture: Picture) throws -> Raster<Picture.Pixel>? {
             guard let renderer = Picture.Renderer.metal(fallback: { _ in }) else { return nil }
             var raster = Raster<Picture.Pixel>(width: 40, height: 40, repeating: Tests.cream.pixel)

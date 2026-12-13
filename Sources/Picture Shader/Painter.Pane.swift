@@ -2,7 +2,6 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// A pane's glass: its region and its profile.
     struct Pane {
         let region: Painter.Region
         let profile: Painter.Profile
@@ -10,7 +9,6 @@ extension Painter {
 }
 
 extension Painter.Pane {
-    /// Where a ray within a pane meets its top, its edge or its bottom.
     @inline(always)
     func next(least: Float, _ ray: Refraction.Trace<Float>.Ray) -> Refraction.Trace<Float>.Surface? {
         guard ray.inside else { return nil }

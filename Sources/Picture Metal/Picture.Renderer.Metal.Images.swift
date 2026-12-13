@@ -8,21 +8,11 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal {
-        /// The sheets drawn on the GPU for images that name a part of a picture, kept from one picture to the next
-        /// by the one task that draws through the context: a part a film shows again, moved or scaled, is drawn
-        /// once and read from its sheet after.
-        ///
-        /// Parts are drawn with commands of their own, sent at once to one of a few lanes, each a queue whose
-        /// commands run in the order sent. The commands of a picture that reads a part are sent once the
-        /// commands that draw the part have ended, so no commands wait on the GPU for others. It keeps the sheets asked for in the last two spans of half of
-        /// `bound` bytes, in one table.
         struct Images {
-            /// Every sheet drawn for a part and not yet given back, by the number it is held under.
             var held: [Int: Held] = [:]
             var kept: __CacheSpans<Key, Entry>
             var next = 0
             var sent = 0
-            /// The lane the next parts are sent to, in turn.
             var turn = 0
 
             init(bound: Int = 1 << 30) {
@@ -36,38 +26,26 @@
     }
 
     extension Picture.Renderer.Metal.Images {
-        /// How many times parts are put in the store before it lets go of those not asked for since the time before:
-        /// a part shown on every picture stays, and one shown once gives its memory back within two spans.
         static let span = 24
 
-        /// How many lanes parts are sent to in turn.
         static let lanes = 4
 
-        /// The most pixels a part's sheet may hold to be drawn on the GPU.
         static var pixels: Int { Picture.Renderer.Parts.pixels }
 
-        /// The part an image is drawn from, if the GPU draws and reads it, as `Picture.Renderer.Parts` tells.
         static func part(_ image: Picture.Image) -> (part: Picture.Image.Part, source: Picture.Image.Source)? {
             Picture.Renderer.Parts.part(image)
         }
 
-        /// The width and height in pixels of a part's raster, as `Picture.Renderer.Parts` sizes it.
         static func size(_ part: Picture.Image.Part) -> (width: Int, height: Int)? {
             Picture.Renderer.Parts.size(part)
         }
 
-        /// How many pixels along each side a part is drawn finer than its sheet and averaged down.
         static func fine(_ part: Picture.Image.Part) -> Int { Picture.Renderer.Parts.fine(part) }
 
-        /// The map from raster space to an image's own, one unit a pixel of its sheet, given the map from raster
-        /// space to the shape's; nil for an image that is not placed by an affine map that can be inverted, or not
-        /// transparent beyond its edge, which `projection(_:_:)` maps.
         static func back(_ image: Picture.Image, _ inverse: Picture.Transform) -> Picture.Transform? {
             Picture.Renderer.Parts.back(image, inverse)
         }
 
-        /// The map from raster space, counted from a box's first pixel centre, to an image's own, in perspective; nil
-        /// for a placement that cannot be inverted.
         static func projection(_ image: Picture.Image, _ inverse: Picture.Transform, from box: Picture.Renderer.CPU.Box) -> Matrix<3, 3, Double>? {
             let moved = inverse.multiplied(by: Picture.Transform(rows: [[1, 0, Double(box.left) + 0.5], [0, 1, Double(box.top) + 0.5]]))
             do throws(Matrix<3, 3, Double>.Error) {
@@ -77,14 +55,11 @@
             }
         }
 
-        /// The entry of a key, which is thereby asked for in the current span; nil for one whose commands failed.
         mutating func entry(_ key: Key) -> Entry? {
             guard let found = kept.value(for: key), found.finish.failure == nil else { return nil }
             return found
         }
 
-        /// The kept sheet of a key drawn by commands the reader's are sent after, with the number it is held
-        /// under, counted as used by them until `finished(_:_:)` says they are done; nil for any other key.
         mutating func use(_ key: Key, after: [Picture.Renderer.Metal.Finish]) -> (held: Int, sheet: Picture.Renderer.Metal.Canvas)? {
             guard let found = entry(key), after.contains(where: { $0 === found.finish }), var sheet = held[found.held] else { return nil }
             sheet.uses += 1
@@ -92,11 +67,8 @@
             return (found.held, sheet.sheet)
         }
 
-        /// The bytes of the sheets let go of and still used.
         var released: Int { held.values.reduce(0) { $1.released ? $0 + $1.sheet.buffer.length : $0 } }
 
-        /// Counts sets of commands that wrote or read sheets as finished, and gives the pool the memory of those
-        /// the store has let go of and nothing uses any more.
         mutating func finished(_ used: [Int], _ pool: inout Shader.Metal.Pool) {
             for number in used {
                 guard var kept = held[number] else { continue }
@@ -110,7 +82,6 @@
             }
         }
 
-        /// Lets go of a held sheet, giving its memory to the pool once nothing uses it.
         mutating func release(_ number: Int, _ pool: inout Shader.Metal.Pool) {
             guard var kept = held[number] else { return }
             kept.released = true
@@ -122,10 +93,6 @@
             }
         }
 
-        /// Puts parts drawn by commands with an end in the store, each used by those commands,
-        /// and lets go of the span before the last once the current one holds half the bound or has had `span`
-        /// sends. It gives back the numbers the sheets are held under, for `finished(_:_:)` once their commands
-        /// are done.
         mutating func publish(
             _ drawn: [(key: Key, sheet: Picture.Renderer.Metal.Canvas)],
             finish: Picture.Renderer.Metal.Finish,
@@ -148,9 +115,6 @@
             return made
         }
 
-        /// Calls `body` with every part the GPU draws that a picture paints with inside a box of raster space
-        /// under a transform, and the studio in effect where its image stands. A part whose shape lies outside the
-        /// box is left out, as drawing leaves it out. The picture a part names is not looked into.
         static func parts(
             of picture: Picture,
             under studio: Picture.Studio,
@@ -178,9 +142,6 @@
     }
 
     extension Picture.Renderer.Metal.Drawing {
-        /// Makes ready every part a picture paints with, before any of the picture's own commands: the parts not
-        /// in the store are drawn with commands of their own, sent to a lane and put in the store, and this
-        /// picture's commands are sent once the commands that draw the parts it reads have ended.
         mutating func resolve(_ picture: Picture, under studio: Picture.Studio, in box: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) {
             var wanted: [(part: Picture.Image.Part, key: Picture.Renderer.Metal.Images.Key)] = []
             var listed: Set<Picture.Renderer.Metal.Images.Key> = []
@@ -218,8 +179,6 @@
             }
         }
 
-        /// The sheet of a part of a picture under a studio: the kept one where this drawing's commands are sent
-        /// after those that draw it, or drawn now among this drawing's commands, once, and given up with them.
         mutating func sheet(of part: Picture.Image.Part, _ source: Picture.Image.Source, under studio: Picture.Studio) throws(Picture.Renderer.Error) -> Picture.Renderer.Metal.Canvas {
             let key = Picture.Renderer.Metal.Images.Key(source, under: studio)
             if let mine = drawnImages.first(where: { $0.key == key }) { return mine.sheet }
@@ -230,9 +189,6 @@
             return try drawn(part, key)
         }
 
-        /// A part's sheet drawn among this drawing's commands, as `Picture.Image.Part.raster(through:)` draws it:
-        /// the picture moved and scaled so that the rectangle's first corner is the sheet's and `scale` pixels are
-        /// one unit, on a transparent sheet of the rectangle's size in pixels.
         mutating func drawn(_ part: Picture.Image.Part, _ key: Picture.Renderer.Metal.Images.Key) throws(Picture.Renderer.Error) -> Picture.Renderer.Metal.Canvas {
             guard let size = Picture.Renderer.Metal.Images.size(part) else { throw .unsupported }
             let left = part.rectangle.llx.underlying
@@ -265,8 +221,6 @@
             return small
         }
 
-        /// Puts an image's part over a canvas, at each pixel of an area by its coverage there, read from the part's
-        /// sheet where the placement and the transform put it.
         mutating func paint(
             _ image: Picture.Image,
             _ coverage: any MTLBuffer,
@@ -303,8 +257,6 @@
             }
         }
 
-        /// Puts an image's part over a canvas as `paint(_:_:_:_:on:_:)` does, for one placed in perspective or one
-        /// that goes on beyond its edge.
         mutating func project(
             _ image: Picture.Image,
             _ part: Picture.Image.Part,

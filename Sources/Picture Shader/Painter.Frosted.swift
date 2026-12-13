@@ -2,11 +2,9 @@ import Numeric
 import Raster
 
 extension Painter {
-    /// The picture behind a glass over a frost's grid: blocks averaged, the nearest pixel beyond its edge.
     package struct Frosted: Shader.Kernel {
         let before: Painter.Sheet
         let target: Shader.Buffer<SIMD4<Float16>>
-        /// The grid's box, and its columns, rows and how many pixels a block is across.
         let box: SIMD4<Int32>
         let size: SIMD4<Int32>
 

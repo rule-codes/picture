@@ -7,8 +7,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Drawing {
-        /// What one paint of a shape puts down: the paint, the area of the canvas it reaches and how its path
-        /// covers each pixel there.
         struct Covered: Sendable {
             let paint: Picture.Paint
             let area: Picture.Renderer.CPU.Box

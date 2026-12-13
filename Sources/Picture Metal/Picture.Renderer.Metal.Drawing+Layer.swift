@@ -6,8 +6,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Drawing {
-        /// Draws a layer on a sheet of its own, applies its effects and puts the sheet onto the canvas, over the
-        /// pixels the CPU renderer visits.
         mutating func draw(
             _ layer: Picture.Layer,
             on canvas: Picture.Renderer.Metal.Canvas,
@@ -68,8 +66,6 @@
             if !kept { retire(sheet.buffer) }
         }
 
-        /// A layer's sheet over a target: the one kept from an earlier picture, or drawn now and kept once its
-        /// commands finish unless drawing it read the canvases beneath; `kept` tells whether the store holds it.
         mutating func sheet(
             of layer: Picture.Layer,
             _ state: State,
@@ -97,8 +93,6 @@
             return (sheet, last, kept)
         }
 
-        /// Puts down a layer holding only one solid fill and no effects, such as a wash's cut to its shape, straight
-        /// onto the canvas as its sheet would be put down, with no sheet; false for any other layer.
         mutating func stamped(
             _ layer: Picture.Layer,
             on canvas: Picture.Renderer.Metal.Canvas,
@@ -190,8 +184,6 @@
             return true
         }
 
-        /// The layer's sheet with its content drawn and its effects applied, over the boxes the CPU renderer works
-        /// out for it: each effect on the GPU where it has a kernel, and otherwise by the CPU on the same pixels.
         mutating func drawn(
             _ layer: Picture.Layer,
             _ state: State,
@@ -203,7 +195,6 @@
             let plan = try Picture.Renderer.Plan(opening: layer, transform: transform, studio: state.cpu.studio, over: target, whole: true)
             let planned = plan.layers[0]
             var sheet = try canvas(plan.sheets[planned.content].box)
-            // WHY: The layer's commands are its `open`, its content, its steps and its `composite`, in that order.
             var place = planned.span.lowerBound + 1
             var content = place
             while content < planned.span.upperBound - 1 {
@@ -243,8 +234,6 @@
             return (sheet, nil)
         }
 
-        /// One step of an effect applied to a sheet over a box; a step left to the CPU is told when `telling`, for
-        /// the first step of its effect, so that an effect is told once.
         mutating func applied(
             _ step: Picture.Renderer.CPU.Step,
             _ effect: Picture.Effect,
@@ -309,8 +298,6 @@
             }
         }
 
-        /// A sheet spread across and then down over a box: across only over the box's columns and the rows the
-        /// spread down reads, and down straight over the box, so that no pixel is spread that the box leaves out.
         mutating func blurred(
             _ across: Picture.Renderer.CPU.Spread,
             _ down: Picture.Renderer.CPU.Spread,
@@ -326,7 +313,6 @@
             return result
         }
 
-        /// Grains applied one after another to a sheet over a box, each pixel read once and written once.
         mutating func grained(
             _ grains: [Picture.Effect.Grain],
             _ sheet: Picture.Renderer.Metal.Canvas,
@@ -353,13 +339,11 @@
             return result
         }
 
-        /// A layer's last step, a displacement, left for the composite to sample as it puts the sheet down.
         struct Deferred {
             let displacement: Picture.Effect.Displacement
             let box: Picture.Renderer.CPU.Box
         }
 
-        /// The field of a displacement over a box under a transform.
         mutating func field(_ displacement: Picture.Effect.Displacement, over box: Picture.Renderer.CPU.Box, under transform: Picture.Transform) throws(Picture.Renderer.Error) -> Field {
             let back = try Self.rows(state: transform, inverted: true)
             let forth = try Self.rows(state: transform, inverted: false)
@@ -379,15 +363,11 @@
             )
         }
 
-        /// The lattice points a displacement's noise reads over a box of raster space, as `Picture.Renderer.Lattice`
-        /// finds them.
         static func block(_ box: Picture.Renderer.CPU.Box, back: (across: SIMD4<Float>, down: SIMD4<Float>), frequency: Double, phase: Double) -> Block {
             let lattice = Picture.Renderer.Lattice(box, back: back, frequency: frequency, phase: phase)
             return Block(origin: lattice.origin, size: lattice.size)
         }
 
-        /// The gradients of a seed's noise at a block's lattice points, worked out on the GPU once for a layer
-        /// instead of eight times at every pixel; an unused buffer for no block.
         mutating func gradients(seed: SIMD2<UInt64>, _ block: Block) throws(Picture.Renderer.Error) -> any MTLBuffer {
             let count = Int(block.size.x) * Int(block.size.y) * Int(block.size.z)
             guard count > 0 else { return empty }
@@ -404,11 +384,6 @@
             return table
         }
 
-        /// A wide blur of a sheet over a box, spread on a grid made smaller along each axis, as `Picture.Renderer.Reduction` plans it, whose
-        /// blocks begin at multiples of the factor in raster space so that they stand still when the box moves: the
-        /// sheet averaged over blocks, blurred on the grid by a deviation that leaves out what the averaging and the
-        /// bilinear read back add, and read back at each pixel's centre. It differs from the blur at full size by
-        /// a little in a wide blur's slow change, and costs a fraction of it. Nil where neither axis is wide enough.
         mutating func reduced(
             _ blur: Picture.Effect.Blur,
             under transform: Picture.Transform,
@@ -452,7 +427,6 @@
             return result
         }
 
-        /// A canvas spread along one axis, transparent beyond its edge, as `Picture.Renderer.CPU.Spread` spreads it.
         mutating func spread(
             _ spread: Picture.Renderer.CPU.Spread,
             _ source: Picture.Renderer.Metal.Canvas,
@@ -484,7 +458,6 @@
             return target
         }
 
-        /// The two rows of a layer's transform, or of its inverse, as the kernels read an affine map.
         static func rows(state transform: Picture.Transform, inverted: Bool) throws(Picture.Renderer.Error) -> (across: SIMD4<Float>, down: SIMD4<Float>) {
             var map = transform
             if inverted {

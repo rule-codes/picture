@@ -1,7 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// An image's part put over the canvas by its coverage.
     package struct Pictured: Shader.Kernel {
         let canvas: Painter.Canvas
         let part: Painter.Part
@@ -30,7 +29,6 @@ extension Painter.Pictured {
         put(part.coverage.values[part.coverage.box.index(x, y)], x, y)
     }
 
-    /// Puts the part over a pixel of the canvas by its coverage there.
     @inline(always)
     func put(_ covered: Float, _ x: Int32, _ y: Int32) {
         guard covered > 0 else { return }

@@ -1,8 +1,4 @@
 extension Painter {
-    /// A sheet that is a texture displaced into a sheet that is one: at each pixel of the target the source read
-    /// between its pixels where the displacement puts the pixel, transparent beyond the source, as
-    /// `Painter.Displacing` reads it. How far the place is moved is read from a texture `Painter.Drift` filled over
-    /// the target's frame. No sheet's pixels are read from or written to the heap.
     package struct Shifted: Shader.Fragment {
         let source: Shader.Texture
         let drift: Shader.Texture

@@ -6,8 +6,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Drawing {
-        /// What the displacement kernels read to move a pixel: the maps back to the plane and forth to raster
-        /// space, the field's frequency, amplitude and phase, its seeds, and the gradient tables of its two noises.
         struct Field {
             var backAcross: SIMD4<Float>
             var backDown: SIMD4<Float>
@@ -23,7 +21,6 @@
     }
 
     extension Picture.Renderer.Metal.Drawing.Field {
-        /// Binds the field from a buffer index on, in the order the kernels read it.
         mutating func bind(_ encoder: any MTLComputeCommandEncoder, from first: Int) {
             unsafe encoder.setBytes(&backAcross, length: 16, index: first)
             unsafe encoder.setBytes(&backDown, length: 16, index: first + 1)

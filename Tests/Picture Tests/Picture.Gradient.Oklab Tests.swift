@@ -54,7 +54,6 @@ extension `Picture Tests`.`A colour has a place in Oklab and a gradient can go t
         #expect(Tests.close(middle.oklab.l, 0.5, within: 1e-4))
         #expect(Tests.close(middle.red, middle.green, within: 1e-4))
         #expect(Tests.close(middle.green, middle.blue, within: 1e-4))
-        // Half the lightness is an eighth of the light.
         #expect(Tests.close(middle.linear.color.green, 0.125, within: 1e-3))
     }
 
@@ -84,7 +83,6 @@ extension `Picture Tests`.`A colour has a place in Oklab and a gradient can go t
         #expect(through.stops[8] == gradient.stops[2])
         #expect(through.stops[1].color == Self.orange.interpolated(inOklabTo: Self.violet, at: 0.25))
         #expect(through.stops[6].color == Self.violet.interpolated(inOklabTo: .white, at: 0.5))
-        // At a stop the gradient is the stop, and halfway it is the mix and not the mean in linear light.
         #expect(through.pixel(at: 0.5) == Self.violet.pixel)
         #expect(Tests.close(through.pixel(at: 0.25), Self.orange.interpolated(inOklabTo: Self.violet, at: 0.5).pixel))
         #expect(!Tests.close(through.pixel(at: 0.25), gradient.pixel(at: 0.25), within: 1e-3))

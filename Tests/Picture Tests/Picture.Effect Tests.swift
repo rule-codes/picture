@@ -266,7 +266,6 @@ extension `Picture Tests`.`An effect reads the sheet at a point it names` {
 extension `Picture Tests`.`An effect reads the sheet at a point it names` {
     @Test
     func `A grain's shares and a displacement's offsets are the values recorded, bit for bit`() {
-        // Golden values: a change in swift-threefry or swift-noise, or in how these read them, fails here.
         let grain = Picture.Effect.Grain(seed: Threefry.Key(3, 9), amount: 0.2, size: 4)
         #expect(grain.share(at: Tests.at(0.5, 0.5)).bitPattern == 13_819_737_663_767_960_468)
         #expect(grain.share(at: Tests.at(13.5, -7.25)).bitPattern == 13_823_245_104_484_283_540)

@@ -1,7 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// Every pixel of a box read from a sheet.
     package struct Copy: Shader.Kernel {
         let target: Painter.Sheet
         let source: Painter.Sheet

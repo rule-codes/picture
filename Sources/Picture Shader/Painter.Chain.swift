@@ -1,10 +1,7 @@
 extension Painter {
-    /// One pass of a blur along an axis over a frame of raster space: each pixel the running interpolation of its
-    /// taps, read from a source, transparent beyond it.
     package struct Chain: Shader.Kernel {
         let source: Painter.Sheet
         let target: Shader.Buffer<SIMD4<Float16>>
-        /// The frame's columns and rows, whether the taps lie down, and how many there are.
         let shape: SIMD4<Int32>
         let offsets: Shader.Buffer<Int32>
         let parameters: Shader.Buffer<Float>
@@ -43,7 +40,6 @@ extension Painter.Chain {
 }
 
 extension W3C.Compositing.Premultiplied where Scalar == Float {
-    /// The share of the light that lies above a level, from which it grows along a knee.
     func above(_ level: Float, knee: Float) -> Self {
         let brightness = Swift.max(color.red, Swift.max(color.green, color.blue))
         guard brightness > 0 else { return .transparent }

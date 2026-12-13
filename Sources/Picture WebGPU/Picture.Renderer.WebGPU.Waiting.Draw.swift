@@ -4,8 +4,6 @@
     import Shader_WebGPU
 
     extension Picture.Renderer.WebGPU.Waiting {
-        /// One draw of a stage, with the places of its arguments, the textures it reads and the part of the
-        /// canvas it is limited to.
         struct Draw {
             let stage: Shader.WebGPU.Stage
             let vertices: Int

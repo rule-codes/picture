@@ -113,7 +113,7 @@ extension `Picture CPU Tests` {
                 .rectangle(.init(llx: 4, lly: 5, urx: 20, ury: 19), radius: 4),
                 glass: Picture.Glass(.body(.init(index: 1.5))),
                 thickness: 4,
-                rim: 4,
+                boundary: 4,
                 distance: 4
             )
             let ball = Picture.Scene.Model(
@@ -177,7 +177,7 @@ extension `Picture CPU Tests` {
                 .capsule(.init(llx: 3, lly: 6, urx: 21, ury: 18)),
                 glass: lit,
                 thickness: 3,
-                rim: 4,
+                boundary: 4,
                 distance: 6,
                 shadows: [shadow]
             )

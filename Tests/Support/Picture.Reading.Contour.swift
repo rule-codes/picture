@@ -1,6 +1,4 @@
 extension Picture.Reading {
-    /// One closed or open run of a path: the kind of each segment, 1 for a line and the number of control points
-    /// for a Bézier curve, and every point it passes through or is pulled by, x then y.
     struct Contour: Sendable, Hashable {
         var kinds: [Int]
         var points: [Double]
@@ -8,7 +6,6 @@ extension Picture.Reading {
 }
 
 extension Picture.Reading.Contour {
-    /// A subpath's contour, nil for one with an arc, or with kinds none of `known` has.
     init?(_ subpath: Picture.Plane.Path.Subpath, among known: Set<[Int]>? = nil) {
         var kinds: [Int] = []
         kinds.reserveCapacity(subpath.segments.count)

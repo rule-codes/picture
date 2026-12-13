@@ -19,7 +19,7 @@ extension `Picture Tests`.`A pane is a slab of glass with a rounded rim` {
             .rectangle(box, radius: 30),
             glass: Picture.Glass(.body(.init(index: index, abbe: abbe))),
             thickness: 20,
-            rim: 25,
+            boundary: 25,
             profile: 4,
             distance: distance
         )
@@ -61,11 +61,9 @@ extension `Picture Tests`.`A pane is a slab of glass with a rounded rim` {
 
     @Test
     func `From a profile of 3 on the top meets the level middle with no bend, where a quarter circle bends`() {
-        // The bend is the slope's rate of change; a step ε short of the rim, slope / ε tends to it. A quarter
-        // circle's tends to thickness / rim², and from p = 3 on it falls with ε as (ε / rim)^(p − 2).
         let full = 20.0 / (25 * 25)
         for profile in [2.0, 3, 4, 6] {
-            let pane = Pane(.rectangle(Self.box, radius: 30), glass: Picture.Glass(), thickness: 20, rim: 25, profile: profile)
+            let pane = Pane(.rectangle(Self.box, radius: 30), glass: Picture.Glass(), thickness: 20, boundary: 25, profile: profile)
             let epsilon = 25e-3
             let bend = pane.slope(at: 25 - epsilon) / epsilon
             if profile == 2 {
@@ -138,7 +136,7 @@ extension `Picture Tests`.`A pane is a slab of glass with a rounded rim` {
 
     @Test
     func `A skin without a body reads at the glass's offset of the normal`() {
-        let pane = Pane(.rectangle(Self.box, radius: 30), glass: Picture.Glass(.skin(bend: 12)), thickness: 20, rim: 25)
+        let pane = Pane(.rectangle(Self.box, radius: 30), glass: Picture.Glass(.skin(bend: 12)), thickness: 20, boundary: 25)
         let passage = pane.passage(at: Tests.at(5, 50))
         let offset = pane.glass.offset(for: passage.normal)
         #expect(passage.offset == offset)

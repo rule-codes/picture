@@ -18,7 +18,6 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
     static let capital: [Corner] = [(0, 0), (600, 0), (600, 700), (0, 700)]
     static let small: [Corner] = [(0, 0), (400, 0), (400, 500), (0, 500)]
 
-    /// Glyph 0 is a box, 1 is "A", 2 is "V", 3 is the space and 4 is "B". "A" and "V" kern both ways.
     static func font() -> ISO.`14496`.`22`.FontFile {
         ISO.`14496`.`22`.FontFile(
             sketches: [
@@ -30,7 +29,6 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
         )
     }
 
-    /// Glyph 0 is a box, 1 is "A", 2 is "V", 3 the space, 4 "H" (a box 700 high) and 5 "x" (a box 500 high).
     static func typeset(os2: ISO.`14496`.`22`.OS2? = nil) -> ISO.`14496`.`22`.FontFile {
         ISO.`14496`.`22`.FontFile(
             sketches: [
@@ -53,7 +51,6 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
         }
     }
 
-    /// The vertical extent of a path under a group's transform.
     static func extent(of element: Picture.Element, _ path: Picture.Plane.Path) -> (top: Double, bottom: Double)? {
         guard case .group(let group) = element, let box = path.transformed(by: group.transform).boundingBox else { return nil }
         return (box.lly.underlying, box.ury.underlying)

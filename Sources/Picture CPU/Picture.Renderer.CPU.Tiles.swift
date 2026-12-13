@@ -2,9 +2,6 @@
     import Picture
 
     extension Picture.Renderer.CPU {
-        /// Sprites sorted into square tiles of a box: each tile lists, in their original order, the sprites
-        /// whose box reaches it, so a pixel sums only the sprites that can light it. Each sprite's colour is taken
-        /// into a working pixel once, not at every pixel it lights.
         struct Tiles {
             let box: Box
             let lists: [[Lit]]
@@ -12,12 +9,10 @@
     }
 
     extension Picture.Renderer.CPU.Tiles {
-        /// The side of a tile, in pixels.
         static let side = 32
 
         var columns: Int { (box.width + Self.side - 1) / Self.side }
 
-        /// The sprites sorted into the tiles of a box of raster space, under a transform from their space.
         init(_ sprites: Picture.Sprites, _ transform: Picture.Transform, over box: Picture.Renderer.CPU.Box) {
             let columns = (box.width + Self.side - 1) / Self.side
             let rows = (box.height + Self.side - 1) / Self.side
@@ -45,8 +40,6 @@
             self.init(box: box, lists: lists)
         }
 
-        /// The light the sprites of a list add at a point, as `Picture.Sprites.light(at:)` sums it, sprite by sprite
-        /// in their order.
         static func light(_ list: UnsafeBufferPointer<Lit>, _ profile: Picture.Sprites.Profile, at x: Double, _ y: Double) -> Picture.Pixel {
             var total = Picture.Pixel.transparent
             for unsafe sprite in unsafe list {
@@ -60,7 +53,6 @@
             return total
         }
 
-        /// The box of the tile at a position in the list, cut to the whole box.
         func tile(_ position: Int) -> Picture.Renderer.CPU.Box {
             let left = box.left + (position % columns) * Self.side
             let top = box.top + (position / columns) * Self.side

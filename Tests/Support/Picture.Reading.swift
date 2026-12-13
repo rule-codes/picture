@@ -1,27 +1,18 @@
 public import Picture
 
 extension Picture {
-    /// The words a picture shows, read from its value rather than its pixels: every shape whose contours are a
-    /// glyph of one of a few fonts, at any size and place, turned or not, taken as that glyph's character, and the
-    /// characters gathered into lines along their baselines. It reads what `Typesetting.Text` sets and swift-picture draws, so a test can ask
-    /// what a frame says without drawing it.
     public struct Reading: Sendable {
-        /// The letters of the fonts, by the kinds of segments of their first contour, the letters of more contours first.
         let letters: [[Int]: [Letter]]
 
-        /// Every kind of contour some letter has.
         let kinds: Set<[Int]>
     }
 }
 
 extension Picture.Reading {
-    /// The characters it knows: printable ASCII and some common typographic marks.
     public static let scalars: [Unicode.Scalar] =
         (UInt32(0x21)...0x7E).compactMap { Unicode.Scalar($0) }
         + ["…", "·", "▲", "❯", "—", "–", "’", "‘", "“", "”", "é", "×", "→", "✓", "•"]
 
-    /// A reading of the characters given in the fonts given: each character's glyph set at size 1, once for each
-    /// distinct glyph, and those a font does not map left out.
     public init(fonts: [ISO.`14496`.`22`.FontFile], scalars: [Unicode.Scalar] = Self.scalars) {
         var letters: [[Int]: [Letter]] = [:]
         for font in fonts {
@@ -52,23 +43,16 @@ extension Picture.Reading {
 }
 
 extension Picture.Reading {
-    /// The lines of text the picture shows, each its characters in reading order with a space where the gap
-    /// between two is wider than about a sixth of their size. Shapes in groups are read through their transforms,
-    /// in layers when the layer's opacity and the paint leave them visible, and in kept images through their
-    /// source picture; sprites, scenes and panes show no text.
     public func lines(in picture: Picture) -> [String] {
         var placed: [Placed] = []
         walk(picture, .identity, opacity: 1, into: &placed)
         return Self.lines(of: placed)
     }
 
-    /// Whether some line the picture shows holds the phrase as whole words.
     public func reads(_ phrase: String, in picture: Picture) -> Bool {
         lines(in: picture).contains { Self.line($0, holds: phrase) }
     }
 
-    /// Whether a line holds a phrase as whole words: where the phrase begins or ends with a letter or a digit,
-    /// the line has none just before or after it there.
     public static func line(_ line: String, holds phrase: String) -> Bool {
         let text = Array(line)
         let wanted = Array(phrase)
@@ -150,7 +134,6 @@ extension Picture.Reading {
         return nil
     }
 
-    /// The size and origin that put a letter's contour on a seen one, from the widest span of the letter's points.
     static func fit(_ model: Contour, _ seen: Contour) -> (Double, (x: Double, y: Double))? {
         guard model.points.count == seen.points.count, model.points.count >= 4 else { return nil }
         var widest = (axis: 0, index: 0, span: 0.0)
@@ -168,7 +151,6 @@ extension Picture.Reading {
         return same(model, seen, size: size, origin: origin) ? (size, origin) : nil
     }
 
-    /// Whether a seen contour is a letter's at a size and origin, to within rounding.
     static func same(_ model: Contour, _ seen: Contour, size: Double, origin: (x: Double, y: Double)) -> Bool {
         guard model.points.count == seen.points.count else { return false }
         let tolerance = 1e-6 * Swift.max(size, 1) + 1e-6 * Swift.max(abs(origin.x), abs(origin.y), 1)
@@ -180,7 +162,6 @@ extension Picture.Reading {
         return true
     }
 
-    /// Characters gathered into lines by direction and baseline, each line in order along its baseline.
     static func lines(of placed: [Placed]) -> [String] {
         var lines: [[Placed]] = []
         for letter in placed {

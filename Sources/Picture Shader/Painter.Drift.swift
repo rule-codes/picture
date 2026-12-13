@@ -1,9 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// How far a displacement moves the place each pixel of a frame of raster space is read at, from the pixel's
-    /// middle, across and down in the first two lanes. A renderer keeps the result in a texture, since it is the
-    /// same for every picture that displaces the same frame the same way.
     package struct Drift: Shader.Fragment {
         let frame: Painter.Box
         let displacement: Painter.Displacement

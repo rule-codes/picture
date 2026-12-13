@@ -68,7 +68,7 @@
             for (name, region) in regions {
                 for frost in [0.0, 2.0] {
                     let glass = Picture.Glass(.body(.init(index: 1.5, abbe: 50)), tint: Picture.Color(red: 1, green: 0.9, blue: 1, alpha: 0.1), frost: frost, saturation: 1.2)
-                    let pane = Picture.Glass.Pane(region, glass: glass, thickness: 8, rim: 7, distance: 3, shadows: [.init(softness: 2, offset: Vector([0, 2]))])
+                    let pane = Picture.Glass.Pane(region, glass: glass, thickness: 8, boundary: 7, distance: 3, shadows: [.init(softness: 2, offset: Vector([0, 2]))])
                     guard let drawn = try Self.drawn(Picture(Self.backdrop + [.group(.init([.pane(pane)], transform: turned))])) else { return }
                     #expect(drawn.fallbacks.isEmpty)
                     let far = zip(drawn.cpu.pixels, drawn.metal.pixels).filter { p, q in

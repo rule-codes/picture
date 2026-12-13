@@ -1,7 +1,6 @@
 public import Direction
 
 extension Picture {
-    /// A region that limits where a group draws.
     public struct Clip: Sendable, Hashable {
         public var path: Picture.Plane.Path
         public var rule: Direction::Direction.Winding.Rule

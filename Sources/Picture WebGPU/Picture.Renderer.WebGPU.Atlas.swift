@@ -3,25 +3,16 @@
     import Picture_CPU
 
     extension Picture.Renderer.WebGPU {
-        /// Where the coverage of every paint of a picture lies: each in a part of its own of a page, a texture of one
-        /// number to a pixel that the GPU fills in one pass, every edge of every shape of the page drawn at once.
-        ///
-        /// A pixel of a part holds the shape's winding there, before its rule: what the edges that cross the
-        /// pixel's row add up to, as two numbers whose sum it is. A paint whose coverage was worked out beforehand holds the coverage itself.
         struct Atlas {
-            /// The columns and rows of every page.
             let columns: Int
             let rows: Int
             var pages: [Page] = []
-            /// Where each paint's coverage lies, in the order the paints were given; nil for one that covers nothing.
             var spots: [Spot?] = []
         }
     }
 
     extension Picture.Renderer.WebGPU.Atlas {
 
-        /// The parts of paints laid on pages of at least so many columns and rows, the tallest first, in rows of
-        /// parts from a page's top.
         init(_ covered: [Picture.Renderer.WebGPU.Covered], columns: Int, rows: Int) {
             self.columns = covered.reduce(Swift.max(columns, 1)) { Swift.max($0, $1.area.width) }
             self.rows = covered.reduce(Swift.max(rows, 1)) { Swift.max($0, $1.area.height) }

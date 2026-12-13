@@ -40,7 +40,6 @@
                 x += dark * (Double(column) + 0.5)
                 y += dark * (Double(row) + 0.5)
             }
-            // The diagonals of the corners cross at (40, 34); their mean is (40, 30).
             #expect(abs(x / sum - 40) < 0.5)
             #expect(abs(y / sum - 34) < 0.5)
             #expect(Tests.at(raster, 5, 5) == .transparent)

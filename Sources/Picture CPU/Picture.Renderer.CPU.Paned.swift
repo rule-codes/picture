@@ -129,7 +129,7 @@
                     Float(inverse[1, 0] * Double(outer.left) + inverse[1, 1] * Double(outer.top) + inverse[1, 2] - centre.y),
                     0
                 ),
-                shape: SIMD4(Float(pane.thickness), Float(pane.rim), Float(Swift.max(pane.profile, 1)), Float(scale))
+                shape: SIMD4(Float(pane.thickness), Float(pane.boundary), Float(Swift.max(pane.profile, 1)), Float(scale))
             )
         }
     }

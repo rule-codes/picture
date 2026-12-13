@@ -1,13 +1,8 @@
 extension Painter {
-    /// A gradient's ramp: stops whose bounds never fall, each with one over its gap from the stop before, read the
-    /// same way by the renderer in pure Swift and on the GPU.
     package enum Ramp {}
 }
 
 extension Painter.Ramp {
-    /// The value at a parameter among `count` stops: the first stop's at or before its bound, and for a parameter
-    /// that is not a number; the last one's from the last bound on; between two stops `mixing` of theirs by the way
-    /// from the first times one over the gap. `empty` without stops.
     @inline(__always)
     package static func value<Value>(
         at parameter: Float,

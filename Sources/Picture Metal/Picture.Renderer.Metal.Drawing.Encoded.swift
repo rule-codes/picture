@@ -7,7 +7,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Drawing {
-        /// A canvas's pixels encoded on the GPU, four bytes each, read once the commands have finished.
         struct Encoded {
             let buffer: any MTLBuffer
         }

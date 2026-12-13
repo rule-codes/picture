@@ -1,9 +1,7 @@
 extension Painter {
-    /// The mean of each block of a sheet, transparent beyond its box, on a grid whose first block begins at an origin.
     package struct Shrink: Shader.Kernel {
         let sheet: Painter.Sheet
         let reduced: Shader.Buffer<SIMD4<Float16>>
-        /// The origin, and the grid's columns and rows.
         let grid: SIMD4<Int32>
         let factor: SIMD2<Int32>
 

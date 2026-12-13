@@ -15,19 +15,16 @@ extension `Picture CPU Tests` {
 
         static let backdrop = Tests.pixel(0.1, 0.2, 0.3, 1)
 
-        /// An orthographic camera over x −2…2 and y −2…2 into a viewport of 40 × 40, depth 0 at z 0 and 1 at z −10.
         static func flat(_ models: [Picture.Scene.Model]) throws -> Picture.Scene {
             let projection = try Projection<Double>.orthographic(width: 4, height: 4, near: 0, far: 10, depth: .unit)
             return Picture.Scene(camera: .init(projection: projection), viewport: .init(llx: 0, lly: 0, urx: 40, ury: 40), models: models)
         }
 
-        /// A perspective camera, near plane at 1, a window of −1…1 there, into a viewport of 40 × 40.
         static func deep(_ models: [Picture.Scene.Model]) throws -> Picture.Scene {
             let projection = try Projection<Double>(.perspective, left: -1, right: 1, bottom: -1, top: 1, near: 1, far: 20, depth: .symmetric)
             return Picture.Scene(camera: .init(projection: projection), viewport: .init(llx: 0, lly: 0, urx: 40, ury: 40), models: models)
         }
 
-        /// A square of side `side` around (x, y) at depth z, facing the eye.
         static func square(_ x: Double, _ y: Double, _ z: Double, side: Double = 2) throws -> Mesh<Vertex> {
             let h = side / 2
             return try Mesh(
@@ -183,21 +180,16 @@ extension `Picture CPU Tests` {
 
         @Test
         func `Flat triangles sampled tile by tile draw what one scan of the whole raster draws: thin, tiny, clipped and flat ones, and pixels none reaches stay as they were`() throws {
-            // Every number here is a whole number of sixteenths, so that moving a triangle to a tile's sample points is exact.
             let projection = try Projection<Double>.orthographic(width: 128, height: 128, near: 0, far: 16, depth: .unit)
             var corners: [[Vertex]] = [
-                // Long and thin across many tiles, one of them a hair wide; a stroke as two triangles.
                 [Vertex([-60, 50, -1]), Vertex([30, -20, -1]), Vertex([30.25, -20, -1])],
                 [Vertex([-64, -10, -2]), Vertex([40, 60, -2]), Vertex([40, 60.0625, -2])],
                 [Vertex([-50, 20, -3]), Vertex([20, 21, -3]), Vertex([20, 21.5, -3])],
                 [Vertex([-50, 20, -3]), Vertex([20, 21.5, -3]), Vertex([-50, 20.5, -3])],
-                // Smaller than a pixel, and around a pixel's centre.
                 [Vertex([-40.5, 10.5, -2]), Vertex([-40.25, 10.5, -2]), Vertex([-40.5, 10.25, -2])],
                 [Vertex([-20.75, 30.25, -2]), Vertex([-20.25, 30.25, -2]), Vertex([-20.5, 30.75, -2])],
-                // Corners far off the raster, behind everything else.
                 [Vertex([-4096, 40, -12]), Vertex([4096, 48, -12]), Vertex([0, -8192, -12])],
                 [Vertex([-65536, 60, -11]), Vertex([65536, 59, -11]), Vertex([65536, 61, -11])],
-                // Without area, and wholly off the raster.
                 [Vertex([-30, -30, -1]), Vertex([0, 0, -1]), Vertex([30, 30, -1])],
                 [Vertex([200, 200, -1]), Vertex([210, 200, -1]), Vertex([200, 210, -1])],
             ]
@@ -220,8 +212,6 @@ extension `Picture CPU Tests` {
             let scene = Picture.Scene(camera: .init(projection: projection), viewport: .init(llx: 0, lly: 0, urx: 128, ury: 128), models: models)
             let drawn = try Tests.drawn([.scene(scene)], on: Tests.canvas(96, 80, Self.backdrop))
 
-            // The plain way: every triangle at four sample points a side over the whole raster in one scan, no
-            // tiles and no pixel passed over, and each pixel the mean of its sixteen points.
             let fine: [InlineArray<3, Point<3, Double>>] = try zip(corners, models).map { triangle, model in
                 let places = try triangle.map { corner in try #require(scene.position(of: corner, in: model)) }
                 return [
@@ -256,8 +246,6 @@ extension `Picture CPU Tests` {
 
         @Test
         func `A turned model under a perspective camera is drawn where the scene says each of its points lies`() throws {
-            // The stage works the camera's map out once for a model; `Picture.Scene.position(of:in:)` works it out
-            // for every point. One tile at the raster's corner, so that moving to its sample points changes nothing.
             let projection = try Projection<Double>(.perspective, left: -1, right: 1, bottom: -1, top: 1, near: 1, far: 20, depth: .symmetric)
             let turn = Matrix<4, 4, Double>(rows: [
                 [0.8, -0.6, 0, 0.13],
@@ -336,8 +324,6 @@ extension `Picture CPU Tests` {
             }
         }
 
-        /// The mean of a pixel's samples as the renderer takes it: the sample itself when all are one, otherwise the
-        /// sum of their components times one over their count.
         static func mean(_ samples: [Tests.Pixel]) -> Tests.Pixel {
             guard let first = samples.first else { return .transparent }
             guard samples.contains(where: { $0 != first }) else { return first }

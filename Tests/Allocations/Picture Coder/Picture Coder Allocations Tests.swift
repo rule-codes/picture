@@ -4,9 +4,13 @@
     import Testing
 
     extension Allocations {
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture1: Picture.Coder.Writer = Picture.Coder.Writer()
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture3: Swift.UInt64 = 1
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture4: Cardinal = 1
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture5: Swift.Double = 1.5
 
         @Test

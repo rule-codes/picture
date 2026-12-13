@@ -4,7 +4,6 @@
     import Picture_Drawing
 
     extension Picture.Drawing.Fallback {
-        /// The fallback for an effect the GPU does not apply yet, or nil for one it does.
         init?(_ effect: Picture.Effect) {
             switch effect {
             case .blur, .threshold, .grain, .displacement, .zoom, .chromatic, .kaleidoscope, .swirl: return nil
@@ -12,7 +11,6 @@
             }
         }
 
-        /// The fallback for an element the GPU does not draw yet, or nil for one it does.
         init?(_ element: Picture.Element) {
             switch element {
             case .scene(let scene):

@@ -5,7 +5,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Drawing {
-        /// Where a pane's places are, laid out as the kernels' `Placed`.
         struct Placed {
             var across: SIMD4<Float>
             var down: SIMD4<Float>

@@ -61,7 +61,6 @@ extension `Picture Tests`.`Glass with a body bends light going in and coming out
         }
         #expect(Body(index: 1.5).enlargement(radius: 15, distance: focus + 1) < 0)
         #expect(Body(index: 1.5).enlargement(radius: 15, distance: 40) > -1)
-        // The law is in units of the picture: a ball twice the size at twice the distance enlarges alike.
         #expect(Tests.close(Body(index: 1.5).enlargement(radius: 30, distance: 6), Body(index: 1.5).enlargement(radius: 15, distance: 3), within: 1e-12))
         #expect(Body(index: 1).enlargement(radius: 15, distance: 3) == 1)
         #expect(Body(index: 1.5).enlargement(radius: 0, distance: 3) == 1)

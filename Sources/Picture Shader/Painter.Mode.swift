@@ -1,5 +1,4 @@
 extension Painter {
-    /// How a layer's sheet is put down: its operator, its blend and its opacity.
     package struct Mode {
         let `operator`: W3C.Compositing.Operator
         let blend: W3C.Compositing.BlendMode
@@ -15,7 +14,6 @@ extension Painter {
 }
 
 extension Painter.Mode {
-    /// A pixel over what was there; light added to light holds its alpha to one.
     func put(_ pixel: Painter.Pixel, over backdrop: Painter.Pixel) -> Painter.Pixel {
         var put = pixel.composited(over: backdrop, operator: `operator`, blend: blend, coverage: opacity)
         if `operator` == .lighter, put.alpha > 1 { put.alpha = 1 }
@@ -24,7 +22,6 @@ extension Painter.Mode {
 }
 
 extension W3C.Compositing.Operator {
-    /// The operator a kernel numbers so.
     @inline(always)
     init(shader number: Int32) {
         switch number {
@@ -46,7 +43,6 @@ extension W3C.Compositing.Operator {
 }
 
 extension W3C.Compositing.BlendMode {
-    /// The blend mode a kernel numbers so.
     @inline(always)
     init(shader number: Int32) {
         switch number {

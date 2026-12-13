@@ -2,9 +2,6 @@
     public import Picture
 
     extension Picture.Image: Picture.Coder.Coded {
-        /// The image's pixels or its drawing, its placement, its sampling and its edge. A drawing is written as its
-        /// kind and its own form the first time in a byte form, and as the number of that first time after it; one
-        /// that has no form cannot be written.
         public func write(into writer: inout Picture.Coder.Writer) throws(Picture.Coder.Error) {
             switch content {
             case .pixels(let raster):

@@ -1,9 +1,5 @@
 #if WebGPU
     extension Fixture {
-        /// The JavaScript that runs the fixture in deno, to follow `Shader.WebGPU.script` in one file:
-        /// `deno run --allow-read --unstable-webgpu fixture.mjs fixture.wasm`. It gives the module a WASI that writes
-        /// what the module prints and refuses the rest, runs the fixture, waits for the GPU's pixels and ends with
-        /// the count of pictures that did not agree.
         static let runner: Swift.String = #"""
             const adapter = await navigator.gpu.requestAdapter();
             if (!adapter) { console.log("no WebGPU adapter"); Deno.exit(2); }

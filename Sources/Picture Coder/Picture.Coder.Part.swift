@@ -4,9 +4,7 @@
     public import Picture
 
     extension Picture.Coder {
-        /// The coder of one part of a picture in its canonical byte form, as `Picture.Coder` codes a whole one.
         public struct Part<Value: Coded>: Coding, Sendable {
-            /// The kinds of drawing this coder reads back, besides `Picture.Image.Part`.
             public let drawings: [any Drawing.Type]
 
             public init<each Kind: Drawing>(drawings: repeat (each Kind).Type) {

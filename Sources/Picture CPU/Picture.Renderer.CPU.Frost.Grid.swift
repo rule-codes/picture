@@ -2,8 +2,6 @@
     package import Picture
 
     extension Picture.Renderer.CPU.Frost {
-        /// The grid a frost of a deviation in pixels is kept on over an area: the box it covers in the raster, how
-        /// many pixels a step of it is, its size, and the deviation left to blur on it, in steps.
         package struct Grid {
             package let box: Picture.Renderer.CPU.Box
             package let factor: Int

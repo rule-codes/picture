@@ -2,22 +2,14 @@
     import Picture
 
     extension Picture.Renderer.CPU {
-        /// The measures of a glass model with a body, in eye space: how thick it is and where the picture behind it
-        /// stands.
         struct Body {
-            /// The least of the sides of the box around the mesh in its own space, each as long as view times model
-            /// makes it: the body's own thickness, which no turn of the camera changes.
             let thickness: Double
 
-            /// The depth in eye space of the plane the picture behind stands on: the material's distance, in units
-            /// of the picture, behind the body's farthest point from the eye.
             let plane: Double
         }
     }
 
     extension Picture.Renderer.CPU.Body {
-        /// The body of a scene's model under its camera, drawn through a lens into a picture whose units are `scale`
-        /// raster pixels; nil without a body or vertices.
         init?(_ model: Picture.Scene.Model, eye: Matrix<4, 4, Double>, lens: Picture.Renderer.CPU.Lens, scale: Double) {
             guard case .glass(let glass, let gap) = model.material, glass.body != nil else { return nil }
             let vertices = model.mesh.vertices
@@ -55,8 +47,6 @@
             self.init(thickness: positive.min() ?? 1, plane: farthest - behind)
         }
 
-        /// How many raster pixels one unit of eye space across the line of sight spans at a place: the mean of the
-        /// lengths a unit step along x and along y is drawn at.
         static func pixels(at place: Vector<3, Double>, _ lens: Picture.Renderer.CPU.Lens) -> Double {
             guard let here = lens.raster(of: place),
                 let across = lens.raster(of: Vector([place[0] + 1, place[1], place[2]])),

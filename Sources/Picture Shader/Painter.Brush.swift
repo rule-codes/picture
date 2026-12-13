@@ -1,8 +1,4 @@
 extension Painter {
-    /// A paint's colour at a pixel of a sheet that is a texture, times the share of the pixel its shape covers and
-    /// the clip's share: what the GPU puts over the pixel by blending.
-    ///
-    /// It is handed what `Painter.Brushed` is handed, and reads the sheet's box only, not its pixels.
     package struct Brush: Shader.Fragment {
         let paint: Painter.Paint
         let winding: Painter.Winding

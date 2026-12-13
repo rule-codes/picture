@@ -42,7 +42,6 @@ extension `Picture CPU Tests` {
                 .init([]),
                 .init([.init(offset: 0.4, color: Tests.translucent)]),
                 .init([.init(offset: 0, color: Tests.red), .init(offset: 0.3, color: Tests.blue), .init(offset: 1, color: Tests.translucent)]),
-                // A hard edge, a stop out of order, and stops that begin after 0 and end before 1.
                 .init([
                     .init(offset: 0.2, color: Tests.red), .init(offset: 0.5, color: Tests.blue), .init(offset: 0.5, color: Tests.translucent),
                     .init(offset: 0.35, color: .white), .init(offset: 0.8, color: Tests.red),
@@ -112,7 +111,6 @@ extension `Picture CPU Tests` {
     }
 
     extension Raster<Picture.Pixel> {
-        /// The raster with its first pixel replaced.
         func replacingFirst(with pixel: Picture.Pixel) -> Self {
             var copy = self
             copy[x: .zero, y: .zero] = pixel

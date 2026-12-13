@@ -2,28 +2,24 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// The light that comes through a glass at a point: what is behind it, the studio around it, and where the rays go.
     struct Seeing {
         let behind: Painter.Behind
         let lights: Painter.Lights
         let model: Painter.Model
         let level: Int32
         let frosting: Float
-        /// The pixel's own place, and where the surface there is seen; nil when it is behind the eye.
         let point: Point<2, Float>
         let own: Point<2, Float>?
     }
 }
 
 extension Painter.Seeing {
-    /// How much of what is behind a ray of a direction shows, from none along the glass to all straight through it.
     @inline(always)
     static func portion(_ direction: Vector<3, Float>) -> Float {
         let t = Swift.min(Swift.max(-direction[2] / 0.15, 0), 1)
         return t * t * (3 - 2 * t)
     }
 
-    /// Where a ray that leaves the glass is read.
     @inline(always)
     func read(_ ray: Refraction.Trace<Float>.Ray) -> Point<2, Float>? {
         guard let own, ray.direction[2] < 0 else { return nil }
@@ -37,7 +33,6 @@ extension Painter.Seeing {
     @inline(always)
     func seen(_ at: Point<2, Float>) -> Painter.Pixel { model.adapted(behind.read(level, at[0], at[1], frosting: frosting)) }
 
-    /// Adds a ray that leaves the glass.
     @inline(always)
     func gather(_ ray: Refraction.Trace<Float>.Ray, into gathered: inout Painter.Gathered) {
         let at = read(ray)
@@ -65,7 +60,6 @@ extension Painter.Seeing {
         gathered.leaves &+= 1
     }
 
-    /// What the strongest ray of a trace adds, read elsewhere.
     @inline(always)
     func contribution(_ own: Painter.Gathered, at place: Point<2, Float>) -> SIMD4<Float> {
         let seen = seen(place)
@@ -73,7 +67,6 @@ extension Painter.Seeing {
         return SIMD4(repeating: own.weight) * model.coated(mixed, through: own.coat).vector
     }
 
-    /// Whether three traces of neighbouring wavelengths took the same way, so that the rest can be read between them.
     @inline(always)
     static func agreeing(_ own: Painter.Gathered, _ brief: Painter.Gathered, _ extent: Painter.Gathered) -> Bool {
         guard own.seen, brief.seen, extent.seen, own.leaves == brief.leaves, own.leaves == extent.leaves, own.depth == brief.depth,

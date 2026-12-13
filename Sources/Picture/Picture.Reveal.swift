@@ -2,26 +2,15 @@ import Numeric
 public import Threefry
 
 extension Picture {
-    /// What a set of seeds has revealed: each seed an ellipse grown to a size of its own, its edge roughened by
-    /// harmonics whose phases are drawn from a key and drift with time, the union softened and displaced. Paint
-    /// spreading wet in wet, a growing transition or a reveal is a reveal whose seeds grow; how they grow is the
-    /// caller's.
     public struct Reveal: Sendable, Hashable {
         public var seeds: [Seed]
         public var key: Threefry.Key
-        /// The time the edges have drifted for, in seconds.
         public var time: Double
-        /// The highest harmonic of an edge; the second is the lowest.
         public var harmonics: Int
-        /// How far the edge strays, as the first harmonic's share of the radius; the h-th strays this over h.
         public var roughness: Double
-        /// How fast the harmonics drift, at most, in radians a second.
         public var drift: Double
-        /// The points of an edge.
         public var points: Int
-        /// The blur of the union's edge.
         public var softness: Double
-        /// How far, and how finely, the union's edge is displaced.
         public var displacement: (amplitude: Double, frequency: Double)
 
         public init(
@@ -70,9 +59,6 @@ extension Picture.Reveal {
 }
 
 extension Picture.Reveal {
-    /// The rough edge of the seed at `index`, its radius taken in by `inset` (as a share of its radii): each
-    /// harmonic h from the second to `harmonics` adds `roughness / h` of the radius at a phase drawn from the key
-    /// and the seed's place, turning at a speed drawn the same way, up to `drift`.
     public func outline(_ index: Ordinal, inset: Double = 0) -> [Picture.Plane.Point<2>] {
         let index = Int(bitPattern: index)
         let seed = seeds[index]
@@ -92,8 +78,6 @@ extension Picture.Reveal {
         }
     }
 
-    /// The union of the grown seeds, softened and displaced, as a mask by `covering`: `destinationIn` keeps what
-    /// the seeds reveal, `destinationOut` all but it.
     public func mask(_ covering: W3C.Compositing.Operator = .destinationIn) -> Picture.Element {
         let shapes: [Picture.Element] = seeds.indices.compactMap { index in
             guard seeds[index].size > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(Ordinal(UInt(index)))) else { return nil }
@@ -102,8 +86,6 @@ extension Picture.Reveal {
         return .layer(Picture.Layer(Picture(shapes), effects: edges(softness), operator: covering))
     }
 
-    /// A band along each seed's front, as a `destinationIn` mask: each `width` wide at its seed's strength, cut where
-    /// another seed has already revealed, then softened by `softness` and displaced as the mask is.
     public func front(_ strengths: [Double], width: Double = 22, softness: Double = 6) -> Picture.Element {
         let fills: [(Int, Picture.Element)] = seeds.indices.compactMap { index in
             guard seeds[index].size > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(Ordinal(UInt(index)), inset: 0.03)) else { return nil }

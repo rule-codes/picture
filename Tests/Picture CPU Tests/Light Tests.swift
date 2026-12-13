@@ -16,7 +16,6 @@ extension `Picture CPU Tests` {
         static let height: UInt = 32
         static let frame = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 48, ury: 32)
 
-        /// A grey ground, a white bar, a saturated red square, a dim blue one and a translucent wedge.
         static let scene: Picture = [
             Tests.fill(Tests.rectangle(0, 0, 48, 32), Picture.Color(gray: 0.2)),
             Tests.fill(Tests.rectangle(6, 5, 3, 20), .white),
@@ -25,7 +24,6 @@ extension `Picture CPU Tests` {
             Tests.fill(Tests.polygon([Tests.at(12, 30), Tests.at(30, 22), Tests.at(40, 31)]), Tests.translucent),
         ]
 
-        /// The same picture with nothing brighter than a third in linear light.
         static let dim: Picture = [
             Tests.fill(Tests.rectangle(0, 0, 48, 32), Picture.Color(gray: 0.2)),
             Tests.fill(Tests.rectangle(20, 8, 8, 8), Picture.Color(red: 0.5, green: 0.3, blue: 0.1)),
@@ -36,7 +34,6 @@ extension `Picture CPU Tests` {
             try Tests.drawn(picture, on: Tests.canvas(width, height, Tests.pixel(0, 0, 0, 1)))
         }
 
-        /// The picture kept as an image of the frame and drawn as that image.
         static func kept(_ picture: Picture) -> Picture {
             [.fill(Tests.rectangle(0, 0, 48, 32), .image(Picture.Image(picture, in: frame, scale: 1)))]
         }

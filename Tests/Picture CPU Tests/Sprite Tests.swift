@@ -12,7 +12,6 @@ extension `Picture CPU Tests` {
     extension `Picture CPU Tests`.`A renderer adds the sprites' light to what is behind with lighter` {
         typealias Tests = `Picture CPU Tests`
 
-        /// Sprites spread over a raster of 100 × 70 by a fixed rule, of every size from a pixel to most of it.
         static func swarm(_ count: Int, profile: Picture.Sprites.Profile) -> Picture.Sprites {
             let sprites = (0..<count).map { index in
                 let x = Double((index * 37) % 113) - 6.5

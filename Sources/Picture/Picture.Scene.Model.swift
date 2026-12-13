@@ -3,7 +3,6 @@ public import Mesh
 public import Point
 
 extension Picture.Scene {
-    /// A mesh, where it stands in the world, and what it is made of.
     public struct Model: Sendable, Hashable {
         public var mesh: Mesh<Point::Point<3, Double>>
         public var transform: Matrix<4, 4, Double>

@@ -2,7 +2,6 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// The rays of a trace that wait, kept apart from the stack: eleven words to a ray.
     struct Waiting: Refraction.Waiting {
         var words: Shader.Local<176, UInt32>
 

@@ -3,8 +3,6 @@ import Numeric
 import Vector
 
 extension Painter {
-    /// A region of the plane as steps read one after another: 0 a ball, 1 a rounded box, 2 a box with superelliptic
-    /// corners, 3 a polygon, 4 two joined smoothly.
     package struct Region {
         let values: Shader.Buffer<SIMD4<Float>>
         let steps: Int32
@@ -15,7 +13,6 @@ extension Painter.Region {
     @inline(always)
     static func length(_ x: Float, _ y: Float) -> Float { (x * x + y * y).squareRoot() }
 
-    /// Two samples joined with a radius, by `Geometry.Region.Sample.joined(with:radius:)`.
     @inline(always)
     static func joined(_ one: Sample, _ other: Sample, _ radius: Float) -> Sample {
         Sample(one.law.joined(with: other.law, radius: radius))
@@ -26,7 +23,6 @@ extension Painter.Region {
 
     @inline(never)
     static func sample(_ values: Shader.Buffer<SIMD4<Float>>, _ steps: Int32, _ x: Float, _ y: Float) -> SIMD4<Float> {
-        // WHY: Three words to a sample, eight samples.
         var stack = Shader.Local<24, Float>(5)
         var depth: Int32 = 0
         @inline(always)
@@ -83,7 +79,6 @@ extension Painter.Region {
         )
     }
 
-    /// A box with round or superelliptic corners.
     @inline(always)
     static func box(_ kind: Int32, _ head: SIMD4<Float>, _ body: SIMD4<Float>, _ x: Float, _ y: Float) -> Sample {
         Sample(.box(x - body.x, y - body.y, halfX: body.z, halfY: body.w, radius: head.y, exponent: kind == 2 ? head.z : nil))

@@ -1,10 +1,4 @@
 extension Painter {
-    /// An image's part at a pixel of a sheet that is a texture, times the share of the pixel its shape covers and
-    /// the clip's share: what the GPU puts over the pixel by blending.
-    ///
-    /// It is handed what `Painter.Imaged` is handed, and reads the sheet's box only, not its pixels. The part's
-    /// own sheet it reads as a texture, between its pixels and transparent beyond its edge, as
-    /// `Painter.Sheet.sample(_:_:)` reads one on the heap.
     package struct Print: Shader.Fragment {
         let pictured: Painter.Pictured
         let winding: Painter.Winding

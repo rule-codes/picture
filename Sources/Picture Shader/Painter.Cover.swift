@@ -1,13 +1,6 @@
 extension Painter {
-    /// The coverage of one row of an area by straight edges: each edge's signed area added to the pixels of the row it
-    /// crosses, and the running sum along the row the winding, held to one under nonzero and folded under even-odd. A
-    /// row reads only the edges that cross it, listed from its offset to the next row's, in the order of the edges.
-    ///
-    /// The lanes of one row clear its sums side by side, the first adds the edges in order, and the lanes sum the row
-    /// a block of columns at a time, each block carrying on from the one before.
     package struct Cover: Shader.Kernel {
         let edges: Shader.Buffer<SIMD4<Float>>
-        /// The area's columns and rows, and whether the rule is even-odd.
         let shape: SIMD4<Int32>
         let sums: Shader.Buffer<Float>
         let coverage: Shader.Buffer<Float>
@@ -36,7 +29,6 @@ extension Painter.Cover {
         let start = row &* span
         let lane = Shader.Lane.index
         let lanes = Shader.Lane.count
-        // WHY: Only as many places of a row as there are lanes have work.
         #if !SHADER
             guard place.column == 0 else { return }
         #endif
@@ -70,7 +62,6 @@ extension Painter.Cover {
         }
     }
 
-    /// Adds the part of an edge within a row.
     @inline(always)
     func add(_ edge: SIMD4<Float>, row top: Float, to start: Int32) {
         let bottom = top + 1
@@ -89,8 +80,6 @@ extension Painter.Cover {
         )
     }
 
-    /// A piece of an edge within one row, cut at the row's sides: what lies left of the row adds its height to the
-    /// first pixel, what lies right of it adds nothing the row shows.
     @inline(always)
     func piece(from: SIMD2<Float>, to: SIMD2<Float>, direction: Float, _ start: Int32) {
         let right = Float(shape.x)
@@ -112,9 +101,6 @@ extension Painter.Cover {
         accumulate(near.x, far.x, abs(far.y - near.y) * direction, start)
     }
 
-    /// The signed area a piece of an edge within one row adds to the row's pixels, the piece running from one x to
-    /// another across a height, negative going up, both within the row: the area left of the piece in each pixel it
-    /// crosses, and the rest in the pixel after, so that a running sum along the row is the winding.
     @inline(always)
     func accumulate(_ x: Float, _ next: Float, _ height: Float, _ start: Int32) {
         Self.accumulate(sums, x, next, height, start)

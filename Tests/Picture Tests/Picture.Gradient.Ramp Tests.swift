@@ -9,7 +9,6 @@ extension `Picture Tests` {
 extension `Picture Tests`.`A gradient's ramp reads as the gradient does` {
     typealias Tests = `Picture Tests`
 
-    /// The law of `Picture.Gradient.pixel(at:)` written out, each stop's colour taken out of sRGB when it is read.
     static func plain(_ gradient: Picture.Gradient, at parameter: Float) -> Picture.Pixel {
         guard let first = gradient.stops.first else { return .transparent }
         guard parameter > first.offset else { return first.color.pixel }
@@ -26,7 +25,6 @@ extension `Picture Tests`.`A gradient's ramp reads as the gradient does` {
         return previous.color.pixel
     }
 
-    /// Each stop's offset held at least the one before it.
     static func bounds(_ gradient: Picture.Gradient) -> [Float] {
         var bounds: [Float] = []
         for stop in gradient.stops { bounds.append(bounds.last.map { Swift.max(stop.offset, $0) } ?? stop.offset) }
@@ -63,8 +61,6 @@ extension `Picture Tests`.`A gradient's ramp reads as the gradient does` {
         }
     }
 
-    /// The law of `Picture.Gradient.color(at:)` as it was written before the ramp was kept: a ramp made afresh
-    /// from the stops at every call.
     static func color(_ gradient: Picture.Gradient, at parameter: Float) -> Picture.Color {
         let ramp = Picture.Gradient.Ramp(Picture.Gradient(gradient.stops))
         guard let place = ramp.place(of: parameter) else { return .clear }

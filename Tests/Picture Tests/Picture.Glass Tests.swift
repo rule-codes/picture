@@ -21,7 +21,6 @@ extension `Picture Tests`.`A glass brightens, saturates, frosts and casts shadow
             #expect(Tests.close(component, law, within: 1e-6))
         }
         #expect(moved.alpha == 0.8)
-        // No saturation leaves only the luminance, times the gain; a large gain is held to the alpha.
         let grey = Picture.Glass.saturated(pixel, by: 0, gain: 1)
         #expect(Tests.close(grey.color.red, luminance) && Tests.close(grey.color.green, luminance) && Tests.close(grey.color.blue, luminance))
         let held = Picture.Glass.saturated(pixel, by: 1, gain: 10)

@@ -2,7 +2,6 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// Bodies as trees of boxes over triangles: each node two vectors, each triangle its three corners and normals.
     struct Solids {
         let nodes: Shader.Buffer<SIMD4<Float>>
         let triangles: Shader.Buffer<SIMD4<Float>>
@@ -16,7 +15,6 @@ extension Painter.Solids {
     @inline(always)
     func corner(_ triangle: Int32, _ corner: Int32) -> Vector<3, Float> { Self.triple(triangles[6 &* triangle &+ corner]) }
 
-    /// Where a ray next meets a body: the triangle, the distance and the normal there.
     @inline(always)
     func next(root: Int32, least: Float, _ ray: Refraction.Trace<Float>.Ray) -> Refraction.Trace<Float>.Surface? {
         let origin = ray.origin
@@ -69,7 +67,6 @@ extension Painter.Solids {
 }
 
 extension Painter {
-    /// A pixel whose alpha lies between none and one, and whose colours lie between none and its alpha.
     @inline(always)
     static func held(_ vector: SIMD4<Float>) -> Painter.Pixel {
         let alpha = Swift.min(Swift.max(vector.w, 0), 1)
@@ -81,7 +78,6 @@ extension Painter {
 }
 
 extension Painter {
-    /// The pixel of a glass that bends what is behind it by its surface alone.
     @inline(always)
     static func bent(
         _ model: Painter.Model,

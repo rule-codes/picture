@@ -2,39 +2,24 @@
     package import Picture
 
     extension Picture.Renderer {
-        /// What drawing a picture over a box of raster space comes to, worked out once for every renderer: the sheets
-        /// it draws on with their boxes, the clips, the layers, and the commands in the order they run. A renderer
-        /// runs the commands and decides nothing about layers, sheets or effects itself.
-        ///
-        /// The plan is a value of data alone: it holds no pixels and no functions, so two plans are compared, and a
-        /// renderer knows every sheet's box before it draws the first.
         package struct Plan: Hashable, Sendable {
-            /// The sheets drawn on. The first is the canvas the picture is drawn over.
             package var sheets: [Sheet]
 
-            /// Where elements draw. The first is where the picture itself draws.
             package var states: [State]
 
-            /// The clips of the picture's groups.
             package var clips: [Clip] = []
 
-            /// The picture's layers that are drawn.
             package var layers: [Layer] = []
 
-            /// What is done, in order.
             package var commands: [Command] = []
 
-            /// The box of the mask the canvas was given with the picture, if it was given one.
             package var given: Picture.Renderer.CPU.Box?
 
-            /// Whether layers are left whole, each as one `layer` command, for a renderer that plans a layer's
-            /// content only once it opens the layer, as one that keeps layers' sheets from picture to picture does.
             package var whole = false
         }
     }
 
     extension Picture.Renderer.Plan {
-        /// The pixels of a box that an element drawing in a state may change.
         package func reach(_ state: Int, in box: Picture.Renderer.CPU.Box) -> Picture.Renderer.CPU.Box {
             switch states[state].clip {
             case .none: box
@@ -43,8 +28,6 @@
             }
         }
 
-        /// The sheets beneath a sheet, nearest first: for each layer the sheet stands in, the sheet that layer goes
-        /// onto.
         package func beneath(_ sheet: Int) -> [Int] {
             var found: [Int] = []
             var next = sheets[sheet].beneath
@@ -57,8 +40,6 @@
     }
 
     extension Picture.Renderer.Plan {
-        /// The plan of a picture drawn over a box of raster space under a transform and a studio, limited to the
-        /// box of a mask where one is given. With `whole`, a layer is one command and its content is not planned.
         package init(
             _ picture: Picture,
             transform: Picture.Transform,
@@ -76,9 +57,6 @@
             try add(picture, on: 0, 0)
         }
 
-        /// The plan of one layer opened under a transform and a studio, over the pixels it may change: the plan's
-        /// first sheet covers them, and the layer is the plan's first. With `whole`, the layers in its content are
-        /// one command each.
         package init(
             opening layer: Picture.Layer,
             transform: Picture.Transform,
@@ -90,7 +68,6 @@
             try open(layer, on: 0, 0, target)
         }
 
-        /// Adds a picture's elements, in order, drawn on a sheet in a state.
         mutating func add(_ picture: Picture, on sheet: Int, _ state: Int) throws(Picture.Renderer.Error) {
             for element in picture.elements {
                 switch element {
@@ -104,7 +81,6 @@
             }
         }
 
-        /// Adds a group: its content under its transform and studio, between its clip's beginning and end.
         mutating func add(_ group: Picture.Group, on sheet: Int, _ state: Int) throws(Picture.Renderer.Error) {
             let outer = states[state]
             var inner = State(transform: outer.transform.multiplied(by: group.transform), clip: outer.clip, studio: group.studio ?? outer.studio)
@@ -122,11 +98,6 @@
             if let clipped { commands.append(.unclip(clipped)) }
         }
 
-        /// Adds a layer, unless it provably changes nothing: its content on a sheet of its own, a sheet for each
-        /// step of its effects, and its composite.
-        ///
-        /// The boxes are worked out backwards, as `Picture.Renderer.CPU.Sheet.boxes` tells: the last covers the
-        /// target, and each before it covers what the step after it reads.
         mutating func add(_ layer: Picture.Layer, on sheet: Int, _ state: Int) throws(Picture.Renderer.Error) {
             guard !Picture.Renderer.CPU.Sheet.idle(layer) else { return }
             let target = reach(state, in: sheets[sheet].box)
@@ -135,8 +106,6 @@
             try open(layer, on: sheet, state, target)
         }
 
-        /// Adds an opened layer over the pixels of a sheet it may change: its content on a sheet of its own, a
-        /// sheet for each step of its effects, and its composite.
         mutating func open(_ layer: Picture.Layer, on sheet: Int, _ state: Int, _ target: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) {
             let outer = states[state]
             let transform = outer.transform
@@ -171,8 +140,6 @@
                     result = made
                 }
             } else {
-                // WHY: A transform that squashes the plane draws nothing on the sheet, and an operator that does
-                // not keep the backdrop still changes the target under an empty sheet.
                 sheets.append(Sheet(box: .empty, beneath: sheet))
                 layers.append(Layer(layer: layer, state: state, inner: inner, onto: sheet, content: content, result: content, target: target, visit: target, span: first..<first))
                 commands.append(.open(index))

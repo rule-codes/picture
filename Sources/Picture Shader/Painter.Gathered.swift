@@ -2,7 +2,6 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// What the rays of one trace add up to.
     struct Gathered {
         var sum = SIMD4<Float>.zero
         var mirror = SIMD4<Float>.zero

@@ -12,7 +12,6 @@ extension `Picture Tests`.`A renderer is a value that draws a picture into a ras
 
     static let picture: Picture = [Tests.shape(2, .white), Tests.shape(1, .black)]
 
-    /// A stand-in renderer: it writes one pixel per element along the first row.
     static let counting = Picture.Renderer(render: { (picture: borrowing Picture, raster: inout Canvas) throws(Picture.Renderer.Error) in
         guard picture.elements.count <= Int(clamping: raster.width) else { throw .unsupported }
         for index in picture.elements.indices {
@@ -20,7 +19,6 @@ extension `Picture Tests`.`A renderer is a value that draws a picture into a ras
         }
     })
 
-    /// Draws through swift-renderer's protocol alone, knowing nothing of pictures.
     static func draw<Operation: Renderer.`Protocol`>(
         _ input: borrowing Operation.Input,
         with operation: borrowing Operation,

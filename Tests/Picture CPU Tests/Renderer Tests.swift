@@ -20,7 +20,6 @@ extension `Picture CPU Tests` {
 
         static let backdrop = Tests.canvas(4, 3, Tests.blue.pixel)
 
-        /// A stand-in renderer: it writes one pixel per element along the first row.
         static let counting = Picture.Renderer(render: { (picture: borrowing Picture, raster: inout Tests.Canvas) throws(Picture.Renderer.Error) in
             for index in picture.elements.indices {
                 raster[x: Ordinal(UInt(index)), y: .zero] = Tests.pixel(1, 1, 1, 1)
@@ -81,7 +80,6 @@ extension `Picture CPU Tests` {
 
         @Test
         func `The same renderer on the same machine gives equal rasters for equal pictures`() throws {
-            // One renderer value, and a second picture built apart from the first, equal to it.
             let renderer = Picture.Renderer.cpu
             let equal = Picture(Self.picture.elements.map { $0 })
             #expect(equal == Self.picture)

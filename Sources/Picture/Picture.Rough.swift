@@ -4,13 +4,10 @@ import Numeric
 public import Threefry
 
 extension Picture {
-    /// Outlines roughened by seeded noise, as a hand draws them: the same seed gives the same outline.
     public enum Rough {}
 }
 
 extension Picture.Rough {
-    /// `points` moved along their normals (`Polyline.normals(of:)`) by `amplitude` times swift-noise's three-octave
-    /// wave at their length along the outline over `wave`. Two points or fewer are kept as they are.
     public static func wobbled(
         _ points: [Picture.Plane.Point<2>],
         amplitude: Double,
@@ -27,8 +24,6 @@ extension Picture.Rough {
         }
     }
 
-    /// `count` points around an ellipse of radii `rx` and `ry` about `center`, each radius scaled by 1 plus `rough`
-    /// times swift-noise's three-octave wave at its place in the ring: a blot.
     public static func blob(
         center: Picture.Plane.Point<2>,
         rx: Double,

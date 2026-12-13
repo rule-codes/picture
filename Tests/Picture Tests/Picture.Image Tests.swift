@@ -11,7 +11,6 @@ extension `Picture Tests`.`A picture kept as an image is drawn once, at a scale,
 
     static let grey = Tests.pixel(0.25, 0.25, 0.25, 0.5)
 
-    /// A renderer that draws nothing of the picture and puts one grey over every pixel it is given.
     static let stub = Picture.Renderer(render: { (_: borrowing Picture, raster: inout Raster<Picture.Pixel>) throws(Picture.Renderer.Error) in
         raster = raster.map { grey.composited(over: $0, operator: .sourceOver, blend: .normal, coverage: 1) }
     })

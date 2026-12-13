@@ -2,12 +2,9 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// An effect that reads its sheet elsewhere.
     package struct Warp: Shader.Kernel {
         let sheet: Painter.Sheet
         let target: Painter.Sheet
-        /// What it does: 0 the three colours apart, 1 a mean toward a centre, 2 a weighted mean of scalings about a
-        /// centre, 3 a swirl, 4 a kaleidoscope's fold, 5 its spokes and seams.
         let kind: SIMD4<Int32>
         let values: Shader.Buffer<SIMD4<Float>>
 
@@ -38,7 +35,6 @@ extension Painter.Warp {
         target[within: x, y] = result
     }
 
-    /// The three colours read apart.
     @inline(always)
     func parted(_ at: Point<2, Float>) -> Painter.Pixel {
         let red = sheet.sample(at[0] - values[0].x, at[1] - values[0].y)
@@ -50,7 +46,6 @@ extension Painter.Warp {
         )
     }
 
-    /// The mean toward a centre.
     @inline(always)
     func zoomed(_ at: Point<2, Float>) -> Painter.Pixel {
         let centre = values[0]
@@ -68,7 +63,6 @@ extension Painter.Warp {
         return Painter.Pixel(sum / SIMD4(repeating: Float(count)))
     }
 
-    /// The weighted mean of scalings about a centre.
     @inline(always)
     func scaled(_ at: Point<2, Float>) -> Painter.Pixel {
         let centre = values[0]
@@ -86,7 +80,6 @@ extension Painter.Warp {
         return Painter.Pixel(sum / SIMD4(repeating: total))
     }
 
-    /// From raster space to the effect's, about its centre.
     @inline(always)
     var back: Matrix<2, 3, Float> { Matrix<2, 3, Float>(values[0], values[1]) }
 
@@ -106,7 +99,6 @@ extension Painter.Warp {
     @inline(always)
     var rotation: Float { values[4].x }
 
-    /// A kaleidoscope's fold: where a pixel's own wedge is read, leaving out taps that lie beyond the wedge.
     @inline(always)
     func folded(_ at: Point<2, Float>) -> Painter.Pixel {
         let segments = Int(values[4].y)
@@ -129,14 +121,12 @@ extension Painter.Warp {
         return kept ?? sheet.sample(read[0], read[1])
     }
 
-    /// Where a point of raster space lies among the kaleidoscope's sectors.
     @inline(always)
     func place(_ at: Point<2, Float>) -> (radius: Float, turned: Float, within: Float, sector: Float)? {
         let point = back(at[0], at[1])
         return Painter.Effect.place(point[0], point[1], segments: Int(values[4].y), rotation: rotation)
     }
 
-    /// A kaleidoscope's spokes and seams over a pixel.
     @inline(always)
     func seamed(_ at: Point<2, Float>, _ pixel: Painter.Pixel) -> Painter.Pixel {
         let footprint = values[4].z

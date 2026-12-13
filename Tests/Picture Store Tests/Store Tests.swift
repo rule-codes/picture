@@ -7,7 +7,6 @@ import Testing
     import Picture_CPU
 
     @Suite struct `Store Tests` {
-        /// A square `size` on a side at `x`, in a colour.
         static func square(_ x: Double, _ size: Double, _ color: Picture.Color) -> Picture.Element {
             let corners: [Picture.Plane.Point<2>] = [.init([x, 1]), .init([x + size, 1]), .init([x + size, 1 + size]), .init([x, 1 + size])]
             let sides = zip(corners, corners.dropFirst() + corners.prefix(1)).map { start, end in
@@ -19,7 +18,6 @@ import Testing
 
         static let picture: Picture = [square(2.5, 7.25, .black), square(9, 3, .white)]
 
-        /// A cache in a directory that is never made: keys need none.
         static let cache = File.Cache(File.Directory(File.Path("/tmp/picture-store-tests")))
 
         static func key(_ store: Picture.Store, _ picture: Picture = picture, form: Swift.String = "raw") throws -> File.Cache.Key {
@@ -77,8 +75,6 @@ import Testing
             let image = Picture.Image(inner, in: rectangle, scale: 2)
             let picture: Picture = [.fill(Picture.Plane.Path(subpaths: []), .image(image))]
             let store = Picture.Store(Self.cache, edition: "fixed")
-            // Written by an earlier run, at the store's format 6: the image's source keeps a `Hasher` value that differs per process,
-            // which its canonical form, the part it names, leaves out.
             let hex = try Self.key(store, picture).hex
             #expect(hex == "1579e05af4f5549d39e9082b325e18a92646c716597d8596a38afd7725b90fbb")
         }

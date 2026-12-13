@@ -64,7 +64,6 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
             let sight = try #require(camera.sight(of: target, viewport: Self.frame))
             #expect(Self.near(sight.position.point, Picture.Plane.Point<2>([960, 540]), within: 1e-8))
             #expect(abs(sight.distance - 31) < 1e-9)
-            // The eye stands where a spherical orbit puts it: aside by the yaw, above by minus the pitch.
             let above = -pitch
             let place = Point::Point<3, Double>([
                 target[0] + 31 * Double.sin(yaw) * Double.cos(above),

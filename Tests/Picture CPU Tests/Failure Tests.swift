@@ -13,13 +13,11 @@ extension `Picture CPU Tests` {
     extension `Picture CPU Tests`.`A drawing's own failure reaches whoever drew it unchanged, and nothing is kept for it` {
         typealias Tests = `Picture CPU Tests`
 
-        /// Why the pixels of a drawing did not arrive.
         enum Missing: Swift.Error, Hashable {
             case gone(Int)
             case late
         }
 
-        /// Whether drawings fail, and how often they were asked to draw; neither is part of a drawing's value.
         struct Supply: Sendable {
             struct State {
                 var failing = true
@@ -31,7 +29,6 @@ extension `Picture CPU Tests` {
             var count: Int { state.withLock { $0.asked } }
         }
 
-        /// A drawing of one level of grey whose pixels come from a supply that may fail to give them.
         struct Supplied: Picture.Image.Drawing {
             let level: Float
             let supply: Supply
@@ -54,7 +51,6 @@ extension `Picture CPU Tests` {
 
         static let rectangle = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 12, ury: 10)
 
-        /// A picture painting with the supplied drawing, over a grey ground.
         static func scene(_ supply: Supply) -> Picture {
             let image = Picture.Image(Supplied(level: 0.7, supply: supply), placement: .init(rows: [[1, 0, 3], [0, 1, 2]]))
             return [
@@ -63,7 +59,6 @@ extension `Picture CPU Tests` {
             ]
         }
 
-        /// Every way a picture shows the supplied drawing, by name: directly, and kept as an image of a part.
         static func pictures(_ supply: Supply) -> [String: Picture] {
             ["scene": scene(supply), "kept": [.image(scene(supply), in: rectangle, scale: 2, samples: 2)]]
         }

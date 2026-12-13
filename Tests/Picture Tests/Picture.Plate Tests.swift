@@ -39,11 +39,11 @@ extension `Picture Tests`.`A plate is a surface inside corners, with a coat and 
         let coat = Picture.Color(gray: 0, alpha: 0.3)
         #expect(
             Picture.Surface.frosted(deviation: 8, coat: coat).elements(frame, corners: corners)
-                == [.pane(Picture.Glass.Pane(corners.region(frame), glass: Picture.Glass(tint: coat, frost: 8), thickness: 0, rim: 0))]
+                == [.pane(Picture.Glass.Pane(corners.region(frame), glass: Picture.Glass(tint: coat, frost: 8), thickness: 0, boundary: 0))]
         )
         #expect(
-            Picture.Surface.glass(Self.glass, thickness: 12, rim: 14, distance: 10).elements(frame, corners: corners)
-                == [.pane(Picture.Glass.Pane(corners.region(frame), glass: Self.glass, thickness: 12, rim: 14, distance: 10))]
+            Picture.Surface.glass(Self.glass, thickness: 12, boundary: 14, distance: 10).elements(frame, corners: corners)
+                == [.pane(Picture.Glass.Pane(corners.region(frame), glass: Self.glass, thickness: 12, boundary: 14, distance: 10))]
         )
     }
 

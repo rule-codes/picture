@@ -4,53 +4,28 @@
     import Picture_Shader
 
     extension Picture.Renderer.CPU {
-        /// One effect of a layer as the renderer applies it to a sheet in raster space: the effect's own
-        /// map conjugated by the transform from the layer's space, so `T ∘ f ∘ T⁻¹`.
         package enum Step {
-            /// A separable Gaussian along the raster's axes.
             case blur(Spread, Spread)
 
-            /// A mean along the stretch toward the zoom's centre: the point read at a fraction of the way.
             case zoom((_ x: Double, _ y: Double, _ fraction: Double) -> (x: Double, y: Double))
 
-            /// Red, green and blue read at their own offsets in raster space.
             case chromatic(Picture.Effect.Chromatic, red: (x: Double, y: Double), green: (x: Double, y: Double), blue: (x: Double, y: Double))
 
-            /// The sheet read at one point for each point; `reach`, when known, bounds how far in raster space
-            /// that point lies from the point itself along each axis.
             case map((_ x: Double, _ y: Double) -> (x: Double, y: Double), reach: Double?)
 
-            /// As `map`, for a fold onto a region the sheet is read from: where a bilinear read's taps of weight
-            /// fall outside the region (`holds` false at their centres), the read leaves them out and spreads their
-            /// weight over the rest, so that what lies across the fold never bleeds into it.
             case fold((_ x: Double, _ y: Double) -> (x: Double, y: Double), holds: (_ x: Double, _ y: Double) -> Bool)
 
-            /// The weighted mean of the sheet read at several points for each point, mixed in the order given.
             case blend([(_ x: Double, _ y: Double) -> (x: Double, y: Double)], weights: [Float])
 
-            /// As `map`, with the map made afresh for each band of rows, so that it may keep a cache along the band.
             case field(() -> (_ x: Double, _ y: Double) -> (x: Double, y: Double), reach: Double?)
 
-            /// The sheet's own pixel at each pixel, changed by a function of the pixel's position. The function is
-            /// made afresh for each band of rows, given the band's columns, so that it may keep what it learns
-            /// along a band.
             case tone((_ columns: Range<Int>) -> (_ x: Int, _ y: Int, _ pixel: Picture.Pixel) -> Picture.Pixel)
         }
     }
 
     extension Picture.Renderer.CPU.Step {
-        /// The segments a zoom's range of scales is cut into: the zoom is drawn as a fine zoom over the first
-        /// segment, then a blend of that read at the start of each segment.
         static let segments: Int = 8
 
-        /// The steps for an effect in a layer under a transform: none when the effect changes nothing, two for a
-        /// zoom whose scales `1 − amount` to 1 are all positive, one otherwise.
-        ///
-        /// A zoom of amount a reads the sheet at scales s of the line toward the centre, spread evenly over
-        /// [1 − a, 1]. Cut that range into `segments` pieces whose ends are the powers of r = (1 − a)^(1/segments):
-        /// the fine zoom of amount 1 − r spreads its reads evenly over [r, 1], and reading its result at scale
-        /// r^j moves those onto [r^(j+1), r^j]. Weighting each read by its segment's width, r^j, makes the reads
-        /// even over the whole range again, with about a `segments`-th of the reads of one pass.
         package static func steps(_ effect: Picture.Effect, _ transform: Picture.Transform, _ inverse: Picture.Transform) throws(Picture.Renderer.Error) -> [Self] {
             if case .kaleidoscope(let kaleidoscope) = effect {
                 guard let fold = try Self(effect, transform, inverse) else { return [] }
@@ -96,14 +71,12 @@
             return [first, .blend(reads, weights: weights)]
         }
 
-        /// What each segment of a zoom's range of scales is of the one before it, or nil for a zoom drawn in one step.
         package static func ratio(of zoom: Picture.Effect.Zoom) -> Double? {
             let low = 1 - zoom.amount
             let ratio = Double.math.pow(low, 1 / Double(segments))
             return low > 0 && low.isFinite && ratio.isFinite ? ratio : nil
         }
 
-        /// The step for an effect in a layer under a transform, or nil when the effect changes nothing.
         init?(_ effect: Picture.Effect, _ transform: Picture.Transform, _ inverse: Picture.Transform) throws(Picture.Renderer.Error) {
             let back = inverse
             let forth = transform
@@ -175,9 +148,6 @@
             case .grain(let grain):
                 guard grain.amount != 0, grain.size > 0 else { return nil }
                 self = .tone { columns in
-                    /// The cell and its share at each column of the band, as last seen. A cell's share is drawn from the
-                    /// seed once: a pixel takes it from the pixel above it in the band, or from the one before it in
-                    /// its row, when that one lies in the same cell.
                     var cells = [Picture.Effect.Grain.Cell?](repeating: nil, count: columns.count)
                     var shares = [Double](repeating: 0, count: columns.count)
                     return { x, y, pixel in
@@ -200,7 +170,6 @@
             }
         }
 
-        /// The box of the sheet before this step that the step reads to make the pixels of `box`.
         package func reads(_ box: Picture.Renderer.CPU.Box) -> Picture.Renderer.CPU.Box {
             guard box.area > 0 else { return .empty }
             switch self {
@@ -240,7 +209,6 @@
             }
         }
 
-        /// The box whose pixels a bilinear read touches at every point a map gives for the pixel centres of a box.
         static func around(_ box: Picture.Renderer.CPU.Box, _ source: (Double, Double) -> (x: Double, y: Double)) -> Picture.Renderer.CPU.Box {
             var low = (x: Double.infinity, y: Double.infinity)
             var high = (x: -Double.infinity, y: -Double.infinity)
@@ -266,8 +234,6 @@
             return Picture.Renderer.CPU.Box(left: left, top: top, right: right, bottom: bottom)
         }
 
-        /// `around(_:_:)` for a map that is affine, as a zoom's reads at one fraction are: the centres of the box's
-        /// four corner pixels are mapped, and the box around them holds the image of every centre between them.
         static func corners(_ box: Picture.Renderer.CPU.Box, _ source: (Double, Double) -> (x: Double, y: Double)) -> Picture.Renderer.CPU.Box {
             guard box.area > 0 else { return .empty }
             let corners = Picture.Renderer.CPU.Box(left: box.left, top: box.top, right: box.left + 1, bottom: box.top + 1)
@@ -281,15 +247,12 @@
             return total
         }
 
-        /// The box outside which the step's result is transparent, given the box outside which its sheet is,
-        /// or nil when the step can read from anywhere.
         package func support(_ box: Picture.Renderer.CPU.Box?) -> Picture.Renderer.CPU.Box? {
             switch self {
             case .blur(let across, let down): return box?.expanded(across.reach, down.reach)
             case .tone: return box
 
             case .field(_, let reach?), .map(_, let reach?):
-                // WHY: A pixel reads its sheet bilinearly at most `reach` away, so it is clear beyond that.
                 let pixels = Int(Swift.min(reach.rounded(.up), Picture.Renderer.CPU.Box.reach)) + 1
                 return box?.expanded(pixels, pixels)
 
@@ -297,7 +260,6 @@
             }
         }
 
-        /// The step's result over a box, read from a sheet.
         package func applied(to sheet: Picture.Renderer.CPU.Canvas, over box: Picture.Renderer.CPU.Box) -> Picture.Renderer.CPU.Canvas {
             guard box.area > 0 else { return Picture.Renderer.CPU.Canvas(box, repeating: .transparent) }
             let raster = sheet.raster
@@ -393,13 +355,11 @@
     }
 
     extension Picture.Renderer.CPU.Step {
-        /// Whether the step changes each pixel of the sheet from that pixel alone, so that it is applied in place.
         package var tones: Bool {
             if case .tone = self { return true }
             return false
         }
 
-        /// A `tone` step applied to a sheet where it lies, every pixel of it; any other step leaves the sheet as it is.
         package func toned(_ sheet: inout Picture.Renderer.CPU.Canvas) {
             guard case .tone(let make) = self else { return }
             let columns = sheet.box.left..<sheet.box.right
@@ -408,8 +368,6 @@
     }
 
     extension Picture.Renderer.CPU.Step {
-        /// A bilinear read of a sheet at a point with only the taps whose centres a region holds, their weights
-        /// spread over themselves; nil when every tap of weight is held, or none is, where a plain read is right.
         static func folded(
             _ sheet: Picture.Renderer.CPU.Canvas,
             _ x: Double,

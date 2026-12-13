@@ -2,14 +2,12 @@
     import Picture
 
     extension Picture.Renderer.CPU.Mask {
-        /// A mask, or none, read in place without copying its values, a row at a time.
         @unsafe struct Reader {
             let box: Picture.Renderer.CPU.Box
             let values: UnsafeBufferPointer<Float>
             let present: Bool
         }
 
-        /// Calls `body` with a reader of a mask, or of no mask.
         static func reading<Result>(_ mask: Self?, _ body: (Reader) -> Result) -> Result {
             guard let mask else {
                 return unsafe body(Reader(box: .empty, values: UnsafeBufferPointer(start: nil, count: 0), present: false))
@@ -21,7 +19,6 @@
     }
 
     extension Picture.Renderer.CPU.Mask.Reader {
-        /// The row of the mask at a row of raster space.
         @inline(__always)
         func row(_ y: Int) -> Picture.Renderer.CPU.Mask.Row {
             guard unsafe present, unsafe y >= box.top, unsafe y < box.bottom, unsafe box.width > 0, let base = unsafe values.baseAddress else {

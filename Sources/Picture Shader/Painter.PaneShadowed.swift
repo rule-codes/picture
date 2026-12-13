@@ -2,7 +2,6 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// A pane's shadow around it, from its region's distance.
     package struct PaneShadowed: Shader.Kernel {
         let stage: Painter.Stage
         let canvas: Painter.Canvas

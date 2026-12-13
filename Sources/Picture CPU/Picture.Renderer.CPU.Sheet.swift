@@ -2,17 +2,10 @@
     package import Picture
 
     extension Picture.Renderer.CPU {
-        /// What is worked out of a layer's own sheet before it is drawn: whether it is drawn at all, its effects'
-        /// steps, and the box of each stage of it, worked out backwards from the pixels its composite reads.
         package enum Sheet {}
     }
 
     extension Picture.Renderer.CPU.Sheet {
-        /// Whether the layer's operator leaves the backdrop as it is where the sheet is transparent, so that
-        /// only the sheet's own box needs visiting.
-        /// Whether a layer provably changes nothing behind it, so that it is not drawn at all: an opacity of 0 under
-        /// an operator that keeps the backdrop where the sheet is transparent, since the opacity scales the sheet's
-        /// alpha to 0 before it is put on and such an operator then gives the backdrop exactly.
         package static func idle(_ layer: Picture.Layer) -> Bool {
             layer.opacity == 0 && keeps(layer)
         }
@@ -25,8 +18,6 @@
             }
         }
 
-        /// The steps of the layer's effects, in order, leaving out those that change nothing; nil when the
-        /// layer's transform squashes the plane, so that nothing is drawn on the sheet.
         package static func steps(_ layer: Picture.Layer, _ transform: Picture.Transform) throws(Picture.Renderer.Error) -> [Picture.Renderer.CPU.Step]? {
             guard let inverse = Picture.Renderer.CPU.State(transform: transform, mask: nil).inverse else { return nil }
             var steps: [Picture.Renderer.CPU.Step] = []
@@ -36,8 +27,6 @@
             return steps
         }
 
-        /// The box of each stage of a layer's sheet: the content's first, then each step's result, the last within
-        /// the target. Each covers what the stage after it reads, cut to where that stage is known to be transparent.
         package static func boxes(
             _ layer: Picture.Layer,
             _ steps: [Picture.Renderer.CPU.Step],

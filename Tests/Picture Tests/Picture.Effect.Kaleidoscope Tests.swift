@@ -13,20 +13,17 @@ extension `Picture Tests`.`A kaleidoscope of n mirrors is symmetric under them, 
 
     static let center = Tests.at(31, -12)
 
-    /// Points spread around the centre at many distances and angles, none on a mirror edge.
     static let points: [Picture.Plane.Point<2>] = (1...60).map { step in
         let angle = Double(step) * 0.7193
         let radius = 0.37 * Double(step)
         return Tests.at(center[0] + radius * Double.cos(angle), center[1] + radius * Double.sin(angle))
     }
 
-    /// A point turned about the centre.
     static func turned(_ point: Picture.Plane.Point<2>, by angle: Double) -> Picture.Plane.Point<2> {
         let (x, y) = (point[0] - center[0], point[1] - center[1])
         return Tests.at(center[0] + x * Double.cos(angle) - y * Double.sin(angle), center[1] + x * Double.sin(angle) + y * Double.cos(angle))
     }
 
-    /// A point mirrored in the line through the centre at an angle.
     static func mirrored(_ point: Picture.Plane.Point<2>, in angle: Double) -> Picture.Plane.Point<2> {
         let (x, y) = (point[0] - center[0], point[1] - center[1])
         let (c, s) = (Double.cos(2 * angle), Double.sin(2 * angle))

@@ -1,7 +1,6 @@
 import Numeric
 
 extension Picture.Reveal {
-    /// One seed: an ellipse about a centre, grown to `size` times its radii.
     public struct Seed: Sendable, Hashable {
         public var center: Picture.Plane.Point<2>
         public var rx: Double

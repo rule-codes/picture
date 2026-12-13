@@ -1,5 +1,4 @@
 extension Painter {
-    /// A paint put over the canvas by a coverage read from a texture of windings.
     package struct Brushed: Shader.Kernel {
         let paint: Painter.Paint
         let winding: Painter.Winding

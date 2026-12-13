@@ -6,13 +6,11 @@ enum `Picture Tests` {}
 extension `Picture Tests` {
     typealias Pixel = Picture.Pixel
 
-    /// The pixels an image holds; none for an image that is still a drawing.
     static func raster(of image: Picture.Image) -> Raster<Picture.Pixel> {
         guard case .pixels(let raster) = image.content else { return Raster(width: .zero, height: .zero, repeating: .transparent) }
         return raster
     }
 
-    /// The source of an image that is still a drawing, nil for one that holds its pixels.
     static func source(of image: Picture.Image) -> Picture.Image.Source? {
         guard case .drawing(let source) = image.content else { return nil }
         return source
@@ -167,7 +165,6 @@ extension `Picture Tests`.`A layer is composited as one` {
         #expect(lighter.composited(sheet, over: Tests.pixel(0.125, 0, 0.25, 0.25)) == Tests.pixel(0.625, 0.25, 0.25, 0.75))
         #expect(lighter.composited(sheet, over: Tests.pixel(0.75, 1, 0.25, 1)) == Tests.pixel(1.25, 1.25, 0.25, 1))
         #expect(lighter.composited(Tests.pixel(2, 2, 2, 1), over: Tests.pixel(0, 0, 0, 0.75)) == Tests.pixel(2, 2, 2, 1))
-        // Put onto an opaque pixel afterwards, a sheet lit like that hides it and no more.
         let lit = lighter.composited(Tests.pixel(0.5, 0.5, 0.5, 1), over: Tests.pixel(0.5, 0.5, 0.5, 1))
         #expect(Picture.Layer([]).composited(lit, over: Tests.pixel(1, 1, 1, 1)) == Tests.pixel(1, 1, 1, 1))
     }

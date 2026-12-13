@@ -13,7 +13,6 @@ extension `Picture CPU Tests` {
     extension `Picture CPU Tests`.`Glass in a layer reads the picture beneath the layer` {
         typealias Tests = `Picture CPU Tests`
 
-        /// Black and white stripes four pixels wide under a red square.
         static let backdrop: [Picture.Element] =
             [Tests.fill(Tests.rectangle(0, 0, 80, 60), .black)]
             + stride(from: 0.0, to: 80, by: 8).map { Tests.fill(Tests.rectangle($0, 0, 4, 60), .white) }
@@ -30,7 +29,7 @@ extension `Picture CPU Tests` {
                 .rectangle(.init(llx: 12, lly: 10, urx: 68, ury: 48), radius: 14),
                 glass: glass,
                 thickness: 8,
-                rim: 10,
+                boundary: 10,
                 distance: 8,
                 shadows: [.init(color: .init(red: 0, green: 0, blue: 0, alpha: 0.5), softness: 3, offset: Vector([0, 3]))]
             )

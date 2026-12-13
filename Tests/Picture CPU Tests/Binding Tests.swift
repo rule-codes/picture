@@ -13,7 +13,6 @@ extension `Picture CPU Tests` {
     extension `Picture CPU Tests`.`A making binds dependencies to the picture it makes` {
         typealias Tests = `Picture CPU Tests`
 
-        /// The color a test making paints its square in.
         enum Paint: Dependency::Dependency<Never>.Key {
             typealias Value = Picture.Color
 
@@ -21,7 +20,6 @@ extension `Picture CPU Tests` {
             static let testValue = liveValue
         }
 
-        /// A square in the paint in scope when it is made.
         static let square = Picture.Making { _ in
             @Dependency(Paint.self) var paint
             return [.fill(Tests.rectangle(0, 0, 4, 4), .solid(paint))]

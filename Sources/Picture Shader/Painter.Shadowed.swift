@@ -2,7 +2,6 @@ import Numeric
 import Raster
 
 extension Painter {
-    /// A glass's shadow over the canvas, from the distances to its outline.
     package struct Shadowed: Shader.Kernel {
         let stage: Painter.Stage
         let canvas: Painter.Canvas

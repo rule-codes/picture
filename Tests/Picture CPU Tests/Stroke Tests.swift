@@ -14,7 +14,6 @@ extension `Picture CPU Tests` {
 
         static let pen = Picture.Plane.Path.Stroke(width: 1, join: .miter(limit: 4), cap: .butt)
 
-        /// An open path of straight lines through the points in order.
         static func line(_ points: [Picture.Plane.Point<2>]) -> Picture.Plane.Path {
             let sides = zip(points, points.dropFirst()).map { start, end in
                 Picture.Plane.Path.Segment.line(.init(start: start, end: end))

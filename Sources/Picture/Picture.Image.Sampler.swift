@@ -3,20 +3,13 @@ import Point
 import Vector
 
 extension Picture.Image {
-    /// An image made ready to be read many times: its placement inverted once. `pixel(at:)` is the image's own,
-    /// bit for bit.
     public struct Sampler: Sendable {
         public let image: Picture.Image
 
-        /// The placement's inverse, nil for a placement that cannot be inverted.
         public let inverse: Matrix<3, 3, Double>?
 
-        /// The inverse of an affine placement, taken as an affine map, so that such an image reads exactly as
-        /// an affine map reads it.
         let affine: Picture.Transform?
 
-        /// What `pixel(at:)` reads, taken out of the image once: the raster, the inverse's entries row by row,
-        /// whether the image is read at all and whether the map is affine.
         let raster: Raster<Picture.Pixel>
         let entries: InlineArray<9, Double>
         let reads: Bool
@@ -73,9 +66,6 @@ extension Picture.Image {
 }
 
 extension Picture.Image.Sampler {
-    /// The image's pixel at a point of the shape's space. The point is taken through the inverse as swift-matrix
-    /// takes it, `applied(to:)` for an affine map and `projected(_:)` otherwise, each sum from zero in the order of
-    /// the columns, bit for bit.
     public func pixel(at point: Picture.Plane.Point<2>) -> Picture.Pixel {
         guard reads else { return .transparent }
         if raster.isEmpty {

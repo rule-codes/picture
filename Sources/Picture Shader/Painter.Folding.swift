@@ -1,7 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// A layer's sheet put onto the canvas, with the layer's last mask and grains applied on the way.
     package struct Folding: Shader.Kernel {
         let canvas: Painter.Canvas
         let visit: Painter.Box

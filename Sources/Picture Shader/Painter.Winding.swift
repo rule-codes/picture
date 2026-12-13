@@ -1,12 +1,7 @@
 extension Painter {
-    /// The coverage of a shape read from its part of a texture that holds windings, as `Painter.Sweep` and
-    /// `Painter.Swept` draw them: a pixel's winding held to one under nonzero, and folded under even-odd.
     package struct Winding {
         let page: Shader.Texture
-        /// The corner of the shape's part in the texture, whether its rule is even-odd, and whether the shape is
-        /// a rectangle with level and upright sides, which has no part in the texture.
         let spot: SIMD4<Int32>
-        /// The sides of such a rectangle in pixels counted from its area's corner: left, top, right and bottom.
         let sides: SIMD4<Float>
 
         @inline(always)
@@ -19,7 +14,6 @@ extension Painter {
 }
 
 extension Painter.Winding {
-    /// The share of the pixel at a place of the part that the shape covers.
     @inline(always)
     func share(at place: Shader.Place) -> Float {
         if spot.w != 0 {

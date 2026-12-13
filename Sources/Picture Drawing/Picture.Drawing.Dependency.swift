@@ -14,7 +14,6 @@
     }
 
     extension Picture.Drawing {
-        /// The answer that draws nothing, keeps nothing and fails with `.absent`: what is in effect until a launch chooses one.
         public static var absent: Self {
             Self(
                 make: { input throws(Typesetting.Error) in try input.making.picture(Picture.Kept()) },
@@ -24,7 +23,6 @@
     }
 
     extension Dependency::Dependency<Never>.Values {
-        /// The answer to "draw this picture" in effect.
         public var drawing: Picture.Drawing {
             get { self[Picture.Drawing.Dependency.self] }
             set { self[Picture.Drawing.Dependency.self] = newValue }

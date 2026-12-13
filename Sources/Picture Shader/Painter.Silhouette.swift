@@ -2,7 +2,6 @@ import Numeric
 import Raster
 
 extension Painter {
-    /// Whether glass is the nearest thing at each fine point of a box.
     package struct Silhouette: Shader.Kernel {
         let target: Shader.Buffer<UInt8>
         let stage: Painter.Stage
@@ -46,7 +45,6 @@ extension Painter.Silhouette {
         return true
     }
 
-    /// The depth of the nearest of a tile's triangles at a fine point.
     @inline(always)
     func nearest(_ facets: Painter.Facets, _ tile: Int32, _ left: Float, _ top: Float) -> Float? {
         var found = false

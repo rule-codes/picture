@@ -1,7 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// A layer's sheet put onto the canvas.
     package struct Composite: Shader.Kernel {
         let canvas: Painter.Canvas
         let visit: Painter.Box

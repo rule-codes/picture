@@ -1,7 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// A paint put over the canvas by its coverage.
     package struct Paint: Shader.Kernel {
         let canvas: Painter.Canvas
         let area: Painter.Box
@@ -36,7 +35,6 @@ extension Painter.Paint {
         put(coverage[area.index(x, y)], x, y)
     }
 
-    /// Puts the paint over a pixel of the canvas by its coverage there.
     @inline(always)
     func put(_ covered: Float, _ x: Int32, _ y: Int32) {
         guard covered > 0 else { return }
@@ -44,7 +42,6 @@ extension Painter.Paint {
         canvas.update(x, y) { source.composited(over: $0, coverage: covered) }
     }
 
-    /// The paint's colour at a pixel.
     @inline(always)
     func source(_ x: Int32, _ y: Int32) -> Painter.Pixel {
         guard kind != 0 else { return Painter.Pixel(color) }

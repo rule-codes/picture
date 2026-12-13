@@ -16,7 +16,6 @@ enum `Picture ISO 18004 Tests` {}
             ISO.`18004`.Symbol(Array("https://example.com/a".utf8), level: .high)
         }
 
-        /// The dark modules outside the three corner marks.
         static func dark(_ symbol: ISO.`18004`.Symbol, where kept: (Int, Int) -> Bool = { _, _ in true }) -> Int {
             var count = 0
             for row in 0..<symbol.size {

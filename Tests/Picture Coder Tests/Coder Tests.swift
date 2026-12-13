@@ -136,7 +136,7 @@ import Testing
                     region,
                     glass: offset.isMultiple(of: 2) ? glass : Picture.Glass(.skin(bend: 0.5)),
                     thickness: 12,
-                    rim: 6,
+                    boundary: 6,
                     profile: 2,
                     distance: 1.5,
                     shadows: [.init()]

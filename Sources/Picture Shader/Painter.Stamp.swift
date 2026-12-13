@@ -1,8 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// A layer holding one solid fill and no effects, put onto the canvas without a sheet: each pixel is the fill
-    /// over transparent by its coverage, composited as the layer's sheet would be.
     package struct Stamp: Shader.Kernel {
         let canvas: Painter.Canvas
         let visit: Painter.Box

@@ -30,14 +30,23 @@
     import W3C_Compositing
 
     extension Allocations {
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture1: Swift.Float = 1.5
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture2: Picture.Color = Picture.Color.black
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture3: Swift.Double = 1.5
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture8: Picture = Picture.empty
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture12: Picture.Glow = Picture.Glow(deviation: Self.picture3, strength: Self.picture3)
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture13: Picture.Gradient.Stop = Picture.Gradient.Stop(offset: Self.picture1, color: Self.picture2)
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture14: [Picture.Gradient.Stop] = [Self.picture13]
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture18: [Picture.Color] = [Self.picture2]
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture19: Cardinal = 1
 
         @Test
@@ -72,7 +81,7 @@
 
         @Test
         func `Picture.exposure(samples:_:) allocates 1`() {
-            Self.record("Picture.exposure(samples:_:)", expected: 1) { Benchmark.consume(((try? Picture.exposure(samples: Self.picture19, { _ in Self.picture8 })) as Picture?)) }
+            Self.record("Picture.exposure(samples:_:)", expected: 1) { Benchmark.consume(Picture.exposure(samples: Self.picture19) { _ in Self.picture8 }) }
         }
 
         @Test

@@ -1,7 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// A field of noise and the gradients of a block of its lattice worked out beforehand.
     package struct Gradients {
         let seed: Threefry.Key
         let table: Shader.Buffer<SIMD4<Float>>
@@ -16,7 +15,6 @@ extension Painter.Gradients {
         Self.value(seed.first, seed.second, table, origin.x, origin.y, origin.z, size.x, size.y, size.z, x, y, z)
     }
 
-    /// The field's value, its gradients read from the table or, outside its block, worked out.
     @inline(never)
     static func value(
         _ first: UInt64,

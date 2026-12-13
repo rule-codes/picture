@@ -1,6 +1,4 @@
 extension Painter {
-    /// Every pixel of a sheet that is a texture, encoded as `Painter.Encode` encodes a sheet on the heap: a word a
-    /// pixel, row after row. The sheet's pixels are not put on the heap first.
     package struct Encoding: Shader.Kernel {
         let source: Shader.Texture
         let target: Shader.Buffer<UInt32>

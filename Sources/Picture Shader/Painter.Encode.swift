@@ -1,5 +1,4 @@
 extension Painter {
-    /// A canvas's pixels as encoded ones, blue, green, red and alpha.
     package struct Encode: Shader.Kernel {
         let canvas: Shader.Buffer<SIMD4<Float16>>
         let target: Shader.Buffer<UInt32>

@@ -491,7 +491,7 @@
             let frost = Picture.Renderer.CPU.Frost(before, over: inside.expanded(margin, margin).intersection(before.box), deviation: deviation)
             let shading = Picture.Glass.Shading(pane.glass, studio: state.studio)
             let linear = (transform[0, 0], transform[0, 1], transform[1, 0], transform[1, 1])
-            let rimPixels = pane.rim * scale
+            let boundaryPixels = pane.boundary * scale
             let thickness = pane.thickness
             let indices = pane.glass.body.map(Picture.Renderer.CPU.Spectra.Indices.init)
 
@@ -525,7 +525,7 @@
                     .ball(level),
                     glass: pane.glass,
                     thickness: thickness,
-                    rim: pane.rim,
+                    boundary: pane.boundary,
                     profile: pane.profile,
                     distance: pane.distance
                 )
@@ -545,7 +545,7 @@
                         guard bound.lower < 1.5 else { return old }
                         let cx = Double(x) + 0.5
                         let cy = Double(y) + 0.5
-                        if bound.upper < -(rimPixels + 1.5) {
+                        if bound.upper < -(boundaryPixels + 1.5) {
                             let read = frost.read(cx, cy)
                             guard pane.glass.body != nil else { return Picture.Renderer.CPU.limited(old, shading.pixel(over: read), state.share(x, y)) }
                             var gather = Picture.Renderer.CPU.Gather()
@@ -558,7 +558,7 @@
                         let centre = region.sample(at: centrePoint)
                         let depth = -centre.distance * scale
                         guard depth > -1.5 else { return old }
-                        let samples = depth < 1.5 ? 3 : (depth < rimPixels * 0.4 ? 2 : 1)
+                        let samples = depth < 1.5 ? 3 : (depth < boundaryPixels * 0.4 ? 2 : 1)
                         guard samples > 1 else { return Picture.Renderer.CPU.limited(old, glass(pane, cx, cy, centrePoint, centre), state.share(x, y)) }
                         var sum = SIMD4<Float>.zero
                         var first = old

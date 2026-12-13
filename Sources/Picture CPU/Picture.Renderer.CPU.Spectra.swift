@@ -4,16 +4,12 @@
     import Refraction
 
     extension Picture.Renderer.CPU {
-        /// How a renderer gathers light a dispersive glass parts: the picture read at as many wavelengths as the
-        /// colours part by pixels, and those reads gathered by the spectrum's weights.
         enum Spectra {}
     }
 
     extension Picture.Renderer.CPU.Spectra {
-        /// The most wavelengths one point is read at.
         static let limit: Cardinal = 32
 
-        /// The spectra of every count up to the limit, made once.
         static let table: [Color::Color.Spectrum] = (0...limit.rawValue).map { count in
             Color::Color.Spectrum(
                 sampling: range.lowerBound.nanometres...range.upperBound.nanometres,
@@ -22,13 +18,9 @@
             )
         }
 
-        /// The visible range sampled, 400 to 700 nanometres.
         static let range: ClosedRange<Refraction.Wavelength<Double>> =
             Refraction.Wavelength(nanometres: 400)...Refraction.Wavelength(nanometres: 700)
 
-        /// How many wavelengths a bend that parts the shortest and the longest wavelength by `spread` pixels needs
-        /// so that neighbouring wavelengths land within about a pixel of each other: one where the colours do not
-        /// part, and at most `limit`.
         static func count(for spread: Double) -> Cardinal {
             guard spread.isFinite, spread > 0.25 else { return spread.isFinite ? .one : limit }
             return Swift.min(Swift.max(Cardinal(UInt(spread.rounded(.up))) + 2, 3), limit)
@@ -36,19 +28,12 @@
     }
 
     extension Picture.Renderer.CPU.Spectra {
-        /// One read taken as the reads of red, green and blue that the law of a body's pixel gathers: each colour
-        /// from its own read and alpha the mean of the three alphas, which rounding can move off the one alpha.
         static func joined(_ read: Picture.Pixel) -> Picture.Pixel {
             Picture.Pixel(color: read.color, alpha: (read.alpha + read.alpha + read.alpha) / 3)
         }
     }
 
     extension Picture.Renderer.CPU.Spectra {
-        /// The picture as a dispersive refraction shows it at a point: `read` gives where light of an index reads, in
-        /// raster space, and `sample` the picture there. Where the shortest and the longest visible wavelengths read
-        /// less than a quarter of a pixel apart, the point is read once at the glass's own index; otherwise at
-        /// `count(for:)` wavelengths, so neighbouring wavelengths land about a pixel apart and
-        /// a bright edge fans into a smooth rainbow, each read added by the spectrum's weights as it is made.
         static func pixel(
             _ indices: Indices,
             read: (_ index: Refraction.Index<Double>) -> (x: Double, y: Double),

@@ -1,7 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// A gradient's stops: the parameter of each, one over its gap from the one before, and its pixel.
     package struct Stops {
         let bounds: Shader.Buffer<Float>
         let reciprocals: Shader.Buffer<Float>
@@ -12,7 +11,6 @@ extension Painter {
 }
 
 extension Painter.Stops {
-    /// The pixel at a parameter, held to the first stop's before it and the last one's after it.
     @inline(always)
     func pixel(at parameter: Float) -> Painter.Pixel {
         Painter.Pixel(Self.pixel(bounds, reciprocals, pixels, start, count, parameter))

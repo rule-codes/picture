@@ -13,7 +13,6 @@ extension `Picture CPU Tests` {
     extension `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it` {
         typealias Tests = `Picture CPU Tests`
 
-        /// How many times drawings were drawn.
         struct Count: Sendable {
             struct Draws {
                 var count = 0
@@ -24,7 +23,6 @@ extension `Picture CPU Tests` {
             var value: Int { drawn.withLock { $0.count } }
         }
 
-        /// A small drawing of one level of grey that counts how often it is drawn; the count is not part of its value.
         struct Counted: Picture.Image.Drawing {
             let level: Float
             let count: Count
@@ -41,7 +39,6 @@ extension `Picture CPU Tests` {
 
         static let rectangle = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 24, ury: 20)
 
-        /// A picture of three counted images, two of them the same drawing, placed apart.
         static func scene(_ count: Count) -> Picture {
             Picture(
                 [0.4, 0.95, 0.4].enumerated().map { (index: Int, level: Double) -> Picture.Element in
@@ -52,7 +49,6 @@ extension `Picture CPU Tests` {
             )
         }
 
-        /// Every recipe built on kept images, over the scene, by name.
         static func recipes(_ count: Count) -> [String: Picture] {
             let scene = scene(count)
             return [

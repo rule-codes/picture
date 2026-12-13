@@ -1,9 +1,7 @@
 extension Painter {
-    /// The light of a sheet above a level.
     package struct Threshold: Shader.Kernel {
         let sheet: Shader.Buffer<SIMD4<Float16>>
         let count: Int32
-        /// The level, and how wide the knee above it is.
         let level: SIMD2<Float>
 
         @inline(always)

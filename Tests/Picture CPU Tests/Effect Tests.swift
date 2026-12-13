@@ -16,8 +16,6 @@ extension `Picture CPU Tests` {
         static let height: UInt = 16
         static let margin: UInt = 40
 
-        /// Content that reaches past every border of the raster: a gradient band, a disc of colour and a
-        /// translucent wedge off the left edge.
         static let content: Picture = [
             .shape(
                 .init(
@@ -37,13 +35,11 @@ extension `Picture CPU Tests` {
             Tests.fill(Tests.rectangle(14.5, 7.25, 6, 12), Tests.blue),
         ]
 
-        /// The content drawn on a raster that reaches `margin` pixels past every border, with no effect.
         static func sheet() throws -> Tests.Canvas {
             let moved = Picture([.group(.init(content, transform: .translation(Vector([Double(margin), Double(margin)]))))])
             return try Tests.drawn(moved, on: Tests.canvas(width + 2 * margin, height + 2 * margin))
         }
 
-        /// The sheet at a point of the raster's space, read bilinearly, transparent where nothing was drawn.
         static func read(_ sheet: Tests.Canvas, _ point: Picture.Plane.Point<2>) -> Tests.Pixel {
             sheet.sample(at: Point<2, Double>(x: point[0] + Double(margin), y: point[1] + Double(margin)), .bilinear, edge: .constant(.transparent)) {
                 $0.interpolated(to: $1, at: Float($2))
@@ -58,7 +54,6 @@ extension `Picture CPU Tests` {
             Tests.at(Double(x) + 0.5, Double(y) + 0.5)
         }
 
-        /// Every pixel of the drawn raster against the pixel the law names for its centre.
         static func expect(_ drawn: Tests.Canvas, within tolerance: Float = 1e-5, _ law: (Picture.Plane.Point<2>) -> Tests.Pixel) {
             for (x, y) in Tests.positions(width, height) {
                 let expected = law(centre(x, y))
@@ -66,13 +61,11 @@ extension `Picture CPU Tests` {
             }
         }
 
-        /// The sheet convolved with the Gaussian kernel of a deviation on both axes.
         static func convolved(_ sheet: Tests.Canvas, _ deviation: Float) throws -> Tests.Canvas {
             let kernel = try Tests.Canvas.Kernel<Float>.gaussian(deviation: deviation)
             return sheet.convolved(horizontal: kernel, vertical: kernel, edge: .constant(.transparent)) { $0.interpolated(to: $1, at: $2) }
         }
 
-        /// The sheet smoothed by the cascade of five boxes of a deviation on both axes.
         static func smoothed(_ sheet: Tests.Canvas, _ deviation: Float) throws -> Tests.Canvas {
             let cascade = try Raster<SIMD4<Float>>.Cascade<Float>.gaussian(deviation: deviation, count: 5)
             let lanes = sheet.map { SIMD4($0.color.red, $0.color.green, $0.color.blue, $0.alpha) }

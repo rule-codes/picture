@@ -1,5 +1,4 @@
 extension Painter {
-    /// A value to a pixel of a part of a texture, from values worked out beforehand, row by row.
     package struct Patched: Shader.Fragment {
         let values: Shader.Buffer<Float>
 

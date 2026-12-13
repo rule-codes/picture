@@ -2,9 +2,6 @@
     import Picture
 
     extension Picture.Renderer.CPU.Slab {
-        /// A region's signed distance in pixels at every eighth pixel centre of a box, from which the distance at
-        /// any pixel of the box is bounded: a signed distance changes by at most the distance moved, so a pixel lies
-        /// within half a cell's diagonal of the distance at the nearest point kept.
         struct Coarse {
             let box: Picture.Renderer.CPU.Box
             let columns: Int
@@ -32,7 +29,6 @@
             self.init(box: box, columns: columns, distances: distances)
         }
 
-        /// The least and the most the distance in pixels can be at a pixel of the box.
         func bound(_ x: Int, _ y: Int) -> (lower: Double, upper: Double) {
             let step = Self.step
             let column = (x - box.left + step / 2) / step

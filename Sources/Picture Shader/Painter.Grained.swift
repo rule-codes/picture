@@ -1,8 +1,4 @@
 extension Painter {
-    /// Up to four grains applied one after another to a sheet that is a texture, into a sheet that is one: at each
-    /// pixel of the target the source's pixel there, transparent beyond the source, changed by each grain as
-    /// `Painter.Grain` changes it. What each grain changes at the pixel is read from a texture `Painter.Grit` filled
-    /// over the target's frame. No sheet's pixels are read from or written to the heap.
     package struct Grained: Shader.Fragment {
         let source: Shader.Texture
         let changes: Shader.Texture

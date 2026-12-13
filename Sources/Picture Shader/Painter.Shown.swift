@@ -1,6 +1,4 @@
 extension Painter {
-    /// A texture read between its places: the target's pixel at a point shows the texture at the point moved by
-    /// an offset.
     package struct Shown: Shader.Fragment {
         let source: Shader.Texture
         let offset: SIMD2<Float>

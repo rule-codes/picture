@@ -2,14 +2,12 @@ import Numeric
 import Raster
 
 extension Painter {
-    /// A shadow: how strong, how soft, and its offset.
     struct Cast {
         let values: SIMD4<Float>
     }
 }
 
 extension Painter.Cast {
-    /// The share of it that falls at a signed distance from what casts it.
     @inline(always)
     func portion(_ away: Float) -> Float {
         let soft: Float =

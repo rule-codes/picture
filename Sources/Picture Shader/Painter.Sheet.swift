@@ -3,7 +3,6 @@ import Raster
 extension Painter {
     package typealias Pixel = W3C.Compositing.Premultiplied<Float>
 
-    /// Pixels over a box of raster space, transparent beyond it.
     package struct Sheet {
         let pixels: Shader.Buffer<SIMD4<Float16>>
         let box: Painter.Box
@@ -30,30 +29,25 @@ extension W3C.Compositing.Premultiplied where Scalar == Float {
     @inline(always)
     var vector: SIMD4<Float> { SIMD4(color.red, color.green, color.blue, alpha) }
 
-    /// As a sheet holds it.
     @inline(always)
     var half: SIMD4<Float16> { SIMD4<Float16>(vector) }
 
-    /// The value as it comes back from a sheet.
     @inline(always)
     var stored: Self { Self(half) }
 }
 
 extension Painter.Sheet {
-    /// The pixel there, transparent beyond the box.
     @inline(always)
     subscript(x: Int32, y: Int32) -> Painter.Pixel {
         box.contains(x, y) ? Painter.Pixel(pixels[box.index(x, y)]) : .transparent
     }
 
-    /// The pixel there, which lies in the box.
     @inline(always)
     subscript(within x: Int32, y: Int32) -> Painter.Pixel {
         get { Painter.Pixel(pixels[box.index(x, y)]) }
         nonmutating set { pixels[box.index(x, y)] = newValue.half }
     }
 
-    /// The sheet read bilinearly at a point of raster space.
     @inline(always)
     func sample(_ x: Float, _ y: Float) -> Painter.Pixel {
         Painter.Pixel(Self.sample(pixels, box.left, box.top, box.right, box.bottom, x, y))
@@ -80,7 +74,6 @@ extension Painter.Sheet {
 }
 
 extension Painter {
-    /// Pixels on a lattice read between its points, by `Raster.bilinear`.
     @inline(always)
     static func bilinear(_ across: Float, _ down: Float, _ value: (_ column: Int32, _ row: Int32) -> Pixel) -> Pixel {
         Raster<Pixel>.bilinear(

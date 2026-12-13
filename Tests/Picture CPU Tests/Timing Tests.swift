@@ -1,7 +1,6 @@
 import Testing
 
 extension `Picture CPU Tests` {
-    /// Frame times at 1920 × 1080, measured in release builds only: `swift test -c release --filter Timing`.
     @Suite
     struct `Timing` {}
 }
@@ -21,7 +20,6 @@ extension `Picture CPU Tests` {
             return Tests.polygon(corners)
         }
 
-        /// A full-frame gradient, 40 discs, a clipped group of 20 turned bars and a multiplying layer.
         static var flat: Picture {
             let sky = Picture.Gradient([
                 .init(offset: 0, color: .init(red: 0.95, green: 0.55, blue: 0.4)),
@@ -57,7 +55,6 @@ extension `Picture CPU Tests` {
             return Picture(elements)
         }
 
-        /// 20 000 soft sprites of radius 2 to 20 spread over the frame by a fixed rule.
         static var swarm: Picture.Sprites {
             let sprites = (0..<20_000).map { (index: Int) -> Picture.Sprites.Sprite in
                 let x = Double((index * 7919) % 1920)
@@ -68,7 +65,6 @@ extension `Picture CPU Tests` {
             return Picture.Sprites(sprites, profile: .soft)
         }
 
-        /// A torus of 96 × 48 quads, turned toward the camera, filling most of a full-HD viewport.
         static func torus(
             _ material: Picture.Scene.Material,
             shadows: [Picture.Glass.Shadow] = []
@@ -84,7 +80,6 @@ extension `Picture CPU Tests` {
             )
         }
 
-        /// The best of three times for a picture.
         static func time(_ picture: Picture) throws -> String {
             func best(_ renderer: Picture.Renderer) throws -> Duration {
                 var best = Duration.seconds(1000)
@@ -162,7 +157,7 @@ extension `Picture CPU Tests` {
                     .rectangle(.init(llx: 460, lly: 290, urx: 1460, ury: 790), radius: 80),
                     glass: Picture.Glass(.body(.init(index: 1.5, abbe: 20)), frost: 4),
                     thickness: 24,
-                    rim: 30,
+                    boundary: 30,
                     distance: 8,
                     shadows: [.init()]
                 )

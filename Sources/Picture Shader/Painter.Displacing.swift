@@ -1,7 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// A sheet displaced.
     package struct Displacing: Shader.Kernel {
         let target: Painter.Sheet
         let sheet: Painter.Sheet

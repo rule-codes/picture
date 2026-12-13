@@ -1,7 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// A layer's sheet displaced and put onto the canvas in one pass, as `Displacing` and then `Composite` would.
     package struct Displaced: Shader.Kernel {
         let canvas: Painter.Canvas
         let visit: Painter.Box

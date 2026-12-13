@@ -1,12 +1,9 @@
 import Matrix
 
 extension Painter {
-    /// Where a displacement moves each pixel of raster space: out to the effect's plane, along two fields of noise,
-    /// and back.
     package struct Displacement {
         let back: Matrix<2, 3, Float>
         let forth: Matrix<2, 3, Float>
-        /// The field's frequency, its amount and its third coordinate.
         let field: SIMD4<Float>
         let across: Painter.Gradients
         let along: Painter.Gradients

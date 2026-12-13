@@ -5,7 +5,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Drawing {
-        /// Triangles in memory the GPU reads, with what each tile of them lists.
         struct Listed {
             let rows: any MTLBuffer
             let offsets: any MTLBuffer

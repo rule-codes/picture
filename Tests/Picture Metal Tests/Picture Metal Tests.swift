@@ -14,7 +14,6 @@ struct `Metal Tests` {}
     import Metal
 
     extension `Metal Tests` {
-        /// The fallbacks a renderer reported, in order.
         struct Reports: Sendable {
             struct State {
                 var all: [Picture.Renderer.Metal.Fallback] = []
@@ -48,7 +47,6 @@ struct `Metal Tests` {}
         static var backdrop: [Picture.Element] { Picture.Sample.backdrop }
         static var content: Picture { Picture.Sample.content }
 
-        /// Both renderers' rasters of a picture on 40 × 40 over cream, and what the Metal renderer left to the CPU.
         static func drawn(_ picture: Picture) throws -> (cpu: Raster<Picture.Pixel>, metal: Raster<Picture.Pixel>, fallbacks: [Picture.Renderer.Metal.Fallback])? {
             let reports = Reports()
             guard let metal = Picture.Renderer.metal(fallback: { reports.add($0) }) else { return nil }
@@ -59,15 +57,12 @@ struct `Metal Tests` {}
             return (expected, actual, reports.all)
         }
 
-        /// The largest difference of any component of any pixel.
         static func distance(_ a: Raster<Picture.Pixel>, _ b: Raster<Picture.Pixel>) -> Float { Picture.Sample.distance(a, b) }
 
-        /// Whether the GPU's drawing agrees with the CPU's as a film shows it, as `Picture.Sample.agree` measures it.
         static func agree(_ a: Raster<Picture.Pixel>, _ b: Raster<Picture.Pixel>) -> (agree: Bool, worst: Int, beyond: Int) {
             Picture.Sample.agree(a, b)
         }
 
-        /// The pictures the GPU draws whole, by name, each with the largest difference from the CPU it is held to.
         static var ported: [(name: String, picture: Picture, tolerance: Float)] { Picture.Sample.ported }
 
         @Test
@@ -81,7 +76,6 @@ struct `Metal Tests` {}
             }
         }
 
-        /// Strokes under every join and cap, on a closed triangle and an open zigzag, one turned and scaled.
         static var strokes: [(name: String, picture: Picture)] { Picture.Sample.strokes }
 
         @Test
@@ -121,8 +115,6 @@ struct `Metal Tests` {}
             #expect(Self.distance(drawn.cpu, drawn.metal) <= 0.25)
         }
 
-        /// A virtual machine's GPU, such as a hosted macOS runner's "Apple Paravirtual device", compiles none of the
-        /// kernels and gives no reason; a physical GPU compiles them all.
         @Test
         func `Where there is a physical GPU the kernels compile, so no test here passes by finding no renderer`() {
             guard let device = MTLCreateSystemDefaultDevice(), !device.name.contains("Paravirtual") else { return }

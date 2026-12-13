@@ -5,78 +5,34 @@
     import Shader_WebGPU
 
     extension Picture.Renderer.WebGPU {
-        /// What pictures are drawn into on the browser's GPU: the kernels and the heap every buffer lies in. A
-        /// picture is drawn by commands sent to the GPU without waiting for them, since a page cannot wait for the
-        /// GPU within a turn; its pixels are read back, where they are wanted, on a later turn.
-        ///
-        /// It draws shapes, filled and stroked with a solid colour, a gradient or a part of a picture, groups with
-        /// their transforms and clips, and layers with blurs, grains, thresholds and displacements. A picture holding anything
-        /// else, which only the renderer in pure Swift draws yet, fails with `.unsupported`: no part is drawn on the
-        /// CPU between the GPU's commands, as the Metal renderer does, since that needs the GPU's pixels within the
-        /// turn.
         public struct Context: ~Copyable {
             var heap: Shader.WebGPU.Heap
             var pipelines = Pipelines()
-            /// The places of what stays from picture to picture: the levels encoding reads, and a few zero words for
-            /// a buffer a kernel binds and does not read.
             let levels: UInt32
             let empty: UInt32
-            /// The first word after what always stays, and the first word after what stays for now: the kept parts.
             let base: Int
             var mark: Int
-            /// The words of each place only the GPU writes, taken for the picture being drawn.
             var taken: [UInt32: Int] = [:]
-            /// The places only the GPU writes that the commands so far have finished with, by their words: a later
-            /// command of the same picture, which the GPU runs after every earlier one, takes one again.
             var spare: [Int: [UInt32]] = [:]
-            /// The sheets of the parts of pictures drawn for the picture being drawn.
             var parts: [(key: Picture.Renderer.CPU.Cache.Key, sheet: Canvas)] = []
-            /// The sheets of parts kept from picture to picture, below `mark`: a part two pictures in a row show,
-            /// as a mark's paper is shown on every frame, is drawn once more and then read from its sheet.
             var kept: [Picture.Renderer.CPU.Cache.Key: Canvas] = [:]
-            /// The parts the picture drawn before showed.
             var shown: Set<Picture.Renderer.CPU.Cache.Key> = []
-            /// The textures that hold the coverage of the picture being drawn, a page of its atlas each, kept from
-            /// picture to picture.
             var pages: [Shader.WebGPU.Texture] = []
-            /// What the shapes of the pictures drawn last cover, by what their coverage follows from: a shape that a
-            /// picture shows again, as most of a mark's are shown on every frame, has neither its edges worked
-            /// out again nor its coverage drawn again.
-            /// A key is looked up once for a shape, and gives the number its coverage is held under.
             var known: [Picture.Renderer.WebGPU.Covered.Key: Int] = [:]
             var held: [Int: Picture.Renderer.WebGPU.Covered.Held] = [:]
             var next = 0
-            /// The numbers of the held coverages each page of the atlas holds, and the number of the picture that
-            /// read the page last.
             var tenants: [[Int]] = []
             var read: [Int] = []
-            /// The number of the picture being drawn.
             var number = 0
-            /// The texture that holds a canvas's pixels while the heap does not, by the canvas's place.
             var sheets: [UInt32: Shader.WebGPU.Texture] = [:]
-            /// The textures of the kept parts' sheets, by the sheet's place: they hold what the heap holds there,
-            /// from picture to picture.
             var lasting: [UInt32: Shader.WebGPU.Texture] = [:]
-            /// The textures of fields of noise, with the number of the picture that read each last: a grain's or a
-            /// displacement's noise over a layer is worked out once and read again by every picture that shows
-            /// the layer unchanged.
             var fields: [Picture.Renderer.WebGPU.Field: (texture: Shader.WebGPU.Texture, seen: Int)] = [:]
-            /// The draws that wait for a canvas's one pass, by the canvas's place: a sheet is drawn in one pass,
-            /// made when its pixels are first read, so that a layer drawn between two of its shapes does not end
-            /// its pass and begin it again.
             var waiting: [UInt32: Picture.Renderer.WebGPU.Waiting] = [:]
-            /// The textures that more than one waiting pass reads: given back when the next picture begins.
             var spent: [Shader.WebGPU.Texture] = []
-            /// The textures of sheets that no canvas is painted on now, by their columns and rows.
             var pool: [SIMD2<Int32>: [Shader.WebGPU.Texture]] = [:]
-            /// The most words of the heap any picture has reached so far.
             var peak = 0
-            /// The place of the canvas of the picture drawn last for the page's canvas: its texture holds the
-            /// picture until the next is drawn.
             var last: UInt32?
 
-            /// A context with a heap of so many words on the page's device; nil where the heap does not hold what
-            /// stays.
             public init?(words: Cardinal = Cardinal(UInt(1) << 24)) {
                 var heap = Shader.WebGPU.Heap(words: words)
                 guard let levels = heap.take(Picture.Renderer.levels), let empty = heap.take([UInt32](repeating: 0, count: 16)) else { return nil }
@@ -90,20 +46,10 @@
     }
 
     extension Picture.Renderer.WebGPU.Context {
-        /// The most words of the heap any picture drawn so far has reached, kept sheets included: what a heap must
-        /// hold for these pictures.
         public var words: Int { peak }
 
-        /// The names of the kernels handed to the page to compile so far: those the pictures drawn have used.
         public var kernels: [Swift.String] { pipelines.names }
 
-        /// Draws a picture over a background of `width` by `height` pixels into the page's canvas, each pixel encoded
-        /// as `Pixel.BGRA(_:)` encodes it, and sends the commands without waiting for them: `draw` and `show` at
-        /// once.
-        ///
-        /// The page's canvas gives a texture for one frame only, so this is for a picture the GPU draws well within
-        /// a frame. A page that cannot know this draws with `draw(_:width:height:over:)`, waits for the GPU, and
-        /// puts the drawn picture into the canvas with `show()` in the frame it is shown in.
         public mutating func present(
             _ picture: Picture,
             width: Cardinal,
@@ -114,8 +60,6 @@
             show()
         }
 
-        /// Draws a picture over a background of `width` by `height` pixels into a texture, where `show()` finds
-        /// it, and sends the commands without waiting for them.
         public mutating func draw(
             _ picture: Picture,
             width: Cardinal,
@@ -129,9 +73,6 @@
             last = canvas.place
         }
 
-        /// Puts the picture `draw(_:width:height:over:)` drew last into the page's canvas, for the frame the page
-        /// is in: each pixel encoded as `Pixel.BGRA(_:)` encodes it, the colours multiplied by their alpha, in
-        /// one pass from the picture's texture. False where no picture is drawn.
         @discardableResult
         public mutating func show() -> Bool {
             guard let last, let texture = sheets[last] else { return false }
@@ -148,9 +89,6 @@
             return true
         }
 
-        /// Draws a picture over a background of `width` by `height` pixels, sends the commands, and reads the working
-        /// pixels back: `landed` is called on a later turn of the page with the raster, or nil where it could not
-        /// be read.
         public mutating func render(
             _ picture: Picture,
             width: Cardinal,
@@ -175,9 +113,6 @@
             )
         }
 
-        /// Draws a picture over a background of `width` by `height` pixels, encodes each pixel on the GPU as
-        /// `Pixel.BGRA(_:)` does, sends the commands, and reads the encoded pixels back: `landed` is called on a
-        /// later turn of the page with the raster, or nil where it could not be read.
         public mutating func encode(
             _ picture: Picture,
             width: Cardinal,
@@ -214,7 +149,6 @@
     }
 
     extension Picture.Renderer.WebGPU.Context {
-        /// The place of a canvas's pixels encoded on the GPU as `Pixel.BGRA(_:)` encodes each, a word a pixel.
         mutating func encoded(_ canvas: Picture.Renderer.WebGPU.Canvas) throws(Picture.Renderer.Error) -> UInt32 {
             let area = canvas.box.area
             guard area <= Self.row else { throw .unsupported }
@@ -237,12 +171,8 @@
             return target
         }
 
-        /// The most places a kernel run over a canvas as one long row may visit: WebGPU allows 65,535 groups of 64
-        /// along an axis.
         static var row: Int { 65_535 * 64 }
 
-        /// The canvas of a picture drawn over a background of `width` by `height` pixels, by the commands made
-        /// here and not yet sent. What the picture drawn before took of the heap is given back first.
         mutating func drawn(
             _ picture: Picture,
             width: Cardinal,
@@ -261,14 +191,10 @@
                 one.texture.release()
                 fields[field] = nil
             }
-            // WHY: The picture drawn before left its canvas in a texture, and a drawing that failed may have left
-            // more. They hold nothing of this picture, and a part kept for it may take one's place on the heap.
             forget()
             try keep(plan)
             forget()
             let canvas = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
-            // WHY: The canvas begins as a texture cleared to the background, so no pixel of it is flooded on the
-            // heap and then put into a texture.
             sheets[canvas.place] = spare(for: box)
             waiting[canvas.place] = .init(clear: background.lanes)
             var jobs: [Job] = []
@@ -278,7 +204,6 @@
             return canvas
         }
 
-        /// A place on the heap holding a copy of values, written before the commands sent next run.
         mutating func take<Value>(_ values: [Value]) throws(Picture.Renderer.Error) -> UInt32 {
             guard !values.isEmpty else { return empty }
             guard let place = heap.take(values) else { throw .device(.init("Shader.WebGPU.Heap.take(_:)", reason: "the heap is full")) }
@@ -286,8 +211,6 @@
             return place
         }
 
-        /// The words a place of at least so many words takes: the next of eight sizes to each doubling, so that a
-        /// place given up fits a later one of nearly its size, at a cost of an eighth at most.
         static func size(_ words: Int) -> Int {
             let words = Swift.max(words, 1)
             guard words > 64 else { return 64 }
@@ -295,8 +218,6 @@
             return (words + step - 1) / step * step
         }
 
-        /// A place on the heap of so many words, which the commands sent next write before they read: one a
-        /// command before them has finished with, where there is one of that size.
         mutating func take(words: Int) throws(Picture.Renderer.Error) -> UInt32 {
             let words = Self.size(words)
             if let place = spare[words]?.popLast() { return place }
@@ -306,15 +227,12 @@
             return place
         }
 
-        /// Gives up a place only the GPU writes, whose last use is among the commands made so far.
         mutating func retire(_ place: UInt32) {
             drop(place)
             guard let words = taken[place], spare[words]?.contains(place) != true else { return }
             spare[words, default: []].append(place)
         }
 
-        /// Runs a kernel at every place of a grid, after every command before it, with what it binds; nothing for
-        /// an empty grid.
         mutating func dispatch(
             _ name: Swift.String,
             _ columns: Int,
@@ -328,8 +246,6 @@
             kernel.dispatch(columns: Cardinal(UInt(clamping: columns)), rows: Cardinal(UInt(clamping: rows)), bases: try bases(bound), textures: textures)
         }
 
-        /// The place on the heap of each argument a command binds, its small values written to the heap in one
-        /// block.
         mutating func bases(_ bound: Picture.Renderer.WebGPU.Bound) throws(Picture.Renderer.Error) -> [UInt32] {
             let values = bound.words.isEmpty ? empty : try take(bound.words)
             return bound.slots.map { slot in
@@ -340,22 +256,18 @@
             }
         }
 
-        /// A transparent canvas over a box.
         mutating func canvas(_ box: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
             let canvas = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
             try copy(into: canvas, from: nil)
             return canvas
         }
 
-        /// A canvas over a box holding another's pixels where the boxes overlap and transparent pixels elsewhere.
         mutating func copied(_ box: Picture.Renderer.CPU.Box, from source: Picture.Renderer.WebGPU.Canvas) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
             let canvas = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
             try copy(into: canvas, from: source)
             return canvas
         }
 
-        /// Fills a canvas with another's pixels where the boxes overlap, and with transparent pixels elsewhere,
-        /// or everywhere without another.
         mutating func copy(into target: Picture.Renderer.WebGPU.Canvas, from source: Picture.Renderer.WebGPU.Canvas?) throws(Picture.Renderer.Error) {
             var bound = Picture.Renderer.WebGPU.Bound()
             bound.place(target.place)
@@ -367,8 +279,6 @@
     }
 
     extension Picture.Renderer.WebGPU.Context {
-        /// What every shape of a plan puts down, in the order of the plan's commands, with the command of each, the
-        /// number it is held under, and its place among what is held there.
         mutating func covered(
             _ plan: Picture.Renderer.Plan
         ) throws(Picture.Renderer.Error) -> [(command: Int, covered: Picture.Renderer.WebGPU.Covered, name: Int, place: Int)] {
@@ -382,17 +292,12 @@
             return all
         }
 
-        /// Lets go of where every held coverage lies in the atlas: every page is free to be drawn anew.
         mutating func unsettle() {
             for name in tenants.joined() { held[name]?.spots = nil }
             tenants = []
             read = []
         }
 
-        /// Where each of the listed coverages lies in the atlas. One whose page still holds it from an earlier
-        /// picture stays there; the others are laid on pages that the pictures before this one read last, or on
-        /// new ones, and those pages are drawn. So a mark whose shapes stay from frame to frame has only its
-        /// moving shapes drawn into the atlas.
         mutating func settled(
             _ listed: [(covered: Picture.Renderer.WebGPU.Covered, name: Int, place: Int)],
             columns: Int,
@@ -440,11 +345,8 @@
             return listed.map { one in held[one.name]?.spots.flatMap { $0.indices.contains(one.place) ? $0[one.place] : nil } }
         }
 
-        /// Fills the pages of an atlas on the GPU, each into the texture of a number, a pass to a page: every edge
-        /// of the page's shapes as one rectangle, their shares added up in each pixel.
         mutating func cover(_ atlas: Picture.Renderer.WebGPU.Atlas, onto numbers: [Int]) throws(Picture.Renderer.Error) {
             let size = SIMD4<Float>(Float(atlas.columns), Float(atlas.rows), 0, 0)
-            // WHY: A paint binds a page even where its shape is a rectangle, which reads none.
             if pages.isEmpty { pages.append(Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: atlas.columns)), rows: Cardinal(UInt(clamping: atlas.rows)), format: .rg16float)) }
             for (number, page) in zip(numbers, atlas.pages) {
                 if number < pages.count, pages[number].columns != atlas.columns || pages[number].rows != atlas.rows {
@@ -473,11 +375,6 @@
             }
         }
 
-        /// Works out on the GPU the coverage of every shape of a picture over `width` by `height` pixels, reads it
-        /// back, and holds each fill's to what the renderer in pure Swift works out for it: `landed` is called on
-        /// a later turn of the page with how far apart the two are at worst and how many fills were held, or nil
-        /// where the pixels could not be read. A stroke is drawn and not held: the renderer in pure Swift makes
-        /// its outline another way, so the two differ by more than the coverage does.
         package mutating func covering(
             _ picture: Picture,
             width: Int,
@@ -558,7 +455,6 @@
     }
 
     extension Picture.Renderer.WebGPU.Context {
-        /// One step of an effect applied to a sheet over a box. A step with no kernel here is refused.
         mutating func applied(
             _ step: Picture.Renderer.CPU.Step,
             _ effect: Picture.Effect,
@@ -632,8 +528,6 @@
             }
         }
 
-        /// The gradients of a seed's noise at a lattice's points, worked out on the GPU once for a layer; a place
-        /// no kernel reads for a lattice with no points.
         mutating func gradients(seed: [UInt64], _ lattice: Picture.Renderer.Lattice) throws(Picture.Renderer.Error) -> UInt32 {
             let count = lattice.count
             guard count > 0 else { return empty }
@@ -647,8 +541,6 @@
             return table
         }
 
-        /// A sheet spread across and then down over a box: across only over the box's columns and the rows the
-        /// spread down reads, and down straight over the box.
         mutating func blurred(
             _ across: Picture.Renderer.CPU.Spread,
             _ down: Picture.Renderer.CPU.Spread,
@@ -665,10 +557,8 @@
             return result
         }
 
-        /// The most grains one run of the grain kernel applies.
         static var grains: Int { 4 }
 
-        /// Grains applied one after another to a sheet over a box, four to a run of the kernel.
         mutating func grained(
             _ grains: [Picture.Effect.Grain],
             _ sheet: Picture.Renderer.WebGPU.Canvas,
@@ -708,9 +598,6 @@
             return result
         }
 
-        /// A wide blur of a sheet over a box, spread on a grid made smaller, as `Picture.Renderer.Reduction` plans
-        /// it: the sheet averaged over blocks, blurred on the grid and read back at each pixel's centre. Nil where
-        /// neither axis is wide enough.
         mutating func reduced(
             _ blur: Picture.Effect.Blur,
             under transform: Picture.Transform,
@@ -747,7 +634,6 @@
             return result
         }
 
-        /// A canvas spread along one axis, transparent beyond its edge, as `Picture.Renderer.CPU.Spread` spreads it.
         mutating func spread(
             _ spread: Picture.Renderer.CPU.Spread,
             _ source: Picture.Renderer.WebGPU.Canvas,
@@ -770,9 +656,6 @@
     }
 
     extension Picture.Renderer.WebGPU.Context {
-        /// Runs a plan made for a canvas's box: every command in order, as commands for the GPU. A plan that holds
-        /// sprites, a scene or a pane, which only the renderer in pure Swift draws yet, is refused.
-        /// The canvas's pixels end on the heap, or stay in its texture where `settled` is false.
         mutating func run(
             _ plan: Picture.Renderer.Plan,
             on canvas: Picture.Renderer.WebGPU.Canvas,
@@ -825,7 +708,6 @@
                 case .step(let step):
                     guard let sheet = canvases[step.from] else { continue }
                     let box = plan.sheets[step.to].box
-                    // WHY: Grains one after another over one box run in one kernel, four to a run.
                     var grains: [Picture.Effect.Grain] = []
                     var last = step
                     if case .grain(let grain) = step.effect {
@@ -855,9 +737,6 @@
                     guard let sheet = canvases[layer.result], let canvas = canvases[layer.onto] else { continue }
                     canvases[layer.result] = nil
                     let mask = mask(plan.states[layer.state].clip)?.gpu
-                    // WHY: These four the GPU's blending does, so neither sheet goes to the heap. Multiply is two
-                    // draws: the layer times the pixel with the pixel kept where the layer is clear, then the layer
-                    // added where the pixel was clear.
                     let blends: (kind: Int32, [Shader.WebGPU.Blend])?
                     switch (Picture.Renderer.index(layer.layer.operator), Picture.Renderer.index(layer.layer.blend)) {
                     case (3, 0): blends = (0, [.over])
@@ -904,8 +783,6 @@
     }
 
     extension Picture.Renderer.WebGPU.Context {
-        /// What a shape's paints put down, `covered(_:_:_:binned:)`, taken from an equal shape of this picture or
-        /// the one before where there was one, with this shape's paints; and the number it is held under.
         mutating func laid(
             _ shape: Picture.Shape,
             _ transform: Picture.Transform,
@@ -932,10 +809,6 @@
             return (name, covered)
         }
 
-        /// What a shape's fill and then its stroke put down within a reach of raster space, under a transform: a
-        /// fill's path flattened in raster space and a stroke's pieces made of its flattened path, as edges whose
-        /// coverage the GPU works out. A stroke the edges leave out has its outline and coverage worked out here
-        /// as the renderer in pure Swift works them out, before any command is sent.
         static func covered(
             _ shape: Picture.Shape,
             _ transform: Picture.Transform,
@@ -980,7 +853,6 @@
             return covered
         }
 
-        /// Puts what one paint of a shape covers over a canvas, by its coverage at a spot of the atlas.
         mutating func draw(
             _ covered: Picture.Renderer.WebGPU.Covered,
             _ spot: Picture.Renderer.WebGPU.Atlas.Spot,
@@ -995,7 +867,6 @@
             }
         }
 
-        /// Puts a paint over a canvas, at each pixel of a spot's area by its coverage there.
         mutating func paint(
             _ paint: Picture.Paint,
             _ spot: Picture.Renderer.WebGPU.Atlas.Spot,
@@ -1074,7 +945,6 @@
     }
 
     extension Picture.Renderer.WebGPU.Context {
-        /// Puts a canvas's pixels into a texture of the canvas's size.
         mutating func raise(_ canvas: Picture.Renderer.WebGPU.Canvas, into texture: Shader.WebGPU.Texture) throws(Picture.Renderer.Error) {
             var bound = Picture.Renderer.WebGPU.Bound()
             bound.place(canvas.place)
@@ -1082,7 +952,6 @@
             try dispatch("raise", canvas.box.width, canvas.box.height, bound, textures: [texture])
         }
 
-        /// A canvas over a box holding the pixels of a texture of the box's size.
         mutating func lowered(_ texture: Shader.WebGPU.Texture, over box: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
             let canvas = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
             var bound = Picture.Renderer.WebGPU.Bound()
@@ -1092,7 +961,6 @@
             return canvas
         }
 
-        /// Puts a texture's pixels into a canvas of its size.
         mutating func lower(_ texture: Shader.WebGPU.Texture, into canvas: Picture.Renderer.WebGPU.Canvas) throws(Picture.Renderer.Error) {
             var bound = Picture.Renderer.WebGPU.Bound()
             bound.place(canvas.place)
@@ -1100,21 +968,16 @@
             try dispatch("lower", canvas.box.width, canvas.box.height, bound, textures: [texture])
         }
 
-        /// A texture of a canvas's size that no canvas's pixels are in.
         mutating func spare(for box: Picture.Renderer.CPU.Box) -> Shader.WebGPU.Texture {
             pool[SIMD2(Int32(clamping: box.width), Int32(clamping: box.height))]?.popLast()
                 ?? Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: box.width)), rows: Cardinal(UInt(clamping: box.height)))
         }
 
-        /// The texture that holds a canvas's pixels: the one that holds them already, or one they are put into
-        /// from the heap. Until `settle(_:)`, the texture holds the canvas's pixels and the heap does not.
         mutating func texture(of canvas: Picture.Renderer.WebGPU.Canvas) throws(Picture.Renderer.Error) -> Shader.WebGPU.Texture {
             emit(canvas.place)
             return try target(of: canvas)
         }
 
-        /// The texture a canvas's pass draws into: the one that holds its pixels, or one they are put into from
-        /// the heap. The draws that wait for the canvas are not in it yet.
         mutating func target(of canvas: Picture.Renderer.WebGPU.Canvas) throws(Picture.Renderer.Error) -> Shader.WebGPU.Texture {
             if let texture = sheets[canvas.place] ?? lasting[canvas.place] { return texture }
             let texture = spare(for: canvas.box)
@@ -1123,8 +986,6 @@
             return texture
         }
 
-        /// A canvas of transparent pixels over a box, whose pixels are in a texture from the start: its pass
-        /// begins by clearing the texture.
         mutating func blank(_ box: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
             let canvas = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
             sheets[canvas.place] = spare(for: box)
@@ -1132,8 +993,6 @@
             return canvas
         }
 
-        /// A canvas over a box whose pixels one stage draws into a texture, from the textures it is handed: no pixel
-        /// goes to the heap or comes from it.
         mutating func staged(
             _ fragment: Swift.String,
             over box: Picture.Renderer.CPU.Box,
@@ -1149,8 +1008,6 @@
             return canvas
         }
 
-        /// A new texture over a box that one stage fills from what it is handed: a field of noise, kept by the
-        /// one who asks for it.
         mutating func filled(
             _ fragment: Swift.String,
             over box: Picture.Renderer.CPU.Box,
@@ -1163,8 +1020,6 @@
             return texture
         }
 
-        /// Makes the pass of the draws that wait for the canvas at a place, in their order, and gives back the
-        /// textures only they read. Nothing where none wait.
         mutating func emit(_ place: UInt32) {
             guard let one = waiting.removeValue(forKey: place) else { return }
             if let texture = sheets[place] ?? lasting[place], one.clear != nil || !one.draws.isEmpty {
@@ -1177,8 +1032,6 @@
             for texture in one.after { pooled(texture) }
         }
 
-        /// Gives up every texture a canvas's pixels are in, and every draw that waits: they hold nothing of the
-        /// picture drawn next.
         mutating func forget() {
             for place in Array(sheets.keys) { drop(place) }
             for one in waiting.values { for texture in one.after { pooled(texture) } }
@@ -1187,13 +1040,10 @@
             spent = []
         }
 
-        /// Puts a texture that holds no canvas's pixels among those the next canvas of its size takes.
         mutating func pooled(_ texture: Shader.WebGPU.Texture) {
             pool[SIMD2(Int32(clamping: texture.columns), Int32(clamping: texture.rows)), default: []].append(texture)
         }
 
-        /// Puts a canvas's pixels back on the heap, where every kernel reads them, and gives up its texture.
-        /// Nothing where the heap holds them already.
         mutating func settle(_ canvas: Picture.Renderer.WebGPU.Canvas) throws(Picture.Renderer.Error) {
             emit(canvas.place)
             guard let texture = sheets[canvas.place] else { return }
@@ -1201,8 +1051,6 @@
             drop(canvas.place)
         }
 
-        /// Gives up the texture that holds the pixels of the canvas at a place, without keeping the pixels, and
-        /// the draws that wait for it. A texture a waiting pass still reads is given back after that pass.
         mutating func drop(_ place: UInt32) {
             if let gone = waiting.removeValue(forKey: place) { for texture in gone.after { pooled(texture) } }
             guard let texture = sheets.removeValue(forKey: place) else { return }
@@ -1214,8 +1062,6 @@
             }
         }
 
-        /// The part of a canvas's texture that an area of raster space is, as a pass limits its drawing; nil
-        /// where they do not meet.
         static func within(_ area: Picture.Renderer.CPU.Box, of canvas: Picture.Renderer.WebGPU.Canvas) -> SIMD4<Int32>? {
             let met = area.intersection(canvas.box)
             guard met.area > 0 else { return nil }
@@ -1227,8 +1073,6 @@
             )
         }
 
-        /// Draws with a stage into a canvas's texture, in the canvas's one pass, after every draw that waits for
-        /// it already.
         mutating func draw(
             _ drawing: Picture.Renderer.WebGPU.Pipelines.Drawing,
             vertices: Int,
@@ -1244,7 +1088,6 @@
             for case let texture? in textures { waiting[canvas.place]?.reads.insert(texture) }
         }
 
-        /// Draws with a stage into the texture the pass now open draws into, after every command before it.
         mutating func draw(
             _ drawing: Picture.Renderer.WebGPU.Pipelines.Drawing,
             vertices: Int,
@@ -1257,9 +1100,6 @@
             stage.draw(vertices: Cardinal(UInt(clamping: vertices)), instances: Cardinal(UInt(clamping: instances)), bases: try bases(bound), textures: textures, within: area)
         }
 
-        /// Pixels sent the whole way a drawn picture goes: from the heap into a texture, drawn from it into a
-        /// second texture moved by an offset, and from that back to the heap, where they are read. `landed` is
-        /// called on a later turn of the page with the pixels, or nil where they could not be read.
         package mutating func carried(
             _ pixels: [Picture.Pixel],
             width: Int,

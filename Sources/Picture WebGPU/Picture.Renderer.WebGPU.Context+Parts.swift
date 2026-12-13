@@ -9,8 +9,6 @@
     }
 
     extension Picture.Renderer.WebGPU.Context {
-        /// A plan that draws a part of a picture: the part's key, its size in pixels, and how many times as large
-        /// on a side the plan draws it.
         struct Job {
             let plan: Picture.Renderer.Plan
             let key: Picture.Renderer.CPU.Cache.Key
@@ -19,10 +17,6 @@
             let fine: Int
         }
 
-        /// Gives back what the picture drawn before took of the heap, and keeps the parts this picture's plan shows that
-        /// the one before showed too: each is drawn now, among this picture's first commands, on a sheet that stays.
-        /// A part shown once, as one that changes with every frame is, is never kept. Once the kept sheets take
-        /// half the heap, all are let go of.
         mutating func keep(_ plan: Picture.Renderer.Plan) throws(Picture.Renderer.Error) {
             heap.reset(to: Ordinal(UInt(clamping: mark)))
             taken = [:]
@@ -55,7 +49,6 @@
             for (_, _, key) in coming {
                 guard let sheet = parts.first(where: { $0.key == key })?.sheet else { continue }
                 kept[key] = sheet
-                // WHY: A paint reads a part's sheet as a texture, so a kept sheet is put into one once.
                 let texture = Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: sheet.box.width)), rows: Cardinal(UInt(clamping: sheet.box.height)))
                 try raise(sheet, into: texture)
                 lasting[sheet.place] = texture
@@ -66,8 +59,6 @@
             parts = []
         }
 
-        /// The sheet of a part of a picture, kept from an earlier picture or drawn for this one before any paint
-        /// reads it.
         func sheet(of part: Picture.Image.Part, _ source: Picture.Image.Source, under studio: Picture.Studio) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
             let key = Picture.Renderer.CPU.Cache.Key(source, under: studio)
             if let held = kept[key] { return held }
@@ -75,9 +66,6 @@
             throw .unsupported
         }
 
-        /// Lists the plan that draws a part, after the plans of the parts it shows itself; nothing for a part that
-        /// is kept, drawn or listed already. A part's plan draws it `fine` times as large on a side, to be
-        /// shrunk to its size.
         mutating func list(
             _ part: Picture.Image.Part,
             _ source: Picture.Image.Source,
@@ -99,7 +87,6 @@
             jobs.append(Job(plan: plan, key: key, width: size.width, height: size.height, fine: fine))
         }
 
-        /// Lists the plans of the parts a plan's paints show.
         mutating func list(
             before plan: Picture.Renderer.Plan,
             _ jobs: inout [Job],
@@ -115,9 +102,6 @@
             }
         }
 
-        /// Draws the parts of listed plans, in order, and then a picture's own plan on its canvas. The coverage of
-        /// every shape of all of them is worked out first, in one atlas, so that the GPU fills it in as few
-        /// passes as it has pages.
         mutating func run(
             _ jobs: [Job],
             then main: (plan: Picture.Renderer.Plan, canvas: Picture.Renderer.WebGPU.Canvas)?
@@ -161,9 +145,6 @@
             }
         }
 
-        /// Puts an image's part over a canvas, at each pixel of an area by its coverage there, read from the part's
-        /// sheet where the placement and the transform put it. An image placed in perspective, or one that goes on
-        /// beyond its edge, is refused.
         mutating func paint(
             _ image: Picture.Image,
             _ spot: Picture.Renderer.WebGPU.Atlas.Spot,

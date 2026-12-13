@@ -6,9 +6,6 @@
     import Shader_Metal
 
     extension Picture.Renderer.Metal {
-        /// The GPU, its queues and the compiled kernels, made once and read by every context. Pictures drawn one
-        /// after another take queues in turn, so that the GPU works on several at once: the commands of one queue
-        /// run one after another, and a picture's many small passes leave most of the GPU idle.
         struct Device: Sendable {
             let library: Shader.Metal.Library
             let paint: Shader.Metal.Kernel
@@ -44,7 +41,6 @@
             let projected: Shader.Metal.Kernel
             let warped: Shader.Metal.Kernel
 
-            /// The least linear light of each sRGB level from 1 to 255, as `Pixel.BGRA` levels it.
             let bounds: [Float] = Picture.Renderer.levels
 
             init?() {
@@ -128,16 +124,12 @@
     }
 
     extension Picture.Renderer.Metal.Device {
-        /// How many queues pictures drawn one after another take in turn.
         static let lanes = 8
 
-        /// The GPU the kernels run on.
         var device: any MTLDevice { library.device }
 
-        /// The queues pictures drawn one after another take in turn.
         var queues: [any MTLCommandQueue] { library.queues }
 
-        /// The kernels of `Picture.Renderer.Metal.kernels`, by name.
         static let names = [
             "paint",
             "composite",
@@ -173,11 +165,8 @@
             "warped",
         ]
 
-        /// The one device of the process, or nil where Metal has no GPU or the kernels do not compile.
         static let shared: Picture.Renderer.Metal.Device? = Picture.Renderer.Metal.Device()
 
-        /// Whether a working pixel is four floats in the order red, green, blue, alpha, as the kernels read a
-        /// `float4`: the renderer copies pixels to and from the GPU as they lie in memory.
         static var layout: Bool {
             guard MemoryLayout<Picture.Pixel>.size == 16, MemoryLayout<Picture.Pixel>.stride == 16 else { return false }
             let pixel = Picture.Pixel(color: .init(red: 1, green: 2, blue: 3), alpha: 4)

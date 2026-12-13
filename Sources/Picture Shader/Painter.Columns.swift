@@ -2,11 +2,9 @@ import Numeric
 import Raster
 
 extension Painter {
-    /// How far up or down the nearest point inside and the nearest outside are, up to a reach, or -1.
     package struct Columns: Shader.Kernel {
         let inner: Shader.Buffer<UInt8>
         let target: Shader.Buffer<SIMD2<Int16>>
-        /// The columns, the rows and the reach.
         let shape: SIMD4<Int32>
 
         @inline(always)

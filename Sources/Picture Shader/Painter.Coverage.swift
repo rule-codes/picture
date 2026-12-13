@@ -1,5 +1,4 @@
 extension Painter {
-    /// The share of each pixel of a box that something covers, nothing beyond the box.
     package struct Coverage {
         let values: Shader.Buffer<Float>
         let box: Painter.Box

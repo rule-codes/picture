@@ -2,7 +2,6 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// The spectra a dispersive glass is read by: indices, weights, and for each number of wavelengths where they begin.
     struct Spectra {
         let indices: Shader.Buffer<Float>
         let weights: Shader.Buffer<SIMD4<Float>>
@@ -11,8 +10,6 @@ extension Painter {
 }
 
 extension Painter.Spectra {
-    /// A body's pixel at a point: traced at its own index, and where its colours part at as many wavelengths as they
-    /// part by pixels.
     @inline(always)
     func pixel(
         _ seeing: Painter.Seeing,
@@ -72,7 +69,6 @@ extension Painter.Spectra {
         return SIMD4(weight.x, weight.y, weight.z, 1) * pixel.vector
     }
 
-    /// The wavelengths read between three that took the same way, by Lagrange's polynomials of the index.
     @inline(always)
     private func between(
         _ seeing: Painter.Seeing,

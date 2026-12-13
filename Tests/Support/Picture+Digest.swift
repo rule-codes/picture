@@ -3,8 +3,6 @@
     import Picture_Coder
 
     extension Picture {
-        /// A short number for a picture's canonical byte form, for a test that holds a picture to one recorded
-        /// earlier: FNV-1a in 64 bits of `bytes()`, and 0 for a picture holding a drawing that has no form.
         public var digest: UInt64 {
             do throws(Picture.Coder.Error) {
                 let bytes = try self.bytes()

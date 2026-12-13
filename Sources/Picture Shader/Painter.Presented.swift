@@ -1,6 +1,4 @@
 extension Painter {
-    /// A sheet that is a texture, shown in the page's canvas: each pixel as `Pixel.BGRA` makes it, its red, green,
-    /// blue and alpha levels over 255. The sheet's pixels are put on the heap for it neither whole nor encoded.
     package struct Presented: Shader.Fragment {
         let source: Shader.Texture
         let levels: Painter.Levels

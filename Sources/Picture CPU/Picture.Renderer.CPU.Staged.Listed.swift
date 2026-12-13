@@ -4,7 +4,6 @@
     import Picture
 
     extension Picture.Renderer.CPU.Staged {
-        /// Triangles and, for each tile of the area in row order, which of them can reach it.
         package struct Listed {
             package var rows: [SIMD4<Float>] = []
             package var offsets: [Int32] = []

@@ -5,7 +5,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Drawing {
-        /// What every kernel of a scene reads, laid out as the kernels' `Staged`.
         struct Staging {
             var canvasBox: SIMD4<Int32>
             var area: SIMD4<Int32>
@@ -37,8 +36,6 @@
             retire(listed.numbers)
         }
 
-        /// Draws a scene: its opaque models, then its glass's shadows and its glass, as the renderer in pure Swift
-        /// draws them, every ray of the glass traced on the GPU.
         mutating func draw(
             _ scene: Picture.Scene,
             on canvas: Picture.Renderer.Metal.Canvas,
@@ -59,7 +56,6 @@
             retire(opaque)
         }
 
-        /// A studio's lights, five rows each.
         static func lights(_ studio: Picture.Studio) -> [SIMD4<Float>] {
             var lights: [SIMD4<Float>] = []
             func row(_ vector: Vector<3, Double>, _ last: Double) -> SIMD4<Float> {
@@ -75,7 +71,6 @@
             return lights
         }
 
-        /// Draws a scene's opaque models.
         mutating func stage(
             _ staged: Picture.Renderer.CPU.Staged,
             _ opaque: Listed,
@@ -103,8 +98,6 @@
             for buffer in [shades, boundBuffer, reciprocalBuffer, stops] { retire(buffer) }
         }
 
-        /// The picture an element on a canvas sees over an area: the canvases beneath, the farthest first, and the
-        /// canvas over them.
         mutating func seen(
             over area: Picture.Renderer.CPU.Box,
             on canvas: Picture.Renderer.Metal.Canvas,
@@ -134,7 +127,6 @@
             return seen
         }
 
-        /// What a glass of a frost reads of the picture before it, over an area.
         mutating func frost(
             _ before: Picture.Renderer.Metal.Canvas,
             over area: Picture.Renderer.CPU.Box,
@@ -167,7 +159,6 @@
             return (down.buffer, level)
         }
 
-        /// Draws a scene's glass and its shadows.
         mutating func glaze(
             _ scene: Picture.Scene,
             _ staged: Picture.Renderer.CPU.Staged,
@@ -223,7 +214,6 @@
             retire(glass)
         }
 
-        /// Draws the shadows of a scene's glass from the distance to its outline.
         mutating func shadow(
             _ shadows: [Picture.Glass.Shadow],
             _ staged: Picture.Renderer.CPU.Staged,
@@ -287,7 +277,6 @@
     }
 
     extension Picture.Renderer.Metal.Drawing.Staging {
-        /// Takes on what a studio's backdrop shows.
         mutating func light(_ studio: Picture.Studio) {
             func colour(_ radiance: Vector<3, Double>, _ last: Double) -> SIMD4<Float> {
                 SIMD4(Float(radiance[0]), Float(radiance[1]), Float(radiance[2]), Float(last))
@@ -297,15 +286,12 @@
             ceiling = colour(studio.backdrop.ceiling, 0)
         }
 
-        /// How many bytes of it a kernel reads.
         static var bytes: Int { MemoryLayout<Self>.stride }
     }
 
     extension Picture.Renderer.Metal.Drawing {
-        /// The side of the tiles sprites are sorted into, in pixels.
         static var tile: Int { 16 }
 
-        /// Adds sprites' light to a canvas, each tile of it reading the sprites that can reach it.
         mutating func draw(_ sprites: Picture.Sprites, on canvas: Picture.Renderer.Metal.Canvas, _ state: State) throws(Picture.Renderer.Error) {
             guard let inverse = state.cpu.inverse else { return }
             let transform = state.cpu.transform
@@ -365,7 +351,6 @@
             retire(listed)
         }
 
-        /// A step of an effect that reads its sheet elsewhere, over a box.
         mutating func warped(
             _ step: Picture.Renderer.CPU.Step,
             _ effect: Picture.Effect,
@@ -450,8 +435,6 @@
     }
 
     extension Picture.Renderer.Metal.Drawing {
-        /// Draws a pane: its shadows, then its glass over the picture as it stood before them, every ray traced on
-        /// the GPU.
         mutating func draw(
             _ pane: Picture.Glass.Pane,
             on canvas: Picture.Renderer.Metal.Canvas,

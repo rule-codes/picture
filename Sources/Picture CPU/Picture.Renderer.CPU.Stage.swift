@@ -209,14 +209,14 @@
         }
 
         static func disc(_ centre: Picture.Scene.Position, radius: Double, sides: Int) -> [[Picture.Scene.Position]] {
-            let rim = (0...sides).map { step in
+            let boundary = (0...sides).map { step in
                 let angle = 2 * Double.pi * Double(step % sides) / Double(sides)
                 return Picture.Scene.Position(
                     point: Picture.Plane.Point<2>([centre.point[0] + radius * Double.cos(angle), centre.point[1] + radius * Double.sin(angle)]),
                     depth: centre.depth
                 )
             }
-            return zip(rim, rim.dropFirst()).map { [centre, $0, $1] }
+            return zip(boundary, boundary.dropFirst()).map { [centre, $0, $1] }
         }
     }
 

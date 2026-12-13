@@ -6,7 +6,6 @@ import Testing
     @testable import Picture_Metal
 
     extension `Metal Tests` {
-        /// A layer that keeps only what is behind it inside a soft-edged image, as a vignette's mask does.
         static var veil: Picture.Element {
             let soft = Picture.Layer([fill(rectangle(6, 5, 27, 29), .white)], effects: [.blur(.init(deviation: 2.5))])
             let rectangle = Picture.Plane.Rectangle(llx: .quantized(-10), lly: .quantized(-10), urx: .quantized(50), ury: .quantized(50))
@@ -17,8 +16,6 @@ import Testing
             .grain(.init(seed: .init(seed, 7), amount: amount, size: size))
         }
 
-        /// Layers whose composite takes over a mask, grains or both, by name, with whether it takes the mask and
-        /// how many grains.
         static var folding: [(name: String, layer: Picture.Layer, veil: Bool, grains: Int)] {
             let veiled = Picture(content.elements + [veil])
             return [
@@ -33,7 +30,6 @@ import Testing
             ]
         }
 
-        /// A picture drawn on 40 × 40 over cream through a renderer.
         static func raster(_ picture: Picture, through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
             var raster = Raster<Picture.Pixel>(width: 40, height: 40, repeating: cream.pixel)
             try renderer.render(picture, into: &raster)
@@ -68,8 +64,6 @@ import Testing
             }
         }
 
-        /// A painting as a watercolour sheet lays it out: an image of paper, then passes under one transform, each a
-        /// layer ending on a mask, some multiplied, blurred or grained, all under grains of the whole.
         static func painting(operator: W3C.Compositing.Operator = .sourceOver, opacity: Float = 1, grained: Bool = true) -> Picture.Layer {
             let rectangle = Picture.Plane.Rectangle(llx: .quantized(0), lly: .quantized(0), urx: .quantized(40), ury: .quantized(40))
             let paper = Picture.Element.image(Picture([fill(self.rectangle(0, 0, 40, 40), cream), fill(self.rectangle(0, 20, 40, 1), .white)]), in: rectangle, scale: 1)

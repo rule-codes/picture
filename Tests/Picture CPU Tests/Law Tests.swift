@@ -23,7 +23,6 @@ extension `Picture CPU Tests` {
             var second = Tests.canvas(24, 20)
             try Picture.Renderer.cpu.render(picture, into: &second)
             #expect(first == second)
-            // Two distinct sources, drawn afresh by each reading.
             #expect(count.value == 4)
         }
 
@@ -48,7 +47,6 @@ extension `Picture CPU Tests` {
             store.keep(raster, for: try key(0.5))
             #expect(store.raster(for: b) == nil)
             #expect(store.raster(for: a) != nil && store.raster(for: c) != nil)
-            // A raster larger than the bound is not kept at all.
             store.keep(Raster(width: 9, height: 9, repeating: Picture.Pixel.transparent), for: try key(0.4))
             #expect(store.raster(for: try key(0.4)) == nil)
             #expect(store.raster(for: a) != nil && store.raster(for: c) != nil)
@@ -56,7 +54,6 @@ extension `Picture CPU Tests` {
 
         @Test
         func `A sheet larger than the limit is refused as unsupported, and the raster is left as it was`() {
-            // A zoom of amount −2000 reads points two thousand times as far out as they are from its centre.
             let content: Picture = [Tests.fill(Tests.rectangle(-20000, -20000, 40000, 40000), Tests.red)]
             let picture: Picture = [.layer(.init(content, effects: [.zoom(.init(center: Tests.at(4, 4), amount: -2000))]))]
             var raster = Tests.canvas(8, 8, Tests.pixel(0.1, 0.2, 0.3, 1))

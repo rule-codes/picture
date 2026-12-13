@@ -1,6 +1,4 @@
 extension Painter {
-    /// A canvas's pixels encoded and written into a texture: each level over 255, which the texture's conversion to
-    /// 8 bits gives back exactly.
     package struct Present: Shader.Kernel {
         let canvas: Shader.Buffer<SIMD4<Float16>>
         let levels: Painter.Levels

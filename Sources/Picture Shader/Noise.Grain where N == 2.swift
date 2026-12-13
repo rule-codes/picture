@@ -1,6 +1,4 @@
 extension Noise.Grain where N == 2 {
-    /// A pixel changed by a share of an amount: its colour moves by that change times its alpha, held between none and
-    /// its alpha, or where it is when that is more.
     @inlinable
     public static func pixel<Component: BinaryFloatingPoint>(
         _ pixel: W3C.Compositing.Premultiplied<Component>,

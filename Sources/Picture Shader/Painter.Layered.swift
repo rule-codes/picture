@@ -1,11 +1,4 @@
 extension Painter {
-    /// A layer's sheet that is a texture, laid on a sheet that is a texture by the GPU's blending. By its kind it
-    /// gives the layer's pixel times its opacity and the clip's share, to put over the pixel or to multiply with
-    /// it; or no colour and the share of the pixel to take away, for a layer that keeps the pixel only where it
-    /// is (kind one) or only where it is not (kind two).
-    ///
-    /// It is handed what `Painter.Composite` is handed, with the layer's sheet as a texture, and reads the boxes
-    /// of the two sheets only, not their pixels on the heap.
     package struct Layered: Shader.Fragment {
         let canvas: Painter.Canvas
         let layer: Shader.Texture

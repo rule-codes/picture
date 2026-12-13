@@ -1,7 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// Every pixel set to one.
     package struct Flood: Shader.Kernel {
         let target: Shader.Buffer<SIMD4<Float16>>
         let pixel: SIMD4<Float>

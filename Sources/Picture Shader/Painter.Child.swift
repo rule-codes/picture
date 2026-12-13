@@ -1,14 +1,10 @@
 import Matrix
 
 extension Painter {
-    /// What a layer's composite does to its sheet in place of passes over it: a mask the layer ends on, read from an
-    /// image's sheet through its coverage and put on with destination-in, then up to four grains. Laid out as the
-    /// sender lays it out.
     package struct Child {
         let words: Shader.Buffer<SIMD4<Float>>
         let whole: Shader.Buffer<SIMD4<Int32>>
         let seeds: Shader.Buffer<SIMD2<UInt64>>
-        /// Which of the children in memory it is.
         let number: Int32
 
         @inline(always)
@@ -22,7 +18,6 @@ extension Painter {
 }
 
 extension Painter.Child {
-    /// How many vectors of four words a child takes.
     static var span: Int32 { 20 }
 
     @inline(always)
@@ -32,7 +27,6 @@ extension Painter.Child {
 
     @inline(always)
     var box: Painter.Box { Painter.Box(int(0)) }
-    /// The operator, the blend, whether it is an image's part, and whether its operator keeps what is under it.
     @inline(always)
     var modes: SIMD4<Int32> { int(1) }
     @inline(always)
@@ -45,20 +39,17 @@ extension Painter.Child {
     var coverBox: Painter.Box { Painter.Box(int(7)) }
     @inline(always)
     var grainMap: Matrix<2, 3, Float> { Matrix<2, 3, Float>(float(8), float(9)) }
-    /// Whether there is a mask, and how many grains.
     @inline(always)
     var counts: SIMD4<Int32> { int(18) }
     @inline(always)
     var mode: Painter.Mode { Painter.Mode(modes.x, modes.y, float(19).x) }
 
-    /// A pixel after the grains.
     @inline(always)
     func grained(_ pixel: Painter.Pixel, _ x: Int32, _ y: Int32) -> Painter.Pixel {
         let count = counts.y
         guard count > 0 else { return pixel }
         let point = grainMap.centre(x, y)
         var pixel = pixel
-        // WHY: Each of up to four grains read at a place known beforehand.
         @inline(always)
         func grain(_ which: Int32) {
             guard which < count else { return }
@@ -73,8 +64,6 @@ extension Painter.Child {
         return pixel.stored
     }
 
-    /// The pixel as the child's sheet would hold it after the mask and the grains were passed over it, rounded to a
-    /// sheet's half floats where each pass would store it.
     @inline(always)
     func folded(_ sheet: Shader.Buffer<SIMD4<Float16>>, veil: Shader.Buffer<SIMD4<Float16>>, cover: Shader.Buffer<Float>, _ x: Int32, _ y: Int32) -> Painter.Pixel {
         let box = box
@@ -87,9 +76,6 @@ extension Painter.Child {
         return grained(pixel, x, y)
     }
 
-    /// The child put over what lies under it on its parent's sheet, as its own pass would leave the sheet: an image's
-    /// part by its coverage, or a layer's sheet with its mask and grains, only within its own box when its operator
-    /// keeps what is under a transparent sheet.
     @inline(always)
     func put(over under: Painter.Pixel, _ sheet: Shader.Buffer<SIMD4<Float16>>, veil: Shader.Buffer<SIMD4<Float16>>, cover: Shader.Buffer<Float>, _ x: Int32, _ y: Int32) -> Painter.Pixel {
         let modes = modes

@@ -55,8 +55,6 @@ extension `Picture CPU Tests` {
 
         @Test
         func `A square that moves its own width while the shutter is open is smeared over twice its width`() throws {
-            // The square starts over pixels 2 to 5 and ends over 6 to 9: a point is covered for the share of the
-            // exposure the square spends over it, rising for four pixels and falling for four.
             let exposure = Picture.exposure(samples: 64) { fraction in
                 [Tests.fill(Tests.rectangle(2 + 4 * fraction, 0, 4, 1), Tests.red)]
             }

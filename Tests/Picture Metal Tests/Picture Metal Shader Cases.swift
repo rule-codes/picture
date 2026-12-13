@@ -4,7 +4,6 @@
     import Threefry
 
     extension `Metal Tests` {
-        /// Numbers drawn from a seed.
         struct Random {
             var generator = Threefry.Generator(key: .init(17, 4))
 
@@ -21,7 +20,6 @@
                 }
             }
 
-            /// Shares, many of them none and many one.
             mutating func shares(_ count: Int) -> [Float] {
                 (0..<count).map { _ in Swift.min(Swift.max(unit() * 1.6 - 0.3, 0), 1) }
             }
@@ -32,7 +30,6 @@
             }
         }
 
-        /// Every kernel over random memory.
         enum Cases {
             static let modes: [(String, SIMD4<Int32>)] = [
                 ("over", SIMD4(3, 0, 1, 0)), ("lighter", SIMD4(12, 0, 0, 0)), ("softLight", SIMD4(3, 9, 1, 0)),
@@ -66,7 +63,6 @@
                 let innerCount = (columns - 9) * (rows - 7)
                 let across = SIMD4<Float>(0.93, 0.21, 3.7, 0)
                 let down = SIMD4<Float>(-0.21, 0.93, 5.3, 0)
-                /// To a sheet whose box is `area`, from its corner.
                 let acrossIn = SIMD4<Float>(0.93, 0.21, 60, 0)
                 let downIn = SIMD4<Float>(-0.21, 0.93, -40, 0)
                 let mode = modes.first { $0.0 == kind }?.1 ?? SIMD4(3, 0, 1, 0)
@@ -321,7 +317,6 @@
                     var values = [SIMD4<Float>](repeating: SIMD4(1.5, -2.25, 0.75, 3.1), count: 7)
                     if kind == "zoomed" || kind == "scaled" { values[0] = SIMD4(20, 60, kind == "zoomed" ? 0.12 : 0.93, 0) }
                     if kinds.firstIndex(of: kind) ?? 0 >= 3 {
-                        // Into the effect's space about a centre and back, and its radius and turn, or its sectors.
                         values = [
                             SIMD4(0.9, 0.1, -60, 0), SIMD4(-0.1, 0.9, -40, 0), SIMD4(1.0975, -0.122, 60, 0), SIMD4(0.122, 1.0975, 40, 0),
                             kind == "swirled" ? SIMD4(45, 2.5, 0, 0) : SIMD4(0.3, 6, 1.2, 3), random.color(), random.color(),
@@ -394,7 +389,6 @@
                 )
             }
 
-            /// What every kernel of a scene reads, in tiles of 16.
             static func stage(_ area: SIMD4<Int32>, inner: SIMD4<Int32>) -> [SIMD4<Float>] {
                 let tiles = (area.z - area.x + 15) / 16
                 return [
@@ -404,7 +398,6 @@
                 ]
             }
 
-            /// Random triangles, each of `stride` vectors, in every tile's list.
             static func facets(_ count: Int, stride: Int, columns: Int, rows: Int, _ random: inout Random) -> (rows: [SIMD4<Float>], offsets: [Int32], numbers: [Int32]) {
                 var made: [SIMD4<Float>] = []
                 for _ in 0..<count {
@@ -438,7 +431,6 @@
                     test.bind(2, facets.rows)
                     test.bind(3, facets.offsets)
                     test.bind(4, facets.numbers)
-                    // A sheen of exponent 0 needs no power.
                     test.bind(5, [SIMD4<Float>(0.3, 0.2, 0.9, 1), SIMD4(0, 0, 0, 4), SIMD4(-0.3, 0.6, 0.7, 0.9), SIMD4(0, 0, 1, 3)])
                     test.bind(6, [Float(0.1), 0.3, 0.3, 0.9])
                     test.bind(7, [Float(0), 5, .infinity, 1 / 0.6])
@@ -507,7 +499,6 @@
                 }
             }
 
-            /// A glass's ten vectors: tint, tone, body, centre, the map to the raster, tree, indices.
             static func model(body: Bool) -> [SIMD4<Float>] {
                 [
                     SIMD4(0.08, 0.1, 0.12, 0.2), SIMD4(1.1, 0.9, 0.3, 0.6), SIMD4(-0.22, body ? 1 : 0, 0.4, 0.6), SIMD4(0.1, -0.2, 0, -1.2),
@@ -516,15 +507,12 @@
                 ]
             }
 
-            /// The spectra: 32 indices from the shortest wavelength's to the longest's, their weights, and for each count
-            /// where its wavelengths begin.
             static func spectra(_ test: inout Case, _ first: Int) {
                 test.bind(first, (0..<64).map { Float(1.53) - 0.06 * Float($0 % 32) / 31 })
                 test.bind(first + 1, (0..<64).map { SIMD4<Float>(Float($0 % 3) / 2, 0.5, Float(2 - $0 % 3) / 2, 1) / 8 })
                 test.bind(first + 2, (0...32).map { SIMD2<Int32>(0, Int32($0)) })
             }
 
-            /// Lights of the studio: one with bars.
             static let lights: [SIMD4<Float>] = [
                 SIMD4(3, 2.8, 2.5, 0.05), SIMD4(0, 0.6, 0.8, 0.5), SIMD4(1, 0, 0, 0.3), SIMD4(0, 0.8, -0.6, 1), SIMD4(3, 2, 0.02, 0),
             ]
@@ -544,7 +532,6 @@
                     var test = Case(name, Painter.Glazed.self, columns: columns, rows: rows)
                     test.bind(0, random.sheet(count))
                     test.bind(1, stage)
-                    // A pyramid seen from the front, its triangles as the raster shows them and as solids.
                     let corners: [SIMD4<Float>] = [SIMD4(-3, -2, -1, 0), SIMD4(3, -2, -1, 0), SIMD4(0, 3, -1, 0), SIMD4(0, 0, 2, 0)]
                     let faces = [(0, 1, 3), (1, 2, 3), (2, 0, 3), (0, 2, 1)]
                     var shown: [SIMD4<Float>] = []
@@ -583,7 +570,6 @@
                     ? Case(name, Painter.PaneShadowed.self, columns: columns, rows: rows) : Case(name, Painter.PaneGlazed.self, columns: columns, rows: rows)
                 test.bind(0, random.sheet(count))
                 test.bind(1, stage)
-                // A ball and a rounded box joined.
                 let region: [SIMD4<Float>] = [SIMD4(0, 0, 0, 0), SIMD4(2, -1, 3, 0), SIMD4(1, 0.5, 0, 0), SIMD4(-1, 1, 2.5, 1.5), SIMD4(4, 0.8, 0, 0), .zero]
                 test.bind(2, region)
                 func words(_ vector: SIMD4<Int32>) -> SIMD4<Float> {

@@ -5,13 +5,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal {
-        /// The flattened outlines of shapes, kept from one picture to the next so that a shape a film describes again
-        /// for every frame is flattened once: a fill's rings in raster space by its path and transform, and a stroke's
-        /// pieces in shape space by its path, pen and the scale of its transform, so that they are kept while the
-        /// transform moves, turns or zooms within a quarter of an octave. It keeps the outlines made or asked for in
-        /// the last two spans of `bound` new ones, in one table that belongs to the one task that draws through its
-        /// context: the shapes' coverages, worked out side by side, are handed what it holds and give back what they
-        /// made.
         struct Outlines {
             var kept: __CacheSpans<Key, Outline>
 
@@ -22,16 +15,12 @@
     }
 
     extension Picture.Renderer.Metal.Outlines {
-        /// Closed rings of points, each ring's last point joined back to its first.
         typealias Rings = Picture.Renderer.Edges.Rings
 
-        /// The outline kept under a key, which is thereby asked for in the current span.
         mutating func found(_ key: Key?) -> Outline? {
             key.flatMap { kept.value(for: $0) }
         }
 
-        /// A number that tells most paths apart, made from a few of a path's points and not all of them: a key is
-        /// hashed from it, and compared by every point.
         static func fingerprint(_ path: Picture.Plane.Path) -> Int {
             var hasher = Hasher()
             let subpaths = path.subpaths
@@ -69,7 +58,6 @@
             return hasher.finalize()
         }
 
-        /// Keeps outlines made under keys, in order, a key already kept keeping its own.
         mutating func keep(_ made: [(key: Key, outline: Outline)]) {
             for (key, outline) in made where !kept.contains(key) { kept.keep(outline, for: key) }
         }

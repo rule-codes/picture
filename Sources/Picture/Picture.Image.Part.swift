@@ -1,9 +1,6 @@
 public import Raster
 
 extension Picture.Image {
-    /// The part of a picture an image is to be drawn from: the picture, the rectangle of it to keep, how many
-    /// pixels of the raster one unit of the picture takes, and how many times as fine along each side it is
-    /// drawn before every pixel takes the mean of its square.
     public struct Part: Sendable, Hashable {
         public let picture: Picture
         public let rectangle: Picture.Plane.Rectangle
@@ -20,8 +17,6 @@ extension Picture.Image {
 }
 
 extension Picture.Image.Part {
-    /// Where the raster drawn from this part stands: its first corner at the rectangle's, and one pixel at one
-    /// part in `scale` of a unit.
     public var placement: Picture.Transform {
         Picture.Transform(rows: [[1 / scale, 0, rectangle.llx.underlying], [0, 1 / scale, rectangle.lly.underlying]])
     }
@@ -30,19 +25,11 @@ extension Picture.Image.Part {
 extension Picture.Image.Part: Picture.Image.Drawing {
     public var pictures: [Picture] { [picture] }
 
-    /// The part at a fraction of its resolution: the same rectangle at `scale` times the fraction, its picture
-    /// drafted at the same fraction; nil for a fraction that is not positive and finite, or is one.
     public func drawing(at fraction: Double) -> Self? {
         guard fraction > 0, fraction.isFinite, fraction != 1 else { return nil }
         return Self(picture.drafted(at: fraction), in: rectangle, scale: scale * fraction, samples: samples)
     }
 
-    /// The part drawn by a renderer: the picture, moved and scaled so that the rectangle's first corner is the
-    /// raster's and `scale` pixels are one unit, drawn into a transparent raster of the rectangle's size in
-    /// pixels, each side rounded up.
-    ///
-    /// It fails with `.unsupported` for a rectangle with no area and for a scale that is not positive and
-    /// finite, and with the renderer's own error otherwise.
     public func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
         let left = rectangle.llx.underlying
         let top = rectangle.lly.underlying

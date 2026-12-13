@@ -2,7 +2,6 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// A pane's glass over the picture as it stood before its shadows.
     package struct PaneGlazed: Shader.Kernel {
         let stage: Painter.Stage
         let canvas: Painter.Canvas
@@ -67,7 +66,6 @@ extension Painter.PaneGlazed {
         }
     }
 
-    /// The glass's pixel at a point of the pane.
     @inline(always)
     private func pixel(_ sample: Painter.Region.Sample, _ at: Point<2, Float>, _ point: Point<2, Float>) -> Painter.Pixel {
         let pane = laid.pane

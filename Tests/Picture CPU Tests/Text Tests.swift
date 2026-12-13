@@ -18,7 +18,6 @@ extension `Picture CPU Tests` {
         static let triangle: [Corner] = [(0, 0), (500, 0), (250, 700)]
         static let wedge: [Corner] = [(0, 700), (250, 0), (500, 700)]
 
-        /// Glyph 0 is a box, 1 is "A", 2 is "V", 3 is the space, 4 is "B" and 5 is U+0301.
         static func font() -> ISO.`14496`.`22`.FontFile {
             ISO.`14496`.`22`.FontFile(
                 sketches: [

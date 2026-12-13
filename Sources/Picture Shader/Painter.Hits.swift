@@ -3,7 +3,6 @@ import Numeric
 import Raster
 
 extension Painter {
-    /// The nearest triangle at each of a pixel's sixteen points, and its depth there, each kept apart by its numbers.
     struct Hits {
         var triangles: Shader.Local<16, Int32>
         var depths: Shader.Local<16, Float>
@@ -11,7 +10,6 @@ extension Painter {
 }
 
 extension Painter.Hits {
-    /// The nearest of a tile's triangles over a pixel at a corner.
     @inline(always)
     init(_ facets: Painter.Facets, tile: Int32, left: Float, top: Float, numbers: (Int32, Int32) = (0, 1)) {
         triangles = Shader.Local(numbers.0)

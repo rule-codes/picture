@@ -3,7 +3,6 @@ import Numeric
 import Vector
 
 extension Painter.Region {
-    /// A signed distance to a boundary, and its gradient.
     struct Sample {
         var distance: Float
         var x: Float

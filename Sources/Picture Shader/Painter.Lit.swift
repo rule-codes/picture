@@ -3,8 +3,6 @@ import Numeric
 import Raster
 
 extension Painter {
-    /// Sprites' light added to what is behind at each pixel's centre, each sprite two rows: its centre in the raster
-    /// from the area's corner, one over its radius and its profile, and its pixel.
     package struct Lit: Shader.Kernel {
         let stage: Painter.Stage
         let canvas: Painter.Canvas

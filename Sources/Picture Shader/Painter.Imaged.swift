@@ -1,5 +1,4 @@
 extension Painter {
-    /// An image's part put over the canvas by a coverage read from a texture of windings.
     package struct Imaged: Shader.Kernel {
         let pictured: Painter.Pictured
         let winding: Painter.Winding

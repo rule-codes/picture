@@ -9,20 +9,13 @@ import Testing
     import Threefry
 
     extension `Metal Tests` {
-        /// A kernel with the memory it is handed and the grid it runs over.
         struct Case {
             var name: String
             var columns: Int
             var rows: Int
             var arguments: [Int: [UInt8]] = [:]
-            /// The arguments it writes.
             var written: [Int] = [0]
-            /// What each argument holds, by the Swift type it was bound as, which says how near the GPU must come to
-            /// Swift in what it writes.
             var kinds: [Int: Element] = [:]
-            /// The share of channels allowed further away: only where a point lies on an edge (a kaleidoscope's
-            /// mirror, a grain's cell, glass turning from passing to reflecting), so that a last-bit difference, such
-            /// as a fused multiply-add makes, sends it to the other side.
             var crossed = 0.0
             var run: (Shader.Arguments, Shader.Grid) -> Void
 
@@ -36,18 +29,12 @@ import Testing
     }
 
     extension `Metal Tests`.Case {
-        /// What a written argument holds. Every channel is held within 2 units in the last place of a half float,
-        /// or within 2⁻¹⁰ (about 0.1 % of full scale) where that is wider, as it is near zero, where a fused
-        /// multiply-add moves the last bits of a difference: half floats as they are, single floats as that share
-        /// of their own place, 8-bit levels within one level, and whole numbers exactly.
         enum Element {
             case half
             case float
             case byte
             case whole
 
-            /// The kind of a Swift type's channels: half floats, single floats, bytes (also packed four to a word,
-            /// as encoded pixels are), or whole numbers.
             init(_ type: Any.Type) {
                 switch ObjectIdentifier(type) {
                 case ObjectIdentifier(Float16.self), ObjectIdentifier(SIMD2<Float16>.self), ObjectIdentifier(SIMD4<Float16>.self):
@@ -64,7 +51,6 @@ import Testing
                 }
             }
 
-            /// The channels of `drawn` further from `wanted` than the bound.
             func wrong(_ drawn: [UInt8], _ wanted: [UInt8]) -> Int {
                 switch self {
                 case .half:
@@ -87,30 +73,24 @@ import Testing
                 }
             }
 
-            /// A half float's place among all half floats in order, so that two of them are as many units apart
-            /// as their places: +0 and −0 are one place, the smallest of each sign two.
             static func half(_ bytes: [UInt8], _ place: Int) -> Int {
                 let bits = Int(UInt16(bytes[place]) | UInt16(bytes[place + 1]) << 8)
                 return bits & 0x8000 == 0 ? bits : -(bits & 0x7FFF) - 1
             }
 
-            /// `half(_:_:)` of a single float.
             static func single(_ bytes: [UInt8], _ place: Int) -> Int {
                 let bits = Int(word(bytes, place))
                 return bits & 0x8000_0000 == 0 ? bits : -(bits & 0x7FFF_FFFF) - 1
             }
 
-            /// The half float at a place.
             static func value(_ bytes: [UInt8], _ place: Int) -> Float16 {
                 Float16(bitPattern: UInt16(bytes[place]) | UInt16(bytes[place + 1]) << 8)
             }
 
-            /// The 32-bit word at a place.
             static func word(_ bytes: [UInt8], _ place: Int) -> UInt32 {
                 (0..<4).reduce(UInt32(0)) { $0 | UInt32(bytes[place + $1]) << (8 * $1) }
             }
 
-            /// Whether two values are further apart than 2⁻¹⁰; values that are not finite are apart unless equal.
             static func apart(_ drawn: Float, _ wanted: Float) -> Bool {
                 guard drawn.isFinite, wanted.isFinite else { return drawn.bitPattern != wanted.bitPattern }
                 return abs(drawn - wanted) > 0x1p-10
@@ -124,7 +104,6 @@ import Testing
 
         mutating func bind<Value>(_ number: Int, _ element: Value) { bind(number, [element]) }
 
-        /// What the kernel writes when it is run in Swift.
         func swift() -> [[UInt8]] {
             let blocks: [UnsafeMutableRawBufferPointer] = unsafe (0...(arguments.keys.max() ?? 0)).map { number in
                 let bytes = arguments[number] ?? [0, 0, 0, 0]
@@ -140,8 +119,6 @@ import Testing
     }
 
     extension `Metal Tests` {
-        /// Kernels compiled from a text, on a physical GPU: a virtual machine's "Apple Paravirtual device" fails
-        /// to compile some cases and draws others a channel off, a different case each run (#8).
         struct Compiled {
             let device: any MTLDevice
             let queue: any MTLCommandQueue
@@ -165,7 +142,6 @@ import Testing
     }
 
     extension `Metal Tests`.Compiled {
-        /// Why a kernel could not be compiled or run on the GPU.
         struct Failure: Swift.Error, CustomStringConvertible {
             let description: String
 
@@ -176,7 +152,6 @@ import Testing
     }
 
     extension `Metal Tests`.Compiled {
-        /// What a kernel writes on the GPU, and how long it took there.
         func made(_ test: `Metal Tests`.Case) throws(Failure) -> (bytes: [[UInt8]], seconds: Double) {
             guard let function = library.makeFunction(name: test.name) else { throw Failure("no kernel \(test.name)") }
             let pipeline: any MTLComputePipelineState

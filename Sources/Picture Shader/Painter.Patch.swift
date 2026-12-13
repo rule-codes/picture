@@ -1,11 +1,7 @@
 extension Painter {
-    /// One rectangle to a part of a texture: six corners to an instance, a part to an instance.
     package struct Patch: Shader.Vertex {
-        /// For each part, its corner in the texture, and its columns and rows.
         let parts: Shader.Buffer<SIMD4<Int32>>
-        /// For each part, where its values begin.
         let starts: Shader.Buffer<Int32>
-        /// The texture's columns and rows.
         let size: SIMD4<Float>
 
         @inline(always)

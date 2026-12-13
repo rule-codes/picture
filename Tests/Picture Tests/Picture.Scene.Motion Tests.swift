@@ -20,11 +20,9 @@ extension `Picture Tests`.`A pose and a model move between two placements, and a
         let expected = Picture.Scene.Camera.Pose(at: Point([0.5, 1, -1.5]), yaw: Angle.Radian.Value(0.35))
         #expect((0..<9).allSatisfy { abs(quarter.rotation.rows[$0 / 3][$0 % 3] - expected.rotation.rows[$0 / 3][$0 % 3]) < 1e-12 })
         #expect((0..<3).allSatisfy { abs(quarter.place[Ordinal(UInt($0))] - expected.place[Ordinal(UInt($0))]) < 1e-12 })
-        // The camera's view mix is the pose's.
         let lens = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(0.9), aspect: 1, near: 0.5, far: 100, depth: .unit)
         let mixed = Picture.Scene.Camera(projection: lens, pose: start).interpolated(to: Picture.Scene.Camera(projection: lens, pose: end), at: 0.25)
         #expect((0..<16).allSatisfy { abs(mixed.view.rows[$0 / 4][$0 % 4] - quarter.view.rows[$0 / 4][$0 % 4]) < 1e-12 })
-        // A pose whose rotation is not one mixes entry by entry.
         let stretched = Picture.Scene.Camera.Pose(rotation: Matrix<3, 3, Double>(rows: [[2, 0, 0], [0, 1, 0], [0, 0, 1]]), place: Point([0, 0, 0]))
         let half = stretched.interpolated(to: Picture.Scene.Camera.Pose(at: Point([2, 0, 0])), at: 0.5)
         #expect(half.rotation[0, 0] == 1.5 && half.rotation[1, 1] == 1 && half.place[0] == 1)
@@ -93,7 +91,6 @@ extension `Picture Tests`.`A pose and a model move between two placements, and a
             #expect(now.exposure(since: now, exposure) == Picture([.scene(now)]))
             #expect(now.exposure(since: then, shutter: 0, exposure) == Picture([.scene(now)]))
         }
-        // Samples are the scene with the model placed between, at each fraction.
         let samples = now.exposure(since: then, .samples(4))
         let start = try #require(Matrix<4, 4, Double>.Rigid(then.models[0].transform, within: 1e-6))
         let end = try #require(Matrix<4, 4, Double>.Rigid(now.models[0].transform, within: 1e-6))
@@ -103,7 +100,6 @@ extension `Picture Tests`.`A pose and a model move between two placements, and a
             return [.scene(scene)]
         }
         #expect(samples == expected)
-        // The smear carries each point now to where it was seen at the earlier placement.
         let zoom = try #require(now.smear(since: then))
         for vertex in now.models[0].mesh.vertices {
             let seen = try #require(now.position(of: vertex, in: now.models[0])).point

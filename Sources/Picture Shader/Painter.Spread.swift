@@ -1,12 +1,8 @@
 extension Painter {
-    /// One pass of a blur along an axis from a sheet that is a texture into one that is: at each pixel of the
-    /// target what `Painter.Chain` works out, the running interpolation of its taps, transparent beyond the source.
-    /// Neither sheet's pixels are read from or written to the heap.
     package struct Spread: Shader.Fragment {
         let source: Shader.Texture
         let frame: Painter.Box
         let box: Painter.Box
-        /// Whether the taps lie down, in `z`, and how many there are, in `w`.
         let shape: SIMD4<Int32>
         let offsets: Shader.Buffer<Int32>
         let parameters: Shader.Buffer<Float>

@@ -1,8 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// A layer holding only an image's part put onto the canvas in one pass, as painting the part on the layer's
-    /// sheet and then putting the sheet down would.
     package struct Placed: Shader.Kernel {
         let canvas: Painter.Canvas
         let visit: Painter.Box

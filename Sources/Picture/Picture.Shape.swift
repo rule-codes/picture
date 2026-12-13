@@ -1,5 +1,4 @@
 extension Picture {
-    /// A path with a fill, a stroke or both. The fill is drawn first and the stroke on top of it.
     public struct Shape: Sendable, Hashable {
         public var path: Picture.Plane.Path
         public var fill: Fill?

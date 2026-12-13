@@ -12,13 +12,11 @@ enum `Picture CPU Tests` {}
 
         static let renderer = Picture.Renderer.cpu
 
-        /// The pixels an image holds; none for an image that is still a drawing.
         static func raster(of image: Picture.Image) -> Raster<Picture.Pixel> {
             guard case .pixels(let raster) = image.content else { return Raster(width: .zero, height: .zero, repeating: .transparent) }
             return raster
         }
 
-        /// The source of an image that is still a drawing, nil for one that holds its pixels.
         static func source(of image: Picture.Image) -> Picture.Image.Source? {
             guard case .drawing(let source) = image.content else { return nil }
             return source
@@ -75,12 +73,10 @@ enum `Picture CPU Tests` {}
             a.width == b.width && a.height == b.height && zip(a.pixels, b.pixels).allSatisfy { close($0, $1, within: tolerance) }
         }
 
-        /// A closed rectangle of straight sides, `x` to `x + width` and `y` to `y + height`.
         static func rectangle(_ x: Double, _ y: Double, _ width: Double, _ height: Double) -> Picture.Plane.Path {
             polygon([at(x, y), at(x + width, y), at(x + width, y + height), at(x, y + height)])
         }
 
-        /// A closed polygon of straight sides through the corners in order.
         static func polygon(_ corners: [Picture.Plane.Point<2>]) -> Picture.Plane.Path {
             let sides = zip(corners, corners.dropFirst() + corners.prefix(1)).map { start, end in
                 Picture.Plane.Path.Segment.line(.init(start: start, end: end))
@@ -102,7 +98,6 @@ enum `Picture CPU Tests` {}
             return raster
         }
 
-        /// Every pixel position of a raster of a size, in row order.
         static func positions(_ width: UInt, _ height: UInt) -> [(x: UInt, y: UInt)] {
             (0..<height).flatMap { y in (0..<width).map { x in (x: x, y: y) } }
         }

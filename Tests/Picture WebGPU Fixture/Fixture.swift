@@ -4,15 +4,11 @@
     import Picture_Sample
     import Picture_WebGPU
 
-    /// The pictures of `Picture.Sample` drawn by `Picture.Renderer.cpu` and by a `Picture.Renderer.WebGPU.Context`
-    /// in one WebAssembly module, and compared once the GPU's pixels are read back.
     final class Fixture {
         var context: Picture.Renderer.WebGPU.Context
-        /// The pictures sent to the GPU whose pixels have not come back.
         var waiting = 0
         var failed = 0
         var passed = 0
-        /// How far the GPU's coverage of a shape lies from the CPU's at worst, over every paint held so far.
         var apart: Float = 0
         var held = 0
 
@@ -28,10 +24,8 @@
         nonisolated(unsafe) static let shared = Fixture()
 
         static let side: Cardinal = 40
-        /// How far the GPU's coverage of a pixel may lie from the CPU's: a level of 255.
         static let share: Float = 1.0 / 255
 
-        /// The CPU's raster of a picture over a background, cream unless another is given.
         static func expected(_ picture: Picture, over background: Picture.Pixel = Picture.Sample.cream.pixel) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
             var raster = Raster<Picture.Pixel>(width: side, height: side, repeating: background)
             try Picture.Renderer.cpu.render(picture, into: &raster)
@@ -43,7 +37,6 @@
             print("FAIL \(name): \(why)")
         }
 
-        /// Draws a picture with both renderers and holds the GPU's working pixels, once read back, to a measure.
         func hold(
             _ name: String,
             _ picture: Picture,
@@ -64,7 +57,6 @@
             }
         }
 
-        /// Draws a picture with both renderers and holds the pixels the GPU encodes to the CPU's, encoded.
         func encode(_ name: String, _ picture: Picture) {
             do throws(Picture.Renderer.Error) {
                 let expected = try Self.expected(picture).pixels.map { Pixel::Pixel.BGRA($0) }
@@ -87,9 +79,6 @@
             }
         }
 
-        /// Sends pixels the whole way a drawn picture goes on the GPU, through two textures and a drawing, and holds
-        /// what comes back to what the same steps give on the CPU: the pixels themselves, or each the mean of two
-        /// neighbours in a row where the drawing reads half a pixel to the right.
         func carry(_ name: String, by offset: SIMD2<Float>) {
             let side = Int(clamping: Self.side)
             let pixels = (0..<side * side).map { index -> Picture.Pixel in
@@ -124,8 +113,6 @@
             }
         }
 
-        /// Holds the coverage the GPU works out for every shape of a picture, an edge to a rectangle, to what the
-        /// renderer in pure Swift works out.
         func cover(_ name: String, _ picture: Picture) {
             do throws(Picture.Renderer.Error) {
                 waiting += 1
@@ -145,7 +132,6 @@
             }
         }
 
-        /// Sends every picture to the GPU.
         func run() {
             carry("carried through textures", by: .zero)
             carry("carried and read between pixels", by: SIMD2(0.5, 0))
@@ -178,7 +164,6 @@
                     return agreement.agree ? nil : "\(agreement.worst) levels apart, \(agreement.beyond) pixels beyond one"
                 }
             }
-            // A part two pictures in a row show is kept on the heap: the second and third draw read the kept sheet.
             for turn in ["again", "a third time"] {
                 for (name, picture) in Picture.Sample.shown.suffix(2) {
                     hold("part \(name), \(turn)", picture) { cpu, gpu in
@@ -194,11 +179,9 @@
                 }
             }
             for (name, picture, _) in Picture.Sample.ported.prefix(4) { encode("encoded \(name)", picture) }
-            // An encoded picture's canvas stays in a texture: the part kept for the next picture is drawn without it.
             if let (name, picture) = Picture.Sample.shown.first {
                 for turn in ["", ", again"] { encode("encoded part \(name)\(turn)", picture) }
             }
-            // Over nothing, as a canvas the page shows through is drawn: the alpha is held with the colours.
             for (name, picture, beyond) in Picture.Sample.grained {
                 hold("over nothing, \(name)", picture, over: .transparent) { cpu, gpu in
                     let agreement = Picture.Sample.agree(cpu, gpu)
@@ -211,7 +194,6 @@
                     return agreement.agree ? nil : "\(agreement.worst) levels apart, \(agreement.beyond) pixels beyond one"
                 }
             }
-            // The control: a picture held to the CPU's raster of another must not agree, or the measures hold nothing.
             do throws(Picture.Renderer.Error) {
                 let other = try Self.expected(Picture.Sample.ported[1].picture)
                 hold("control", Picture.Sample.ported[0].picture) { _, gpu in
@@ -225,7 +207,6 @@
     }
 
     #if os(WASI)
-        /// Sends every picture to the GPU; zero where the module has no context.
         @_expose(wasm, "picture_webgpu_fixture_run")
         @_cdecl("picture_webgpu_fixture_run")
         public func run() -> Int32 {
@@ -234,12 +215,10 @@
             return 1
         }
 
-        /// The pictures whose pixels have not come back yet.
         @_expose(wasm, "picture_webgpu_fixture_waiting")
         @_cdecl("picture_webgpu_fixture_waiting")
         public func waiting() -> Int32 { Int32(unsafe Fixture.shared?.waiting ?? 0) }
 
-        /// The pictures that did not agree, or -1 where the module has no context.
         @_expose(wasm, "picture_webgpu_fixture_failed")
         @_cdecl("picture_webgpu_fixture_failed")
         public func failed() -> Int32 {

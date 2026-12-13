@@ -7,10 +7,8 @@ import Testing
     import Picture_Test_Support
 
     extension `Metal Tests` {
-        /// A part of the content kept as an image at `scale` pixels to a unit, shown under a transform.
         static func kept(scale: Double, under transform: Picture.Transform) -> Picture.Element { Picture.Sample.kept(scale: scale, under: transform) }
 
-        /// Pictures that show a kept part.
         static var shown: [(name: String, picture: Picture)] { Picture.Sample.shown }
 
         @Test
@@ -43,7 +41,6 @@ import Testing
     @testable import Picture_Metal
 
     extension Picture.Renderer.Metal.Owner {
-        /// How many sheets of kept parts commands are counted as using, and how many sets of commands are in flight.
         func counted() -> (used: Int, flights: Int) {
             (context.stores.images.held.values.count { $0.uses > 0 }, context.stores.flights.count)
         }
@@ -54,7 +51,6 @@ import Testing
         func `A picture whose task is cancelled leaves nothing in flight and no kept part counted as read`() async throws {
             guard let owner = Picture.Renderer.Metal.Owner() else { return }
             let ground = Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)
-            // Each picture is cancelled at once: before its turn, while it is sent, or while the GPU draws it.
             let drawings = (Self.shown + Self.shown).map { _, picture in Task { try await owner.rendered(picture, over: ground) } }
             for drawing in drawings { drawing.cancel() }
             for drawing in drawings { _ = await drawing.result }

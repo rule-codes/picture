@@ -1,8 +1,6 @@
 import Matrix
 
 extension Painter {
-    /// A layer put onto the canvas without a sheet of its own: at each pixel its children are put one over another
-    /// from transparent, the layer's grains are applied, and the result is put down as `Composite` puts a sheet.
     package struct Resolve: Shader.Kernel {
         let arguments: Shader.Arguments
         let canvas: Painter.Canvas
@@ -46,7 +44,6 @@ extension Painter.Resolve {
         canvas.put(pixel, x, y, parent.mode)
     }
 
-    /// A child over what lies under it, when there are that many.
     @inline(always)
     func put(_ number: Int32, over under: Painter.Pixel, _ x: Int32, _ y: Int32) -> Painter.Pixel {
         guard count > number else { return under }

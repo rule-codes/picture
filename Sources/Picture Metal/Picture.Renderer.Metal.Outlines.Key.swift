@@ -5,10 +5,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Outlines {
-        /// What decides an outline: the path, and for a fill its transform and rule, for a stroke its pen and the
-        /// tolerance it is flattened to. What decides a shape's edges adds the transform and the reach of raster space
-        /// they are cut to.
-        /// Its hash is worked out once, when it is made, from the path's own hash, and compared first.
         struct Key: Hashable, Sendable {
             let hash: Int
             let path: Picture.Plane.Path
@@ -46,16 +42,12 @@
     }
 
     extension Picture.Renderer.Metal.Outlines.Key {
-        /// Whether two keys are the same: their hash, then the path bit for bit, then the rest. A path is compared
-        /// point by point in place; one the same only under `==` (a zero of the other sign) is a different key.
         static func == (lhs: Self, rhs: Self) -> Bool {
             lhs.hash == rhs.hash && Self.same(lhs.path, rhs.path) && lhs.transform == rhs.transform
                 && lhs.evenOdd == rhs.evenOdd && lhs.pen == rhs.pen && lhs.tolerance.bitPattern == rhs.tolerance.bitPattern
                 && lhs.reach == rhs.reach
         }
 
-        /// Whether two paths have the same subpaths and segments, every coordinate bit for bit; an arc is compared
-        /// by `==`.
         static func same(_ lhs: Picture.Plane.Path, _ rhs: Picture.Plane.Path) -> Bool {
             guard lhs.subpaths.count == rhs.subpaths.count else { return false }
             for (left, right) in zip(lhs.subpaths, rhs.subpaths) {
@@ -86,7 +78,6 @@
             lhs[0].bitPattern == rhs[0].bitPattern && lhs[1].bitPattern == rhs[1].bitPattern
         }
 
-        /// The hash worked out when the key was made.
         func hash(into hasher: inout Hasher) {
             hasher.combine(hash)
         }

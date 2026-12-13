@@ -1,5 +1,4 @@
 extension Picture.Paint {
-    /// A gradient along the line from one point to another, constant across it.
     public struct Linear: Sendable, Hashable {
         public var start: Picture.Plane.Point<2>
         public var end: Picture.Plane.Point<2>
@@ -14,7 +13,6 @@ extension Picture.Paint {
 }
 
 extension Picture.Paint.Linear {
-    /// How far along the line from `start` to `end` the point's foot lies: 0 at `start`, 1 at `end`.
     public func parameter(at point: Picture.Plane.Point<2>) -> Double {
         let across = end[0] - start[0]
         let down = end[1] - start[1]

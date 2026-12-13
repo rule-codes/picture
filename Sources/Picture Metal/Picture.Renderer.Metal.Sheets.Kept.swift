@@ -7,7 +7,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Sheets {
-        /// A layer's sheet, with the displacement its composite still applies.
         struct Kept {
             let sheet: Picture.Renderer.Metal.Canvas
             let last: Picture.Renderer.Metal.Drawing.Deferred?

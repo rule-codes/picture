@@ -5,7 +5,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Drawing {
-        /// A sheet as the kernels that fold read it, field for field as `Child` in the kernels' source.
         struct Child {
             var box: SIMD4<Int32> = .zero
             var mode: SIMD4<Int32> = .zero
@@ -31,7 +30,6 @@
     }
 
     extension Picture.Renderer.Metal.Drawing.Child {
-        /// Sets the grains applied to the sheet's pixels, at most `Drawing.grains`, under a layer's transform.
         mutating func grain(_ grains: [Picture.Effect.Grain], under transform: Picture.Transform) throws(Picture.Renderer.Error) {
             counts.y = Int32(grains.count)
             guard !grains.isEmpty else { return }

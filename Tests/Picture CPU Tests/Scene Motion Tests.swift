@@ -15,7 +15,6 @@ extension `Picture CPU Tests` {
 
         static let backdrop = Tests.pixel(0, 0, 0, 1)
 
-        /// A box from one corner to the other.
         static func box(_ low: Vertex, _ high: Vertex) throws -> Mesh<Vertex> {
             let (a, b) = (low, high)
             return try Mesh(
@@ -27,7 +26,6 @@ extension `Picture CPU Tests` {
             )
         }
 
-        /// A row of boxes receding along −z on both sides of the way, in colours of several brightnesses.
         static func street(_ camera: Picture.Scene.Camera, width: Double, height: Double, haze: Picture.Scene.Haze? = nil) throws -> Picture.Scene {
             let colours: [Picture.Color] = [
                 .init(red: 0.9, green: 0.3, blue: 0.2), .init(red: 0.2, green: 0.7, blue: 0.9), .init(red: 0.95, green: 0.9, blue: 0.6),

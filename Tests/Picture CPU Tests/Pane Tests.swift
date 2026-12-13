@@ -16,7 +16,7 @@ extension `Picture CPU Tests` {
         static let region = Picture.Plane.Region.rectangle(.init(llx: 10, lly: 10, urx: 70, ury: 50), radius: 12)
 
         static func pane(_ glass: Picture.Glass, distance: Double = 1, shadow: Picture.Glass.Shadow? = nil) -> Picture.Element {
-            .pane(Picture.Glass.Pane(region, glass: glass, thickness: 8, rim: 10, distance: distance, shadows: shadow.map { [$0] } ?? []))
+            .pane(Picture.Glass.Pane(region, glass: glass, thickness: 8, boundary: 10, distance: distance, shadows: shadow.map { [$0] } ?? []))
         }
 
         static let stripes: [Picture.Element] =
@@ -105,7 +105,7 @@ extension `Picture CPU Tests` {
             ]
             for deviation in [6.0, 9, 12, 24] {
                 let glass = Picture.Glass(.body(.init(index: 1)), frost: deviation)
-                let pane = Picture.Glass.Pane(.rectangle(.init(llx: 20, lly: 15, urx: 100, ury: 65), radius: 8), glass: glass, thickness: 6, rim: 10)
+                let pane = Picture.Glass.Pane(.rectangle(.init(llx: 20, lly: 15, urx: 100, ury: 65), radius: 8), glass: glass, thickness: 6, boundary: 10)
                 let frosted = try Tests.drawn(Picture(step + [.pane(pane)]), on: Tests.canvas(120, 80))
                 let blurred = try Tests.drawn([.layer(Picture.Layer(Picture(step), effects: [.blur(.init(deviation: deviation))]))], on: Tests.canvas(120, 80))
                 for x in (UInt(32)..<88) {
@@ -123,7 +123,7 @@ extension `Picture CPU Tests` {
                 let a = Picture.Plane.Region.ball(try .init(center: Tests.at(40 - 10 - gap / 2, 30), radius: .quantized(10)))
                 let b = Picture.Plane.Region.ball(try .init(center: Tests.at(40 + 10 + gap / 2, 30), radius: .quantized(10)))
                 let glass = Picture.Glass(.body(.init(index: 1)), tint: Picture.Color(red: 1, green: 0, blue: 0, alpha: 1))
-                let pane = Picture.Glass.Pane(.union([a, b], radius: 12), glass: glass, thickness: 4, rim: 4)
+                let pane = Picture.Glass.Pane(.union([a, b], radius: 12), glass: glass, thickness: 4, boundary: 4)
                 return try Tests.drawn([Tests.fill(Tests.rectangle(0, 0, 80, 60), .white), .pane(pane)], on: Tests.canvas(80, 60))
             }
             #expect(Tests.at(try drawn(20), 40, 30) == Picture.Color.white.pixel)
@@ -181,7 +181,7 @@ extension `Picture CPU Tests` {
         func `A pane takes a rectangle with continuous corners as any region`() throws {
             let colour = Picture.Color(red: 0.2, green: 0.6, blue: 0.9)
             let shape = Picture.Plane.Superellipse(.init(llx: 10, lly: 10, urx: 70, ury: 50), radius: 16, exponent: 5)
-            let pane = Picture.Glass.Pane(.superellipse(shape), glass: Picture.Glass(.body(.init(index: 1.5))), thickness: 6, rim: 8, distance: 4)
+            let pane = Picture.Glass.Pane(.superellipse(shape), glass: Picture.Glass(.body(.init(index: 1.5))), thickness: 6, boundary: 8, distance: 4)
             let raster = try Tests.drawn([Tests.fill(Tests.rectangle(-100, -100, 300, 300), colour), .pane(pane)], on: Tests.canvas(80, 60))
             #expect(Tests.close(Tests.at(raster, 40, 30), Tests.passed(colour.pixel), within: 2e-4))
             #expect(Tests.at(raster, 11, 11) == colour.pixel)

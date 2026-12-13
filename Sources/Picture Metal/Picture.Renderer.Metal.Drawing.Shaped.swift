@@ -7,7 +7,6 @@
     import Picture_Drawing
 
     extension Picture.Renderer.Metal.Drawing {
-        /// What one shape's coverage is worked out from, handed whole to the task that works it out.
         struct Shaped: Sendable {
             let place: Int
             let shape: Picture.Shape

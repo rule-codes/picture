@@ -2,7 +2,6 @@
     import Picture
 
     extension Picture.Renderer.CPU.Mask {
-        /// One row of a mask as `Reader.row(_:)` gives it.
         @unsafe struct Row {
             let left: Int
             let right: Int
@@ -12,8 +11,6 @@
     }
 
     extension Picture.Renderer.CPU.Mask.Row {
-        /// The share the mask leaves open at a column of the row, as `State.share(_:_:)` gives it: nil without a
-        /// mask, 0 outside its box.
         @inline(__always)
         func share(_ x: Int) -> Float? {
             guard unsafe present else { return nil }

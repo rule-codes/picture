@@ -1,5 +1,4 @@
 extension Painter {
-    /// Every pixel of a sheet put into a texture of the sheet's size.
     package struct Raise: Shader.Kernel {
         let source: Painter.Sheet
         let target: Shader.Texture

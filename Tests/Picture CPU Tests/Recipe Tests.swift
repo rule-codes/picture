@@ -9,8 +9,6 @@ extension `Picture CPU Tests` {
     import Picture
     import Picture_CPU
 
-    /// Each recipe that keeps a picture as an image, drawn on 48 × 40, against the digest of what the renderer drew
-    /// at the edition the edition test names.
     extension `Picture CPU Tests`.`Kept images and the recipes built on them draw the pixels recorded before images were deferred` {
         static let digests: [String: UInt64] = [
             "bloom": 14_234_122_658_822_933_115, "exposure": 3_574_538_934_515_692_019, "fine": 4_439_107_359_031_923_427,
@@ -20,7 +18,6 @@ extension `Picture CPU Tests` {
 
         static let rectangle = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 48, ury: 40)
 
-        /// A scene of bright and dim parts.
         static let scene: Picture = [
             `Picture CPU Tests`.fill(`Picture CPU Tests`.rectangle(0, 0, 48, 40), Picture.Color(red: 0.05, green: 0.08, blue: 0.12)),
             `Picture CPU Tests`.fill(`Picture CPU Tests`.rectangle(10.5, 8.25, 9, 7), .white),

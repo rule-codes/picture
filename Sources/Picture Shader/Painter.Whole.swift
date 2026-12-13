@@ -1,5 +1,4 @@
 extension Painter {
-    /// One triangle that covers the whole target: three corners, one instance.
     package struct Whole: Shader.Vertex {
         @inline(always)
         package init(_ arguments: Shader.Arguments) {}

@@ -1,5 +1,4 @@
 extension Painter {
-    /// Each pixel of a box read bilinearly from a reduced grid, at its centre, held to the grid's edge.
     package struct Grow: Shader.Kernel {
         let reduced: Shader.Buffer<SIMD4<Float16>>
         let grid: SIMD4<Int32>

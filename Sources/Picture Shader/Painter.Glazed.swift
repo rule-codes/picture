@@ -2,7 +2,6 @@ import Matrix
 import Numeric
 
 extension Painter {
-    /// A scene's glass over the picture as it stood after every other model.
     package struct Glazed: Shader.Kernel {
         let stage: Painter.Stage
         let canvas: Painter.Canvas
@@ -75,20 +74,17 @@ extension Painter.Glazed {
         }
     }
 
-    /// The turned normal of a triangle from its shares.
     @inline(always)
     private func normal(_ triangle: Int32, _ shares: SIMD4<Float>) -> SIMD4<Float> {
         Painter.Facets.mixed(shares, glass.row(triangle, 3), glass.row(triangle, 4), glass.row(triangle, 5))
     }
 
-    /// Whether a pixel's corners lie on one model and face nearly one way, so that its middle stands for it.
     @inline(always)
     private func smooth(_ hits: Painter.Hits, _ left: Float, _ top: Float) -> Bool {
         var one = SIMD4<Float>.zero
         var model: Int32 = -1
         var end: Int32 = 0
         while end < 4 {
-            // WHY: The corners' points: 0, 3, 12 and 15.
             let point = (end & 1) &* 3 &+ (end &>> 1) &* 12
             let triangle = hits.triangles[point]
             let at = Painter.Hits.point(point, left, top)
@@ -108,7 +104,6 @@ extension Painter.Glazed {
         return true
     }
 
-    /// The glass's pixel at a point of a triangle.
     @inline(always)
     private func pixel(_ triangle: Int32, at place: (x: Float, y: Float), seen: (x: Float, y: Float)) -> Painter.Pixel {
         let third = SIMD4<Float>(repeating: 1.0 / 3)

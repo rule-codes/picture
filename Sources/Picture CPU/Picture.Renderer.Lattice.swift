@@ -2,11 +2,6 @@
     package import Picture
 
     extension Picture.Renderer {
-        /// The lattice points a displacement's noise reads over a box of raster space, with two to spare on each
-        /// side for rounding: the cells of the points the box's pixel centres map back to, scaled by the frequency,
-        /// and the next point along each axis. A GPU renderer works the noise's gradients out at these points once
-        /// for a layer, instead of eight times at every pixel. It has no points where the box or the map is not
-        /// finite, or where they would be more than `points`: the noise then works each gradient out per pixel.
         package struct Lattice {
             package var origin: SIMD4<UInt32>
             package var size: SIMD4<Int32>
@@ -14,10 +9,8 @@
     }
 
     extension Picture.Renderer.Lattice {
-        /// The most lattice points a block of gradients holds.
         package static let points = 1 << 20
 
-        /// How many points the lattice holds.
         package var count: Int { Int(size.x) * Int(size.y) * Int(size.z) }
 
         package init(_ box: Picture.Renderer.CPU.Box, back: (across: SIMD4<Float>, down: SIMD4<Float>), frequency: Double, phase: Double) {

@@ -1,5 +1,4 @@
 extension Painter {
-    /// A studio: its backdrop, and its lights of five vectors each.
     struct Lights {
         let stage: Painter.Stage
         let lights: Shader.Buffer<SIMD4<Float>>
@@ -7,7 +6,6 @@ extension Painter {
 }
 
 extension Painter.Lights {
-    /// What a direction sees of the studio.
     @inline(always)
     func mirrored(_ direction: Vector<3, Float>) -> Painter.Pixel {
         @inline(always)

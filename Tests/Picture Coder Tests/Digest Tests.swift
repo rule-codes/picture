@@ -6,7 +6,6 @@ import Testing
 
 #if Coder
     @Suite struct `Digest Tests` {
-        /// FNV-1a in 64 bits, written out here so the digest is held to the algorithm and not to itself.
         static func fnv(_ bytes: [UInt8]) -> UInt64 {
             var hash: UInt64 = 0xcbf2_9ce4_8422_2325
             for byte in bytes {
