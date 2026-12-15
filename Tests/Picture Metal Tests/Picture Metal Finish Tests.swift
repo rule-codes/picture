@@ -1,30 +1,34 @@
 import Testing
 
 #if Metal && canImport(Metal)
-    import Lock
     import Picture
     @testable import Picture_Metal
+    import Synchronization
 
     extension `Metal Tests` {
+        final class Sent: Sendable {
+            let count = Mutex(0)
+        }
+
         static let failure = Picture.Renderer.Error.Device("commit()", reason: "a timeout")
 
         @Test
         func `Commands that read what others draw are sent only once every one of those has ended, and with the failure one ended with`() async {
             let first = Picture.Renderer.Metal.Finish()
             let second = Picture.Renderer.Metal.Finish()
-            let sent = Lock(0)
+            let sent = Sent()
             let (told, sink) = AsyncStream<Picture.Renderer.Error.Device?>.makeStream()
             Picture.Renderer.Metal.Finish.all([first, second]) { failure in
-                sent.withLock { $0 += 1 }
+                sent.count.withLock { $0 += 1 }
                 sink.yield(failure)
             }
             first.end(Self.failure)
-            #expect(sent.withLock { $0 } == 0)
+            #expect(sent.count.withLock { $0 } == 0)
             second.end(nil)
             var answers = told.makeAsyncIterator()
             let answer = await answers.next()
             #expect(answer == .some(Self.failure))
-            #expect(sent.withLock { $0 } == 1)
+            #expect(sent.count.withLock { $0 } == 1)
             #expect(first.wait() == Self.failure)
             #expect(second.wait() == nil)
         }

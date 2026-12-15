@@ -50,7 +50,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/direction", branch: "main"),
         .package(url: "https://github.com/rule-codes/geometry", branch: "main", traits: ["Affine"]),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
-        .package(url: "https://github.com/rule-codes/lock", branch: "main"),
         .package(url: "https://github.com/rule-codes/matrix", branch: "main", traits: ["Projection", "Quaternion", "Trigonometry"]),
         .package(url: "https://github.com/rule-codes/mesh", branch: "main"),
         .package(url: "https://github.com/rule-codes/noise", branch: "main"),
@@ -276,7 +275,6 @@ let package = Package(
                 .target(name: "Picture CPU"),
                 .target(name: "Picture Drawing"),
                 .product(name: "Dependency", package: "dependency"),
-                .product(name: "Lock", package: "lock"),
                 .product(name: "ISO 14496-22 Test Support", package: "iso-14496-22"),
                 .product(name: "Numeric", package: "numeric"),
                 .product(name: "Vector", package: "vector"),
@@ -293,7 +291,6 @@ let package = Package(
                 .target(name: "Picture CPU"),
                 .product(name: "Shader", package: "shader"),
                 .product(name: "Threefry", package: "threefry"),
-                .product(name: "Lock", package: "lock"),
                 .product(name: "Numeric", package: "numeric"),
             ]
         ),

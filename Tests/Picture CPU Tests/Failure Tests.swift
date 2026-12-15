@@ -8,7 +8,7 @@ extension `Picture CPU Tests` {
 #if CPU
     import Picture
     import Picture_CPU
-    import Lock
+    import Synchronization
 
     extension `Picture CPU Tests`.`A drawing's own failure reaches whoever drew it unchanged, and nothing is kept for it` {
         typealias Tests = `Picture CPU Tests`
@@ -18,13 +18,13 @@ extension `Picture CPU Tests` {
             case late
         }
 
-        struct Supply: Sendable {
+        final class Supply: Sendable {
             struct State {
                 var failing = true
                 var asked = 0
             }
 
-            let state = Lock(State())
+            let state = Mutex(State())
 
             var count: Int { state.withLock { $0.asked } }
         }

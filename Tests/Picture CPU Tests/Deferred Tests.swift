@@ -8,19 +8,15 @@ extension `Picture CPU Tests` {
 #if CPU
     import Picture
     import Picture_CPU
-    import Lock
+    import Synchronization
 
     extension `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it` {
         typealias Tests = `Picture CPU Tests`
 
-        struct Count: Sendable {
-            struct Draws {
-                var count = 0
-            }
+        final class Count: Sendable {
+            let drawn = Mutex(0)
 
-            let drawn = Lock(Draws())
-
-            var value: Int { drawn.withLock { $0.count } }
+            var value: Int { drawn.withLock { $0 } }
         }
 
         struct Counted: Picture.Image.Drawing {
@@ -32,7 +28,7 @@ extension `Picture CPU Tests` {
             func hash(into hasher: inout Hasher) { hasher.combine(level) }
 
             func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
-                count.drawn.withLock { $0.count += 1 }
+                count.drawn.withLock { $0 += 1 }
                 return Raster(width: 6, height: 5, repeating: Picture.Color(red: level, green: level, blue: level).pixel)
             }
         }

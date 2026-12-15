@@ -10,16 +10,16 @@ struct `Metal Tests` {}
     import Picture_Metal
     import Picture_Test_Support
     import Numeric
-    import Lock
+    import Synchronization
     import Metal
 
     extension `Metal Tests` {
-        struct Reports: Sendable {
+        final class Reports: Sendable {
             struct State {
                 var all: [Picture.Renderer.Metal.Fallback] = []
             }
 
-            let state = Lock(State())
+            let state = Mutex(State())
 
             var all: [Picture.Renderer.Metal.Fallback] { state.withLock { $0.all } }
 
