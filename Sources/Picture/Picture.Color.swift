@@ -1,6 +1,7 @@
 public import Bottosson_Oklab
 import Color
-import IEC_61966
+import IEC
+import IEC_61966_2_1
 public import Pixel
 import Standard_Library_Extensions
 public import Vector

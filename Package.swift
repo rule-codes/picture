@@ -71,6 +71,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/threefry", branch: "main"),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
         .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iec", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main", traits: ["Pixel"]),
         .package(url: "https://github.com/rule-codes/iso-14496-22", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-18004", branch: "main"),
@@ -119,7 +120,9 @@ let package = Package(
                 .product(name: "Color", package: "color"),
                 .product(name: "Direction", package: "direction"),
                 .product(name: "Geometry", package: "geometry"),
+                .product(name: "IEC", package: "iec"),
                 .product(name: "IEC 61966", package: "iec-61966"),
+                .product(name: "IEC 61966 2-1", package: "iec-61966"),
                 .product(name: "IEC 61966 Pixel", package: "iec-61966"),
                 .product(name: "Matrix", package: "matrix"),
                 .product(name: "Mesh", package: "mesh"),
@@ -186,11 +189,11 @@ let package = Package(
                 .target(name: "Picture"),
                 .target(name: "Picture CPU"),
                 .target(name: "Picture Drawing"),
-                .product(name: "Cache", package: "cache"),
-                .product(name: "Thread", package: "thread"),
-                .product(name: "Hash", package: "hash"),
-                .product(name: "Shader", package: "shader"),
-                .product(name: "Shader Metal", package: "shader"),
+                .product(name: "Cache", package: "cache", condition: .when(traits: ["Metal"])),
+                .product(name: "Thread", package: "thread", condition: .when(traits: ["Metal"])),
+                .product(name: "Hash", package: "hash", condition: .when(traits: ["Metal"])),
+                .product(name: "Shader", package: "shader", condition: .when(traits: ["Metal"])),
+                .product(name: "Shader Metal", package: "shader", condition: .when(traits: ["Metal"])),
             ]
         ),
         .target(
@@ -199,24 +202,26 @@ let package = Package(
                 .target(name: "Picture"),
                 .target(name: "Picture CPU"),
                 .target(name: "Picture Drawing"),
-                .product(name: "Shader", package: "shader"),
-                .product(name: "Shader WebGPU", package: "shader"),
+                .product(name: "Shader", package: "shader", condition: .when(traits: ["WebGPU"])),
+                .product(name: "Shader WebGPU", package: "shader", condition: .when(traits: ["WebGPU"])),
             ]
         ),
         .target(
             name: "Picture PNG",
             dependencies: [
                 .target(name: "Picture"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "IEC 61966", package: "iec-61966"),
-                .product(name: "W3C PNG", package: "w3c-png"),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["PNG"])),
+                .product(name: "IEC", package: "iec", condition: .when(traits: ["PNG"])),
+                .product(name: "IEC 61966", package: "iec-61966", condition: .when(traits: ["PNG"])),
+                .product(name: "IEC 61966 2-1", package: "iec-61966", condition: .when(traits: ["PNG"])),
+                .product(name: "W3C PNG", package: "w3c-png", condition: .when(traits: ["PNG"])),
             ]
         ),
         .target(
             name: "Picture ISO 18004",
             dependencies: [
                 .target(name: "Picture"),
-                .product(name: "ISO 18004", package: "iso-18004"),
+                .product(name: "ISO 18004", package: "iso-18004", condition: .when(traits: ["ISO_18004"])),
             ]
         ),
         .target(
@@ -225,7 +230,7 @@ let package = Package(
                 .target(name: "Picture"),
                 .target(name: "Picture CPU"),
                 .target(name: "Picture Coder"),
-                .product(name: "File Cache", package: "file-cache"),
+                .product(name: "File Cache", package: "file-cache", condition: .when(traits: ["FileCache"])),
             ]
         ),
         // The pictures every GPU renderer is held to the renderer in pure Swift by, for its tests and for the WebGPU fixture.
@@ -321,7 +326,9 @@ let package = Package(
             name: "Picture PNG Tests",
             dependencies: [
                 .target(name: "Picture PNG"),
+                .product(name: "IEC", package: "iec"),
                 .product(name: "IEC 61966", package: "iec-61966"),
+                .product(name: "IEC 61966 2-1", package: "iec-61966"),
             ]
         ),
     ],

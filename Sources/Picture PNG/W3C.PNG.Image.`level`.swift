@@ -1,6 +1,7 @@
 #if PNG
     import Byte
-    import IEC_61966
+    import IEC
+    import IEC_61966_2_1
     public import Picture
     public import W3C_PNG
 
