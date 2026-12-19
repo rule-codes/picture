@@ -149,18 +149,9 @@
                 pass(turn)
                 throw .device(.init("commit()", reason: "the picture's task was cancelled"))
             }
-            // swift-linter:disable:next state split across await
-            // REASON: `made` holds outlines worked out from the picture alone, each under the key that decides it, so they stay right whatever the stores did during the awaits; the stores look up any outline missing from them as before.
-            context.stores.prepared = made
             let (finished, sink) = AsyncStream<(number: UInt64, failure: Picture.Renderer.Error.Device?)>.makeStream()
             let first = context.stores.next
-            let sent: Result<UInt64, Picture.Renderer.Error>
-            do throws(Picture.Renderer.Error) {
-                sent = .success(try send(&context) { number, failure in sink.yield((number, failure)) })
-            } catch {
-                sent = .failure(error)
-            }
-            context.stores.prepared = [:]
+            let sent = dispatch(send, prepared: made) { number, failure in sink.yield((number, failure)) }
             pass(turn)
             var pending = Set((first..<context.stores.next).filter { context.stores.flights[$0] != nil })
             let own: UInt64? =
@@ -186,6 +177,20 @@
             _ = try sent.get()
             guard case .stored(let box, let stored) = landed else { return landed }
             return .render(await Self.raster(box, stored))
+        }
+
+        func dispatch(
+            _ send: (inout Picture.Renderer.Metal.Context, @escaping @Sendable (UInt64, Picture.Renderer.Error.Device?) -> Void) throws(Picture.Renderer.Error) -> UInt64,
+            prepared: [Picture.Renderer.Metal.Outlines.Key: Picture.Renderer.Metal.Outlines.Outline],
+            done: @escaping @Sendable (UInt64, Picture.Renderer.Error.Device?) -> Void
+        ) -> Result<UInt64, Picture.Renderer.Error> {
+            context.stores.prepared = prepared
+            defer { context.stores.prepared = [:] }
+            do throws(Picture.Renderer.Error) {
+                return .success(try send(&context, done))
+            } catch {
+                return .failure(error)
+            }
         }
 
         @concurrent

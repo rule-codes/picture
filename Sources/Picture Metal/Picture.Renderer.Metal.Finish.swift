@@ -6,8 +6,7 @@
     extension Picture.Renderer.Metal {
         final class Finish: Sendable {
             private let group = DispatchGroup()
-            // swift-linter:disable:next lock without reason
-            // REASON: told from Metal's completion handler on its own thread and read after a blocking wait on the group; no await inside.
+            // SAFETY: told from Metal's completion handler on its own thread and read after a blocking wait on the group; no await inside.
             private let told = Mutex<(ended: Bool, failure: Picture.Renderer.Error.Device?)>((ended: false, failure: nil))
 
             init() {
