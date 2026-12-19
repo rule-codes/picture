@@ -10,9 +10,9 @@
             bytes.reserveCapacity(raster.pixels.count * 4)
             for pixel in raster.pixels {
                 let straight = W3C.Compositing.Straight(pixel)
-                bytes.append(Byte(IEC.`61966`.SRGB.Level.encoded(straight.color.red)))
-                bytes.append(Byte(IEC.`61966`.SRGB.Level.encoded(straight.color.green)))
-                bytes.append(Byte(IEC.`61966`.SRGB.Level.encoded(straight.color.blue)))
+                bytes.append(Byte(IEC.`61966`.`2`.`1`.SRGB.Level.encoded(straight.color.red)))
+                bytes.append(Byte(IEC.`61966`.`2`.`1`.SRGB.Level.encoded(straight.color.green)))
+                bytes.append(Byte(IEC.`61966`.`2`.`1`.SRGB.Level.encoded(straight.color.blue)))
                 bytes.append(Self.level(straight.alpha))
             }
             try self.init(

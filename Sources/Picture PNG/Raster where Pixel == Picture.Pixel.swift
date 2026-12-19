@@ -12,12 +12,12 @@
             let row = image.scanlineByteCount
             let bytes = image.rawPixels
             let maximum = (1 << depth) - 1
-            let linear = (0...maximum).map { Float(IEC.`61966`.SRGB.TransferFunction.linear(Double($0) / Double(maximum))) }
+            let linear = (0...maximum).map { Float(IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(Double($0) / Double(maximum))) }
             let palette = (image.palette ?? []).map { (entry: W3C.PNG.PaletteEntry) -> W3C.Compositing.Color<Float> in
                 W3C.Compositing.Color(
-                    red: IEC.`61966`.SRGB.Level.linear(entry.r.underlying),
-                    green: IEC.`61966`.SRGB.Level.linear(entry.g.underlying),
-                    blue: IEC.`61966`.SRGB.Level.linear(entry.b.underlying)
+                    red: IEC.`61966`.`2`.`1`.SRGB.Level.linear(entry.r.underlying),
+                    green: IEC.`61966`.`2`.`1`.SRGB.Level.linear(entry.g.underlying),
+                    blue: IEC.`61966`.`2`.`1`.SRGB.Level.linear(entry.b.underlying)
                 )
             }
             try self.init(

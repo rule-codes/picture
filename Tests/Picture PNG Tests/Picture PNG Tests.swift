@@ -129,11 +129,11 @@ enum `Picture PNG Tests` {}
         }
 
         static func linear(_ sample: Int, of maximum: Int) -> Float {
-            Float(IEC.`61966`.SRGB.TransferFunction.linear(Double(sample) / Double(maximum)))
+            Float(IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(Double(sample) / Double(maximum)))
         }
 
         static func level(_ level: UInt8) -> Float {
-            IEC.`61966`.SRGB.Level.linear(level)
+            IEC.`61966`.`2`.`1`.SRGB.Level.linear(level)
         }
 
         static func straight(_ red: Float, _ green: Float, _ blue: Float, _ alpha: Float) -> Pixel {

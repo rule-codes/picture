@@ -36,9 +36,9 @@ extension Picture.Color {
     public var linear: W3C.Compositing.Straight<Float> {
         W3C.Compositing.Straight(
             color: W3C.Compositing.Color(
-                red: IEC.`61966`.SRGB.TransferFunction.linear(red),
-                green: IEC.`61966`.SRGB.TransferFunction.linear(green),
-                blue: IEC.`61966`.SRGB.TransferFunction.linear(blue)
+                red: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(red),
+                green: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(green),
+                blue: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(blue)
             ),
             alpha: alpha
         )
@@ -54,9 +54,9 @@ extension Picture.Color {
             return
         }
         self.init(
-            red: IEC.`61966`.SRGB.TransferFunction.encoded(pixel.color.red / pixel.alpha),
-            green: IEC.`61966`.SRGB.TransferFunction.encoded(pixel.color.green / pixel.alpha),
-            blue: IEC.`61966`.SRGB.TransferFunction.encoded(pixel.color.blue / pixel.alpha),
+            red: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.encoded(pixel.color.red / pixel.alpha),
+            green: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.encoded(pixel.color.green / pixel.alpha),
+            blue: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.encoded(pixel.color.blue / pixel.alpha),
             alpha: pixel.alpha
         )
     }
@@ -109,9 +109,9 @@ extension Picture.Color {
     public func scaled(by factor: Float) -> Self {
         let light = linear.color
         return Self(
-            red: IEC.`61966`.SRGB.TransferFunction.encoded(light.red * factor),
-            green: IEC.`61966`.SRGB.TransferFunction.encoded(light.green * factor),
-            blue: IEC.`61966`.SRGB.TransferFunction.encoded(light.blue * factor),
+            red: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.encoded(light.red * factor),
+            green: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.encoded(light.green * factor),
+            blue: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.encoded(light.blue * factor),
             alpha: alpha
         )
     }

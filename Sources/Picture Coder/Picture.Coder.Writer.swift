@@ -190,15 +190,15 @@
             case .arc(let arc):
                 tag(2)
                 point(arc.center)
-                tagged(Picture.Plane.Radius(_unchecked: arc.radius.value))
+                tagged(arc.measure)
                 tagged(arc.start)
                 tagged(arc.end)
 
             case .ellipticalArc(let arc):
                 tag(3)
                 point(arc.center)
-                tagged(Picture.Plane.Length(_unchecked: arc.semiaxes.major.value))
-                tagged(Picture.Plane.Length(_unchecked: arc.semiaxes.minor.value))
+                tagged(arc.semiaxis(.major))
+                tagged(arc.semiaxis(.minor))
                 tagged(arc.orientation.angle)
                 tagged(arc.start)
                 tagged(arc.end)
@@ -227,7 +227,7 @@
             case .ball(let circle):
                 tag(0)
                 point(circle.center)
-                tagged(Picture.Plane.Radius(_unchecked: circle.radius.value))
+                tagged(circle.measure)
 
             case .rectangle(let rectangle, let radius):
                 tag(1)
