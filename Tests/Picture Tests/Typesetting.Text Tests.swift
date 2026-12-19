@@ -18,8 +18,8 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
     static let capital: [Corner] = [(0, 0), (600, 0), (600, 700), (0, 700)]
     static let small: [Corner] = [(0, 0), (400, 0), (400, 500), (0, 500)]
 
-    static func font() -> ISO.`14496`.`22`.FontFile {
-        ISO.`14496`.`22`.FontFile(
+    static func font() -> ISO.`1449622`.FontFile {
+        ISO.`1449622`.FontFile(
             sketches: [
                 .init(advance: 500, contours: [box]), .init(advance: 600, contours: [triangle]),
                 .init(advance: 600, contours: [wedge]), .init(advance: 300), .init(advance: 700, contours: [box, triangle]),
@@ -29,8 +29,8 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
         )
     }
 
-    static func typeset(os2: ISO.`14496`.`22`.OS2? = nil) -> ISO.`14496`.`22`.FontFile {
-        ISO.`14496`.`22`.FontFile(
+    static func typeset(os2: ISO.`1449622`.OS2? = nil) -> ISO.`1449622`.FontFile {
+        ISO.`1449622`.FontFile(
             sketches: [
                 .init(advance: 500, contours: [box]), .init(advance: 600, contours: [triangle]),
                 .init(advance: 600, contours: [wedge]), .init(advance: 300), .init(advance: 700, contours: [capital]),
@@ -108,7 +108,7 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
     func `A line put at half its cap height has its capitals' top and bottom equidistant from the point`() throws {
         let fill = Picture.Shape.Fill(.solid(.white))
         let point = Tests.at(320, 180)
-        for os2 in [nil, ISO.`14496`.`22`.OS2(version: 4, sxHeight: 500, sCapHeight: 700)] {
+        for os2 in [nil, ISO.`1449622`.OS2(version: 4, sxHeight: 500, sCapHeight: 700)] {
             let text = try Typesetting.Text("HxH", font: Self.typeset(os2: os2), size: 48)
             let capital = Picture.Plane.Path(text.glyphs[0].path)
             let placed = text.placed(fill, at: point, level: .cap(0.5))

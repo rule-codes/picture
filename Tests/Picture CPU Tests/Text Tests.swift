@@ -18,8 +18,8 @@ extension `Picture CPU Tests` {
         static let triangle: [Corner] = [(0, 0), (500, 0), (250, 700)]
         static let wedge: [Corner] = [(0, 700), (250, 0), (500, 700)]
 
-        static func font() -> ISO.`14496`.`22`.FontFile {
-            ISO.`14496`.`22`.FontFile(
+        static func font() -> ISO.`1449622`.FontFile {
+            ISO.`1449622`.FontFile(
                 sketches: [
                     .init(advance: 500, contours: [box]), .init(advance: 600, contours: [triangle]),
                     .init(advance: 600, contours: [wedge]), .init(advance: 300), .init(advance: 700, contours: [box, triangle]),
