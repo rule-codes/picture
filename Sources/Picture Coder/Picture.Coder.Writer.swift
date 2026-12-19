@@ -199,7 +199,7 @@
                 point(arc.center)
                 tagged(Picture.Plane.Length(_unchecked: arc.semiaxes.major.value))
                 tagged(Picture.Plane.Length(_unchecked: arc.semiaxes.minor.value))
-                tagged(arc.rotation)
+                tagged(arc.orientation.angle)
                 tagged(arc.start)
                 tagged(arc.end)
             }

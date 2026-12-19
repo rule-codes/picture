@@ -216,7 +216,7 @@
                 let center = try point()
                 let major: Picture.Plane.Length = try tagged()
                 let minor: Picture.Plane.Length = try tagged()
-                let rotation: Angle.Radian.Value<Double> = try tagged()
+                let orientation: Angle.Radian.Value<Double> = try tagged()
                 let start: Angle.Radian.Value<Double> = try tagged()
                 let end: Angle.Radian.Value<Double> = try tagged()
                 let semiaxes: Picture.Plane.Ellipse.Semiaxes
@@ -229,7 +229,7 @@
                     let arc = Picture.Plane.Ellipse.Arc(
                         center: center,
                         semiaxes: semiaxes,
-                        rotation: rotation,
+                        orientation: orientation,
                         start: start,
                         end: end
                     )

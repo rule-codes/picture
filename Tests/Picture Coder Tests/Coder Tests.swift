@@ -30,7 +30,7 @@ import Testing
                         Picture.Plane.Ellipse.Arc(
                             center: .init([2, 2]),
                             semiaxes: .init(major: 4, minor: 1.5),
-                            rotation: .init(_unchecked: 0.3),
+                            orientation: .init(_unchecked: 0.3),
                             start: .init(_unchecked: 0),
                             end: .init(_unchecked: 2)
                         )
