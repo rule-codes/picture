@@ -1,5 +1,5 @@
 import Byte
-import FIPS_180_4
+import NIST_FIPS_180_4
 import Testing
 
 @testable import Picture_Coder

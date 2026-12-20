@@ -2,8 +2,8 @@
     import Binary
     public import Byte
     import Coder
-    public import FIPS_180_4
-    public import FIPS_180_4_Digest
+    public import NIST_FIPS_180_4
+    public import NIST_FIPS_180_4_Digest
     public import Picture
     import Tagged
 
