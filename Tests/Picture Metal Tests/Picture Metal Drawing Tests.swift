@@ -21,7 +21,7 @@ extension `Metal Tests` {
             return raster
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `A frame asked for as working pixels holds the pixels a fresh renderer draws, picture after picture`() async throws {
             guard let drawing = Picture.Drawing.metal() else { return }
             for _ in 0..<2 {
@@ -34,7 +34,7 @@ extension `Metal Tests` {
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `A frame asked for as encoded pixels holds the working pixels' encoding`() async throws {
             guard let drawing = Picture.Drawing.metal() else { return }
             for (name, picture, _) in Tests.ported {
@@ -44,7 +44,7 @@ extension `Metal Tests` {
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `Frames asked for all at once are each the frame asked for alone, however their turns fall`() async throws {
             guard let drawing = Picture.Drawing.metal() else { return }
             let pictures = (0..<3).flatMap { _ in Tests.ported.map(\.1) }
@@ -66,7 +66,7 @@ extension `Metal Tests` {
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `A part left to the renderer in pure Swift is named in its frame`() async throws {
             guard let drawing = Picture.Drawing.metal() else { return }
             let picture: Picture = [.layer(Picture.Layer(Tests.content, effects: [.pixelation(.init(width: 3, height: 4))]))]
@@ -74,7 +74,7 @@ extension `Metal Tests` {
             #expect(frame.left == [.pixelation])
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `A frame of no size is refused`() async {
             guard let drawing = Picture.Drawing.metal() else { return }
             await #expect(throws: Picture.Renderer.Error.self) {

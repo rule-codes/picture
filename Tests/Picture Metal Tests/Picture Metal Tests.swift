@@ -166,7 +166,7 @@ struct `Metal Tests` {}
             #expect(agreement.agree, "\(agreement.worst) levels apart, \(agreement.beyond) beyond one")
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `A renderer drawing a picture again puts its layers down from their kept sheets, as a fresh renderer draws them`() async throws {
             guard let kept = Picture.Renderer.Metal.Owner() else { return }
             for (name, picture, _) in Self.ported {
@@ -180,7 +180,7 @@ struct `Metal Tests` {}
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `A renderer drawing pictures one after another, its outlines kept between them, draws each as a fresh renderer does`() async throws {
             guard let kept = Picture.Renderer.Metal.Owner() else { return }
             let shapes = Self.backdrop + Self.content.elements
@@ -194,7 +194,7 @@ struct `Metal Tests` {}
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `Pictures sent to one renderer all at once, sharing layers and parts, are each drawn as a fresh renderer draws it`() async throws {
             guard let kept = Picture.Renderer.Metal.Owner() else { return }
             let pictures = (Self.ported.map(\.picture) + Self.shown.map(\.picture)) + (Self.ported.map(\.picture) + Self.shown.map(\.picture))

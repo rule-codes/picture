@@ -21,7 +21,7 @@ import Testing
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `A renderer that has kept a part draws every picture that shows it as a fresh renderer does`() async throws {
             guard let keeping = Picture.Renderer.Metal.Owner() else { return }
             for _ in 0..<2 {
@@ -47,7 +47,7 @@ import Testing
     }
 
     extension `Metal Tests` {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `A picture whose task is cancelled leaves nothing in flight and no kept part counted as read`() async throws {
             guard let owner = Picture.Renderer.Metal.Owner() else { return }
             let ground = Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)

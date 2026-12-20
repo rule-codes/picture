@@ -12,7 +12,7 @@ import Testing
 
         static let failure = Picture.Renderer.Error.Device("commit()", reason: "a timeout")
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `Commands that read what others draw are sent only once every one of those has ended, and with the failure one ended with`() async {
             let first = Picture.Renderer.Metal.Finish()
             let second = Picture.Renderer.Metal.Finish()
@@ -33,7 +33,7 @@ import Testing
             #expect(second.wait() == nil)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `An end is told once: the first telling holds, and a second is nothing`() {
             let finish = Picture.Renderer.Metal.Finish()
             #expect(finish.end(Self.failure))
