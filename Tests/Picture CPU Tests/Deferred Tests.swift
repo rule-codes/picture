@@ -14,9 +14,9 @@ extension `Picture CPU Tests` {
         typealias Tests = `Picture CPU Tests`
 
         final class Count: Sendable {
-            let drawn = Mutex(0)
+            let drawn = Atomic<Int>(0)
 
-            var value: Int { drawn.withLock { $0 } }
+            var value: Int { drawn.load(ordering: .sequentiallyConsistent) }
         }
 
         struct Counted: Picture.Image.Drawing {
@@ -28,7 +28,7 @@ extension `Picture CPU Tests` {
             func hash(into hasher: inout Hasher) { hasher.combine(level) }
 
             func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
-                count.drawn.withLock { $0 += 1 }
+                count.drawn.add(1, ordering: .sequentiallyConsistent)
                 return Raster(width: 6, height: 5, repeating: Picture.Color(red: level, green: level, blue: level).pixel)
             }
         }

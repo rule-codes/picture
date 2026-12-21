@@ -24,6 +24,7 @@ extension `Picture CPU Tests` {
                 var asked = 0
             }
 
+            // SAFETY: a Mutex, not an actor: these fields change together in one step with no await inside; no atomic holds them.
             let state = Mutex(State())
 
             var count: Int { state.withLock { $0.asked } }
