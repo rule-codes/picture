@@ -3,7 +3,6 @@
     public import Byte
     import Coder
     public import NIST_FIPS_180_4
-    public import NIST_FIPS_180_4_Digest
     public import Picture
     import Tagged
 

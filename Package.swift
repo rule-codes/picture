@@ -179,7 +179,6 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
-                .product(name: "NIST FIPS 180-4 Digest", package: "nist-fips-180-4"),
                 .product(name: "Tagged", package: "tagged"),
             ]
         ),
