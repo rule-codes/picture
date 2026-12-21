@@ -727,9 +727,10 @@
             let linear = state.transform
             let lens = Picture.Renderer.CPU.Lens(scene, state.transform)
             let measures = zip(scene.models, eyes).map { model, eye in Picture.Renderer.CPU.Body(model, eye: eye, lens: lens, scale: scale) }
+            let surfaces = Dictionary(grouping: stage.surfaces, by: \.model)
             let solids = scene.models.indices.map { number -> Picture.Renderer.CPU.Solid? in
                 guard glasses[number]?.body != nil else { return nil }
-                return Picture.Renderer.CPU.Solid(stage.surfaces.filter { $0.model == number }, eye: eyes[number])
+                return Picture.Renderer.CPU.Solid(surfaces[number] ?? [], eye: eyes[number])
             }
             unsafe tiles(glass.count) { shared, box, part in
                 let (tile, numbers) = glass[part]

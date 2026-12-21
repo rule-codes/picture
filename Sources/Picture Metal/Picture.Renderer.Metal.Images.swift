@@ -173,8 +173,9 @@
                 }
                 stores = inner.finish()
             }
+            var present = Set(after.map(ObjectIdentifier.init))
             for (_, key) in wanted {
-                guard let entry = stores.images.entry(key), !after.contains(where: { $0 === entry.finish }) else { continue }
+                guard let entry = stores.images.entry(key), present.insert(ObjectIdentifier(entry.finish)).inserted else { continue }
                 after.append(entry.finish)
             }
         }

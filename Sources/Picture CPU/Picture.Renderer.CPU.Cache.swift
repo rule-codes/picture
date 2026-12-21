@@ -23,6 +23,12 @@
             kept.contains(key)
         }
 
+        package func ready(among keys: Set<Key>) -> Set<Key> {
+            keys.filter { key in
+                key.source.pictures.allSatisfy { missing($0, under: key.studio).isEmpty }
+            }
+        }
+
         package mutating func keep(_ raster: Raster<Picture.Pixel>, hash: Int, for key: Key) {
             let size = raster.pixels.count
             guard size <= bound, !holds(key) else { return }

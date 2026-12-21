@@ -46,8 +46,9 @@
             var queued: Set<Picture.Renderer.CPU.Cache.Key> = []
             for (part, source, key) in coming { try list(part, source, under: key.studio, &jobs, &queued) }
             try run(jobs, then: nil)
+            let sheets = Dictionary(parts.map { ($0.key, $0.sheet) }, uniquingKeysWith: { first, _ in first })
             for (_, _, key) in coming {
-                guard let sheet = parts.first(where: { $0.key == key })?.sheet else { continue }
+                guard let sheet = sheets[key] else { continue }
                 kept[key] = sheet
                 let texture = Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: sheet.box.width)), rows: Cardinal(UInt(clamping: sheet.box.height)))
                 try raise(sheet, into: texture)

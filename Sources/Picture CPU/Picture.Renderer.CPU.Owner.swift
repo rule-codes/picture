@@ -44,9 +44,7 @@
             Picture.Renderer.CPU.Cache.sources(of: picture, under: .dark, into: &named)
             var pending = named.filter { !cache.holds($0) }
             while !pending.isEmpty {
-                let ready = pending.filter { key in
-                    key.source.pictures.allSatisfy { cache.missing($0, under: key.studio).isEmpty }
-                }
+                let ready = cache.ready(among: pending)
                 guard !ready.isEmpty else {
                     try Picture.Renderer.CPU.keep(picture, under: .dark, in: &cache)
                     return

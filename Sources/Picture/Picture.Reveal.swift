@@ -91,13 +91,16 @@ extension Picture.Reveal {
             guard seeds[index].size > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(Ordinal(UInt(index)), inset: 0.03)) else { return nil }
             return (index, .fill(shape, .solid(.white)))
         }
+        let every = fills.map(\.1)
+        let slots = Dictionary(uniqueKeysWithValues: fills.enumerated().map { ($1.0, $0) })
         let rings: [Picture.Element] = seeds.indices.compactMap { index in
             let strength = index < strengths.count ? strengths[index] : 0
             guard strength > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(Ordinal(UInt(index)), inset: 0.012)) else { return nil }
             var ring: [Picture.Element] = [
                 .stroke(shape, .solid(Picture.Color.white.with(alpha: Float(strength))), width: width, join: .round, cap: .round)
             ]
-            let others = fills.filter { $0.0 != index }.map(\.1)
+            var others = every
+            if let slot = slots[index] { others.remove(at: slot) }
             if !others.isEmpty { ring.append(.layer(Picture.Layer(Picture(others), operator: .destinationOut))) }
             return .layer(Picture.Layer(Picture(ring)))
         }
