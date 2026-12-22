@@ -120,7 +120,6 @@ let package = Package(
                 .product(name: "Direction", package: "direction"),
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "IEC", package: "iec"),
-                .product(name: "IEC 61966", package: "iec-61966"),
                 .product(name: "IEC 61966 2-1", package: "iec-61966"),
                 .product(name: "IEC 61966 Pixel", package: "iec-61966"),
                 .product(name: "Matrix", package: "matrix"),
@@ -208,7 +207,6 @@ let package = Package(
                 .target(name: "Picture"),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["PNG"])),
                 .product(name: "IEC", package: "iec", condition: .when(traits: ["PNG"])),
-                .product(name: "IEC 61966", package: "iec-61966", condition: .when(traits: ["PNG"])),
                 .product(name: "IEC 61966 2-1", package: "iec-61966", condition: .when(traits: ["PNG"])),
                 .product(name: "W3C PNG", package: "w3c-png", condition: .when(traits: ["PNG"])),
             ]
@@ -323,7 +321,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Picture PNG"),
                 .product(name: "IEC", package: "iec"),
-                .product(name: "IEC 61966", package: "iec-61966"),
                 .product(name: "IEC 61966 2-1", package: "iec-61966"),
             ]
         ),

@@ -6,7 +6,6 @@
     import Color
     import Direction
     import Geometry
-    import IEC_61966
     import IEC_61966_Pixel
     import Interface
     import Matrix
