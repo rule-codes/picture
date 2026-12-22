@@ -58,7 +58,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/polygon", branch: "main"),
         .package(url: "https://github.com/rule-codes/ray", branch: "main"),
         .package(url: "https://github.com/rule-codes/projection", branch: "main"),
-        .package(url: "https://github.com/rule-codes/quaternion", branch: "main"),
         .package(url: "https://github.com/rule-codes/refraction", branch: "main"),
         .package(url: "https://github.com/rule-codes/shader", branch: "main", traits: ["Cardinal", "WebGPU"]),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
@@ -131,7 +130,6 @@ let package = Package(
                 .product(name: "Pixel", package: "pixel"),
                 .product(name: "Point", package: "point"),
                 .product(name: "Projection", package: "projection"),
-                .product(name: "Quaternion", package: "quaternion"),
                 .product(name: "Raster", package: "raster"),
                 .product(name: "Raster Pixel", package: "raster"),
                 .product(name: "Refraction", package: "refraction"),
@@ -142,7 +140,6 @@ let package = Package(
                 .product(name: "Vector", package: "vector"),
                 .product(name: "W3C Compositing", package: "w3c-compositing"),
                 .product(name: "Interface", package: "interface"),
-                .product(name: "Dependency", package: "dependency"),
             ]
         ),
         .target(
