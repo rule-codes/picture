@@ -1,5 +1,5 @@
 extension Picture {
-    public struct Ink: Equatable, Sendable {
+    public struct Ink: Hashable, Sendable {
         public var font: ISO.`1449622`.FontFile
 
         public var size: Double

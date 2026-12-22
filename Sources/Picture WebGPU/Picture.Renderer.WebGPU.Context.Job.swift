@@ -21,7 +21,7 @@
             heap.reset(to: Ordinal(UInt(clamping: mark)))
             taken = [:]
             spare = [:]
-            parts = []
+            parts = [:]
             var wanted: [(part: Picture.Image.Part, source: Picture.Image.Source, key: Picture.Renderer.CPU.Cache.Key)] = []
             var listed: Set<Picture.Renderer.CPU.Cache.Key> = []
             for command in plan.commands {
@@ -46,9 +46,8 @@
             var queued: Set<Picture.Renderer.CPU.Cache.Key> = []
             for (part, source, key) in coming { try list(part, source, under: key.studio, &jobs, &queued) }
             try run(jobs, then: nil)
-            let sheets = Dictionary(parts.map { ($0.key, $0.sheet) }, uniquingKeysWith: { first, _ in first })
             for (_, _, key) in coming {
-                guard let sheet = sheets[key] else { continue }
+                guard let sheet = parts[key] else { continue }
                 kept[key] = sheet
                 let texture = Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: sheet.box.width)), rows: Cardinal(UInt(clamping: sheet.box.height)))
                 try raise(sheet, into: texture)
@@ -57,13 +56,13 @@
             mark = Int(bitPattern: heap.top)
             taken = [:]
             spare = [:]
-            parts = []
+            parts = [:]
         }
 
         func sheet(of part: Picture.Image.Part, _ source: Picture.Image.Source, under studio: Picture.Studio) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
             let key = Picture.Renderer.CPU.Cache.Key(source, under: studio)
             if let held = kept[key] { return held }
-            if let mine = parts.first(where: { $0.key == key }) { return mine.sheet }
+            if let mine = parts[key] { return mine }
             throw .unsupported
         }
 
@@ -75,7 +74,7 @@
             _ listed: inout Set<Picture.Renderer.CPU.Cache.Key>
         ) throws(Picture.Renderer.Error) {
             let key = Picture.Renderer.CPU.Cache.Key(source, under: studio)
-            guard kept[key] == nil, !parts.contains(where: { $0.key == key }), listed.insert(key).inserted else { return }
+            guard kept[key] == nil, listed.insert(key).inserted else { return }
             guard let size = Picture.Renderer.Parts.size(part) else { throw .unsupported }
             let left = part.rectangle.llx.underlying
             let top = part.rectangle.lly.underlying
@@ -142,7 +141,7 @@
                     retire(sheet.place)
                     sheet = small
                 }
-                parts.append((job.key, sheet))
+                parts[job.key] = sheet
             }
         }
 

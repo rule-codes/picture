@@ -14,7 +14,7 @@
             var mark: Int
             var taken: [UInt32: Int] = [:]
             var spare: [Int: [UInt32]] = [:]
-            var parts: [(key: Picture.Renderer.CPU.Cache.Key, sheet: Canvas)] = []
+            var parts: [Picture.Renderer.CPU.Cache.Key: Canvas] = [:]
             var kept: [Picture.Renderer.CPU.Cache.Key: Canvas] = [:]
             var shown: Set<Picture.Renderer.CPU.Cache.Key> = []
             var pages: [Shader.WebGPU.Texture] = []
@@ -129,14 +129,7 @@
                 words: Cardinal(UInt(clamping: area)),
                 { words in
                     guard let words else { return landed(nil) }
-                    let pixels = words.compactMap { word in
-                        Pixel::Pixel.BGRA(
-                            blue: UInt8(truncatingIfNeeded: word),
-                            green: UInt8(truncatingIfNeeded: word >> 8),
-                            red: UInt8(truncatingIfNeeded: word >> 16),
-                            alpha: UInt8(truncatingIfNeeded: word >> 24)
-                        )
-                    }
+                    let pixels = Picture.Renderer.WebGPU.Canvas.encoded(words)
                     guard pixels.count == words.count else { return landed(nil) }
                     do throws(Raster<Pixel::Pixel.BGRA>.Error) {
                         landed(try Raster(width: width, height: height, pixels: pixels))
@@ -313,11 +306,12 @@
             var fresh: [Picture.Renderer.WebGPU.Covered] = []
             var starts: [Int: Int] = [:]
             for one in listed where one.place == 0 {
-                if let spots = held[one.name]?.spots {
+                guard let shape = held[one.name] else { continue }
+                if let spots = shape.spots {
                     for spot in spots { if let page = spot?.page { read[page] = number } }
                 } else if starts[one.name] == nil {
                     starts[one.name] = fresh.count
-                    fresh += held[one.name]?.covered ?? []
+                    fresh += shape.covered
                 }
             }
             let atlas = Picture.Renderer.WebGPU.Atlas(fresh, columns: wide, rows: tall)
@@ -337,7 +331,7 @@
             }
             try cover(atlas, onto: numbers)
             for (name, start) in starts {
-                let count = held[name]?.covered.count ?? 0
+                guard let count = held[name]?.covered.count else { continue }
                 let spots = atlas.spots[start..<start + count].map { $0?.on(numbers) }
                 held[name]?.spots = spots
                 for spot in spots { if let page = spot?.page { tenants[page].append(name) } }
@@ -393,7 +387,7 @@
                 guard case .shape(let shape, let sheet, let index) = command else { continue }
                 let transform = plan.states[index].transform
                 let reach = plan.reach(index, in: plan.sheets[sheet].box)
-                var rest = try Self.covered(shape, transform, reach, binned: false)[...]
+                var rest = ArraySlice(try Self.covered(shape, transform, reach, binned: false))
                 all += rest
                 if let fill = shape.fill {
                     let path = shape.path.transformed(by: transform)
@@ -418,37 +412,13 @@
                 try dispatch("lower", page.width, page.height, bound, textures: [pages[number]])
             }
             Shader.WebGPU.submit()
-            let spots = atlas.spots
             let wanted = expected
-            let columns = atlas.columns
             Shader.WebGPU.read(
                 at: place,
                 words: Cardinal(UInt(clamping: atlas.pages.count * words)),
                 { words in
                     guard let words else { return landed(nil) }
-                    let sums = Picture.Renderer.WebGPU.Canvas.pixels(words).map { $0.color.red + $0.color.green }
-                    var worst: Float = 0
-                    var held = 0
-                    for (spot, expected) in zip(spots, wanted) {
-                        guard let expected else { continue }
-                        held += 1
-                        guard let spot else {
-                            worst = Swift.max(worst, expected.max() ?? 0)
-                            continue
-                        }
-                        for row in 0..<spot.area.height {
-                            for column in 0..<spot.area.width {
-                                guard let number = spot.page else {
-                                    worst = Swift.max(worst, abs(spot.share(column: column, row: row) - expected[row * spot.area.width + column]))
-                                    continue
-                                }
-                                let winding = abs(sums[(number * page.height + spot.top + row) * columns + spot.left + column])
-                                let share = spot.evenOdd ? abs(winding - 2 * (winding / 2).rounded(.toNearestOrEven)) : Swift.min(winding, 1)
-                                worst = Swift.max(worst, abs(share - expected[row * spot.area.width + column]))
-                            }
-                        }
-                    }
-                    landed((worst, held))
+                    landed(atlas.apart(words, from: wanted))
                 }
             )
         }
@@ -1022,7 +992,7 @@
 
         mutating func emit(_ place: UInt32) {
             guard let one = waiting.removeValue(forKey: place) else { return }
-            if let texture = sheets[place] ?? lasting[place], one.clear != nil || !one.draws.isEmpty {
+            if let texture = sheets[place], one.clear != nil || !one.draws.isEmpty {
                 Shader.WebGPU.Pass.begin(texture, clear: one.clear)
                 for draw in one.draws {
                     draw.stage.draw(vertices: Cardinal(UInt(clamping: draw.vertices)), instances: 1, bases: draw.bases, textures: draw.textures, within: draw.within)
@@ -1133,7 +1103,8 @@
                 at: canvas.place,
                 words: Cardinal(UInt(clamping: box.area * Picture.Renderer.WebGPU.Canvas.words)),
                 { words in
-                    landed(words.map(Picture.Renderer.WebGPU.Canvas.pixels))
+                    guard let words else { return landed(nil) }
+                    landed(Picture.Renderer.WebGPU.Canvas.pixels(words))
                 }
             )
         }

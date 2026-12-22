@@ -61,5 +61,31 @@
                 left += area.width
             }
         }
+
+        func apart(_ words: [UInt32], from wanted: [[Float]?]) -> (worst: Float, held: Int) {
+            let sums = Picture.Renderer.WebGPU.Canvas.pixels(words).map { $0.color.red + $0.color.green }
+            var worst: Float = 0
+            var held = 0
+            for (spot, expected) in zip(spots, wanted) {
+                guard let expected else { continue }
+                held += 1
+                guard let spot else {
+                    for share in expected { worst = Swift.max(worst, share) }
+                    continue
+                }
+                for row in 0..<spot.area.height {
+                    for column in 0..<spot.area.width {
+                        guard let number = spot.page else {
+                            worst = Swift.max(worst, abs(spot.share(column: column, row: row) - expected[row * spot.area.width + column]))
+                            continue
+                        }
+                        let winding = abs(sums[(number * rows + spot.top + row) * columns + spot.left + column])
+                        let share = spot.evenOdd ? abs(winding - 2 * (winding / 2).rounded(.toNearestOrEven)) : Swift.min(winding, 1)
+                        worst = Swift.max(worst, abs(share - expected[row * spot.area.width + column]))
+                    }
+                }
+            }
+            return (worst, held)
+        }
     }
 #endif

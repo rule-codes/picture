@@ -281,6 +281,15 @@ let package = Package(
             ]
         ),
         .testTarget(
+            name: "Picture WebGPU Tests",
+            dependencies: [
+                .target(name: "Picture"),
+                .target(name: "Picture CPU"),
+                .target(name: "Picture Sample"),
+                .target(name: "Picture WebGPU"),
+            ]
+        ),
+        .testTarget(
             name: "Picture Metal Tests",
             dependencies: [
                 .target(name: "Picture"),
