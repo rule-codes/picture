@@ -30,6 +30,12 @@
 
     extension Allocations {
         // SAFETY: set once at first use and never mutated.
+        nonisolated(unsafe) static let bytes: Raster<Pixel::Pixel.BGRA> = Raster<Pixel::Pixel.BGRA>(
+            width: 1,
+            height: 1,
+            repeating: Pixel::Pixel.BGRA(linear: Self.picture1, green: Self.picture1, blue: Self.picture1, alpha: Self.picture1)
+        )
+        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture1: Swift.Float = 1.5
         // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let picture2: Picture.Color = Picture.Color.black
@@ -86,6 +92,11 @@
         @Test
         func `Picture.glow(deviation:strength:sparing:) allocates 3`() {
             Self.record("Picture.glow(deviation:strength:sparing:)", expected: 3) { Benchmark.consume(Self.picture8.glow(deviation: Self.picture3)) }
+        }
+
+        @Test
+        func `Raster.init(_:) allocates 1`() {
+            Self.record("Raster.init(_:)", expected: 1) { Benchmark.consume(Raster<Picture.Pixel>(Self.bytes)) }
         }
     }
 #endif
