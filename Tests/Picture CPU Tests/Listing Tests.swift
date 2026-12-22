@@ -14,7 +14,6 @@ extension `Picture CPU Tests` {
 
     extension `Picture CPU Tests`.`What the renderer in pure Swift hands a graphics card says what it draws itself` {
         typealias Tests = `Picture CPU Tests`
-        typealias Scenes = `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`
         typealias CPU = Picture.Renderer.CPU
         typealias Box = Picture.Renderer.CPU.Box
 
@@ -205,10 +204,11 @@ extension `Picture CPU Tests` {
             func square(_ side: Double, _ z: Double) throws -> Mesh<Point::Point<3, Double>> {
                 try Mesh(vertices: [Point([-side, -side, z]), Point([side, -side, z]), Point([side, side, z]), Point([-side, side, z])], faces: [Polygon(0, 1, 2, 3)])
             }
-            var scene = try Scenes.flat(
+            var scene = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat(
                 [
                     .init(try square(1.8, -8), material: .flat(Tests.blue)), .init(try square(0.5, -7), material: shade),
-                    try Scenes.slab(glass, distance: 3), .init(try square(0.4, -3), material: .glass(.init(.skin(bend: 1)))),
+                    try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.slab(glass, distance: 3),
+                    .init(try square(0.4, -3), material: .glass(.init(.skin(bend: 1)))),
                 ],
                 shadows: [shadow]
             )
@@ -232,7 +232,15 @@ extension `Picture CPU Tests` {
         @Test
         func `Glass whose frost is no number has no level, and a scene without haze has none`() throws {
             let odd = Picture.Glass(.skin(bend: 1), frost: .nan, adaptation: .init(toward: .white, strength: 0.5))
-            let staged = try #require(CPU.Staged(try Scenes.deep([try Scenes.slab(odd)]), Self.state, in: Self.box))
+            let staged = try #require(
+                CPU.Staged(
+                    try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.deep([
+                        try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.slab(odd)
+                    ]),
+                    Self.state,
+                    in: Self.box
+                )
+            )
             #expect(staged.frosts.isEmpty && staged.models[7].w == -1)
             #expect(staged.models[1].z == 0.5)
             #expect(staged.depth.y == 0 && staged.depth.w == 1 && staged.haze == .zero)
@@ -240,7 +248,10 @@ extension `Picture CPU Tests` {
 
         @Test
         func `The lens a scene's glass is written with takes each place to where the renderer draws it`() throws {
-            for scene in [try Scenes.flat([]), try Scenes.deep([])] {
+            for scene in [
+                try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([]),
+                try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.deep([]),
+            ] {
                 let lens = CPU.Lens(scene, .identity)
                 let centre = Vector<3, Double>([0.2, -0.1, -5])
                 let rows = lens.rows(around: centre, from: Box(left: 3, top: 2, right: 40, bottom: 40))
@@ -272,9 +283,14 @@ extension `Picture CPU Tests` {
 
         @Test
         func `Glass seen through an eye that flattens it is one unit thick`() throws {
-            let scene = try Scenes.flat([])
+            let scene = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([])
             let body = try #require(
-                CPU.Body(Scenes.ball(.init(.body(.init(index: 1.5)))), eye: Matrix(rows: [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 1]]), lens: .init(scene, .identity), scale: 1)
+                CPU.Body(
+                    `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.ball(.init(.body(.init(index: 1.5)))),
+                    eye: Matrix(rows: [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 1]]),
+                    lens: .init(scene, .identity),
+                    scale: 1
+                )
             )
             #expect(body.thickness == 1)
         }

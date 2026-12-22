@@ -125,7 +125,6 @@ extension `Picture CPU Tests` {
 
     extension `Picture CPU Tests`.`A picture draws where its parts are at their edges` {
         typealias Tests = `Picture CPU Tests`
-        typealias Scenes = `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`
 
         @Test
         func `A radial gradient without a radius paints its first colour`() throws {
@@ -145,11 +144,25 @@ extension `Picture CPU Tests` {
 
         @Test
         func `Glass out of sight beside glass in sight changes nothing`() throws {
-            let slab = try Scenes.slab(.init(.body(.init(index: 1.5))), distance: 2)
+            let slab = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.slab(.init(.body(.init(index: 1.5))), distance: 2)
             var away = slab
-            away.transform = Scenes.translation(0, 0, 500)
-            let one = try Tests.drawn(Picture(Scenes.halves + [.scene(try Scenes.flat([slab]))]), on: Tests.canvas(40, 40))
-            let both = try Tests.drawn(Picture(Scenes.halves + [.scene(try Scenes.flat([slab, away]))]), on: Tests.canvas(40, 40))
+            away.transform = `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.translation(0, 0, 500)
+            let one = try Tests.drawn(
+                Picture(
+                    `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.halves + [
+                        .scene(try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([slab]))
+                    ]
+                ),
+                on: Tests.canvas(40, 40)
+            )
+            let both = try Tests.drawn(
+                Picture(
+                    `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.halves + [
+                        .scene(try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([slab, away]))
+                    ]
+                ),
+                on: Tests.canvas(40, 40)
+            )
             #expect(Tests.close(one, both))
         }
 
@@ -157,11 +170,19 @@ extension `Picture CPU Tests` {
         func `Glass behind something opaque is hidden by it, its shadow too`() throws {
             let side = 0.8
             let front = try Mesh(
-                vertices: [Scenes.Vertex([-side, -side, -2]), Scenes.Vertex([side, -side, -2]), Scenes.Vertex([side, side, -2]), Scenes.Vertex([-side, side, -2])],
+                vertices: [
+                    `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.Vertex([-side, -side, -2]),
+                    `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.Vertex([side, -side, -2]),
+                    `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.Vertex([side, side, -2]),
+                    `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.Vertex([-side, side, -2]),
+                ],
                 faces: [Polygon(0, 1, 2, 3)]
             )
             let shadow = Picture.Glass.Shadow(color: .init(red: 0, green: 0, blue: 0, alpha: 0.5), softness: 1, offset: Vector([0, 0]))
-            let scene = try Scenes.flat([.init(front, material: .flat(Tests.red)), try Scenes.slab(.init(.body(.init(index: 1.5))))], shadows: [shadow])
+            let scene = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat(
+                [.init(front, material: .flat(Tests.red)), try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.slab(.init(.body(.init(index: 1.5))))],
+                shadows: [shadow]
+            )
             let raster = try Tests.drawn([Tests.fill(Tests.rectangle(0, 0, 40, 40), .white), .scene(scene)], on: Tests.canvas(40, 40))
             #expect(Tests.close(Tests.at(raster, 20, 20), Tests.red.pixel, within: 1e-3))
             #expect(!Tests.close(Tests.at(raster, 8, 20), Tests.red.pixel, within: 0.1))
@@ -170,7 +191,12 @@ extension `Picture CPU Tests` {
         @Test
         func `A pane that is a skin is drawn by its bend, over what is behind it`() throws {
             let region = Picture.Plane.Region.rectangle(.init(llx: 5, lly: 5, urx: 35, ury: 35), radius: 4)
-            let raster = try Tests.drawn(Picture(Scenes.halves + [.pane(.init(region, glass: .init(.skin(bend: 6)), thickness: 6, boundary: 8))]), on: Tests.canvas(40, 40))
+            let raster = try Tests.drawn(
+                Picture(
+                    `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.halves + [.pane(.init(region, glass: .init(.skin(bend: 6)), thickness: 6, boundary: 8))]
+                ),
+                on: Tests.canvas(40, 40)
+            )
             #expect(Tests.close(Tests.at(raster, 14, 20), Tests.red.pixel, within: 1e-3))
             #expect(Tests.close(Tests.at(raster, 26, 20), Tests.blue.pixel, within: 1e-3))
         }

@@ -107,7 +107,7 @@ extension `Picture CPU Tests` {
 
     extension `Picture CPU Tests`.`Drawing answered in pure Swift gives the frames the renderer draws, and keeps the images it drew` {
         final class Gate: Sendable {
-            let entered = Atomic(false)
+            let entered = AsyncStream<Void>.makeStream()
             let opened = Atomic(false)
         }
 
@@ -119,7 +119,7 @@ extension `Picture CPU Tests` {
             func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(gate)) }
 
             func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
-                gate.entered.store(true, ordering: .sequentiallyConsistent)
+                gate.entered.continuation.finish()
                 let clock = ContinuousClock()
                 let end = clock.now.advanced(by: .seconds(20))
                 while !gate.opened.load(ordering: .sequentiallyConsistent), clock.now < end {}
@@ -133,9 +133,9 @@ extension `Picture CPU Tests` {
             let owner = Picture.Renderer.CPU.Owner(bound: 1 << 16)
             let held: Picture = [.fill(Tests.rectangle(0, 0, 4, 4), .image(.init(Held(gate: gate), placement: Picture.Transform.identity)))]
             let first = Task { try await owner.frame(held, width: 4, height: 4, over: .transparent, as: .working) }
-            while !gate.entered.load(ordering: .sequentiallyConsistent) { await Task.yield() }
+            for await _ in gate.entered.stream {}
             let second = Task { try await owner.frame([Tests.fill(Tests.rectangle(0, 0, 4, 4), Tests.red)], width: 4, height: 4, over: .transparent, as: .working) }
-            while await owner.waiting.isEmpty { await Task.yield() }
+            while await owner.waiting.isEmpty {}
             gate.opened.store(true, ordering: .sequentiallyConsistent)
             #expect(try await first.value.pixels == .working(Tests.canvas(4, 4, Picture.Color.white.pixel)))
             #expect(try await second.value.pixels == .working(Tests.canvas(4, 4, Tests.red.pixel)))
