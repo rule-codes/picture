@@ -12,6 +12,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Picture", package: "picture")`
 - `.product(name: "Picture CPU", package: "picture")`
 - `.product(name: "Picture Coder", package: "picture")`
+- `.product(name: "Picture Dependency", package: "picture")`
 - `.product(name: "Picture Drawing", package: "picture")`
 - `.product(name: "Picture Metal", package: "picture")`
 - `.product(name: "Picture WebGPU", package: "picture")`
@@ -25,6 +26,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Picture` (library)
 - `Picture CPU` (library)
 - `Picture Coder` (library)
+- `Picture Dependency` (library)
 - `Picture Drawing` (library)
 - `Picture Metal` (library)
 - `Picture WebGPU` (library)

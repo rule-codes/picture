@@ -8,7 +8,7 @@ extension `Picture CPU Tests` {
 #if CPU && Drawing
     import Dependency
     import Picture
-    import Picture_Drawing
+    import Picture_Dependency
 
     extension `Picture CPU Tests`.`A making binds dependencies to the picture it makes` {
         typealias Tests = `Picture CPU Tests`

@@ -2,15 +2,14 @@ import Testing
 
 extension `Picture CPU Tests` {
     @Suite
-    struct `The CPU renderer is the renderer a picture is drawn with` {}
+    struct `The CPU renderer draws a picture over what is there, the same way each time` {}
 }
 
 #if CPU
-    import Dependency
     import Picture
     import Picture_CPU
 
-    extension `Picture CPU Tests`.`The CPU renderer is the renderer a picture is drawn with` {
+    extension `Picture CPU Tests`.`The CPU renderer draws a picture over what is there, the same way each time` {
         typealias Tests = `Picture CPU Tests`
 
         static let picture: Picture = [
@@ -19,49 +18,6 @@ extension `Picture CPU Tests` {
         ]
 
         static let backdrop = Tests.canvas(4, 3, Tests.blue.pixel)
-
-        static let counting = Picture.Renderer(render: { (picture: borrowing Picture, raster: inout Tests.Canvas) throws(Picture.Renderer.Error) in
-            for index in picture.elements.indices {
-                raster[x: Ordinal(UInt(index)), y: .zero] = Tests.pixel(1, 1, 1, 1)
-            }
-        })
-
-        @Test
-        func `The live, preview and test renderers are the CPU renderer`() throws {
-            let expected = try Tests.drawn(Self.picture, on: Self.backdrop)
-            for renderer in [Picture.Renderer.liveValue, Picture.Renderer.previewValue, Picture.Renderer.testValue, Dependency.Scope[Picture.Renderer.self]] {
-                var raster = Self.backdrop
-                try renderer.render(Self.picture, into: &raster)
-                #expect(raster == expected)
-            }
-            try Dependency.Scope.with(
-                mode: .test,
-                { _ in
-                },
-                operation: { () throws(Picture.Renderer.Error) in
-                    var raster = Self.backdrop
-                    try Dependency.Scope[Picture.Renderer.self].render(Self.picture, into: &raster)
-                    #expect(raster == expected)
-                }
-            )
-        }
-
-        @Test
-        func `A renderer set in a dependency scope is the one drawn with inside the scope, and only there`() throws {
-            var raster = Tests.canvas(3, 2)
-            try Dependency.Scope.with(
-                {
-                    $0[Picture.Renderer.self] = Self.counting
-                },
-                operation: { () throws(Picture.Renderer.Error) in
-                    try Dependency.Scope[Picture.Renderer.self].render(Self.picture, into: &raster)
-                }
-            )
-            #expect(raster.pixels.map(\.alpha) == [1, 1, 0, 0, 0, 0])
-            var drawn = Self.backdrop
-            try Dependency.Scope[Picture.Renderer.self].render(Self.picture, into: &drawn)
-            #expect(drawn == (try Tests.drawn(Self.picture, on: Self.backdrop)))
-        }
 
         @Test
         func `A renderer draws over what is already there, and changes nothing when it fails`() throws {

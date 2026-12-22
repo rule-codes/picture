@@ -20,6 +20,13 @@
     }
 
     extension Picture.Drawing {
+        public static var absent: Self {
+            Self(
+                make: { input throws(Typesetting.Error) in try input.making.picture(Picture.Kept()) },
+                draw: { _ throws(Picture.Renderer.Error) in throw .absent }
+            )
+        }
+
         public init(_ renderer: Picture.Renderer) {
             let owner = Owner()
             self.init(

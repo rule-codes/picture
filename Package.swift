@@ -9,6 +9,7 @@ let package = Package(
         .library(name: "Picture CPU", targets: ["Picture CPU"]),
         .library(name: "Picture Coder", targets: ["Picture Coder"]),
         .library(name: "Picture Drawing", targets: ["Picture Drawing"]),
+        .library(name: "Picture Dependency", targets: ["Picture Dependency"]),
         .library(name: "Picture Metal", targets: ["Picture Metal"]),
         .library(name: "Picture WebGPU", targets: ["Picture WebGPU"]),
         .library(name: "Picture PNG", targets: ["Picture PNG"]),
@@ -145,8 +146,14 @@ let package = Package(
             name: "Picture Drawing",
             dependencies: [
                 .target(name: "Picture"),
-                .product(name: "Dependency", package: "dependency"),
                 .product(name: "Interface", package: "interface"),
+            ]
+        ),
+        .target(
+            name: "Picture Dependency",
+            dependencies: [
+                .target(name: "Picture"),
+                .product(name: "Dependency", package: "dependency"),
             ]
         ),
         .target(
@@ -156,7 +163,6 @@ let package = Package(
                 .target(name: "Picture"),
                 .target(name: "Picture Shader"),
                 .target(name: "Picture Drawing"),
-                .product(name: "Dependency", package: "dependency"),
                 .product(name: "Bounding", package: "bounding"),
                 .product(name: "Cache", package: "cache"),
                 .product(name: "Color", package: "color"),
@@ -273,6 +279,7 @@ let package = Package(
                 .target(name: "Picture"),
                 .target(name: "Picture CPU"),
                 .target(name: "Picture Drawing"),
+                .target(name: "Picture Dependency"),
                 .product(name: "Color", package: "color"),
                 .product(name: "Dependency", package: "dependency"),
                 .product(name: "ISO 14496-22 Test Support", package: "iso-14496-22"),

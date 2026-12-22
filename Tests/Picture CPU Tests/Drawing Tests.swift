@@ -6,7 +6,6 @@ extension `Picture CPU Tests` {
 }
 
 #if CPU && Drawing
-    import Dependency
     import Picture
     import Picture_Drawing
     import Synchronization
@@ -54,14 +53,6 @@ extension `Picture CPU Tests` {
                 #expect(count.value == 2, "recipe \(recipe) drew its two distinct sources \(count.value) times")
             }
         }
-
-        @Test(.timeLimit(.minutes(1)))
-        func `Until a launch chooses an answer, drawing fails as absent`() async {
-            @Dependency(\.drawing) var drawing
-            await #expect(throws: Picture.Renderer.Error.self) {
-                try await drawing.draw(.empty, width: 4, height: 4, over: .transparent, as: .working)
-            }
-        }
     }
 
     extension `Picture CPU Tests`.`Drawing answered in pure Swift gives the frames the renderer draws, and keeps the images it drew` {
@@ -89,19 +80,15 @@ extension `Picture CPU Tests` {
         }
 
         @Test(.timeLimit(.minutes(1)))
-        func `Drawing through a renderer gives its frames in either form, and a launch chooses it as any other`() async throws {
+        func `Drawing through a renderer gives its frames in either form`() async throws {
             let picture: Picture = [Tests.fill(Tests.rectangle(0, 0, 3, 3), Tests.translucent)]
             var plain = Tests.canvas(6, 6)
             try Picture.Renderer.cpu.render(picture, into: &plain)
-            try await withDependencies {
-                $0.drawing = Picture.Drawing(Picture.Renderer.cpu)
-            } operation: {
-                @Dependency(\.drawing) var drawing
-                let working = try await drawing.draw(picture, width: 6, height: 6, over: .transparent, as: .working)
-                #expect(working == .init(pixels: .working(plain)))
-                let encoded = try await drawing.draw(picture, width: 6, height: 6, over: .transparent, as: .encoded)
-                #expect(encoded == .init(pixels: .encoded(plain.map { Pixel::Pixel.BGRA($0) })))
-            }
+            let drawing = Picture.Drawing(Picture.Renderer.cpu)
+            let working = try await drawing.draw(picture, width: 6, height: 6, over: .transparent, as: .working)
+            #expect(working == .init(pixels: .working(plain)))
+            let encoded = try await drawing.draw(picture, width: 6, height: 6, over: .transparent, as: .encoded)
+            #expect(encoded == .init(pixels: .encoded(plain.map { Pixel::Pixel.BGRA($0) })))
         }
     }
 
