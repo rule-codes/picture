@@ -308,7 +308,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Picture Store"),
                 .target(name: "Picture CPU"),
-                .product(name: "File Cache", package: "file-cache"),
+                .product(name: "File Cache", package: "file-cache", condition: .when(traits: ["FileCache"])),
             ]
         ),
         .testTarget(
