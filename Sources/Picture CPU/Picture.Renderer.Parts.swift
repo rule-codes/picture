@@ -29,11 +29,7 @@
         package static func fine(_ part: Picture.Image.Part) -> Int { Swift.max(Int(clamping: part.samples), 1) }
 
         package static func back(_ image: Picture.Image, _ inverse: Picture.Transform) -> Picture.Transform? {
-            guard image.edge == .constant(.transparent), image.placement[2, 0] == 0, image.placement[2, 1] == 0, image.placement[2, 2] == 1 else { return nil }
-            let placement = Picture.Transform(rows: [
-                [image.placement[0, 0], image.placement[0, 1], image.placement[0, 2]],
-                [image.placement[1, 0], image.placement[1, 1], image.placement[1, 2]],
-            ])
+            guard image.edge == .constant(.transparent), let placement = Picture.Transform(image.placement) else { return nil }
             do throws(Matrix<2, 3, Double>.Error) {
                 return try placement.inverted().multiplied(by: inverse)
             } catch {

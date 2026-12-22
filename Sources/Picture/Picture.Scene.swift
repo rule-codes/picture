@@ -122,11 +122,7 @@ extension Picture.Scene {
         if first == second || share == 0 { return first }
         if share == 1 { return second }
         guard let start = Matrix<4, 4, Double>.Rigid(first, within: 1e-6), let end = Matrix<4, 4, Double>.Rigid(second, within: 1e-6) else {
-            return Matrix<4, 4, Double>(
-                rows: InlineArray { row in
-                    InlineArray { column in first.rows[row][column].interpolated(to: second.rows[row][column], at: share) }
-                }
-            )
+            return first.interpolated(to: second, at: share)
         }
         return start.interpolated(to: end, at: share).matrix
     }

@@ -23,11 +23,7 @@ extension Picture.Image {
                 self.raster = Raster(width: .zero, height: .zero, repeating: .transparent)
             }
             let placement = image.placement
-            if placement[2, 0] == 0, placement[2, 1] == 0, placement[2, 2] == 1 {
-                let map = Picture.Transform(rows: [
-                    [placement[0, 0], placement[0, 1], placement[0, 2]],
-                    [placement[1, 0], placement[1, 1], placement[1, 2]],
-                ])
+            if let map = Picture.Transform(placement) {
                 do throws(Matrix<2, 3, Double>.Error) {
                     let inverse = try map.inverted()
                     self.affine = inverse

@@ -26,10 +26,10 @@ extension Picture.Scene.Camera.Pose {
     }
 
     public init(at place: Point::Point<3, Double>, yaw: Angle.Radian.Value<Double> = .zero, pitch: Angle.Radian.Value<Double> = .zero, roll: Angle.Radian.Value<Double> = .zero) {
-        let turn = Matrix<4, 4, Double>.rotation(aboutZ: -roll.underlying)
-            .multiplied(by: .rotation(aboutX: -pitch.underlying))
-            .multiplied(by: .rotation(aboutY: -yaw.underlying))
-        self.init(rotation: Matrix<3, 3, Double>(rows: InlineArray { row in InlineArray { column in turn.rows[row][column] } }), place: place)
+        let turn = Matrix<3, 3, Double>.rotation(aboutZ: Angle.Radian.Value(-roll.underlying))
+            .multiplied(by: .rotation(aboutX: Angle.Radian.Value(-pitch.underlying)))
+            .multiplied(by: .rotation(aboutY: Angle.Radian.Value(-yaw.underlying)))
+        self.init(rotation: turn, place: place)
     }
 
     public init(
@@ -79,11 +79,7 @@ extension Picture.Scene.Camera.Pose {
         if share == 1 { return other }
         guard let start = Self.motion(of: self), let end = Self.motion(of: other) else {
             return Self(
-                rotation: Matrix<3, 3, Double>(
-                    rows: InlineArray { row in
-                        InlineArray { column in rotation.rows[row][column].interpolated(to: other.rotation.rows[row][column], at: share) }
-                    }
-                ),
+                rotation: rotation.interpolated(to: other.rotation, at: share),
                 place: place.interpolated(to: other.place, at: share)
             )
         }

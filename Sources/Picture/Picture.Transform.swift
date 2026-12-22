@@ -13,7 +13,7 @@ extension Picture.Transform {
     }
 
     public static func rotation(_ angle: Angle.Radian.Value<Double>, about point: Picture.Plane.Point<2>) -> Self {
-        .rotation(angle.underlying, about: Vector([point[0], point[1]]))
+        .rotation(angle, about: Vector([point[0], point[1]]))
     }
 }
 

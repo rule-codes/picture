@@ -165,7 +165,7 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
     func `A flat path in a model is drawn through the scene's camera, vertex by vertex`() throws {
         let camera = try Picture.Scene.Camera(fieldOfView: Angle.Radian.Value(0.8), aspect: 1, near: 1, far: 100, depth: .unit)
         let viewport = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 400, ury: 400)
-        let model = Matrix<4, 4, Double>.translation(Vector([0, 0, -10])).multiplied(by: .rotation(aboutY: 0.7))
+        let model = Matrix<4, 4, Double>.translation(Vector([0, 0, -10])).multiplied(by: .rotation(aboutY: Angle.Radian.Value(0.7)))
         let scene = Picture.Scene(camera: camera, viewport: viewport, models: [])
         let square = try #require(Picture.Plane.Path.polygon(vertices: [Tests.at(-1, -1), Tests.at(2, -1), Tests.at(2, 1), Tests.at(-1, 1)]))
         let projection = try scene.projected(square, in: model, tolerance: 0.01)

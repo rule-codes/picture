@@ -19,7 +19,7 @@ extension `Picture Tests`.`Short forms are the long forms they stand for` {
         #expect(Tests.close(kept[0], 10) && Tests.close(kept[1], 20))
         let moved = turn.applied(to: Vector([11, 20]))
         #expect(Tests.close(moved[0], 10) && Tests.close(moved[1], 21))
-        #expect(turn == .rotation(Double.pi / 2, about: Vector([10, 20])))
+        #expect(turn == .rotation(Angle.Radian.Value(Double.pi / 2), about: Vector([10, 20])))
     }
 
     @Test

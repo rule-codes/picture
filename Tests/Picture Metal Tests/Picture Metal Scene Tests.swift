@@ -13,8 +13,8 @@
             let camera = try Picture.Scene.Camera(focal: 40, viewport: viewport, near: 0.1, far: 50, depth: .unit)
             let shade = Picture.Scene.Material.Shade(ramp: Picture.Gradient(evenly: [.black, red, .white]), direction: Vector([0.3, 0.8, 0.5]), sheen: 0.2)
             let turn = Matrix<4, 4, Double>.translation(Vector([0, 0, -5]))
-                .multiplied(by: .rotation(aboutY: 0.5))
-                .multiplied(by: .rotation(aboutX: 0.7))
+                .multiplied(by: .rotation(aboutY: Angle.Radian.Value(0.5)))
+                .multiplied(by: .rotation(aboutX: Angle.Radian.Value(0.7)))
             return Picture.Scene(
                 camera: camera,
                 viewport: viewport,
