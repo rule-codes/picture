@@ -105,40 +105,24 @@ extension `Picture CPU Tests` {
         }
     }
 
+    extension Picture.Renderer.CPU.Owner {
+        func queued(_ picture: Picture) async throws -> (waited: Bool, frame: Picture.Drawing.Frame) {
+            turns.next += 1
+            let asked = Task.immediate { try await self.frame(picture, width: 4, height: 4, over: .transparent, as: .working) }
+            let waited = !waiting.isEmpty
+            turns.serving += 1
+            waiting.removeValue(forKey: turns.serving)?.resume()
+            return (waited, try await asked.value)
+        }
+    }
+
     extension `Picture CPU Tests`.`Drawing answered in pure Swift gives the frames the renderer draws, and keeps the images it drew` {
-        final class Gate: Sendable {
-            let entered = AsyncStream<Void>.makeStream()
-            let opened = Atomic(false)
-        }
-
-        struct Held: Picture.Image.Drawing {
-            let gate: Gate
-
-            static func == (first: Self, second: Self) -> Bool { first.gate === second.gate }
-
-            func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(gate)) }
-
-            func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
-                gate.entered.continuation.finish()
-                let clock = ContinuousClock()
-                let end = clock.now.advanced(by: .seconds(20))
-                while !gate.opened.load(ordering: .sequentiallyConsistent), clock.now < end {}
-                return Raster(width: 4, height: 4, repeating: Picture.Color.white.pixel)
-            }
-        }
-
         @Test(.timeLimit(.minutes(1)))
-        func `A frame asked for while another draws its images waits for its turn`() async throws {
-            let gate = Gate()
+        func `A frame asked for during another's turn waits for that turn to end`() async throws {
             let owner = Picture.Renderer.CPU.Owner(bound: 1 << 16)
-            let held: Picture = [.fill(Tests.rectangle(0, 0, 4, 4), .image(.init(Held(gate: gate), placement: Picture.Transform.identity)))]
-            let first = Task { try await owner.frame(held, width: 4, height: 4, over: .transparent, as: .working) }
-            for await _ in gate.entered.stream {}
-            let second = Task { try await owner.frame([Tests.fill(Tests.rectangle(0, 0, 4, 4), Tests.red)], width: 4, height: 4, over: .transparent, as: .working) }
-            while await owner.waiting.isEmpty {}
-            gate.opened.store(true, ordering: .sequentiallyConsistent)
-            #expect(try await first.value.pixels == .working(Tests.canvas(4, 4, Picture.Color.white.pixel)))
-            #expect(try await second.value.pixels == .working(Tests.canvas(4, 4, Tests.red.pixel)))
+            let answer = try await owner.queued([Tests.fill(Tests.rectangle(0, 0, 4, 4), Tests.red)])
+            #expect(answer.waited)
+            #expect(answer.frame.pixels == .working(Tests.canvas(4, 4, Tests.red.pixel)))
             #expect(await owner.waiting.isEmpty)
         }
     }
