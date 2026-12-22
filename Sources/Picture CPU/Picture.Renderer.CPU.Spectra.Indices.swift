@@ -22,6 +22,8 @@
                 var indices: [Refraction.Index<Double>] = []
                 var starts: [Int] = []
                 if dispersive {
+                    starts.reserveCapacity(Picture.Renderer.CPU.Spectra.table.count)
+                    indices.reserveCapacity(Picture.Renderer.CPU.Spectra.table.reduce(0) { $0 + $1.wavelengths.count })
                     for spectrum in Picture.Renderer.CPU.Spectra.table {
                         starts.append(indices.count)
                         for wavelength in spectrum.wavelengths { indices.append(body.index(at: Refraction.Wavelength(nanometres: wavelength))) }

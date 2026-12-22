@@ -72,6 +72,7 @@
                     }
                 }
                 var drawn: [(Picture.Renderer.CPU.Cache.Key, Result<Raster<Picture.Pixel>, Picture.Renderer.Error>)] = []
+                drawn.reserveCapacity(keys.count)
                 for await made in group { drawn.append(made) }
                 return drawn
             }

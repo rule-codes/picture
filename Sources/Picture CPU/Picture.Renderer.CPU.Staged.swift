@@ -42,6 +42,8 @@
         package static let spectra: (places: [SIMD2<Int32>], weights: [SIMD4<Float>]) = {
             var places: [SIMD2<Int32>] = []
             var weights: [SIMD4<Float>] = []
+            places.reserveCapacity(Picture.Renderer.CPU.Spectra.table.count)
+            weights.reserveCapacity(Picture.Renderer.CPU.Spectra.table.reduce(0) { $0 + $1.weights.count })
             for spectrum in Picture.Renderer.CPU.Spectra.table {
                 places.append(SIMD2(Int32(clamping: weights.count), Int32(clamping: spectrum.wavelengths.count)))
                 for weight in spectrum.weights { weights.append(SIMD4(Float(weight.red), Float(weight.green), Float(weight.blue), 0)) }
@@ -51,6 +53,7 @@
 
         package static func levels(_ scene: Picture.Scene) -> [Double] {
             var levels: [Double] = []
+            levels.reserveCapacity(scene.models.count)
             for model in scene.models {
                 guard case .glass(let glass, _) = model.material, !glass.frost.isNaN, !levels.contains(glass.frost) else { continue }
                 levels.append(glass.frost)
@@ -124,7 +127,7 @@
             for (number, surface) in stage.surfaces.enumerated() { numbers[surface.model].append(number) }
             for (number, model) in scene.models.enumerated() {
                 guard case .glass(let glass, _) = model.material else {
-                    models += [SIMD4<Float>](repeating: .zero, count: 10)
+                    models += repeatElement(SIMD4<Float>.zero, count: 10)
                     continue
                 }
                 let shading = Picture.Glass.Shading(glass, studio: state.studio)
@@ -136,9 +139,9 @@
                 models.append(SIMD4(shading.gain, shading.saturation, strength, shading.target))
                 guard let body = glass.body, let measure = Picture.Renderer.CPU.Body(model, eye: eyes[number], lens: lens, scale: scale), !numbers[number].isEmpty else {
                     models.append(SIMD4(Float(shading.through), 0, bend, 0))
-                    models += [SIMD4<Float>](repeating: .zero, count: 4)
+                    models += repeatElement(SIMD4<Float>.zero, count: 4)
                     models.append(SIMD4(0, 0, 0, Float(level)))
-                    models += [SIMD4<Float>](repeating: .zero, count: 2)
+                    models += repeatElement(SIMD4<Float>.zero, count: 2)
                     continue
                 }
                 let own = numbers[number].map { stage.surfaces[$0] }
