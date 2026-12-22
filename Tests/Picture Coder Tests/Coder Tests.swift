@@ -313,7 +313,7 @@ import Testing
             var writer = Picture.Coder.Writer.digesting()
             try writer.write(picture)
             #expect(writer.bytes.count < 1 << 16)
-            var hasher = NIST.FIPS.`180`.`4`.SHA256.Hasher()
+            var hasher = NIST.FIPS.`180-4`.SHA256.Hasher()
             hasher.update(bytes)
             #expect(writer.digest() == hasher.finalize())
         }
