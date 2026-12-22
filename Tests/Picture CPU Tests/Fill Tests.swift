@@ -117,4 +117,70 @@ extension `Picture CPU Tests` {
             return copy
         }
     }
+
+    extension `Picture CPU Tests` {
+        @Suite
+        struct `A picture draws where its parts are at their edges` {}
+    }
+
+    extension `Picture CPU Tests`.`A picture draws where its parts are at their edges` {
+        typealias Tests = `Picture CPU Tests`
+        typealias Scenes = `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`
+
+        @Test
+        func `A radial gradient without a radius paints its first colour`() throws {
+            let paint = Picture.Paint.radial(.init(center: Tests.at(2, 2), radius: 0, .init([.init(offset: 0, color: Tests.red), .init(offset: 1, color: Tests.blue)])))
+            let raster = try Tests.drawn([.fill(Tests.rectangle(0, 0, 4, 4), paint)], on: Tests.canvas(4, 4))
+            #expect(raster.pixels.allSatisfy { $0 == Tests.red.pixel })
+        }
+
+        @Test
+        func `A clipped group in a layer with an effect draws as the effect of what the clip leaves`() throws {
+            let clip = Picture.Clip(Tests.rectangle(2, 2, 6, 6))
+            let effects: [Picture.Effect] = [.blur(.init(deviation: 1))]
+            let clipped = try Tests.drawn([.layer(.init([.group(.init([Tests.fill(Tests.rectangle(0, 0, 16, 16), Tests.red)], clip: clip))], effects: effects))], on: Tests.canvas(16, 16))
+            let cut = try Tests.drawn([.layer(.init([Tests.fill(Tests.rectangle(2, 2, 6, 6), Tests.red)], effects: effects))], on: Tests.canvas(16, 16))
+            #expect(Tests.close(clipped, cut))
+        }
+
+        @Test
+        func `Glass out of sight beside glass in sight changes nothing`() throws {
+            let slab = try Scenes.slab(.init(.body(.init(index: 1.5))), distance: 2)
+            var away = slab
+            away.transform = Scenes.translation(0, 0, 500)
+            let one = try Tests.drawn(Picture(Scenes.halves + [.scene(try Scenes.flat([slab]))]), on: Tests.canvas(40, 40))
+            let both = try Tests.drawn(Picture(Scenes.halves + [.scene(try Scenes.flat([slab, away]))]), on: Tests.canvas(40, 40))
+            #expect(Tests.close(one, both))
+        }
+
+        @Test
+        func `Glass behind something opaque is hidden by it, its shadow too`() throws {
+            let side = 0.8
+            let front = try Mesh(
+                vertices: [Scenes.Vertex([-side, -side, -2]), Scenes.Vertex([side, -side, -2]), Scenes.Vertex([side, side, -2]), Scenes.Vertex([-side, side, -2])],
+                faces: [Polygon(0, 1, 2, 3)]
+            )
+            let shadow = Picture.Glass.Shadow(color: .init(red: 0, green: 0, blue: 0, alpha: 0.5), softness: 1, offset: Vector([0, 0]))
+            let scene = try Scenes.flat([.init(front, material: .flat(Tests.red)), try Scenes.slab(.init(.body(.init(index: 1.5))))], shadows: [shadow])
+            let raster = try Tests.drawn([Tests.fill(Tests.rectangle(0, 0, 40, 40), .white), .scene(scene)], on: Tests.canvas(40, 40))
+            #expect(Tests.close(Tests.at(raster, 20, 20), Tests.red.pixel, within: 1e-3))
+            #expect(!Tests.close(Tests.at(raster, 8, 20), Tests.red.pixel, within: 0.1))
+        }
+
+        @Test
+        func `A pane that is a skin is drawn by its bend, over what is behind it`() throws {
+            let region = Picture.Plane.Region.rectangle(.init(llx: 5, lly: 5, urx: 35, ury: 35), radius: 4)
+            let raster = try Tests.drawn(Picture(Scenes.halves + [.pane(.init(region, glass: .init(.skin(bend: 6)), thickness: 6, boundary: 8))]), on: Tests.canvas(40, 40))
+            #expect(Tests.close(Tests.at(raster, 14, 20), Tests.red.pixel, within: 1e-3))
+            #expect(Tests.close(Tests.at(raster, 26, 20), Tests.blue.pixel, within: 1e-3))
+        }
+
+        @Test
+        func `Grain too far out to have a cell changes nothing`() throws {
+            let fill: Picture = [Tests.fill(Tests.rectangle(0, 0, 4, 4), Picture.Color(gray: 0.5))]
+            let grain = Picture.Effect.grain(.init(seed: .init(seed: 1), amount: 0.5, size: 1e-300))
+            let plain = try Tests.drawn(fill, on: Tests.canvas(4, 4))
+            #expect(Tests.close(try Tests.drawn([.layer(.init(fill, effects: [grain]))], on: Tests.canvas(4, 4)), plain))
+        }
+    }
 #endif

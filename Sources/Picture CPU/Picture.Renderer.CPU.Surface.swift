@@ -21,13 +21,5 @@
         ) {
             self.init(model: model, glass: glass, corners: Corners(normals: normals, divisors: divisors, places: places), front: front)
         }
-
-        func normal(_ weights: InlineArray<3, Double>) -> Vector<3, Double> {
-            corners.normal(weights)
-        }
-
-        func place(_ weights: InlineArray<3, Double>) -> Vector<3, Double> {
-            corners.place(weights)
-        }
     }
 #endif

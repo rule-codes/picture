@@ -273,6 +273,7 @@ let package = Package(
                 .target(name: "Picture"),
                 .target(name: "Picture CPU"),
                 .target(name: "Picture Drawing"),
+                .product(name: "Color", package: "color"),
                 .product(name: "Dependency", package: "dependency"),
                 .product(name: "ISO 14496-22 Test Support", package: "iso-14496-22"),
                 .product(name: "Numeric", package: "numeric"),

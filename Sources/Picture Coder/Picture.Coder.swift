@@ -56,7 +56,7 @@
         }
 
         public init<each Kind: Picture.Coder.Drawing>(bytes: [Byte], drawings: repeat (each Kind).Type) throws(Picture.Coder.Error) {
-            var reader = Picture.Coder.Reader(bytes[...], drawings: repeat each drawings)
+            var reader = Picture.Coder.Reader(ArraySlice(bytes), drawings: repeat each drawings)
             self = try Picture(from: &reader)
             guard reader.bytes.isEmpty else { throw .trailing(reader.bytes.count) }
         }

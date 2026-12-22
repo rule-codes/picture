@@ -148,7 +148,7 @@
             let across = triangle.map { $0[0] }
             let down = triangle.map { $0[1] }
             guard across.allSatisfy(\.isFinite), down.allSatisfy(\.isFinite) else { return }
-            let box = Picture.Renderer.CPU.Box(x: across.min() ?? 0, across.max() ?? 0, y: down.min() ?? 0, down.max() ?? 0)
+            let box = Picture.Renderer.CPU.Box(around: across, down)
             bounds = bounds.union(box.expanded(1, 1))
         }
 
@@ -239,7 +239,7 @@
                 let across = [triangle[0][0], triangle[1][0], triangle[2][0]]
                 let down = [triangle[0][1], triangle[1][1], triangle[2][1]]
                 guard across.allSatisfy(\.isFinite), down.allSatisfy(\.isFinite) else { continue }
-                let reach = Picture.Renderer.CPU.Box(x: across.min() ?? 0, across.max() ?? 0, y: down.min() ?? 0, down.max() ?? 0)
+                let reach = Picture.Renderer.CPU.Box(around: across, down)
                     .expanded(1, 1).intersection(box)
                 guard reach.area > 0 else { continue }
                 var row = (reach.top - box.top) / side

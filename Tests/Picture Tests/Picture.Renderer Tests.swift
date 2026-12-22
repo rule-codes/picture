@@ -72,3 +72,25 @@ extension `Picture Tests`.`A renderer is a value that draws a picture into a ras
         #expect(Set([Picture.Renderer.Error.absent, .absent, .unsupported, .path(.width), .path(.width)]).count == 3)
     }
 }
+
+extension `Picture Tests`.`A renderer is a value that draws a picture into a raster` {
+    @Test
+    func `A renderer given only how it draws encodes what it draws, and leaves the raster it is given`() throws {
+        let blank = Self.blank()
+        var drawn = blank
+        try Self.counting.render(Self.picture, into: &drawn)
+        let encoded = try Self.counting.encoded(Self.picture, over: blank)
+        #expect(encoded == drawn.map { Pixel::Pixel.BGRA($0) })
+        #expect(blank.pixels.allSatisfy { $0 == .transparent })
+        #expect(Raster<Picture.Pixel>(encoded) == encoded.map { Picture.Pixel($0) })
+        #expect(throws: Picture.Renderer.Error.unsupported) {
+            try Self.counting.encoded(Self.picture, over: Canvas(width: 1, height: 1, repeating: .transparent))
+        }
+    }
+
+    @Test
+    func `A device's error names the call, and the reason when there is one`() {
+        #expect(Picture.Renderer.Error.Device("makeBuffer").description == "makeBuffer gave nothing")
+        #expect(Picture.Renderer.Error.Device("makeLibrary", reason: "no source").description == "makeLibrary: no source")
+    }
+}

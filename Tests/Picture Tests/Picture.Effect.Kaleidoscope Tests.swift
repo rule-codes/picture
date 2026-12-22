@@ -115,3 +115,53 @@ extension `Picture Tests`.`A kaleidoscope of n mirrors is symmetric under them, 
         #expect(!plain.holds(Self.turned(Tests.at(Self.center[0] + 4, Self.center[1]), by: 0.2 + 0.9 * Double.pi / 5 * 2)))
     }
 }
+
+extension `Picture Tests` {
+    @Suite
+    struct `Values of a picture that hold at their edges` {}
+}
+
+extension `Picture Tests`.`Values of a picture that hold at their edges` {
+    typealias Tests = `Picture Tests`
+
+    struct Plain: Picture.Image.Drawing {
+        func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
+            Raster(width: 1, height: 1, repeating: Picture.Color.white.pixel)
+        }
+    }
+
+    @Test
+    func `The middle of a kaleidoscope is on no spoke's far side`() {
+        let kaleidoscope = Picture.Effect.Kaleidoscope(center: Tests.at(5, 5), segments: 6)
+        let middle = kaleidoscope.spoke(at: Tests.at(5, 5), footprint: 1)
+        #expect(middle.isFinite && middle >= 0 && middle <= 1)
+    }
+
+    @Test
+    func `Gradients with the same stops hash alike`() {
+        let gradient = Picture.Gradient(evenly: [.black, .white])
+        #expect(Set([gradient, Picture.Gradient(evenly: [.black, .white]), Picture.Gradient(evenly: [.white, .black])]).count == 2)
+    }
+
+    @Test
+    func `A drawing that has no smaller form is its own draft, and an image may hold what was drawn`() throws {
+        let image = Picture.Image(Plain(), placement: Picture.Transform.identity)
+        #expect(image.drafted(at: 0.5) == image)
+        let raster = Raster<Picture.Pixel>(width: 1, height: 1, repeating: Picture.Color.white.pixel)
+        #expect(Tests.raster(of: image.holding(raster)) == raster)
+        #expect(image.holding(raster) == image.holding(raster, hash: raster.hashValue) || Tests.raster(of: image.holding(raster, hash: 7)) == raster)
+    }
+
+    @Test
+    func `A passage through a skin has no length, and a face without a direction moves no light`() {
+        let region = Picture.Plane.Region.rectangle(.init(llx: 0, lly: 0, urx: 40, ury: 40), radius: 4)
+        let skin = Picture.Glass.Pane(region, glass: .init(.skin(bend: 3)), thickness: 8, boundary: 6)
+        let through = Picture.Glass.Pane.Passage(through: skin, at: Tests.at(2, 20), for: region.sample(at: Tests.at(2, 20)))
+        #expect(through.length == 0)
+        #expect(through.offset(for: 1.5) == skin.glass.offset(for: through.normal))
+        let body = Picture.Glass.Pane(region, glass: .init(.body(.init(index: 1.5))), thickness: 8, boundary: 6)
+        let under = Picture.Glass.Pane.Passage(pane: body, entry: .init(point: Vector([20, -20, 8]), normal: Vector([.nan, .nan, .nan]), distance: 0))
+        #expect(under.strongest(for: 1.5) == nil)
+        #expect(under.offset(for: 1.5) == .zero && under.length == 0)
+    }
+}

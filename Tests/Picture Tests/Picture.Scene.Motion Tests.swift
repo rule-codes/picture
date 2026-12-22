@@ -109,3 +109,35 @@ extension `Picture Tests`.`A pose and a model move between two placements, and a
         #expect(now.smear(since: now) == nil)
     }
 }
+
+extension `Picture Tests` {
+    @Suite
+    struct `A scene moves where no turn joins its placements, and where no model is seen` {}
+}
+
+extension `Picture Tests`.`A scene moves where no turn joins its placements, and where no model is seen` {
+    typealias Tests = `Picture Tests`
+
+    static func scene(_ transform: Matrix<4, 4, Double>) throws -> Picture.Scene {
+        var scene = try `Picture Tests`.`A scene places points of a model in the picture`.flat()
+        let mesh = try Mesh(vertices: [Point::Point<3, Double>([0, 0, 0]), Point([1, 0, 0]), Point([0, 1, 0])], faces: [])
+        scene.models = [.init(mesh, transform: transform, material: .flat(.white)), .init(.empty, material: .flat(.white))]
+        return scene
+    }
+
+    @Test
+    func `Placements that scale are mixed entry by entry`() throws {
+        let then = Matrix<4, 4, Double>(rows: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, -5], [0, 0, 0, 1]])
+        let now = Matrix<4, 4, Double>(rows: [[3, 0, 0, 4], [0, 1, 0, 0], [0, 0, 1, -5], [0, 0, 0, 1]])
+        let middle = Matrix<4, 4, Double>(rows: [[2, 0, 0, 2], [0, 1, 0, 0], [0, 0, 1, -5], [0, 0, 0, 1]])
+        #expect(try Self.scene(now).exposure(since: try Self.scene(then), .samples(1)) == Picture.exposure(samples: 1) { _ in [.scene(try Self.scene(middle))] })
+    }
+
+    @Test
+    func `Models behind the camera or without points are one band`() throws {
+        let behind = try Self.scene(.translation(Vector([0, 0, 5])))
+        let before = try Self.scene(.translation(Vector([1, 0, 5])))
+        let picture = behind.exposure(since: before, .bands(3))
+        #expect(picture.elements.count == 1)
+    }
+}

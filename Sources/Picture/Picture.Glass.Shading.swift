@@ -2,7 +2,7 @@ import Numeric
 public import Vector
 
 extension Picture.Glass {
-    public struct Shading: Sendable {
+    public struct Shading: Hashable, Sendable {
         package let tint: Picture.Pixel
         package let gain: Float
         package let saturation: Float

@@ -87,7 +87,7 @@ extension Picture.Element {
         let fit = try Matrix<3, 3, Double>(fitting: sources, onto: targets)
         var image = Picture.Image(picture, in: rectangle, scale: scale, samples: samples, sampling: sampling, edge: edge)
         image.placement = fit.multiplied(by: image.placement)
-        let quadrilateral = Picture.Plane.Path.polygon(vertices: [corners[0], corners[1], corners[2], corners[3]]) ?? Picture.Plane.Path(subpaths: [])
+        guard let quadrilateral = Picture.Plane.Path.polygon(vertices: [corners[0], corners[1], corners[2], corners[3]]) else { return .group(Picture.Group(.empty)) }
         return .fill(quadrilateral, .image(image))
     }
 }

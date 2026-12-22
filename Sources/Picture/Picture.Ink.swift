@@ -1,5 +1,5 @@
 extension Picture {
-    public struct Ink: Sendable {
+    public struct Ink: Equatable, Sendable {
         public var font: ISO.`1449622`.FontFile
 
         public var size: Double
@@ -32,7 +32,8 @@ extension Picture.Ink {
         get throws(Typesetting.Error) {
             let metrics = try Typesetting.Metrics(font: font, size: size)
             if let pitch = metrics.pitch { return pitch }
-            return try text("M").glyphs.first?.advance ?? metrics.figure
+            guard let capital = try text("M").glyphs.first else { return metrics.figure }
+            return capital.advance
         }
     }
 }

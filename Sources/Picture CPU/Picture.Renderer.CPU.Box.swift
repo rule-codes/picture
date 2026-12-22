@@ -53,15 +53,19 @@
             ]
             let across = corners.map { $0[0] }
             let down = corners.map { $0[1] }
+            self.init(around: across, down)
+        }
+
+        init(around across: [Double], _ down: [Double]) {
             guard across.allSatisfy({ !$0.isNaN }), down.allSatisfy({ !$0.isNaN }) else {
                 self = .empty
                 return
             }
             self.init(
-                x: across.min() ?? 0,
-                across.max() ?? 0,
-                y: down.min() ?? 0,
-                down.max() ?? 0
+                x: across.reduce(.infinity, Swift.min),
+                across.reduce(-.infinity, Swift.max),
+                y: down.reduce(.infinity, Swift.min),
+                down.reduce(-.infinity, Swift.max)
             )
         }
 

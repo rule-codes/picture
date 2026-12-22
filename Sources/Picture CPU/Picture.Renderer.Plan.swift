@@ -15,7 +15,7 @@
 
             package var given: Picture.Renderer.CPU.Box?
 
-            package var whole = false
+            package var whole: Bool
         }
     }
 

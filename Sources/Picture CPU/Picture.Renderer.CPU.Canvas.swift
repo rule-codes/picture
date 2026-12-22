@@ -430,7 +430,8 @@
                 let content = bounds(of: group.content, inner)
                 guard let clip = group.clip else { return content }
                 let around = bounds(of: clip.path.transformed(by: inner))
-                return content.map { $0.intersection(around) } ?? around
+                guard let content else { return around }
+                return content.intersection(around)
 
             case .layer(let layer):
                 let steps: [Picture.Renderer.CPU.Step]?
@@ -646,7 +647,7 @@
                     shaded
                     ? weighed.map { Picture.Renderer.CPU.Hit.Nearest(triangle: $0.triangle, depth: $0.depth) }
                     : Picture.Renderer.CPU.Stage.nearest(stage.opaque, numbers, in: tile, samples: samples)
-                unsafe Self.visit(shared, box, tile, samples) { row, column in
+                unsafe Self.visit(shared, box, tile, samples, smooth: nil) { row, column in
                     let hit = hits[row * tile.width * samples + column]
                     return hit.triangle >= 0 && hit.depth <= upper
                 } value: { _, _, row, column, _, old in
@@ -655,7 +656,8 @@
                     var color = stage.colors[hit.triangle]
                     if shaded, let light = stage.lights[hit.triangle] { color = light.pixel(weighed[position].weights, stage.ramps[light.ramp]) }
                     guard let haze else { return color.composited(over: old) }
-                    let share = haze.haze.share(at: haze.camera.distance(at: hit.depth) ?? .infinity)
+                    let distance: Double = if let near = haze.camera.distance(at: hit.depth) { near } else { .infinity }
+                    let share = haze.haze.share(at: distance)
                     guard share > 0 else { return color.composited(over: old) }
                     return color.interpolated(to: haze.pixel, at: Float(share)).composited(over: old)
                 } finish: { x, y, old, mean in
@@ -664,7 +666,7 @@
             }
             guard !stage.glass.isEmpty else { return }
             let scale = abs(state.transform.linear.determinant).squareRoot()
-            let frosted = Int(Swift.min(4 * (stage.surfaces.map { Swift.max($0.glass.frost, 0) }.max() ?? 0) * scale, 4096).rounded(.up))
+            let frosted = Int(Swift.min(4 * stage.surfaces.reduce(0) { Swift.max($0, $1.glass.frost) } * scale, 4096).rounded(.up))
             let reach = Swift.max(area.width, area.height) / 2 + frosted
             let before = seen(over: area.expanded(reach, reach), state)
             let around = area.expanded(Swift.max(area.width, area.height) / 2, Swift.max(area.width, area.height) / 2).intersection(before.box)
@@ -720,7 +722,8 @@
                 if case .glass(let glass, _) = model.material { return glass }
                 return nil
             }
-            let shadings = glasses.map { Picture.Glass.Shading($0 ?? Picture.Glass(), studio: state.studio) }
+            let skins = glasses.map { $0 ?? Picture.Glass() }
+            let shadings = skins.map { Picture.Glass.Shading($0, studio: state.studio) }
             let indices = glasses.map { $0?.body.map(Picture.Renderer.CPU.Spectra.Indices.init) }
             let corners = stage.surfaces.map(\.corners)
             let models = stage.surfaces.map(\.model)
@@ -746,7 +749,7 @@
                     guard length > 0 else { return nil }
                     return (models[hit.triangle], normal.scaled(by: 1 / length))
                 }
-                unsafe Self.visit(shared, box, tile, samples, thin: true) { row, column in
+                unsafe Self.visit(shared, box, tile, samples) { row, column in
                     guard let first = bent(row, column) else { return false }
                     let last = samples - 1
                     for (down, across) in [(0, last), (last, 0), (last, last)] {
@@ -796,7 +799,7 @@
                             gather.moved(to: place, shading: shading, sample: read)
                         }
                     }
-                    let offset = glasses[model]?.offset(for: normal) ?? .zero
+                    let offset = skins[model].offset(for: normal)
                     let across = linear[0, 0] * offset[0] + linear[0, 1] * offset[1]
                     let down = linear[1, 0] * offset[0] + linear[1, 1] * offset[1]
                     return shading.pixel(over: read(sampleX + across, sampleY + down))
@@ -817,12 +820,12 @@
             _ box: Picture.Renderer.CPU.Box,
             _ tile: Picture.Renderer.CPU.Box,
             _ samples: Int,
-            thin: Bool = false,
-            smooth: (_ row: Int, _ column: Int) -> Bool = { _, _ in true },
+            smooth: ((_ row: Int, _ column: Int) -> Bool)? = nil,
             taken: (_ row: Int, _ column: Int) -> Bool,
             value: (_ x: Int, _ y: Int, _ row: Int, _ column: Int, _ centred: Bool, _ old: Picture.Pixel) -> Picture.Pixel,
             finish: (_ x: Int, _ y: Int, _ old: Picture.Pixel, _ mean: Picture.Pixel) -> Picture.Pixel
         ) {
+            let thin = smooth != nil
             var y = tile.top
             while y < tile.bottom {
                 var x = tile.left
@@ -836,7 +839,7 @@
                         all = all && hit
                         point += 1
                     }
-                    let sparse = thin && all && samples >= 2 && smooth((y - tile.top) * samples, (x - tile.left) * samples)
+                    let sparse = all && samples >= 2 && smooth?((y - tile.top) * samples, (x - tile.left) * samples) == true
                     guard any else {
                         x += 1
                         continue

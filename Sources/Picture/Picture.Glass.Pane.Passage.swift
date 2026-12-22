@@ -3,7 +3,7 @@ public import Refraction
 public import Vector
 
 extension Picture.Glass.Pane {
-    public struct Passage: Sendable {
+    public struct Passage: Hashable, Sendable {
         public let pane: Picture.Glass.Pane
         public let entry: Picture.Glass.Trace.Interface
 

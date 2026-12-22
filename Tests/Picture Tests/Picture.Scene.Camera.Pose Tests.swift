@@ -92,3 +92,41 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
         #expect(shade.cosine(facing: .zero) == 0 && shade.sheen(facing: .zero) == 0)
     }
 }
+
+extension `Picture Tests` {
+    @Suite
+    struct `A camera that no view volume answers ends the process` {}
+}
+
+extension `Picture Tests`.`A camera that no view volume answers ends the process` {
+    @Test(.timeLimit(.minutes(1)))
+    func `A perspective without a field, or in a viewport without a height, has no camera`() async {
+        await #expect(processExitsWith: .failure) {
+            _ = Picture.Scene.Camera.perspective(fieldOfView: Angle.Radian.Value(0), aspect: 2, near: 1, far: 60, depth: .unit)
+        }
+        await #expect(processExitsWith: .failure) {
+            _ = Picture.Scene.Camera.perspective(focal: 2, viewport: .init(llx: 0, lly: 0, urx: 2, ury: 0), near: 1, far: 60, depth: .unit)
+        }
+        await #expect(processExitsWith: .failure) {
+            _ = Picture.Scene.Camera.perspective(distance: 1, scale: 2, viewport: .init(llx: 0, lly: 0, urx: 2, ury: 0), near: 1, far: 60, depth: .unit)
+        }
+        await #expect(processExitsWith: .failure) {
+            _ = Picture.Scene.Camera.perspective(
+                distance: 1,
+                fieldOfView: Angle.Radian.Value(0),
+                viewport: .init(llx: 0, lly: 0, urx: 2, ury: 2),
+                near: 1,
+                far: 60,
+                depth: .unit
+            )
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `A camera that looks at its own place has no direction`() async {
+        await #expect(processExitsWith: .failure) {
+            let lens = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(0.6), aspect: 2, near: 1, far: 60, depth: .unit)
+            _ = Picture.Scene.Camera.looking(at: Point([1, 2, 3]), from: Point([1, 2, 3]), projection: lens)
+        }
+    }
+}

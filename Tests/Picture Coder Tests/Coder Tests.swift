@@ -318,6 +318,15 @@ import Testing
             #expect(writer.digest() == hasher.finalize())
         }
 
+        @Test func `a writer that keeps every byte digests them as one that takes them as it goes`() throws {
+            let picture: Picture = [.fill(Self.square, .solid(.white))]
+            var plain = Picture.Coder.Writer()
+            try plain.write(picture)
+            var digesting = Picture.Coder.Writer.digesting()
+            try digesting.write(picture)
+            #expect(plain.digest() == digesting.digest())
+        }
+
         @Test func `a drawing is read back only by a coder that knows its kind, and one without a form is not written`() throws {
             let dots: Picture = [.fill(Self.square, .image(Picture.Image(Dots(count: 3), placement: Matrix<3, 3, Double>.identity)))]
             let bytes = try dots.bytes()

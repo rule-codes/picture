@@ -26,3 +26,26 @@ extension `Picture Tests`.`Rough outlines and reveals are the same for the same 
         #expect(reveal.outline(1).allSatisfy { $0 == Picture.Plane.Point<2>([50, 0]) })
     }
 }
+
+extension `Picture Tests`.`Rough outlines and reveals are the same for the same seed` {
+    @Test
+    func `A wobbled line keeps its count of points, each moved across the line by no more than twice the amplitude`() {
+        let line = (0..<20).map { Picture.Plane.Point<2>([Double($0) * 3, 7]) }
+        let wobbled = Picture.Rough.wobbled(line, amplitude: 2, wave: 5, seed: .init(seed: 3))
+        #expect(wobbled.count == line.count && wobbled != line)
+        for (moved, still) in zip(wobbled, line) {
+            #expect(abs(moved[0] - still[0]) < 1e-9 && abs(moved[1] - still[1]) <= 4)
+        }
+        #expect(wobbled == Picture.Rough.wobbled(line, amplitude: 2, wave: 5, seed: .init(seed: 3)))
+        #expect(Picture.Rough.wobbled(Array(line.prefix(2)), amplitude: 2, wave: 5, seed: .init(seed: 3)) == Array(line.prefix(2)))
+    }
+
+    @Test
+    func `An ellipse's points lie on it, evenly turned`() {
+        let points = Picture.Plane.Ellipse.points(center: .init([5, 1]), rx: 4, ry: 2, count: 4)
+        #expect(points.count == 4)
+        #expect(points.allSatisfy { abs((($0[0] - 5) / 4) * (($0[0] - 5) / 4) + (($0[1] - 1) / 2) * (($0[1] - 1) / 2) - 1) < 1e-9 })
+        #expect(points[0] == Picture.Plane.Point<2>([9, 1]))
+        #expect(Picture.Plane.Ellipse.points(center: .init([5, 1]), rx: 4, ry: 2, count: 0).isEmpty)
+    }
+}

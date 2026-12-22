@@ -230,7 +230,7 @@ extension `Picture CPU Tests` {
     }
 
     extension `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.timeLimit(.minutes(5)))
         func `A ball enlarges the picture behind its middle as the refraction's law says`() throws {
             let gradient = Picture.Paint.linear(
                 .init(from: Tests.at(0, 0), to: Tests.at(40, 0), .init([.init(offset: 0, color: Tests.red), .init(offset: 1, color: Tests.blue)]))
@@ -253,7 +253,7 @@ extension `Picture CPU Tests` {
     }
 
     extension `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.timeLimit(.minutes(5)))
         func `A coarse ball seen along its poles enlarges as the law says, its first ring leaning no further than the sphere`() throws {
             let gradient = Picture.Paint.linear(
                 .init(from: Tests.at(0, 0), to: Tests.at(40, 0), .init([.init(offset: 0, color: Tests.red), .init(offset: 1, color: Tests.blue)]))

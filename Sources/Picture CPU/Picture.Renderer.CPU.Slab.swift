@@ -41,7 +41,7 @@
 
         static func offset(height: Double, distance: Double, normal: Vector<3, Double>, index: Refraction.Index<Double>) -> Double {
             let sight = Vector<3, Double>([0, 0, -1])
-            let inside = Refraction.Interface(from: .vacuum, into: Swift.max(index, .vacuum)).refracted(sight, at: normal).transmission ?? sight
+            let inside = Refraction.Interface(from: .vacuum, into: Swift.max(index, .vacuum)).refracted(sight, at: normal).value
             let run = height / Swift.max(-inside[2], 1e-6)
             let out = Refraction.Interface(from: Swift.max(index, .vacuum), into: .vacuum).refracted(inside, at: Vector([0, 0, 1])).value
             let beyond = Swift.max(distance, 0) / Swift.max(-out[2], 1e-6)

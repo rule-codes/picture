@@ -180,3 +180,15 @@ extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned do
         #expect(try scene.projected(square, in: behind, tolerance: 0.01) == nil)
     }
 }
+
+extension `Picture Tests`.`A set text is drawn as its glyphs' paths, y turned down` {
+    @Test
+    func `Text without a letter is centred as nothing`() throws {
+        let empty = try Typesetting.Text("", font: Self.font(), size: 20)
+        guard case .group(let group) = empty.centered(.init(.solid(.white)), at: Tests.at(10, 10)) else {
+            Issue.record("A centred text is a group")
+            return
+        }
+        #expect(group.content.elements.count == 1)
+    }
+}

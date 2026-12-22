@@ -37,7 +37,8 @@ extension Typesetting.Text {
         top: Typesetting.Level = .cap(1)
     ) -> Picture.Element {
         let anchored = self.point(at: anchor)
-        let middle = (-(lines.last?.baseline ?? 0) - top.height(in: metrics)) / 2
+        let baseline = lines.reduce(0) { $1.baseline }
+        let middle = (-baseline - top.height(in: metrics)) / 2
         let move = Picture.Transform.translation(x: point[0] - anchored[0], y: point[1] - middle)
         return .group(Picture.Group([.shape(shape(fill))], transform: move))
     }

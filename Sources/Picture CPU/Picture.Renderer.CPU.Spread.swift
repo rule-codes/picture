@@ -76,7 +76,7 @@
             switch self {
             case .exact(let kernel):
                 let first = -(kernel.weights.count / 2)
-                let heaviest = Double(kernel.weights.max() ?? 0)
+                let heaviest = Double(kernel.weights.reduce(0, Swift.max))
                 return Self.chained(
                     kernel.weights.enumerated().map { tap in
                         (Int32(first + tap.offset), Double(tap.element) >= heaviest * Self.faintest ? Double(tap.element) : 0)

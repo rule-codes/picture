@@ -42,11 +42,7 @@
                 }
                 return [fold, tone]
             }
-            guard case .zoom(let zoom) = effect else {
-                return try Self(effect, transform, inverse).map { [$0] } ?? []
-            }
-            guard zoom.amount != 0 else { return [] }
-            guard let ratio = ratio(of: zoom) else {
+            guard case .zoom(let zoom) = effect, zoom.amount != 0, let ratio = ratio(of: zoom) else {
                 return try Self(effect, transform, inverse).map { [$0] } ?? []
             }
             let fine = Picture.Effect.Zoom(center: zoom.center, amount: 1 - ratio)
@@ -153,11 +149,12 @@
                     return { x, y, pixel in
                         let cell = grain.cell(at: Picture.Renderer.CPU.point(inverse, Double(x) + 0.5, Double(y) + 0.5))
                         let place = x - columns.lowerBound
+                        guard let cell else { return grain.pixel(pixel, share: 0) }
                         if cells[place] != cell {
                             if place > 0, cells[place - 1] == cell {
                                 shares[place] = shares[place - 1]
                             } else {
-                                shares[place] = cell.map(grain.share(of:)) ?? 0
+                                shares[place] = grain.share(of: cell)
                             }
                             cells[place] = cell
                         }
