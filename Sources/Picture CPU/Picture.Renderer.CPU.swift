@@ -6,7 +6,7 @@
     }
 
     extension Picture.Renderer.CPU {
-        package static let edition = 14
+        package static let edition = 15
 
         package static let tolerance: Double = 0.1
 
