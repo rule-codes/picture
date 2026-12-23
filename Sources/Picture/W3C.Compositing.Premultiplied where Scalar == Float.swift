@@ -1,4 +1,4 @@
-import IEC_61966_Pixel
+import IEC_61966_2_1_Pixel
 public import Pixel
 public import W3C_Compositing
 
