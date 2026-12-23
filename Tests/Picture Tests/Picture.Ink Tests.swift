@@ -9,7 +9,7 @@ extension `Picture Tests` {
 }
 
 extension `Picture Tests`.`An ink sets text in its font at its size and tracking` {
-    static let font = ISO.`1449622`.FontFile(
+    static let font = ISO.`14496-22`.FontFile(
         sketches: [.init(advance: 500, contours: [[(0, 0), (400, 0), (400, 700), (0, 700)]]), .init(advance: 600), .init(advance: 300)],
         mapping: [0x41: 0, 0x31: 1, 0x32: 2]
     )
