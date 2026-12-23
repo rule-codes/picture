@@ -13,7 +13,7 @@ extension Picture.Reading {
         (UInt32(0x21)...0x7E).compactMap { Unicode.Scalar($0) }
         + ["…", "·", "▲", "❯", "—", "–", "’", "‘", "“", "”", "é", "×", "→", "✓", "•"]
 
-    public init(fonts: [ISO.`1449622`.FontFile], scalars: [Unicode.Scalar] = Self.scalars) {
+    public init(fonts: [ISO.`14496-22`.FontFile], scalars: [Unicode.Scalar] = Self.scalars) {
         var letters: [[Int]: [Letter]] = [:]
         for font in fonts {
             var seen: Set<UInt16> = []
