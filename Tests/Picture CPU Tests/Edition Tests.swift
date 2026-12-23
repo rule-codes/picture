@@ -14,12 +14,12 @@ extension `Picture CPU Tests` {
     extension `Picture CPU Tests`.`The edition names the drawing: a picture of each feature draws the pixels recorded at it` {
         typealias Tests = `Picture CPU Tests`
 
-        static let recorded = 14
+        static let recorded = 15
 
         static let digests: [String: UInt64] = [
             "blur": 16_365_094_295_220_398_297,
             "blur wide": 12_362_251_832_773_303_258,
-            "body": 8_527_800_839_727_613_351,
+            "body": 13_451_834_835_075_152_324,
             "body perspective": 8_130_080_204_655_100_710,
             "chromatic": 7_601_239_310_432_139_073,
             "clip": 9_197_774_706_600_063_139,
