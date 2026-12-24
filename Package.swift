@@ -87,6 +87,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/nist-fips-180", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         // What the GPU runs too: light, and Embedded Swift, so that `rule shader` can compile it.
@@ -140,6 +141,7 @@ let package = Package(
                 .product(name: "Vector", package: "vector"),
                 .product(name: "W3C Compositing", package: "w3c-compositing"),
                 .product(name: "Interface", package: "interface"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(

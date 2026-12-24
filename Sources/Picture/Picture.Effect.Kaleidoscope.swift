@@ -1,29 +1,17 @@
 public import Angle
 import Numeric
 internal import Picture_Shader
+internal import Product_Macro
 public import Raster
 
 extension Picture.Effect {
+    @Memberwise
     public struct Kaleidoscope: Sendable, Hashable {
         public var center: Picture.Plane.Point<2>
         public var segments: Cardinal
-        public var rotation: Angle.Radian.Value<Double>
+        public var rotation: Angle.Radian.Value<Double> = .zero
         public var seam: Seam?
         public var spokes: Picture.Color?
-
-        public init(
-            center: Picture.Plane.Point<2>,
-            segments: Cardinal,
-            rotation: Angle.Radian.Value<Double> = .zero,
-            seam: Seam? = nil,
-            spokes: Picture.Color? = nil
-        ) {
-            self.center = center
-            self.segments = segments
-            self.rotation = rotation
-            self.seam = seam
-            self.spokes = spokes
-        }
     }
 }
 

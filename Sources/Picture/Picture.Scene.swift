@@ -1,30 +1,18 @@
 public import Geometry
 public import Matrix
 public import Point
+internal import Product_Macro
 import Standard_Library_Extensions
 
 extension Picture {
+    @Memberwise
     public struct Scene: Sendable, Hashable {
         public var camera: Camera
         public var viewport: Picture.Plane.Rectangle
         public var models: [Model]
         public var haze: Haze?
 
-        public var shadows: [Picture.Glass.Shadow]
-
-        public init(
-            camera: Camera,
-            viewport: Picture.Plane.Rectangle,
-            models: [Model],
-            haze: Haze? = nil,
-            shadows: [Picture.Glass.Shadow] = []
-        ) {
-            self.camera = camera
-            self.viewport = viewport
-            self.models = models
-            self.haze = haze
-            self.shadows = shadows
-        }
+        public var shadows: [Picture.Glass.Shadow] = []
     }
 }
 
