@@ -1,5 +1,5 @@
 import Byte
-import NIST_FIPS_180_4
+import NIST_FIPS_180
 import Testing
 
 @testable import Picture_Coder
@@ -313,7 +313,7 @@ import Testing
             var writer = Picture.Coder.Writer.digesting()
             try writer.write(picture)
             #expect(writer.bytes.count < 1 << 16)
-            var hasher = NIST.FIPS.`180-4`.SHA256.Hasher()
+            var hasher = NIST.FIPS.`180`.SHA256.Hasher()
             hasher.update(bytes)
             #expect(writer.digest() == hasher.finalize())
         }

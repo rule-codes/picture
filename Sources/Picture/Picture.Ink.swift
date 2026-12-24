@@ -1,6 +1,6 @@
 extension Picture {
     public struct Ink: Hashable, Sendable {
-        public var font: ISO.`14496-22`.FontFile
+        public var font: ISO.`14496`.`22`.FontFile
 
         public var size: Double
 
@@ -8,7 +8,7 @@ extension Picture {
 
         public var tracking: Double
 
-        public init(font: ISO.`14496-22`.FontFile, size: Double, color: Picture.Color, tracking: Double = 0) {
+        public init(font: ISO.`14496`.`22`.FontFile, size: Double, color: Picture.Color, tracking: Double = 0) {
             self.font = font
             self.size = size
             self.color = color

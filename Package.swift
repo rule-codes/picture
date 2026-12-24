@@ -84,7 +84,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/w3c-png", branch: "main"),
         .package(url: "https://github.com/rule-codes/thread", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-cache", branch: "main"),
-        .package(url: "https://github.com/rule-codes/nist-fips-180-4", branch: "main"),
+        .package(url: "https://github.com/rule-codes/nist-fips-180", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
     ],
@@ -180,7 +180,7 @@ let package = Package(
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
-                .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
+                .product(name: "NIST FIPS 180", package: "nist-fips-180"),
                 .product(name: "Tagged", package: "tagged"),
             ]
         ),
@@ -316,7 +316,7 @@ let package = Package(
                 .target(name: "Picture Coder"),
                 .target(name: "Picture Test Support"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
+                .product(name: "NIST FIPS 180", package: "nist-fips-180"),
             ]
         ),
         .testTarget(

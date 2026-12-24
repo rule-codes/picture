@@ -2,7 +2,7 @@
     import Binary
     public import Byte
     import Coder
-    public import NIST_FIPS_180_4
+    public import NIST_FIPS_180
     public import Picture
     import Tagged
 
@@ -10,7 +10,7 @@
         @frozen public struct Writer: Sendable {
             public var bytes: [Byte]
 
-            @usableFromInline var hasher: NIST.FIPS.`180-4`.SHA256.Hasher?
+            @usableFromInline var hasher: NIST.FIPS.`180`.SHA256.Hasher?
 
             @usableFromInline var sources: [Picture.Image.Source: Int] = [:]
 
@@ -25,13 +25,13 @@
 
         public static func digesting() -> Self {
             var writer = Self()
-            writer.hasher = NIST.FIPS.`180-4`.SHA256.Hasher()
+            writer.hasher = NIST.FIPS.`180`.SHA256.Hasher()
             writer.bytes.reserveCapacity(block + 1024)
             return writer
         }
 
-        public consuming func digest() -> NIST.FIPS.`180-4`.Digest {
-            var hasher = hasher ?? NIST.FIPS.`180-4`.SHA256.Hasher()
+        public consuming func digest() -> NIST.FIPS.`180`.Digest {
+            var hasher = hasher ?? NIST.FIPS.`180`.SHA256.Hasher()
             hasher.update(bytes)
             return hasher.finalize()
         }
