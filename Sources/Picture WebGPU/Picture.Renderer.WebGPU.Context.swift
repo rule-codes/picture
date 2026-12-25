@@ -45,6 +45,9 @@
         }
     }
 
+    @available(*, unavailable, message: "Its textures and pipelines are numbers in tables that only the JavaScript thread that made them holds.")
+    extension Picture.Renderer.WebGPU.Context: Sendable {}
+
     extension Picture.Renderer.WebGPU.Context {
         public var words: Int { peak }
 

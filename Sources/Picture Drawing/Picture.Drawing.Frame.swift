@@ -2,7 +2,7 @@
     public import Picture
 
     extension Picture.Drawing {
-        public struct Frame: Sendable, Equatable {
+        public struct Frame: Sendable, Hashable {
             public var pixels: Pixels
             public var left: [Fallback]
 

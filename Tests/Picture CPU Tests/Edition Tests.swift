@@ -60,6 +60,10 @@ extension `Picture CPU Tests` {
             "body": 11_500_549_577_259_860_218
         ]
 
+        struct Redrawn: Swift.Error {
+            let digests: [String: UInt64]
+        }
+
         static var expected: [String: UInt64] {
             #if os(Windows)
                 digests.merging(windows) { _, windows in windows }
@@ -265,11 +269,10 @@ extension `Picture CPU Tests` {
                 try Picture.Renderer.cpu.render(picture, into: &one)
                 drawn[name] = Self.digest(one)
             }
-            let changed = drawn.keys.sorted().filter { drawn[$0] != Self.expected[$0] }
+            let differing = drawn.filter { $0.value != Self.expected[$0.key] }
             #expect(Picture.Renderer.CPU.edition == Self.recorded, "the edition moved: record the digests at it")
-            if !changed.isEmpty {
-                let drawing = changed.map { "\"\($0)\": \(drawn[$0] ?? 0)" }.joined(separator: ", ")
-                Issue.record("drawing changed: raise the edition and record the new digests: \(drawing)")
+            if !differing.isEmpty {
+                Issue.record(Redrawn(digests: differing), "drawing changed: raise the edition and record the new digests")
             }
         }
     }

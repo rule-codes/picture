@@ -80,6 +80,15 @@ extension `Picture CPU Tests` {
         }
 
         @Test(.timeLimit(.minutes(1)))
+        func `The drawing that is absent refuses a frame in either form`() async {
+            for form in [Picture.Drawing.Form.working, .encoded] {
+                await #expect(throws: Picture.Renderer.Error.absent) {
+                    try await Picture.Drawing.absent.draw(.empty, width: 6, height: 6, over: .transparent, as: form)
+                }
+            }
+        }
+
+        @Test(.timeLimit(.minutes(1)))
         func `Drawing through a renderer gives its frames in either form`() async throws {
             let picture: Picture = [Tests.fill(Tests.rectangle(0, 0, 3, 3), Tests.translucent)]
             var plain = Tests.canvas(6, 6)
