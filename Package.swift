@@ -260,7 +260,7 @@ let package = Package(
                 .target(name: "Picture WebGPU"),
                 .target(name: "Picture Sample"),
                 .product(name: "Shader", package: "shader"),
-                .product(name: "Shader WebGPU", package: "shader"),
+                .product(name: "Shader WebGPU", package: "shader", condition: .when(traits: ["WebGPU"])),
             ],
             path: "Tests/Picture WebGPU Fixture",
             swiftSettings: [.enableExperimentalFeature("Extern")]
