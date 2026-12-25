@@ -20,8 +20,10 @@
             var next: UInt64 = 1
             var turn = 0
 
-            init(keeping pixels: Int = 0) {
+            init(keeping pixels: Int = 0, among owners: Int = 1) {
                 self.cache = Picture.Renderer.CPU.Cache(bound: pixels)
+                self.sheets = Sheets(bound: (1 << 30) / Swift.max(owners, 1))
+                self.images = Images(bound: (1 << 30) / Swift.max(owners, 1))
             }
         }
     }

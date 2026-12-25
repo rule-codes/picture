@@ -16,13 +16,15 @@
             var claimed: [Images.Key: UInt64] = [:]
             var room: CheckedContinuation<Void, Never>?
             let thread = Thread.Executor()
+            let owners: Int
 
             nonisolated public let device: any MTLDevice
 
-            public init?(keeping pixels: Cardinal? = nil, timing: Shader.Metal.Timing? = nil) {
-                guard let context = Context(keeping: pixels, timing: timing) else { return nil }
+            public init?(keeping pixels: Cardinal? = nil, timing: Shader.Metal.Timing? = nil, among owners: Cardinal = 1) {
+                guard let context = Context(keeping: pixels, timing: timing, among: owners) else { return nil }
                 self.device = context.device
                 self.context = context
+                self.owners = Swift.max(Int(clamping: owners), 1)
             }
         }
     }
@@ -102,7 +104,7 @@
             waiting.removeValue(forKey: turns.serving)?.resume()
         }
 
-        var bound: Int { Int(clamping: device.recommendedMaxWorkingSetSize / 4) }
+        var bound: Int { Int(clamping: device.recommendedMaxWorkingSetSize / 4) / owners }
 
         func free() {
             room?.resume()

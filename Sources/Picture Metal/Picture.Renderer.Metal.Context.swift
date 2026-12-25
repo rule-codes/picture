@@ -12,7 +12,7 @@
             let empty: any MTLBuffer
             var stores: Stores
 
-            public init?(keeping pixels: Cardinal? = nil, timing: Shader.Metal.Timing? = nil) {
+            public init?(keeping pixels: Cardinal? = nil, timing: Shader.Metal.Timing? = nil, among owners: Cardinal = 1) {
                 guard let gpu = Device.shared, let empty = gpu.device.makeBuffer(length: 16, options: .storageModeShared) else { return nil }
                 var lanes: [any MTLCommandQueue] = []
                 for _ in 0..<Images.lanes {
@@ -21,7 +21,7 @@
                 }
                 self.setup = Setup(gpu: gpu, lanes: lanes, timing: timing)
                 self.empty = empty
-                self.stores = Stores(keeping: pixels.map { Int(clamping: $0) } ?? Picture.Renderer.CPU.keeping)
+                self.stores = Stores(keeping: pixels.map { Int(clamping: $0) } ?? Picture.Renderer.CPU.keeping, among: Int(clamping: owners))
             }
         }
     }
