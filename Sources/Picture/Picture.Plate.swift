@@ -19,7 +19,8 @@ extension Picture {
 
 extension Picture.Plate {
     public func elements(_ rectangle: Picture.Plane.Rectangle) -> [Picture.Element] {
-        elements(rectangle, outline: corners.path(rectangle))
+        guard edge != nil || coat != nil else { return surface.elements(rectangle, corners: corners) }
+        return elements(rectangle, outline: corners.path(rectangle))
     }
 
     public func elements(_ rectangle: Picture.Plane.Rectangle, outline: Picture.Plane.Path) -> [Picture.Element] {

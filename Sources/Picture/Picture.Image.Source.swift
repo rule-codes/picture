@@ -29,8 +29,7 @@ extension Picture.Image.Source {
     }
 
     public func drawing(at fraction: Double) -> Self? {
-        guard let smaller = drawing.drawing(at: fraction) else { return nil }
-        return Self(smaller)
+        drawing.source(at: fraction)
     }
 
     public func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
@@ -50,6 +49,10 @@ extension Picture.Image.Source: Hashable {
 }
 
 extension Picture.Image.Drawing {
+    fileprivate func source(at fraction: Double) -> Picture.Image.Source? {
+        drawing(at: fraction).map { Picture.Image.Source($0) }
+    }
+
     fileprivate func matches(_ source: Picture.Image.Source) -> Bool {
         source.drawing as? Self == self
     }

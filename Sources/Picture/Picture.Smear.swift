@@ -44,13 +44,11 @@ extension Picture.Smear {
             let back = Picture.Transform.identity.mixed(to: transform, at: 1 - fraction)
             var moved = image
             moved.placement = Matrix<3, 3, Double>(back).multiplied(by: image.placement)
-            let outline = corners.map { back.applied(to: Vector([$0.0, $0.1])) }.map { Picture.Plane.Point<2>([$0[0], $0[1]]) }
-            let path: Picture.Plane.Path
-            do throws(Picture.Plane.Polygon.Error) {
-                path = Picture.Plane.Path([try Picture.Plane.Polygon(vertices: outline)])
-            } catch {
-                return []
+            let outline = corners.map { corner in
+                let place = back.applied(to: Vector([corner.0, corner.1]))
+                return Picture.Plane.Point<2>([place[0], place[1]])
             }
+            guard let path = Picture.Plane.Path.polygon(vertices: outline) else { return [] }
             return [.fill(path, .image(moved))]
         }
     }

@@ -59,10 +59,9 @@ extension Picture {
         resolution: Double = 0.5
     ) -> Self {
         let count = Int(clamping: octaves)
-        let passes = (0..<count).map { octave in
+        return lit(passes: count, in: rectangle, strength: strength, scale: scale, resolution: resolution) { octave in
             [Effect.threshold(threshold), .blur(Effect.Blur(deviation: deviation / Double(1 << Swift.min(octave, 62))))]
         }
-        return lit(by: passes, in: rectangle, strength: strength, scale: scale, resolution: resolution)
     }
 
     public func rays(
@@ -76,17 +75,24 @@ extension Picture {
         resolution: Double = 0.5
     ) -> Self {
         let count = length == 0 ? 0 : Int(clamping: streaks)
-        let passes = (0..<count).map { streak in
+        return lit(passes: count, in: rectangle, strength: strength, scale: scale, resolution: resolution) { streak in
             [Effect.threshold(threshold), .zoom(Effect.Zoom(center: center, amount: length * Double(streak + 1) / Double(count)))]
         }
-        return lit(by: passes, in: rectangle, strength: strength, scale: scale, resolution: resolution)
     }
 
-    func lit(by passes: [[Effect]], in rectangle: Plane.Rectangle, strength: Float, scale: Double, resolution: Double) -> Self {
+    func lit(
+        passes count: Int,
+        in rectangle: Plane.Rectangle,
+        strength: Float,
+        scale: Double,
+        resolution: Double,
+        effects: (_ pass: Int) -> [Effect]
+    ) -> Self {
         let kept = Element.image(self, in: rectangle, scale: scale)
-        guard !passes.isEmpty, strength != 0 else { return [kept] }
-        let share = 1 / Float(passes.count)
-        let light = Self(passes.map { .layer(Layer([kept], effects: $0, opacity: share, operator: .lighter)) })
+        guard count > 0, strength != 0 else { return [kept] }
+        let share = 1 / Float(count)
+        let source: Self = [kept]
+        let light = Self((0..<count).map { .layer(Layer(source, effects: effects($0), opacity: share, operator: .lighter)) })
         let spread = Element.image(light, in: rectangle, scale: scale * resolution)
         return [kept, .layer(Layer([spread], opacity: strength, operator: .lighter))]
     }
@@ -108,6 +114,7 @@ extension Picture {
         _ picture: (_ fraction: Double) throws(Failure) -> Self
     ) throws(Failure) -> Self {
         let count = Int(clamping: samples)
+        if count == 1 { return try picture(0.5) }
         var pictures: [Self] = []
         pictures.reserveCapacity(count)
         for sample in 0..<count {

@@ -34,10 +34,10 @@ extension Picture.Rough {
     ) -> [Picture.Plane.Point<2>] {
         let total = Int(bitPattern: count)
         guard total > 0 else { return [] }
-        var noise = Noise<1, Double>.Wave(Noise<1, Double>(seed: seed))
+        let noise = Noise<1, Double>(seed: seed)
         return (0..<total).map { index in
             let angle = 2 * Double.pi * Double(index) / Double(total)
-            let radius = 1 + rough * noise.value(at: Double(index) * 0.9)
+            let radius = 1 + rough * noise.wave(at: Double(index) * 0.9)
             return Picture.Plane.Point<2>([center[0] + rx * radius * Double.cos(angle), center[1] + ry * radius * Double.sin(angle)])
         }
     }

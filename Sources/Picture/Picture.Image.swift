@@ -129,7 +129,8 @@ extension Picture.Image {
         edge: Raster<Picture.Pixel>.Edge = .constant(.transparent),
         through renderer: Picture.Renderer
     ) throws(Picture.Renderer.Error) {
-        self = try Self(copy picture, in: rectangle, scale: scale, samples: samples, sampling: sampling, edge: edge).drawn(through: renderer)
+        let part = Part(copy picture, in: rectangle, scale: scale, samples: samples)
+        self.init(try part.raster(through: renderer), placement: part.placement, sampling: sampling, edge: edge)
     }
 }
 

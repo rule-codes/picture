@@ -87,21 +87,16 @@ extension Picture.Reveal {
     }
 
     public func front(_ strengths: [Double], width: Double = 22, softness: Double = 6) -> Picture.Element {
-        let fills: [(Int, Picture.Element)] = seeds.indices.compactMap { index in
+        let fills: [(index: Int, element: Picture.Element)] = seeds.indices.compactMap { index in
             guard seeds[index].size > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(Ordinal(UInt(index)), inset: 0.03)) else { return nil }
             return (index, .fill(shape, .solid(.white)))
         }
-        let every = fills.map(\.1)
-        let slots = Dictionary(uniqueKeysWithValues: fills.enumerated().map { ($1.0, $0) })
         let rings: [Picture.Element] = seeds.indices.compactMap { index in
             let strength = index < strengths.count ? strengths[index] : 0
             guard strength > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(Ordinal(UInt(index)), inset: 0.012)) else { return nil }
-            var ring: [Picture.Element] = [
-                .stroke(shape, .solid(Picture.Color.white.with(alpha: Float(strength))), width: width, join: .round, cap: .round)
-            ]
-            var others = every
-            if let slot = slots[index] { others.remove(at: slot) }
-            if !others.isEmpty { ring.append(.layer(Picture.Layer(Picture(others), operator: .destinationOut))) }
+            let stroke = Picture.Element.stroke(shape, .solid(Picture.Color.white.with(alpha: Float(strength))), width: width, join: .round, cap: .round)
+            let others = fills.compactMap { $0.index == index ? nil : $0.element }
+            let ring: [Picture.Element] = others.isEmpty ? [stroke] : [stroke, .layer(Picture.Layer(Picture(others), operator: .destinationOut))]
             return .layer(Picture.Layer(Picture(ring)))
         }
         return .layer(Picture.Layer(Picture(rings), effects: edges(softness), operator: .destinationIn))
