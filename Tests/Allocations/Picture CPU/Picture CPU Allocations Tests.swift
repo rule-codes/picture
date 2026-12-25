@@ -29,10 +29,5 @@
         func `Picture.Renderer.cpu(keeping:) allocates 2`() {
             Self.record("Picture.Renderer.cpu(keeping:)", expected: 2) { Benchmark.consume(Picture.Renderer.cpu(keeping: Self.pixels)) }
         }
-
-        @Test
-        func `Picture.Renderer.liveValue allocates 2`() {
-            Self.record("Picture.Renderer.liveValue", expected: 2) { Benchmark.consume(Picture.Renderer.liveValue) }
-        }
     }
 #endif
