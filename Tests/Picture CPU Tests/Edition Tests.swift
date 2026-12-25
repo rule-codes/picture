@@ -56,20 +56,8 @@ extension `Picture CPU Tests` {
             "zoom whole": 6_946_551_177_346_062_151,
         ]
 
-        static let windows: [String: UInt64] = [
-            "body": 11_500_549_577_259_860_218
-        ]
-
         struct Redrawn: Swift.Error {
             let digests: [String: UInt64]
-        }
-
-        static var expected: [String: UInt64] {
-            #if os(Windows)
-                digests.merging(windows) { _, windows in windows }
-            #else
-                digests
-            #endif
         }
 
         static let backdrop: [Picture.Element] = [
@@ -269,7 +257,7 @@ extension `Picture CPU Tests` {
                 try Picture.Renderer.cpu.render(picture, into: &one)
                 drawn[name] = Self.digest(one)
             }
-            let differing = drawn.filter { $0.value != Self.expected[$0.key] }
+            let differing = drawn.filter { $0.value != Self.digests[$0.key] }
             #expect(Picture.Renderer.CPU.edition == Self.recorded, "the edition moved: record the digests at it")
             if !differing.isEmpty {
                 Issue.record(Redrawn(digests: differing), "drawing changed: raise the edition and record the new digests")
