@@ -10,24 +10,50 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/picture", branch: "main")`
 - `.product(name: "Picture", package: "picture")`
-- `.product(name: "Picture CPU", package: "picture")`
-- `.product(name: "Picture Coder", package: "picture")`
+- `.product(name: "Picture CPU", package: "picture")`, which needs `traits: ["CPU"]` on the `.package` line
+- `.product(name: "Picture Coder", package: "picture")`, which needs `traits: ["Coder"]` on the `.package` line
+- `.product(name: "Picture Drawing", package: "picture")`, which needs `traits: ["Drawing"]` on the `.package` line
 - `.product(name: "Picture Dependency", package: "picture")`
-- `.product(name: "Picture Drawing", package: "picture")`
-- `.product(name: "Picture Metal", package: "picture")`
-- `.product(name: "Picture WebGPU", package: "picture")`
-- `.product(name: "Picture PNG", package: "picture")`
-- `.product(name: "Picture ISO 18004", package: "picture")`
+- `.product(name: "Picture Metal", package: "picture")`, which needs `traits: ["Metal"]` on the `.package` line
+- `.product(name: "Picture WebGPU", package: "picture")`, which needs `traits: ["WebGPU"]` on the `.package` line
+- `.product(name: "Picture PNG", package: "picture")`, which needs `traits: ["PNG"]` on the `.package` line
+- `.product(name: "Picture ISO 18004", package: "picture")`, which needs `traits: ["ISO_18004"]` on the `.package` line
 - `.product(name: "Picture Store", package: "picture")`
 - `.product(name: "Picture Test Support", package: "picture")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Lazy` here has the same name as the one of guillermomuntaner/Burritos; to use both, write:
+
+`.product(name: "Burritos", package: "Burritos", moduleAliases: ["Lazy": "BurritosLazy"])`
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
 - `Picture` (library)
 - `Picture CPU` (library)
 - `Picture Coder` (library)
-- `Picture Dependency` (library)
 - `Picture Drawing` (library)
+- `Picture Dependency` (library)
 - `Picture Metal` (library)
 - `Picture WebGPU` (library)
 - `Picture PNG` (library)
