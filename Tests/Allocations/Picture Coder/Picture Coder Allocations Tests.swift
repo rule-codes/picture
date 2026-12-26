@@ -244,14 +244,14 @@
         func `Picture.Clip.write(into:) allocates 1`() {
             var argument1 = Self.coderInput1
             // CEILING: The bytes written into an empty buffer, which the writer keeps: one allocation.
-            Self.record("Picture.Clip.write(into:)", expected: 1) { Benchmark.consume(try? Self.coderInput11.write(into: &argument1)) }
+            Self.record("Picture.Clip.write(into:)", expected: 1) { do { Benchmark.consume(try Self.coderInput11.write(into: &argument1)) } catch {} }
         }
 
         @Test
         func `Picture.Coder.Part.parse(_:) allocates 1`() {
             var argument1 = Self.coderInput4
             // CEILING: The reader's table of the drawing kinds it reads: one allocation.
-            Self.record("Picture.Coder.Part.parse(_:)", expected: 1) { Benchmark.consume(try? Self.coderInput12.parse(&argument1)) }
+            Self.record("Picture.Coder.Part.parse(_:)", expected: 1) { do { Benchmark.consume(try Self.coderInput12.parse(&argument1)) } catch {} }
         }
 
         @Test
@@ -342,49 +342,49 @@
         func `Picture.Coder.parse(_:) allocates 1`() {
             var argument1 = Self.coderInput4
             // CEILING: The reader's table of the drawing kinds it reads: one allocation.
-            Self.record("Picture.Coder.parse(_:)", expected: 1) { Benchmark.consume(try? Self.coderInput40.parse(&argument1)) }
+            Self.record("Picture.Coder.parse(_:)", expected: 1) { do { Benchmark.consume(try Self.coderInput40.parse(&argument1)) } catch {} }
         }
 
         @Test
         func `Picture.Element.write(into:) allocates 1`() {
             var argument1 = Self.coderInput1
             // CEILING: The bytes written into an empty buffer, which the writer keeps: one allocation.
-            Self.record("Picture.Element.write(into:)", expected: 1) { Benchmark.consume(try? Self.coderInput44.write(into: &argument1)) }
+            Self.record("Picture.Element.write(into:)", expected: 1) { do { Benchmark.consume(try Self.coderInput44.write(into: &argument1)) } catch {} }
         }
 
         @Test
         func `Picture.Image.Part.write(into:) allocates 1`() {
             var argument1 = Self.coderInput1
             // CEILING: The bytes written into an empty buffer, which the writer keeps: one allocation.
-            Self.record("Picture.Image.Part.write(into:)", expected: 1) { Benchmark.consume(try? Self.coderInput53.write(into: &argument1)) }
+            Self.record("Picture.Image.Part.write(into:)", expected: 1) { do { Benchmark.consume(try Self.coderInput53.write(into: &argument1)) } catch {} }
         }
 
         @Test
         func `Picture.Paint.Radial.write(into:) allocates 1`() {
             var argument1 = Self.coderInput1
             // CEILING: The bytes written into an empty buffer, which the writer keeps: one allocation.
-            Self.record("Picture.Paint.Radial.write(into:)", expected: 1) { Benchmark.consume(try? Self.coderInput57.write(into: &argument1)) }
+            Self.record("Picture.Paint.Radial.write(into:)", expected: 1) { do { Benchmark.consume(try Self.coderInput57.write(into: &argument1)) } catch {} }
         }
 
         @Test
         func `Picture.Scene.Model.write(into:) allocates 1`() {
             var argument1 = Self.coderInput1
             // CEILING: The bytes written into an empty buffer, which the writer keeps: one allocation.
-            Self.record("Picture.Scene.Model.write(into:)", expected: 1) { Benchmark.consume(try? Self.coderInput65.write(into: &argument1)) }
+            Self.record("Picture.Scene.Model.write(into:)", expected: 1) { do { Benchmark.consume(try Self.coderInput65.write(into: &argument1)) } catch {} }
         }
 
         @Test
         func `Picture.Shape.write(into:) allocates 1`() {
             var argument1 = Self.coderInput1
             // CEILING: The bytes written into an empty buffer, which the writer keeps: one allocation.
-            Self.record("Picture.Shape.write(into:)", expected: 1) { Benchmark.consume(try? Self.coderInput66.write(into: &argument1)) }
+            Self.record("Picture.Shape.write(into:)", expected: 1) { do { Benchmark.consume(try Self.coderInput66.write(into: &argument1)) } catch {} }
         }
 
         @Test
         func `Picture.Sprites.write(into:) allocates 1`() {
             var argument1 = Self.coderInput1
             // CEILING: The bytes written into an empty buffer, which the writer keeps: one allocation.
-            Self.record("Picture.Sprites.write(into:)", expected: 1) { Benchmark.consume(try? Self.coderInput70.write(into: &argument1)) }
+            Self.record("Picture.Sprites.write(into:)", expected: 1) { do { Benchmark.consume(try Self.coderInput70.write(into: &argument1)) } catch {} }
         }
     }
 #endif

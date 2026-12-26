@@ -34,13 +34,13 @@
         @Test
         func `Raster.init(_:) allocates 2`() {
             // CEILING: The raster's pixels, and the table of the linear value of each sample level: two allocations.
-            Self.record("Raster.init(_:)", expected: 2) { Benchmark.consume(try? Raster<Picture.Pixel>(Self.pngInput5)) }
+            Self.record("Raster.init(_:)", expected: 2) { do { Benchmark.consume(try Raster<Picture.Pixel>(Self.pngInput5)) } catch {} }
         }
 
         @Test
         func `W3C.PNG.Image.init(_:) allocates 1`() {
             // CEILING: The image's own bytes: one allocation.
-            Self.record("W3C.PNG.Image.init(_:)", expected: 1) { Benchmark.consume(try? W3C.PNG.Image(Self.pngInput8)) }
+            Self.record("W3C.PNG.Image.init(_:)", expected: 1) { do { Benchmark.consume(try W3C.PNG.Image(Self.pngInput8)) } catch {} }
         }
     }
 #endif

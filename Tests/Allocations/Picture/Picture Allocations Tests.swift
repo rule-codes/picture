@@ -337,7 +337,7 @@
         @Test
         func `Picture.Image.Part.raster(through:) allocates 3`() {
             // CEILING: The raster's pixels, and the group the renderer is given: its array and its box.
-            Self.record("Picture.Image.Part.raster(through:)", expected: 3) { Benchmark.consume(try? Self.pictureInput68.raster(through: Self.pictureInput71)) }
+            Self.record("Picture.Image.Part.raster(through:)", expected: 3) { do { Benchmark.consume(try Self.pictureInput68.raster(through: Self.pictureInput71)) } catch {} }
         }
 
         @Test
@@ -363,7 +363,7 @@
         @Test
         func `Picture.Image.Source.raster(through:) allocates 3`() {
             // CEILING: The raster's pixels, and the group the renderer is given: its array and its box.
-            Self.record("Picture.Image.Source.raster(through:)", expected: 3) { Benchmark.consume(try? Self.pictureInput76.raster(through: Self.pictureInput71)) }
+            Self.record("Picture.Image.Source.raster(through:)", expected: 3) { do { Benchmark.consume(try Self.pictureInput76.raster(through: Self.pictureInput71)) } catch {} }
         }
 
         @Test
@@ -394,14 +394,14 @@
         func `Picture.Image.init(_:in:scale:samples:sampling:edge:through:) allocates 3`() {
             // CEILING: The raster's pixels, and the group the renderer is given: its array and its box.
             Self.record("Picture.Image.init(_:in:scale:samples:sampling:edge:through:)", expected: 3) {
-                Benchmark.consume(try? Picture.Image(Self.pictureInput41, in: Self.pictureInput16, scale: Self.pictureInput3, through: Self.pictureInput71))
+                do { Benchmark.consume(try Picture.Image(Self.pictureInput41, in: Self.pictureInput16, scale: Self.pictureInput3, through: Self.pictureInput71)) } catch {}
             }
         }
 
         @Test
         func `Picture.Ink.text(_:size:figures:) allocates 4`() {
             // CEILING: The typesetting package's text initializer makes them; this method only passes its arguments on.
-            Self.record("Picture.Ink.text(_:size:figures:)", expected: 4) { Benchmark.consume(try? Self.pictureInput103.text(Self.pictureInput12)) }
+            Self.record("Picture.Ink.text(_:size:figures:)", expected: 4) { do { Benchmark.consume(try Self.pictureInput103.text(Self.pictureInput12)) } catch {} }
         }
 
         @Test
