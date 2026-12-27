@@ -80,15 +80,15 @@ extension `Picture CPU Tests` {
             )
         }
 
-        static func time(_ picture: Picture, runs: Int = 3) throws -> String {
-            let quarter: Picture = [.group(.init(picture, transform: .init(rows: [[0.25, 0, 0], [0, 0.25, 0]])))]
+        static func time(_ picture: Picture, runs: Int = 3, scale: Double = 0.25) throws -> String {
+            let small: Picture = [.group(.init(picture, transform: .init(rows: [[scale, 0, 0], [0, scale, 0]])))]
             func best(_ renderer: Picture.Renderer) throws -> Duration {
                 var best = Duration.seconds(1000)
                 for _ in 0..<runs {
-                    var raster = Tests.canvas(480, 270, .transparent)
+                    var raster = Tests.canvas(UInt(1920 * scale), UInt(1080 * scale), .transparent)
                     let clock = ContinuousClock()
                     let start = clock.now
-                    try renderer.render(quarter, into: &raster)
+                    try renderer.render(small, into: &raster)
                     best = min(best, clock.now - start)
                 }
                 return best
@@ -154,7 +154,7 @@ extension `Picture CPU Tests` {
                 print("Timing: image full frame \(try Self.time([.shape(.init(frame, fill: .init(.image(turned))))]))")
                 let body = Picture.Glass(.body(.init(index: 1.5, abbe: 20)), tint: .init(red: 1, green: 1, blue: 1, alpha: 0.1))
                 let torus = try Self.torus(.glass(body, distance: 2), shadows: [.init()])
-                print("Timing: glass torus with a body over the flat frame \(try Self.time(Self.flat.appending([Tests.staged([.scene(torus)])]), runs: 1))")
+                print("Timing: glass torus with a body over the flat frame, a sixteenth of the size \(try Self.time(Self.flat.appending([Tests.staged([.scene(torus)])]), runs: 1, scale: 0.0625))")
                 let pane = Picture.Glass.Pane(
                     .rectangle(.init(llx: 460, lly: 290, urx: 1460, ury: 790), radius: 80),
                     glass: Picture.Glass(.body(.init(index: 1.5, abbe: 20)), frost: 4),
