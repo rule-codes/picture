@@ -2,7 +2,7 @@ import Numeric
 public import Picture
 
 extension Picture {
-    @frozen public enum Sample {}
+    public enum Sample {}
 }
 
 extension Picture.Sample {

@@ -12,13 +12,19 @@
         static let pngInput2: W3C.PNG.ColorType = W3C.PNG.ColorType.grayscale
         static let pngInput3: Byte = Byte(bitPattern: 1)
         static let pngInput4: [Byte] = [Self.pngInput3]
-        static let pngInput5: W3C.PNG.Image = try! W3C.PNG.Image(
-            width: Self.pngInput1,
-            height: Self.pngInput1,
-            colorType: Self.pngInput2,
-            bitDepth: Self.pngInput1,
-            rawPixels: Self.pngInput4
-        )
+        static let pngInput5: W3C.PNG.Image = {
+            do {
+                return try W3C.PNG.Image(
+                    width: Self.pngInput1,
+                    height: Self.pngInput1,
+                    colorType: Self.pngInput2,
+                    bitDepth: Self.pngInput1,
+                    rawPixels: Self.pngInput4
+                )
+            } catch {
+                fatalError("the one-pixel image is valid")
+            }
+        }()
         static let pngInput6: W3C.Compositing.Premultiplied<Swift.Float> = W3C.Compositing.Premultiplied<Float>.transparent
         static let pngInput7: Picture.Pixel = Self.pngInput6
         static let pngInput8: Raster<Picture.Pixel> = Raster<Picture.Pixel>(width: Self.pngInput1, height: Self.pngInput1) { _, _ in Self.pngInput7 } ?? .empty
