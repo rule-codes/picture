@@ -185,7 +185,7 @@
 
             case .map(let source, let reach):
                 guard let reach else { return Self.around(box, source) }
-                let pixels = Int(Swift.min(reach.rounded(.up), Picture.Renderer.CPU.Box.reach)) + 1
+                let pixels = Picture.Renderer.CPU.Box.pixels(reach) + 1
                 return box.expanded(pixels, pixels)
 
             case .fold(let source, _):
@@ -198,7 +198,7 @@
 
             case .field(let make, let reach):
                 guard let reach else { return Self.around(box, make()) }
-                let pixels = Int(Swift.min(reach.rounded(.up), Picture.Renderer.CPU.Box.reach)) + 1
+                let pixels = Picture.Renderer.CPU.Box.pixels(reach) + 1
                 return box.expanded(pixels, pixels)
 
             case .tone:
@@ -223,11 +223,10 @@
                 y += 1
             }
             guard low.x <= high.x, low.y <= high.y else { return .empty }
-            let reach = Picture.Renderer.CPU.Box.reach
-            let left = Int(Swift.max((low.x - 0.5).rounded(.down), -reach))
-            let top = Int(Swift.max((low.y - 0.5).rounded(.down), -reach))
-            let right = Int(Swift.min((high.x - 0.5).rounded(.down), reach)) + 2
-            let bottom = Int(Swift.min((high.y - 0.5).rounded(.down), reach)) + 2
+            let left = Picture.Renderer.CPU.Box.held((low.x - 0.5).rounded(.down))
+            let top = Picture.Renderer.CPU.Box.held((low.y - 0.5).rounded(.down))
+            let right = Picture.Renderer.CPU.Box.held((high.x - 0.5).rounded(.down)) + 2
+            let bottom = Picture.Renderer.CPU.Box.held((high.y - 0.5).rounded(.down)) + 2
             return Picture.Renderer.CPU.Box(left: left, top: top, right: right, bottom: bottom)
         }
 
@@ -250,7 +249,7 @@
             case .tone: return box
 
             case .field(_, let reach?), .map(_, let reach?):
-                let pixels = Int(Swift.min(reach.rounded(.up), Picture.Renderer.CPU.Box.reach)) + 1
+                let pixels = Picture.Renderer.CPU.Box.pixels(reach) + 1
                 return box?.expanded(pixels, pixels)
 
             case .zoom, .chromatic, .map, .fold, .blend, .field: return nil

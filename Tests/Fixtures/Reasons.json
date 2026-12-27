@@ -1,0 +1,23 @@
+[
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift init index",
+    "digest": "b155f680fd5578fd-9e9cea16d441ea7c",
+    "claim": "safe",
+    "reason": "found is written only by the first two strides of Silhouette.init, which append one entry for each row below rows and column below columns, in this order. row runs in the stride around this line, inside the stride over columns, so columns is above 0, and this line holds the asked column within 0 and columns - 1.",
+    "writer": 9619
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift distance index",
+    "digest": "63c9d583963958c9-275bbbb3947db7aa",
+    "claim": "safe",
+    "reason": "distances is written only by Silhouette.init, which appends one entry for each row below rows and column below columns. The guard at the top of distance(_:_:) leaves when either is 0, and this line holds the row within 0 and rows - 1 and the column within 0 and columns - 1.",
+    "writer": 9619
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Tiles.swift init index",
+    "digest": "06de9287c6019b28-22ce3d9d6a1a6d4e",
+    "claim": "safe",
+    "reason": "lists gets columns * rows entries in the stride above. reach is an intersection with box and is not empty (guard reach.area > 0), so its first and last pixel, less the edge of box and divided by side, give a row below rows and a column below columns.",
+    "writer": 9619
+  }
+]

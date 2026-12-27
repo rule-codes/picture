@@ -65,6 +65,18 @@ extension `Picture CPU Tests` {
         }
 
         @Test
+        func `A drawing that two kept pictures hold is asked for once in a frame`() throws {
+            let supply = Supply()
+            supply.state.withLock { $0.failing = false }
+            func kept(_ opacity: Float) -> Picture.Element {
+                let held = Picture([.layer(.init(Self.scene(supply), opacity: opacity))])
+                return .fill(Tests.rectangle(0, 0, 12, 10), .image(.init(held, in: Self.rectangle, scale: 1)))
+            }
+            _ = try Tests.drawn([kept(0.5), kept(0.25)], on: Tests.canvas(12, 10))
+            #expect(supply.count == 1)
+        }
+
+        @Test
         func `A failure is its error with its type: equal exactly when the errors are, hashed and described as they are`() {
             let failure = Picture.Image.Failure(Missing.gone(7))
             #expect(failure == Picture.Image.Failure(Missing.gone(7)))

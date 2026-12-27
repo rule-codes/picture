@@ -3,16 +3,10 @@
 
     extension Picture.Renderer.CPU {
         package struct Box: Hashable, Sendable {
-            package var left: Int
-            package var top: Int
-            package var right: Int
-            package var bottom: Int
+            package let corners: SIMD4<Int32>
 
             package init(left: Int, top: Int, right: Int, bottom: Int) {
-                self.left = left
-                self.top = top
-                self.right = right
-                self.bottom = bottom
+                self.corners = SIMD4(Self.held(left), Self.held(top), Self.held(right), Self.held(bottom))
             }
         }
     }
@@ -20,25 +14,42 @@
     extension Picture.Renderer.CPU.Box {
         package static var empty: Self { Self(left: 0, top: 0, right: 0, bottom: 0) }
 
-        package static let reach: Double = 1_073_741_824
+        package static let reach: Int32 = 0x3FFF_FF00
+
+        static let least: Int32 = -0x3FFF_FF00
+
+        static func held(_ edge: Int) -> Int32 { Swift.min(Swift.max(Int32(clamping: edge), least), reach) }
+
+        static func held(_ edge: Double) -> Int { Int(Int32(exactly: edge) ?? (edge < 0 ? least : reach)) }
+
+        package static func pixels(_ length: Double) -> Int {
+            length > 0 ? held(length.rounded(.up)) : 0
+        }
+
+        package var left: Int { Int(corners.x) }
+
+        package var top: Int { Int(corners.y) }
+
+        package var right: Int { Int(corners.z) }
+
+        package var bottom: Int { Int(corners.w) }
 
         package var width: Int { Swift.max(right - left, 0) }
 
         package var height: Int { Swift.max(bottom - top, 0) }
 
-        package var area: Int { width * height }
+        package var area: Int { Int(clamping: Int64(width) &* Int64(height)) }
 
         package init(x low: Double, _ high: Double, y top: Double, _ bottom: Double) {
             guard !low.isNaN, !high.isNaN, !top.isNaN, !bottom.isNaN, low <= high, top <= bottom else {
                 self = .empty
                 return
             }
-            let reach = Self.reach
             self.init(
-                left: Int(Swift.min(Swift.max(low.rounded(.down), -reach), reach)),
-                top: Int(Swift.min(Swift.max(top.rounded(.down), -reach), reach)),
-                right: Int(Swift.min(Swift.max(high.rounded(.up), -reach), reach)),
-                bottom: Int(Swift.min(Swift.max(bottom.rounded(.up), -reach), reach))
+                left: Self.held(low.rounded(.down)),
+                top: Self.held(top.rounded(.down)),
+                right: Self.held(high.rounded(.up)),
+                bottom: Self.held(bottom.rounded(.up))
             )
         }
 
@@ -92,15 +103,19 @@
 
         package func expanded(_ across: Int, _ down: Int) -> Self {
             guard area > 0 else { return self }
+            let across = Int(Self.held(across))
+            let down = Int(Self.held(down))
             return Self(left: left - across, top: top - down, right: right + across, bottom: bottom + down)
         }
 
         package func moved(_ across: Int, _ down: Int) -> Self {
-            Self(left: left + across, top: top + down, right: right + across, bottom: bottom + down)
+            let across = Int(Self.held(across))
+            let down = Int(Self.held(down))
+            return Self(left: left + across, top: top + down, right: right + across, bottom: bottom + down)
         }
 
         package func index(_ x: Int, _ y: Int) -> Int {
-            (y - top) * width + (x - left)
+            (y &- top) &* width &+ (x &- left)
         }
 
         package func contains(_ x: Int, _ y: Int) -> Bool {
@@ -108,13 +123,7 @@
         }
 
         package var region: Raster<Float>.Region {
-            Raster<Float>.Region(x: .zero, y: .zero, width: Cardinal(UInt(width)), height: Cardinal(UInt(height)))
-        }
-    }
-
-    extension Picture.Renderer.CPU.Box {
-        package var corners: SIMD4<Int32> {
-            SIMD4(Int32(clamping: left), Int32(clamping: top), Int32(clamping: right), Int32(clamping: bottom))
+            Raster<Float>.Region(x: .zero, y: .zero, width: Cardinal(width.magnitude), height: Cardinal(height.magnitude))
         }
     }
 #endif

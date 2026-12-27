@@ -139,7 +139,7 @@
                 level.size = SIMD4(Int32(clamping: before.box.width), Int32(clamping: before.box.height), 1, 0)
                 return (before.buffer, level)
             }
-            let grid = Picture.Renderer.CPU.Frost.Grid(over: area, deviation: deviation)
+            let grid = try Picture.Renderer.CPU.Frost.Grid(over: area, deviation: deviation)
             level.box = Picture.Renderer.Metal.Canvas.corners(grid.box)
             level.size = SIMD4(Int32(clamping: grid.width), Int32(clamping: grid.height), Int32(clamping: grid.factor), 1)
             let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: grid.width, bottom: grid.height)

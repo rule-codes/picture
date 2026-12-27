@@ -97,6 +97,30 @@ extension `Picture CPU Tests` {
             #expect((sharp.max()! - sharp.min()!) > 0.9)
         }
 
+        static func over(_ glass: Picture.Glass) throws(Picture.Renderer.Error) -> Tests.Canvas {
+            try Tests.drawn(Picture(stripes + [pane(glass)]), on: Tests.canvas(80, 60))
+        }
+
+        @Test
+        func `Frost that is no number is no frost`() throws {
+            let body = Picture.Glass.Surface.body(.init(index: 1.5))
+            #expect(try Self.over(Picture.Glass(body, frost: .nan)) == Self.over(Picture.Glass(body)))
+        }
+
+        @Test(arguments: [1e6, 1e300])
+        func `Frost whose blur would read more pixels than a sheet may hold is refused`(frost: Double) {
+            #expect(throws: Picture.Renderer.Error.unsupported) { try Self.over(Picture.Glass(.body(.init()), frost: frost)) }
+        }
+
+        @Test(arguments: [1e300, .infinity, .nan])
+        func `A skin that bends without bound leaves the picture outside the pane alone`(bend: Double) throws {
+            let plain = try Tests.drawn(Picture(Self.stripes), on: Tests.canvas(80, 60))
+            let bent = try Self.over(Picture.Glass(.skin(bend: bend)))
+            for (x, y) in Tests.positions(80, 60) where Self.region.distance(to: Tests.at(Double(x) + 0.5, Double(y) + 0.5)) > 1.5 {
+                #expect(Tests.at(bent, x, y) == Tests.at(plain, x, y))
+            }
+        }
+
         @Test
         func `Frost kept coarser from a deviation of 6 on reads as the full blur, within a hundredth of a step`() throws {
             let step: [Picture.Element] = [

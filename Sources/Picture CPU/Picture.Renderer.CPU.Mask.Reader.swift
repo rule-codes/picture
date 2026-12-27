@@ -27,7 +27,7 @@
             return unsafe Picture.Renderer.CPU.Mask.Row(
                 left: box.left,
                 right: box.right,
-                base: base + (y - box.top) * box.width,
+                base: base + (y &- box.top) &* box.width,
                 present: true
             )
         }

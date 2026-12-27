@@ -174,11 +174,133 @@ extension `Picture CPU Tests` {
             #expect(soft.region == [SIMD4(2, 3, 4, 0), SIMD4(0, 0, 10, 8)])
             let path = try #require(Self.paned(.path(Tests.rectangle(10, 12, 20, 16))))
             #expect(path.steps == 1 && path.region[0].x == 3)
-            #expect(path.region.count == 2 + Int(path.region[0].z))
+            #expect(path.region[0] == SIMD4(3, 0, 5, 0) && path.region[1] == .zero)
+            #expect(path.region.dropFirst(2) == [SIMD4(-10, -8, 10, -8), SIMD4(10, -8, 10, 8), SIMD4(10, 8, -10, 8), SIMD4(-10, 8, -10, -8), SIMD4(-10, -8, -10, -8)])
             let both = try #require(Self.paned(.union([ball, .rectangle(frame, radius: 3)], radius: 2)))
             #expect(both.steps == 3 && both.region[4] == SIMD4(4, 2, 0, 0))
             #expect(Self.paned(.union([], radius: 2)) == nil)
             #expect(Self.paned(.union([ball, .union([], radius: 1)], radius: 2)) == nil)
+        }
+
+        @Test
+        func `A corner of no number is written as the shape without it, and a neck without end as no pane`() throws {
+            let frame = Picture.Plane.Rectangle(llx: 10, lly: 12, urx: 30, ury: 28)
+            let square = try #require(Self.paned(.rectangle(frame, radius: .nan)))
+            #expect(square.region == [SIMD4(1, 0, 0, 0), SIMD4(0, 0, 10, 8)])
+            let round = try #require(Self.paned(.superellipse(.init(frame, radius: 3, exponent: .nan))))
+            #expect(round.region == [SIMD4(2, 3, 2, 0), SIMD4(0, 0, 10, 8)])
+            let ball = Picture.Plane.Region.ball(.init(center: Tests.at(20, 20), radius: 8))
+            #expect(try #require(Self.paned(.union([ball, ball], radius: .nan))).region[4] == SIMD4(4, 0, 0, 0))
+            #expect(Self.paned(.union([ball, ball], radius: .infinity)) == nil)
+        }
+
+        @Test
+        func `A pane of clear light has no dispersion, and one without a shape or with a shadow without end is not drawn`() throws {
+            let ball = Picture.Plane.Region.ball(.init(center: Tests.at(20, 20), radius: 8))
+            let plain = try #require(Self.paned(ball, .init(.body(.init(index: 1.5, abbe: .infinity)))))
+            #expect(plain.model[8].w == 0)
+            #expect(try #require(Self.paned(ball)).model[8].w == 1)
+            #expect(CPU.Slab.bounds(of: .init(.path(.init(subpaths: [])), glass: .init()), .identity) == .empty)
+            let endless = Picture.Glass.Shadow(softness: .infinity)
+            #expect(CPU.Slab.bounds(of: .init(ball, glass: .init(), shadows: [endless]), .identity) == .empty)
+        }
+
+        @Test
+        func `The coarse distances of a pane bound the true ones, and bound nothing outside their box`() {
+            let region = Picture.Plane.Region.ball(.init(center: Tests.at(20, 20), radius: 8))
+            let coarse = CPU.Slab.Coarse(region, over: Self.box, .identity, scale: 1)
+            for (x, y) in Tests.positions(40, 40) {
+                let bound = coarse.bound(Int(x), Int(y))
+                let distance = region.distance(to: Tests.at(Double(x) + 0.5, Double(y) + 0.5))
+                #expect(bound.lower <= distance && distance <= bound.upper && bound.upper - bound.lower < 12)
+            }
+            for (x, y) in [(-12, 0), (0, -12), (44, 0), (0, 44)] {
+                let bound = coarse.bound(x, y)
+                #expect(bound == (-.infinity, .infinity))
+            }
+        }
+
+        @Test
+        func `A frost is blurred on a grid that is coarser the softer it is, up to the pixels a sheet may hold`() throws {
+            let area = Box(left: 1, top: 1, right: 9, bottom: 9)
+            #expect(try [0, 5.9, 6, 9, 24, 100].map { try CPU.Frost.Grid(over: area, deviation: $0).factor } == [1, 1, 2, 3, 8, 8])
+            let grid = try CPU.Frost.Grid(over: area, deviation: 6)
+            #expect(grid.box == Box(left: -28, top: -28, right: 37, bottom: 37) && grid.width == 33 && grid.height == 33)
+            let side = (1 << 13) - 4
+            let most = try CPU.Frost.Grid(over: Box(left: 0, top: 0, right: side, bottom: side), deviation: 0)
+            #expect(most.width * most.height == CPU.limit)
+            #expect(throws: Picture.Renderer.Error.unsupported) { try CPU.Frost.Grid(over: Box(left: 0, top: 0, right: side + 1, bottom: side), deviation: 0) }
+        }
+
+        @Test
+        func `A frost seen straight on is the blur alone, and seen edge on the picture alone`() throws {
+            var canvas = CPU.Canvas(Box(left: 0, top: 0, right: 16, bottom: 16), repeating: .transparent)
+            canvas.update(canvas.box) { x, y, _ in Tests.pixel(Float((x * 7 + y * 3) % 11) / 11, Float((x * 5 + y) % 13) / 13, Float(x) / 17, 1) }
+            let frost = try CPU.Frost(canvas, over: canvas.box, deviation: 1.3)
+            for (x, y) in Tests.positions(16, 16) {
+                let (across, down) = (Double(x) + 0.5, Double(y) + 0.5)
+                #expect(frost.read(across, down, frosting: 1) == frost.read(across, down))
+                #expect(frost.read(across, down, frosting: 0) == canvas[Int(x), Int(y)])
+            }
+        }
+
+        @Test
+        func `A layer of no opacity number is never idle and keeps nothing, and one flattened has no steps`() throws {
+            #expect(!CPU.Sheet.keeps(.init([], opacity: .nan)))
+            #expect(!CPU.Sheet.idle(.init([], opacity: .nan)))
+            #expect(CPU.Sheet.idle(.init([], opacity: 0)))
+            #expect(!CPU.Sheet.idle(.init([], opacity: 0.5)))
+            #expect(try CPU.Sheet.steps(.init([]), .init(rows: [[0, 0, 0], [0, 0, 0]])) == nil)
+        }
+
+        @Test
+        func `A sheet's boxes go from what is drawn to the target, each what the next step reads`() throws {
+            let layer = Picture.Layer([Tests.fill(Tests.rectangle(10, 10, 4, 4), Tests.red)], effects: [.blur(.init(deviation: 1)), .blur(.init(deviation: 1))])
+            let steps = try #require(try CPU.Sheet.steps(layer, .identity))
+            let boxes = try CPU.Sheet.boxes(layer, steps, .identity, Self.box)
+            #expect(boxes.count == 3)
+            #expect(boxes[0] == Box(left: 9, top: 9, right: 15, bottom: 15))
+            #expect(boxes[1] == steps[0].support(boxes[0]))
+            #expect(boxes[2] == steps[1].support(boxes[1]))
+            let wide = Box(left: 0, top: 0, right: 1 << 13, bottom: 1 << 13)
+            #expect(try CPU.Sheet.boxes(.init([.scene(try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([]))]), [], .identity, wide) == [wide])
+            let wider = Box(left: 0, top: 0, right: (1 << 13) + 1, bottom: 1 << 13)
+            #expect(throws: Picture.Renderer.Error.unsupported) {
+                try CPU.Sheet.boxes(.init([.scene(try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([]))]), [], .identity, wider)
+            }
+        }
+
+        @Test
+        func `A mask is read as whole coverage where there is none, and as none beside it`() {
+            let mask = CPU.Mask(box: Box(left: 1, top: 1, right: 3, bottom: 2), values: [0.25, 0.5])
+            let read = unsafe CPU.Mask.reading(mask) { reader in
+                [(1, 1), (2, 1), (0, 1), (3, 1), (1, 0), (1, 2)].map { x, y in unsafe reader.row(y).share(x) }
+            }
+            #expect(read == [0.25, 0.5, 0, 0, 0, 0])
+            #expect(unsafe CPU.Mask.reading(nil) { unsafe $0.row(0).share(0) } == nil)
+        }
+
+        @Test
+        func `Sprites are listed in each tile they touch, and no box has no tile`() {
+            let sprites = Picture.Sprites([.init(center: Tests.at(32, 5), radius: 2, color: .white), .init(center: Tests.at(5, 5), radius: 0, color: .white)], profile: .soft)
+            let tiles = CPU.Tiles(sprites, .identity, over: Box(left: 0, top: 0, right: 70, bottom: 40))
+            #expect(tiles.lists.map(\.count) == [1, 1, 0, 0, 0, 0])
+            #expect(tiles.tile(4) == Box(left: 32, top: 32, right: 64, bottom: 40))
+            #expect(CPU.Tiles(sprites, .identity, over: .empty).tile(0) == .empty)
+        }
+
+        @Test
+        func `A silhouette's distance is below zero inside and above it outside, and endless from nothing`() {
+            let box = Box(left: 2, top: 3, right: 6, bottom: 7)
+            let cells = (0..<64).map { index in (2..<6).contains(index % 8) && (2..<6).contains(index / 8) }
+            let silhouette = CPU.Silhouette(box, inside: cells, reach: 4)
+            #expect(silhouette.distance(4, 5) == -0.75)
+            #expect(silhouette.distance(2.25, 5) == 0.75)
+            #expect(silhouette.distance(1.25, 5) == .infinity && silhouette.distance(1.5, 5).isFinite)
+            #expect(silhouette.distance(.nan, 5) == .infinity && silhouette.distance(4, .infinity) == .infinity)
+            #expect(CPU.Silhouette(.empty, inside: [], reach: 4).distance(0, 0) == .infinity)
+            let bare = CPU.Silhouette(box, inside: [], reach: 1)
+            #expect(bare.distance(4, 5) == 1.25)
         }
 
         @Test

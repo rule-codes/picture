@@ -28,13 +28,13 @@
     extension Picture.Renderer.CPU.Paned {
         package init?(_ pane: Picture.Glass.Pane, _ state: Picture.Renderer.CPU.State, in box: Picture.Renderer.CPU.Box) {
             let transform = state.transform
-            let scale = abs(transform.linear.determinant).squareRoot()
+            let scale = transform.linear.determinant.magnitude.squareRoot()
             guard let inverse = state.inverse, scale > 0, scale.isFinite, let rectangle = pane.region.boundingBox else { return nil }
             let reach = state.reach(in: box)
             let outer = Picture.Renderer.CPU.Slab.bounds(of: pane, transform).intersection(reach)
             guard outer.area > 0 else { return nil }
             let inside = Picture.Renderer.CPU.Box(rectangle, transform).expanded(1, 1).intersection(reach)
-            let margin = Int((Picture.Renderer.CPU.Slab.reach(of: pane, scale: scale) * scale).rounded(.up)) + 2
+            let margin = Picture.Renderer.CPU.Box.pixels(Picture.Renderer.CPU.Slab.reach(of: pane, scale: scale) * scale) + 2
             let centre = (
                 x: (rectangle.llx.underlying + rectangle.urx.underlying) / 2,
                 y: (rectangle.lly.underlying + rectangle.ury.underlying) / 2
@@ -69,8 +69,7 @@
                     for subpath in path.subpaths {
                         let first = place(subpath.start)
                         var previous = first
-                        for segment in subpath.segments {
-                            guard let end = segment.end else { continue }
+                        for end in subpath.segments.lazy.compactMap(\.end) {
                             edges.append(SIMD4(lowHalf: previous, highHalf: place(end)))
                             previous = place(end)
                         }
@@ -83,7 +82,7 @@
                     guard let first = regions.first, write(first) else { return false }
                     for region in regions.dropFirst() {
                         guard write(region) else { return false }
-                        steps.append(SIMD4(4, radius.isFinite ? Float(radius) : 0, 0, 0))
+                        steps.append(SIMD4(4, radius.isNaN ? 0 : Float(radius), 0, 0))
                         steps.append(.zero)
                     }
                 }
@@ -101,7 +100,7 @@
                 outer: outer,
                 margin: margin,
                 deviation: pane.glass.frost * scale,
-                spread: margin + Int(Swift.min(4 * Swift.max(pane.glass.frost, 0) * scale, 4096).rounded(.up)),
+                spread: margin + Swift.min(Picture.Renderer.CPU.Box.pixels(4 * pane.glass.frost * scale), 4096),
                 region: steps + edges,
                 steps: steps.count / 2,
                 model: [

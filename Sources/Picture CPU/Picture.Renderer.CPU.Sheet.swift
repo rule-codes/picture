@@ -34,22 +34,29 @@
             _ target: Picture.Renderer.CPU.Box
         ) throws(Picture.Renderer.Error) -> [Picture.Renderer.CPU.Box] {
             var support = Picture.Renderer.CPU.Canvas.bounds(of: layer.content, transform)
-            var supports = [support]
+            var stages: [(step: Picture.Renderer.CPU.Step, support: Picture.Renderer.CPU.Box?)] = []
+            stages.reserveCapacity(steps.count)
             for step in steps {
+                stages.append((step, support))
                 support = step.support(support)
-                supports.append(support)
             }
-            var boxes = [Picture.Renderer.CPU.Box](repeating: .empty, count: supports.count)
-            var needed = target
-            var stage = steps.count
-            while stage >= 0 {
-                let box = supports[stage].map { needed.intersection($0) } ?? needed
-                guard box.area <= Picture.Renderer.CPU.limit else { throw .unsupported }
-                boxes[stage] = box
-                if stage > 0 { needed = steps[stage - 1].reads(box) }
-                stage -= 1
+            var box = try held(target, by: support)
+            var boxes = [box]
+            for stage in stages.reversed() {
+                box = try held(stage.step.reads(box), by: stage.support)
+                boxes.append(box)
             }
+            boxes.reverse()
             return boxes
+        }
+
+        static func held(
+            _ needed: Picture.Renderer.CPU.Box,
+            by support: Picture.Renderer.CPU.Box?
+        ) throws(Picture.Renderer.Error) -> Picture.Renderer.CPU.Box {
+            let box = support.map { needed.intersection($0) } ?? needed
+            guard box.area <= Picture.Renderer.CPU.limit else { throw .unsupported }
+            return box
         }
     }
 #endif

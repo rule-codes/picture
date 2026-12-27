@@ -13,26 +13,24 @@
     }
 
     extension Picture.Renderer.CPU.Frost {
-        init(_ canvas: Picture.Renderer.CPU.Canvas, over area: Picture.Renderer.CPU.Box, deviation: Double) {
-            let grid = Grid(over: area, deviation: deviation)
+        init(_ canvas: Picture.Renderer.CPU.Canvas, over area: Picture.Renderer.CPU.Box, deviation: Double) throws(Picture.Renderer.Error) {
+            let grid = try Grid(over: area, deviation: deviation)
             let (grown, factor, width, height) = (grid.box, grid.factor, grid.width, grid.height)
             let source = canvas.box
             func clamped(_ x: Int, _ y: Int) -> Picture.Pixel {
-                guard source.area > 0 else { return .transparent }
                 let cx = Swift.min(Swift.max(x, source.left), source.right - 1)
                 let cy = Swift.min(Swift.max(y, source.top), source.bottom - 1)
-                return canvas.pixels[source.index(cx, cy)]
+                return canvas[cx, cy]
             }
             var small = Picture.Renderer.CPU.Canvas(Picture.Renderer.CPU.Box(left: 0, top: 0, right: width, bottom: height), repeating: .transparent)
-            let share = 1 / Float(factor * factor)
+            let share = 1 / (Float(factor) * Float(factor))
             small.update(small.box) { x, y, _ in
-                guard factor > 1 else { return clamped(grown.left + x, grown.top + y) }
                 var sum = SIMD4<Float>.zero
                 var dy = 0
                 while dy < factor {
                     var dx = 0
                     while dx < factor {
-                        sum += Picture.Renderer.CPU.Spread.lanes(clamped(grown.left + x * factor + dx, grown.top + y * factor + dy))
+                        sum += Picture.Renderer.CPU.Spread.lanes(clamped(grown.left &+ x &* factor &+ dx, grown.top &+ y &* factor &+ dy))
                         dx += 1
                     }
                     dy += 1

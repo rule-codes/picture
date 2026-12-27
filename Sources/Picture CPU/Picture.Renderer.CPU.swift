@@ -27,13 +27,6 @@
             return Picture.Plane.Point<2>([point[0], point[1]])
         }
 
-        static let shares: [Float] = (0...4097).map { 1 / Float($0) }
-
-        @inline(__always)
-        static func share(of count: Int) -> Float {
-            count >= 0 && count < shares.count ? shares[count] : 1 / Float(count)
-        }
-
         @inline(__always)
         static func components(_ pixel: Picture.Pixel) -> SIMD4<Float> {
             SIMD4(pixel.color.red, pixel.color.green, pixel.color.blue, pixel.alpha)
@@ -41,8 +34,8 @@
 
         @inline(__always)
         static func mean(_ sum: SIMD4<Float>, of count: Int) -> Picture.Pixel {
-            let mean = sum * share(of: count)
-            return Picture.Pixel(color: .init(red: mean[0], green: mean[1], blue: mean[2]), alpha: mean[3])
+            let mean = sum * (1 / Float(count))
+            return Picture.Pixel(color: .init(red: mean.x, green: mean.y, blue: mean.z), alpha: mean.w)
         }
 
         package static func limited(_ old: Picture.Pixel, _ new: Picture.Pixel, _ share: Float?) -> Picture.Pixel {
@@ -58,6 +51,8 @@
             kept: inout Cache,
             studio: Picture.Studio = .dark
         ) throws(Picture.Renderer.Error) {
+            let reach = Cardinal(Box.reach.magnitude)
+            guard raster.width <= reach, raster.height <= reach else { throw .unsupported }
             let picture = copy picture
             try keep(picture, under: studio, in: &kept)
             let held = kept

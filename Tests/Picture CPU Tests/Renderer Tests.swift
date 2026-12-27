@@ -35,6 +35,19 @@ extension `Picture CPU Tests` {
         }
 
         @Test
+        func `A raster wider or higher than a box reaches is refused and left as it was`() throws {
+            let reach = UInt(Picture.Renderer.CPU.Box.reach)
+            for (width, height) in [(reach + 1, 0), (0, reach + 1)] as [(UInt, UInt)] {
+                var raster = Tests.canvas(width, height)
+                #expect(throws: Picture.Renderer.Error.unsupported) { try Tests.renderer.render(Self.picture, into: &raster) }
+                #expect(raster.width == Cardinal(width) && raster.height == Cardinal(height))
+            }
+            var widest = Tests.canvas(reach, 0)
+            try Tests.renderer.render(Self.picture, into: &widest)
+            #expect(widest == Tests.canvas(reach, 0))
+        }
+
+        @Test
         func `The same renderer on the same machine gives equal rasters for equal pictures`() throws {
             let renderer = Picture.Renderer.cpu
             let equal = Picture(Self.picture.elements.map { $0 })

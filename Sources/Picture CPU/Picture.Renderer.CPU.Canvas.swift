@@ -449,7 +449,7 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        mutating func draw(_ pane: Picture.Glass.Pane, _ state: Picture.Renderer.CPU.State) {
+        mutating func draw(_ pane: Picture.Glass.Pane, _ state: Picture.Renderer.CPU.State) throws(Picture.Renderer.Error) {
             guard let inverse = state.inverse else { return }
             let transform = state.transform
             let determinant = abs(transform.linear.determinant)
@@ -457,8 +457,8 @@
             guard scale > 0, scale.isFinite, let rectangle = pane.region.boundingBox else { return }
             let reach = state.reach(in: box)
             let inside = Picture.Renderer.CPU.Box(rectangle, transform).expanded(1, 1).intersection(reach)
-            let margin = Int((Picture.Renderer.CPU.Slab.reach(of: pane, scale: scale) * scale).rounded(.up)) + 2
-            let spread = margin + Int(Swift.min(4 * Swift.max(pane.glass.frost, 0) * scale, 4096).rounded(.up))
+            let margin = Picture.Renderer.CPU.Box.pixels(Picture.Renderer.CPU.Slab.reach(of: pane, scale: scale) * scale) + 2
+            let spread = margin + Swift.min(Picture.Renderer.CPU.Box.pixels(4 * pane.glass.frost * scale), 4096)
             let before = inside.area > 0 ? seen(over: inside.expanded(spread, spread), state) : self
             let region = pane.region
             let outer = Picture.Renderer.CPU.Slab.bounds(of: pane, transform).intersection(reach)
@@ -489,7 +489,7 @@
             guard inside.area > 0 else { return }
 
             let deviation = pane.glass.frost * scale
-            let frost = Picture.Renderer.CPU.Frost(before, over: inside.expanded(margin, margin).intersection(before.box), deviation: deviation)
+            let frost = try Picture.Renderer.CPU.Frost(before, over: inside.expanded(margin, margin).intersection(before.box), deviation: deviation)
             let shading = Picture.Glass.Shading(pane.glass, studio: state.studio)
             let linear = (transform[0, 0], transform[0, 1], transform[1, 0], transform[1, 1])
             let boundaryPixels = pane.boundary * scale
@@ -630,7 +630,7 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        mutating func draw(_ scene: Picture.Scene, _ state: Picture.Renderer.CPU.State) {
+        mutating func draw(_ scene: Picture.Scene, _ state: Picture.Renderer.CPU.State) throws(Picture.Renderer.Error) {
             let samples = Picture.Renderer.CPU.samples
             let stage = Picture.Renderer.CPU.Stage(scene, state.transform, samples: samples)
             let area = stage.bounds.intersection(state.reach(in: box))
@@ -666,7 +666,7 @@
             }
             guard !stage.glass.isEmpty else { return }
             let scale = abs(state.transform.linear.determinant).squareRoot()
-            let frosted = Int(Swift.min(4 * stage.surfaces.reduce(0) { Swift.max($0, $1.glass.frost) } * scale, 4096).rounded(.up))
+            let frosted = Swift.min(Picture.Renderer.CPU.Box.pixels(4 * stage.surfaces.reduce(0) { Swift.max($0, $1.glass.frost) } * scale), 4096)
             let reach = Swift.max(area.width, area.height) / 2 + frosted
             let before = seen(over: area.expanded(reach, reach), state)
             let around = area.expanded(Swift.max(area.width, area.height) / 2, Swift.max(area.width, area.height) / 2).intersection(before.box)
@@ -680,7 +680,7 @@
                 } else if !level.isNaN {
                     frostOf[surface.model] = frosts.count
                     levels.append(level)
-                    frosts.append(Picture.Renderer.CPU.Frost(before, over: around, deviation: level * scale))
+                    frosts.append(try Picture.Renderer.CPU.Frost(before, over: around, deviation: level * scale))
                 }
             }
             let glass = Picture.Renderer.CPU.Stage.tiles(stage.glass, over: area)
@@ -699,9 +699,9 @@
                     stage,
                     glass: glass,
                     opaque: opaque,
-                    over: area.expanded(Int(reachOfShadows) + 2, Int(reachOfShadows) + 2).intersection(state.reach(in: box)),
+                    over: area.expanded(Picture.Renderer.CPU.Box.pixels(reachOfShadows) + 2, Picture.Renderer.CPU.Box.pixels(reachOfShadows) + 2).intersection(state.reach(in: box)),
                     upper: upper,
-                    reach: Int(Swift.min(fading, 4096).rounded(.up)) + 2
+                    reach: Swift.min(Picture.Renderer.CPU.Box.pixels(fading), 4096) + 2
                 )
             if let outlined {
                 for shadow in shadows where shadow.color.alpha > 0 {
@@ -925,7 +925,7 @@
                     inside[y * columns + x] = true
                 }
             }
-            return Picture.Renderer.CPU.Silhouette(box, inside: inside, reach: reach)
+            return Picture.Renderer.CPU.Silhouette(box, inside: inside, reach: Int32(clamping: reach))
         }
     }
 
@@ -969,11 +969,11 @@
 
                 case .scene(let scene, let sheet, let index):
                     let state = state(index, reading: sheet)
-                    canvases[sheet]?.draw(scene, state)
+                    try canvases[sheet]?.draw(scene, state)
 
                 case .pane(let pane, let sheet, let index):
                     let state = state(index, reading: sheet)
-                    canvases[sheet]?.draw(pane, state)
+                    try canvases[sheet]?.draw(pane, state)
 
                 case .layer:
                     throw .unsupported

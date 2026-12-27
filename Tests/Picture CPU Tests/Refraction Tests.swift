@@ -115,6 +115,15 @@ extension `Picture CPU Tests` {
         }
 
         @Test
+        func `A shadow softer than any distance lies half as strong everywhere`() throws {
+            let glass = Glass(.body(.init(index: 1)))
+            let shadow = Glass.Shadow(color: .init(red: 0, green: 0, blue: 0, alpha: 0.8), softness: .infinity, offset: Vector([0, 0]))
+            let scene = try Self.flat([Self.ball(glass)], shadows: [shadow])
+            let shaded = try Tests.drawn([Tests.fill(Tests.rectangle(-40, -40, 120, 120), .white), .scene(scene)], on: Tests.canvas(40, 40))
+            for x: UInt in [0, 39] { #expect(Tests.close(Tests.at(shaded, x, 0), Tests.pixel(0.6, 0.6, 0.6, 1))) }
+        }
+
+        @Test
         func `Glass with a body takes the same frost and adaptation as a pane`() throws {
             let stripes: [Picture.Element] =
                 [Tests.fill(Tests.rectangle(-40, -40, 120, 120), .black)]

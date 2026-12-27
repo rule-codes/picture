@@ -10,7 +10,7 @@
             guard let rectangle = pane.region.boundingBox else { return .empty }
             var reach = 0.0
             for shadow in pane.shadows {
-                reach = Swift.max(reach, abs(shadow.offset[0]) + abs(shadow.offset[1]) + 4 * Swift.max(shadow.softness, 0))
+                reach = Swift.max(reach, shadow.offset[0].magnitude + shadow.offset[1].magnitude + 4 * Swift.max(shadow.softness, 0))
             }
             guard reach.isFinite else { return .empty }
             let grown = Picture.Plane.Rectangle(
@@ -26,7 +26,7 @@
     extension Picture.Renderer.CPU.Slab {
         static func reach(of pane: Picture.Glass.Pane, scale: Double) -> Double {
             var largest = 0.0
-            if case .skin(let bend) = pane.glass.surface { largest = abs(bend) }
+            if case .skin(let bend) = pane.glass.surface { largest = bend.magnitude }
             let start = 0.5 / scale
             let steps = 64
             for step in (0...steps) {
