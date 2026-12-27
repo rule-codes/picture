@@ -53,8 +53,8 @@ extension Picture.Scene.Camera {
 
     @inlinable
     public static func direction(_ vector: Vector<3, Double>, through eye: Matrix<4, 4, Double>) -> Vector<3, Double> {
-        func row(_ row: Int) -> Double {
-            0 + eye[Ordinal(UInt(row)), 0] * vector[0] + eye[Ordinal(UInt(row)), 1] * vector[1] + eye[Ordinal(UInt(row)), 2] * vector[2] + eye[Ordinal(UInt(row)), 3] * 0
+        func row(_ row: Finite.Ordinal<4>) -> Double {
+            0 + eye[row, 0] * vector[0] + eye[row, 1] * vector[1] + eye[row, 2] * vector[2] + eye[row, 3] * 0
         }
         let moved = (row(0), row(1), row(2))
         let length = (moved.0 * moved.0 + moved.1 * moved.1 + moved.2 * moved.2).squareRoot()

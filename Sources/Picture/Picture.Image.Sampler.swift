@@ -46,13 +46,13 @@ extension Picture.Image {
             var entries = InlineArray<9, Double>(repeating: 0)
             for row in (0..<3) {
                 for column in (0..<3) {
-                    entries[row * 3 + column] = matrix[Ordinal(UInt(row)), Ordinal(UInt(column))]
+                    entries[row * 3 + column] = matrix.rows[row][column]
                 }
             }
             if let affine {
                 for row in (0..<2) {
                     for column in (0..<3) {
-                        entries[row * 3 + column] = affine[Ordinal(UInt(row)), Ordinal(UInt(column))]
+                        entries[row * 3 + column] = affine.rows[row][column]
                     }
                 }
             }
