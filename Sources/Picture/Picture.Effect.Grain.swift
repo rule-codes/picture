@@ -40,5 +40,5 @@ extension Picture.Effect.Grain {
 }
 
 extension Picture.Effect.Grain {
-    public typealias Cell = Point<2, Double>
+    public typealias Cell = Point<2, Int64>
 }
