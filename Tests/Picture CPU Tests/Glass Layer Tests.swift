@@ -73,7 +73,7 @@ extension `Picture CPU Tests` {
         @Test
         func `A body in a layer reads what is beneath the layer, and fades with it`() throws {
             let projection = try Projection<Double>.orthographic(width: 8, height: 6, near: 0, far: 10, depth: .unit)
-            let ball = Picture.Scene.Model(
+            let ball = try Picture.Scene.Model(
                 .sphere(radius: 2, meridians: 32, parallels: 16),
                 transform: Matrix(rows: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, -5], [0, 0, 0, 1]]),
                 material: .glass(Picture.Glass(.body(.init(index: 1.5, abbe: .infinity)), tint: Self.glass.tint, frost: Self.glass.frost))

@@ -96,7 +96,7 @@ extension `Picture CPU Tests` {
             var image = Picture.Image(tile, placement: Picture.Transform(rows: [[6.5, 1.2, 4], [-0.8, 6.5, 8]]))
             image.sampling = .bilinear
             let shade = Picture.Scene.Material.Shade(ramp: Picture.Gradient(evenly: [.black, .white]), direction: Vector([0.3, 0.5, 1]))
-            let shaded = Picture.Scene.Model(
+            let shaded = try Picture.Scene.Model(
                 .sphere(radius: 1.5, meridians: 12, parallels: 6),
                 transform: `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.translation(0, 0, -5),
                 material: .shaded(shade)
@@ -108,7 +108,7 @@ extension `Picture CPU Tests` {
                 boundary: 4,
                 distance: 4
             )
-            let ball = Picture.Scene.Model(
+            let ball = try Picture.Scene.Model(
                 .sphere(radius: 1.5, meridians: 8, parallels: 4),
                 transform: `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.translation(0, 0, -5),
                 material: .glass(.init(.body(.init(index: 1.5, abbe: 10))), distance: 8)
@@ -179,7 +179,7 @@ extension `Picture CPU Tests` {
                 sampling: .nearest,
                 edge: .wrap
             )
-            let ball = Picture.Scene.Model(
+            let ball = try Picture.Scene.Model(
                 .sphere(radius: 1.5, meridians: 8, parallels: 4),
                 transform: `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.translation(0.5, 0, -5),
                 material: .glass(.init(.body(.init(index: 1.5, abbe: 10))), distance: 8)

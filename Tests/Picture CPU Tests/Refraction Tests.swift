@@ -37,8 +37,8 @@ extension `Picture CPU Tests` {
             Matrix(rows: [[1, 0, 0, x], [0, 1, 0, y], [0, 0, 1, z], [0, 0, 0, 1]])
         }
 
-        static func ball(_ glass: Glass, distance: Double = 1) -> Picture.Scene.Model {
-            Picture.Scene.Model(.sphere(radius: 1.5, meridians: 48, parallels: 24), transform: translation(0, 0, -5), material: .glass(glass, distance: distance))
+        static func ball(_ glass: Glass, distance: Double = 1) throws -> Picture.Scene.Model {
+            try Picture.Scene.Model(.sphere(radius: 1.5, meridians: 48, parallels: 24), transform: translation(0, 0, -5), material: .glass(glass, distance: distance))
         }
 
         static func slab(_ glass: Glass, distance: Double = 1) throws -> Picture.Scene.Model {
@@ -77,19 +77,19 @@ extension `Picture CPU Tests` {
             #expect(Tests.close(Tests.at(deep, 19, 19), Tests.passed(Tests.at(plain, 19, 19)), within: 2e-3))
             #expect(Tests.close(Tests.at(deep, 20, 20), Tests.passed(Tests.at(plain, 20, 20)), within: 2e-3))
             #expect(!Tests.close(Tests.at(deep, 26, 20), Tests.passed(Tests.at(plain, 26, 20)), within: 2e-3))
-            let ball = Self.ball(.init(.body(.init(index: 1))), distance: 3)
+            let ball = try Self.ball(.init(.body(.init(index: 1))), distance: 3)
             let through = try Tests.drawn(Picture(background + [.scene(try Self.flat([ball]))]), on: Tests.canvas(40, 40))
             #expect(Tests.close(through, plain, within: 0.02))
             for (x, y): (UInt, UInt) in [(20, 20), (10, 20), (29, 20), (20, 9), (26, 27)] {
                 #expect(Tests.close(Tests.at(through, x, y), Tests.at(plain, x, y), within: 1e-4))
             }
-            let bent = Self.ball(.init(.body(.init(index: 1.5))), distance: 3)
+            let bent = try Self.ball(.init(.body(.init(index: 1.5))), distance: 3)
             #expect(!Tests.close(try Tests.drawn(Picture(background + [.scene(try Self.flat([bent]))]), on: Tests.canvas(40, 40)), plain, within: 0.02))
         }
 
         @Test
         func `A ball turns the picture behind it over when the picture is far behind, and not when it is near`() throws {
-            let ball = Self.ball(.init(.body(.init(index: 1.5))), distance: 40)
+            let ball = try Self.ball(.init(.body(.init(index: 1.5))), distance: 40)
             let raster = try Tests.drawn(Picture(Self.halves + [.scene(try Self.flat([ball]))]), on: Tests.canvas(40, 40))
             for y: UInt in [16, 20, 24] {
                 #expect(Tests.close(Tests.at(raster, 14, y), Tests.passed(Tests.blue.pixel), within: 1e-2))
@@ -97,7 +97,7 @@ extension `Picture CPU Tests` {
             }
             #expect(Tests.at(raster, 2, 20) == Tests.red.pixel)
             #expect(Tests.at(raster, 37, 20) == Tests.blue.pixel)
-            let near = Self.ball(.init(.body(.init(index: 1.5))), distance: 0)
+            let near = try Self.ball(.init(.body(.init(index: 1.5))), distance: 0)
             let upright = try Tests.drawn(Picture(Self.halves + [.scene(try Self.flat([near]))]), on: Tests.canvas(40, 40))
             #expect(Tests.close(Tests.at(upright, 14, 20), Tests.passed(Tests.red.pixel), within: 1e-2))
             #expect(Tests.close(Tests.at(upright, 25, 20), Tests.passed(Tests.blue.pixel), within: 1e-2))
@@ -139,7 +139,7 @@ extension `Picture CPU Tests` {
                 Tests.fill(Tests.rectangle(18, -40, 4, 120), .white),
             ]
             func drawn(_ abbe: Double, over picture: [Picture.Element]) throws -> Tests.Canvas {
-                let ball = Self.ball(.init(.body(.init(index: 1.5, abbe: abbe))), distance: 40)
+                let ball = try Self.ball(.init(.body(.init(index: 1.5, abbe: abbe))), distance: 40)
                 return try Tests.drawn(Picture(picture + [.scene(try Self.flat([ball]))]), on: Tests.canvas(40, 40))
             }
             let one = try drawn(.infinity, over: stripes)
@@ -159,7 +159,7 @@ extension `Picture CPU Tests` {
         @Test
         func `The tint deepens with the path through the body, one coat across its thickness`() throws {
             let tint = Picture.Color(red: 1, green: 0, blue: 0, alpha: 0.3)
-            let ball = Self.ball(.init(.body(.init(index: 1)), tint: tint), distance: 1)
+            let ball = try Self.ball(.init(.body(.init(index: 1)), tint: tint), distance: 1)
             let raster = try Tests.drawn([Tests.fill(Tests.rectangle(-40, -40, 120, 120), .white), .scene(try Self.flat([ball]))], on: Tests.canvas(40, 40))
             func taken(_ length: Double) -> Picture.Pixel {
                 var deep = tint
@@ -175,7 +175,7 @@ extension `Picture CPU Tests` {
 
         @Test
         func `A ball mirrors the studio at its rim, by Fresnel's share, and shows the picture behind in its middle`() throws {
-            let ball = Self.ball(.init(.body(.init(index: 1.5))), distance: 4)
+            let ball = try Self.ball(.init(.body(.init(index: 1.5))), distance: 4)
             let background = Tests.fill(Tests.rectangle(-40, -40, 120, 120), Picture.Color(red: 0.5, green: 0.5, blue: 0.5))
             let white = Picture.Studio(backdrop: .init(uniform: Picture.Color.white.radiance()))
             let lit = try Tests.drawn([background, .group(.init([.scene(try Self.flat([ball]))], studio: white))], on: Tests.canvas(40, 40))
@@ -195,7 +195,7 @@ extension `Picture CPU Tests` {
                 Tests.fill(Tests.rectangle(21, -40, 1, 120), .white),
             ]
             func lit(_ distance: Double) throws -> [UInt] {
-                let ball = Self.ball(.init(.body(.init(index: 1.5))), distance: distance)
+                let ball = try Self.ball(.init(.body(.init(index: 1.5))), distance: distance)
                 let raster = try Tests.drawn(Picture(line + [.scene(try Self.flat([ball]))]), on: Tests.canvas(40, 40))
                 return (8..<33).map(UInt.init).filter { Tests.at(raster, $0, 20).color.red > 0.25 }
             }
@@ -219,7 +219,7 @@ extension `Picture CPU Tests` {
             let large = Picture.Scene(
                 camera: .init(projection: projection),
                 viewport: .init(llx: 0, lly: 0, urx: 40, ury: 40),
-                models: [Picture.Scene.Model(.sphere(radius: 15, meridians: 48, parallels: 24), transform: Self.translation(0, 0, -50), material: .glass(glass, distance: 6))]
+                models: [try Picture.Scene.Model(.sphere(radius: 15, meridians: 48, parallels: 24), transform: Self.translation(0, 0, -50), material: .glass(glass, distance: 6))]
             )
             let a = try Tests.drawn(Picture(background + [.scene(small)]), on: Tests.canvas(40, 40))
             let b = try Tests.drawn(Picture(background + [.scene(large)]), on: Tests.canvas(40, 40))
@@ -238,7 +238,7 @@ extension `Picture CPU Tests` {
             let background: [Picture.Element] = [.shape(.init(Tests.rectangle(-20, -20, 80, 80), fill: .init(gradient)))]
             for distance in [0.0, 3, 40] {
                 let body = Glass.Body(index: 1.5, abbe: .infinity)
-                let fine = Picture.Scene.Model(
+                let fine = try Picture.Scene.Model(
                     .sphere(radius: 1.5, meridians: 96, parallels: 48),
                     transform: Self.translation(0, 0, -5),
                     material: .glass(.init(.body(body)), distance: distance)
@@ -262,7 +262,7 @@ extension `Picture CPU Tests` {
             for (meridians, parallels): (Cardinal, Cardinal) in [(48, 24), (24, 12)] {
                 for distance in [0.0, 3, 40] {
                     let body = Glass.Body(index: 1.5, abbe: .infinity)
-                    let ball = Picture.Scene.Model(
+                    let ball = try Picture.Scene.Model(
                         .sphere(radius: 1.5, meridians: meridians, parallels: parallels),
                         transform: Self.translation(0, 0, -5),
                         material: .glass(.init(.body(body)), distance: distance)

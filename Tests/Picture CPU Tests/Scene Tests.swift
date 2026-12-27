@@ -306,7 +306,7 @@ extension `Picture CPU Tests` {
 
         @Test
         func `A shaded ball is brightest where it faces the lamp`() throws {
-            let ball = Mesh<Vertex>.sphere(radius: 1.5, meridians: 64, parallels: 32)
+            let ball = try Mesh<Vertex>.sphere(radius: 1.5, meridians: 64, parallels: 32)
             for toward in [Vector<3, Double>([0.5, 0.5, 0.7071]), Vector([-0.6, 0.2, 0.77]), Vector([0, 0, 1])] {
                 let shade = Picture.Scene.Material.Shade(ramp: Self.ramp, direction: toward)
                 let scene = try Self.flat([.init(ball, transform: Matrix(rows: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, -5], [0, 0, 0, 1]]), material: .shaded(shade))])

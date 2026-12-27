@@ -8,7 +8,7 @@
         func `A ball is drawn as wide across as the camera's radius of it says`() throws {
             let viewport = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 400, ury: 200)
             let camera = try Picture.Scene.Camera(focal: 100, viewport: viewport, near: 0.5, far: 50, depth: .unit)
-            let ball = Mesh<Vertex>.sphere(radius: 2, meridians: 128, parallels: 64)
+            let ball = try Mesh<Vertex>.sphere(radius: 2, meridians: 128, parallels: 64)
             for center in [Vertex([0, 0, -5]), Vertex([3, 0, -5])] {
                 let model = Picture.Scene.Model(ball, transform: .translation(Vector([center[0], center[1], center[2]])), material: .flat(.white))
                 let scene = Picture.Scene(camera: camera, viewport: viewport, models: [model])
