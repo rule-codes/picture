@@ -46,7 +46,7 @@
             as form: Form,
             through renderer: Picture.Renderer
         ) async throws(Picture.Renderer.Error) -> Frame {
-            var raster = Raster<Picture.Pixel>(width: width, height: height, repeating: background)
+            var raster = try Raster<Picture.Pixel>(width: width, height: height, over: background)
             switch form {
             case .working:
                 try renderer.render(picture, into: &raster)

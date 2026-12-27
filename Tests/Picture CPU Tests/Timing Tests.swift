@@ -144,9 +144,10 @@ extension `Picture CPU Tests` {
 
             @Test
             func `Images and glass bodies`() throws {
-                let tile = Raster<Picture.Pixel>(width: 64, height: 64) { x, y in
-                    Tests.pixel(Float(Int(bitPattern: x)) / 64, Float(Int(bitPattern: y)) / 64, 0.5, 1)
-                }
+                let tile =
+                    Raster<Picture.Pixel>(width: 64, height: 64) { x, y in
+                        Tests.pixel(Float(Int(bitPattern: x)) / 64, Float(Int(bitPattern: y)) / 64, 0.5, 1)
+                    } ?? .empty
                 let turned = Picture.Image(tile, placement: Picture.Transform(rows: [[28, 6, 40], [-6, 16, 20]]), edge: .wrap)
                 let frame = Tests.rectangle(0, 0, 1920, 1080)
                 print("Timing: image full frame \(try Self.time([.shape(.init(frame, fill: .init(.image(turned))))]))")

@@ -90,9 +90,10 @@ extension `Picture CPU Tests` {
             let linear = Picture.Paint.linear(.init(from: Tests.at(2, 3), to: Tests.at(37, 31), gradient))
             let pen = Picture.Plane.Path.Stroke(width: 2.5, join: .round, cap: .round)
             let text = try Typesetting.Text("AV B", font: `Picture CPU Tests`.`A renderer never sees a font: text is drawn as its glyphs' paths`.font(), size: 14)
-            let tile = Raster<Picture.Pixel>(width: 4, height: 4) { x, y in
-                Tests.pixel(Float(Int(bitPattern: x)) / 4, Float(Int(bitPattern: y)) / 4, 0.5, 1)
-            }
+            let tile =
+                Raster<Picture.Pixel>(width: 4, height: 4) { x, y in
+                    Tests.pixel(Float(Int(bitPattern: x)) / 4, Float(Int(bitPattern: y)) / 4, 0.5, 1)
+                } ?? .empty
             var image = Picture.Image(tile, placement: Picture.Transform(rows: [[6.5, 1.2, 4], [-0.8, 6.5, 8]]))
             image.sampling = .bilinear
             let shade = Picture.Scene.Material.Shade(ramp: Picture.Gradient(evenly: [.black, .white]), direction: Vector([0.3, 0.5, 1]))
@@ -161,7 +162,7 @@ extension `Picture CPU Tests` {
             var perspective = Picture.Image(
                 Raster<Picture.Pixel>(width: 4, height: 4) { x, y in
                     Tests.pixel(Float(Int(bitPattern: x)) / 4, 0.3, Float(Int(bitPattern: y)) / 4, 1)
-                },
+                } ?? .empty,
                 placement: Matrix<3, 3, Double>(rows: [[5, 0.5, 2], [0.4, 4, 3], [0.02, 0.03, 1]])
             )
             perspective.sampling = .bilinear
@@ -174,7 +175,7 @@ extension `Picture CPU Tests` {
                 shadows: [shadow]
             )
             let wrapped = Picture.Image(
-                Raster<Picture.Pixel>(width: 3, height: 2) { x, y in Tests.pixel(Float(Int(bitPattern: x)) / 3, Float(Int(bitPattern: y)) / 2, 0.6, 1) },
+                Raster<Picture.Pixel>(width: 3, height: 2) { x, y in Tests.pixel(Float(Int(bitPattern: x)) / 3, Float(Int(bitPattern: y)) / 2, 0.6, 1) } ?? .empty,
                 placement: Picture.Transform(rows: [[2.5, 0.7, 1], [-0.5, 2.5, 2]]),
                 sampling: .nearest,
                 edge: .wrap

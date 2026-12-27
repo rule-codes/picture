@@ -265,7 +265,7 @@ import Testing
 
         struct Unwritten: Picture.Image.Drawing {
             func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
-                Raster(width: 1, height: 1, repeating: .transparent)
+                try Raster(width: 1, height: 1, over: .transparent)
             }
         }
 
@@ -276,7 +276,7 @@ import Testing
             init(count: Int) { self.count = count }
 
             func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
-                Raster(width: Cardinal(UInt(count)), height: 1, repeating: .transparent)
+                try Raster(width: Cardinal(UInt(count)), height: 1, over: .transparent)
             }
 
             func write(into writer: inout Picture.Coder.Writer) throws(Picture.Coder.Error) {

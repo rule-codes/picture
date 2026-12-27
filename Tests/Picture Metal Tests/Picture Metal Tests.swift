@@ -51,7 +51,7 @@ struct `Metal Tests` {}
         static func drawn(_ picture: Picture) throws -> (cpu: Raster<Picture.Pixel>, metal: Raster<Picture.Pixel>, fallbacks: [Picture.Renderer.Metal.Fallback])? {
             let reports = Reports()
             guard let metal = Picture.Renderer.metal(fallback: { reports.add($0) }) else { return nil }
-            var expected = Raster<Picture.Pixel>(width: 40, height: 40, repeating: cream.pixel)
+            var expected = try Raster<Picture.Pixel>(width: 40, height: 40, repeating: cream.pixel)
             var actual = expected
             try Picture.Renderer.cpu.render(picture, into: &expected)
             try metal.render(picture, into: &actual)
@@ -126,7 +126,7 @@ struct `Metal Tests` {}
         func `Pixels encoded on the GPU are those the CPU encodes from the GPU's drawing`() throws {
             guard let metal = Picture.Renderer.metal else { return }
             for (name, picture, _) in Self.ported {
-                let ground = Raster<Picture.Pixel>(width: 40, height: 40, repeating: Picture.Color(red: 0.2, green: 0.4, blue: 0.9, alpha: 0.6).pixel)
+                let ground = try Raster<Picture.Pixel>(width: 40, height: 40, repeating: Picture.Color(red: 0.2, green: 0.4, blue: 0.9, alpha: 0.6).pixel)
                 var drawn = ground
                 try metal.render(picture, into: &drawn)
                 let expected = drawn.map { Pixel::Pixel.BGRA($0) }
@@ -172,7 +172,7 @@ struct `Metal Tests` {}
             guard let kept = Picture.Renderer.Metal.Owner() else { return }
             for (name, picture, _) in Self.ported {
                 guard let fresh = Picture.Renderer.metal(fallback: { _ in }) else { return }
-                var plain = Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)
+                var plain = try Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)
                 try fresh.render(picture, into: &plain)
                 for _ in 0..<3 {
                     let again = try await kept.rendered(picture, over: Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel))
@@ -188,7 +188,7 @@ struct `Metal Tests` {}
             let pictures: [Picture] = [Picture(shapes)] + Self.strokes.map { Picture(shapes + $0.picture.elements) } + [Picture(shapes)]
             for picture in pictures + pictures.reversed() {
                 guard let fresh = Picture.Renderer.metal(fallback: { _ in }) else { return }
-                var plain = Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)
+                var plain = try Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)
                 let again = try await kept.rendered(picture, over: plain)
                 try fresh.render(picture, into: &plain)
                 #expect(again.pixels == plain.pixels)
@@ -202,7 +202,7 @@ struct `Metal Tests` {}
             var plain: [Raster<Picture.Pixel>] = []
             for picture in pictures {
                 guard let fresh = Picture.Renderer.metal(fallback: { _ in }) else { return }
-                var raster = Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)
+                var raster = try Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)
                 try fresh.render(picture, into: &raster)
                 plain.append(raster)
             }

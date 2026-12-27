@@ -126,7 +126,7 @@ extension `Picture Tests`.`Values of a picture that hold at their edges` {
 
     struct Plain: Picture.Image.Drawing {
         func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
-            Raster(width: 1, height: 1, repeating: Picture.Color.white.pixel)
+            try Raster(width: 1, height: 1, over: Picture.Color.white.pixel)
         }
     }
 
@@ -147,7 +147,7 @@ extension `Picture Tests`.`Values of a picture that hold at their edges` {
     func `A drawing that has no smaller form is its own draft, and an image may hold what was drawn`() throws {
         let image = Picture.Image(Plain(), placement: Picture.Transform.identity)
         #expect(image.drafted(at: 0.5) == image)
-        let raster = Raster<Picture.Pixel>(width: 1, height: 1, repeating: Picture.Color.white.pixel)
+        let raster = try Raster<Picture.Pixel>(width: 1, height: 1, repeating: Picture.Color.white.pixel)
         #expect(Tests.raster(of: image.holding(raster)) == raster)
         #expect(image.holding(raster) == image.holding(raster, hash: raster.hashValue) || Tests.raster(of: image.holding(raster, hash: 7)) == raster)
     }

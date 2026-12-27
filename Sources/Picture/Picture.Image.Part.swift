@@ -43,16 +43,24 @@ extension Picture.Image.Part: Picture.Image.Drawing {
         let height = Int(down.rounded(.up))
         let zoom = scale * Double(fine)
         let moved = Picture.Transform(rows: [[zoom, 0, -left * zoom], [0, zoom, -top * zoom]])
-        var raster = Raster<Picture.Pixel>(
+        var raster = try Raster<Picture.Pixel>(
             width: Cardinal(UInt(width * fine)),
             height: Cardinal(UInt(height * fine)),
-            repeating: .transparent
+            over: .transparent
         )
         try renderer.render([.group(Picture.Group(picture, transform: moved))], into: &raster)
         if fine > 1 {
-            raster = raster.resampled(width: Cardinal(UInt(width)), height: Cardinal(UInt(height)), .box) { (from: Picture.Pixel, to: Picture.Pixel, parameter: Float) in
-                from.interpolated(to: to, at: parameter)
-            }
+            guard
+                let reduced = raster.resampled(
+                    width: Cardinal(UInt(width)),
+                    height: Cardinal(UInt(height)),
+                    .box,
+                    mixing: { (from: Picture.Pixel, to: Picture.Pixel, parameter: Float) in
+                        from.interpolated(to: to, at: parameter)
+                    }
+                )
+            else { throw .unsupported }
+            raster = reduced
         }
         return raster
     }

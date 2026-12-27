@@ -51,7 +51,7 @@
             let placement: Matrix<3, 3, Double> = try reader.matrix()
             let sampling = try reader.sampling()
             let edge = try reader.edge()
-            self.init(Raster(width: .zero, height: .zero, repeating: .transparent), placement: placement, sampling: sampling, edge: edge)
+            self.init(.empty, placement: placement, sampling: sampling, edge: edge)
             self.content = content
         }
 

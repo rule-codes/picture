@@ -88,7 +88,7 @@
             from kept: Picture.Renderer.CPU.Cache
         ) async throws(Picture.Renderer.Error) -> Picture.Drawing.Frame {
             var cache = kept
-            var raster = Raster<Picture.Pixel>(width: width, height: height, repeating: background)
+            var raster = try Raster<Picture.Pixel>(width: width, height: height, over: background)
             try Picture.Renderer.CPU.render(picture, into: &raster, kept: &cache)
             switch form {
             case .working: return Picture.Drawing.Frame(pixels: .working(raster))

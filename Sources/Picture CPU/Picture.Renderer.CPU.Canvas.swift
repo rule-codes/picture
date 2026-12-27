@@ -143,7 +143,7 @@
             let point = Point<2, Double>(x: x - Double(box.left), y: y - Double(box.top))
             return raster.sample(at: point, .bilinear, edge: edge) { from, to, parameter in
                 from.interpolated(to: to, at: Float(parameter))
-            }
+            } ?? .transparent
         }
 
         package static func coverage(
@@ -152,11 +152,14 @@
             in box: Picture.Renderer.CPU.Box
         ) throws(Picture.Renderer.Error) -> [Float] {
             let moved = path.transformed(by: .translation(Vector([-Double(box.left), -Double(box.top)])))
+            let coverage: Raster<Float>?
             do throws(Picture.Plane.Path.Error) {
-                return try Raster<Float>.coverage(of: moved, rule: rule, in: box.region, tolerance: .quantized(Picture.Renderer.CPU.tolerance)).pixels
+                coverage = try Raster<Float>.coverage(of: moved, rule: rule, in: box.region, tolerance: .quantized(Picture.Renderer.CPU.tolerance))
             } catch {
                 throw .path(error)
             }
+            guard let coverage else { throw .unsupported }
+            return coverage.pixels
         }
 
         package static func bounds(of path: Picture.Plane.Path) -> Picture.Renderer.CPU.Box {

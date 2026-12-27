@@ -21,7 +21,7 @@
         )
         static let pngInput6: W3C.Compositing.Premultiplied<Swift.Float> = W3C.Compositing.Premultiplied<Float>.transparent
         static let pngInput7: Picture.Pixel = Self.pngInput6
-        static let pngInput8: Raster<Picture.Pixel> = Raster<Picture.Pixel>(width: Self.pngInput1, height: Self.pngInput1, repeating: Self.pngInput7)
+        static let pngInput8: Raster<Picture.Pixel> = Raster<Picture.Pixel>(width: Self.pngInput1, height: Self.pngInput1) { _, _ in Self.pngInput7 } ?? .empty
 
         @Test
         func `Raster.init(_:) allocates 2`() {

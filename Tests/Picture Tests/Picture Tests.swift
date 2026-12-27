@@ -7,7 +7,7 @@ extension `Picture Tests` {
     typealias Pixel = Picture.Pixel
 
     static func raster(of image: Picture.Image) -> Raster<Picture.Pixel> {
-        guard case .pixels(let raster) = image.content else { return Raster(width: .zero, height: .zero, repeating: .transparent) }
+        guard case .pixels(let raster) = image.content else { return .empty }
         return raster
     }
 

@@ -45,7 +45,7 @@ extension Picture.Image {
         sampling: Raster<Picture.Pixel>.Sampling = .bilinear,
         edge: Raster<Picture.Pixel>.Edge = .constant(.transparent)
     ) {
-        self.init(Raster(width: .zero, height: .zero, repeating: .transparent), placement: placement, sampling: sampling, edge: edge)
+        self.init(.empty, placement: placement, sampling: sampling, edge: edge)
         self.stored = .drawing(Source(drawing))
     }
 

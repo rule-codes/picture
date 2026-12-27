@@ -14,7 +14,7 @@ enum `Picture PNG Tests` {}
         }
 
         static func bytes(_ pixel: Pixel) throws(W3C.PNG.Image.Error) -> [UInt8] {
-            try W3C.PNG.Image(Raster(width: 1, height: 1, repeating: pixel)).rawPixels.map(\.underlying)
+            try W3C.PNG.Image(Raster(width: 1, height: 1) { _, _ in pixel } ?? .empty).rawPixels.map(\.underlying)
         }
     }
 

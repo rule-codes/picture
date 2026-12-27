@@ -220,25 +220,27 @@ extension `Picture CPU Tests` {
                     Point<3, Double>([places[2].point[0] * 4, places[2].point[1] * 4, places[2].depth]),
                 ]
             }
-            let winners = Raster<Int>.fragments(of: fine, width: 384, height: 320, empty: -1) { triangle, depth in
-                depth <= 1 ? Int(bitPattern: triangle) : -1
-            }
+            let winners =
+                Raster<Int>.fragments(of: fine, width: 384, height: 320, empty: -1) { triangle, depth in
+                    depth <= 1 ? Int(bitPattern: triangle) : -1
+                } ?? .empty
             let pixels = colors.map { $0.pixel }
             var untouched = 0
-            let expected = Tests.Canvas(width: 96, height: 80) { x, y in
-                var samples: [Tests.Pixel] = []
-                var changed = false
-                for point in (0..<16) {
-                    let column = Int(bitPattern: x)
-                    let row = Int(bitPattern: y)
-                    let winner = winners[x: Ordinal(UInt(column * 4 + point % 4)), y: Ordinal(UInt(row * 4 + point / 4))]
-                    let sample = winner >= 0 ? pixels[winner].composited(over: Self.backdrop) : Self.backdrop
-                    changed = changed || sample != Self.backdrop
-                    samples.append(sample)
-                }
-                if !changed { untouched += 1 }
-                return changed ? Self.mean(samples) : Self.backdrop
-            }
+            let expected =
+                Tests.Canvas(width: 96, height: 80) { x, y in
+                    var samples: [Tests.Pixel] = []
+                    var changed = false
+                    for point in (0..<16) {
+                        let column = Int(bitPattern: x)
+                        let row = Int(bitPattern: y)
+                        let winner = winners[x: Ordinal(UInt(column * 4 + point % 4)), y: Ordinal(UInt(row * 4 + point / 4))] ?? -1
+                        let sample = winner >= 0 ? pixels[winner].composited(over: Self.backdrop) : Self.backdrop
+                        changed = changed || sample != Self.backdrop
+                        samples.append(sample)
+                    }
+                    if !changed { untouched += 1 }
+                    return changed ? Self.mean(samples) : Self.backdrop
+                } ?? .empty
             #expect(drawn == expected)
             #expect(Set(winners.pixels).count > 30)
             #expect(untouched > 500)
@@ -271,20 +273,22 @@ extension `Picture CPU Tests` {
                     Point<3, Double>([places[2].point[0] * 4, places[2].point[1] * 4, places[2].depth]),
                 ]
             }
-            let winners = Raster<Int>.fragments(of: fine, width: 128, height: 128, empty: -1) { triangle, depth in
-                depth <= 1 ? Int(bitPattern: triangle) : -1
-            }
+            let winners =
+                Raster<Int>.fragments(of: fine, width: 128, height: 128, empty: -1) { triangle, depth in
+                    depth <= 1 ? Int(bitPattern: triangle) : -1
+                } ?? .empty
             let pixels = colors.map { $0.pixel }
-            let expected = Tests.Canvas(width: 32, height: 32) { x, y in
-                Self.mean(
-                    (0..<16).map { point in
-                        let column = Int(bitPattern: x)
-                        let row = Int(bitPattern: y)
-                        let winner = winners[x: Ordinal(UInt(column * 4 + point % 4)), y: Ordinal(UInt(row * 4 + point / 4))]
-                        return winner >= 0 ? pixels[winner].composited(over: Self.backdrop) : Self.backdrop
-                    }
-                )
-            }
+            let expected =
+                Tests.Canvas(width: 32, height: 32) { x, y in
+                    Self.mean(
+                        (0..<16).map { point in
+                            let column = Int(bitPattern: x)
+                            let row = Int(bitPattern: y)
+                            let winner = winners[x: Ordinal(UInt(column * 4 + point % 4)), y: Ordinal(UInt(row * 4 + point / 4))] ?? -1
+                            return winner >= 0 ? pixels[winner].composited(over: Self.backdrop) : Self.backdrop
+                        }
+                    )
+                } ?? .empty
             #expect(drawn == expected)
             #expect(Set(winners.pixels).isSuperset(of: [0, 1, 2]))
         }

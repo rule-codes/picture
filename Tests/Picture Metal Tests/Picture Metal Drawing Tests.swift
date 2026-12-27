@@ -16,7 +16,7 @@ extension `Metal Tests` {
 
         static func fresh(_ picture: Picture) throws -> Raster<Picture.Pixel>? {
             guard let renderer = Picture.Renderer.metal(fallback: { _ in }) else { return nil }
-            var raster = Raster<Picture.Pixel>(width: 40, height: 40, repeating: Tests.cream.pixel)
+            var raster = try Raster<Picture.Pixel>(width: 40, height: 40, repeating: Tests.cream.pixel)
             try renderer.render(picture, into: &raster)
             return raster
         }

@@ -311,7 +311,7 @@
             let height = Cardinal(UInt(tile.height * samples))
             return Raster<Picture.Renderer.CPU.Hit>.fragments(of: fine, width: width, height: height, empty: .none) { triangle, weights, depth in
                 Picture.Renderer.CPU.Hit(triangle: numbers[Int(bitPattern: triangle)], weights: weights, depth: depth)
-            }.pixels
+            }?.pixels ?? []
         }
 
         static func nearest(
@@ -325,7 +325,7 @@
             let height = Cardinal(UInt(tile.height * samples))
             return Raster<Picture.Renderer.CPU.Hit.Nearest>.fragments(of: fine, width: width, height: height, empty: .none) { triangle, depth in
                 Picture.Renderer.CPU.Hit.Nearest(triangle: numbers[Int(bitPattern: triangle)], depth: depth)
-            }.pixels
+            }?.pixels ?? []
         }
     }
 #endif

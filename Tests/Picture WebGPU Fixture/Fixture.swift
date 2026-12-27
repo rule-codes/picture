@@ -27,7 +27,7 @@
         static let share: Float = 1.0 / 255
 
         static func expected(_ picture: Picture, over background: Picture.Pixel = Picture.Sample.cream.pixel) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
-            var raster = Raster<Picture.Pixel>(width: side, height: side, repeating: background)
+            var raster = try Raster<Picture.Pixel>(width: side, height: side, over: background)
             try Picture.Renderer.cpu.render(picture, into: &raster)
             return raster
         }

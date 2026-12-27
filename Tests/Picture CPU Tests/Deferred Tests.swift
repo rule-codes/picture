@@ -29,7 +29,7 @@ extension `Picture CPU Tests` {
 
             func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
                 count.drawn.add(1, ordering: .sequentiallyConsistent)
-                return Raster(width: 6, height: 5, repeating: Picture.Color(red: level, green: level, blue: level).pixel)
+                return try Raster(width: 6, height: 5, over: Picture.Color(red: level, green: level, blue: level).pixel)
             }
         }
 
@@ -83,15 +83,15 @@ extension `Picture CPU Tests` {
         }
 
         @Test
-        func `An image of pixels is equal to one of equal pixels, and its hash is made once for all its copies`() {
-            let raster = Raster(width: 40, height: 30, repeating: Picture.Color(red: 0.2, green: 0.6, blue: 0.9).pixel)
+        func `An image of pixels is equal to one of equal pixels, and its hash is made once for all its copies`() throws {
+            let raster = try Raster(width: 40, height: 30, repeating: Picture.Color(red: 0.2, green: 0.6, blue: 0.9).pixel)
             let image = Picture.Image(raster)
             let copy = image
-            let apart = Picture.Image(Raster(width: 40, height: 30, repeating: Picture.Color(red: 0.2, green: 0.6, blue: 0.9).pixel))
+            let apart = try Picture.Image(Raster(width: 40, height: 30, repeating: Picture.Color(red: 0.2, green: 0.6, blue: 0.9).pixel))
             #expect(image == copy && image == apart)
             #expect(image.hashValue == copy.hashValue && image.hashValue == apart.hashValue)
             var changed = apart
-            changed.content = .pixels(Raster(width: 40, height: 30, repeating: Picture.Color(red: 0.2, green: 0.6, blue: 0.8).pixel))
+            try changed.content = .pixels(Raster(width: 40, height: 30, repeating: Picture.Color(red: 0.2, green: 0.6, blue: 0.8).pixel))
             #expect(changed != image)
             #expect(Tests.raster(of: changed) != Tests.raster(of: image))
         }

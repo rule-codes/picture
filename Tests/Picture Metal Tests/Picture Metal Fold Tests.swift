@@ -31,7 +31,7 @@ import Testing
         }
 
         static func raster(_ picture: Picture, through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
-            var raster = Raster<Picture.Pixel>(width: 40, height: 40, repeating: cream.pixel)
+            var raster = try Raster<Picture.Pixel>(width: 40, height: 40, over: cream.pixel)
             try renderer.render(picture, into: &raster)
             return raster
         }

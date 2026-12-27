@@ -20,7 +20,7 @@ extension Picture.Image {
             if case .pixels(let held) = image.stored {
                 self.raster = held.raster
             } else {
-                self.raster = Raster(width: .zero, height: .zero, repeating: .transparent)
+                self.raster = .empty
             }
             let placement = image.placement
             if let map = Picture.Transform(placement) {
@@ -79,6 +79,6 @@ extension Picture.Image.Sampler {
         guard source.x.isFinite, source.y.isFinite else { return .transparent }
         return raster.sample(at: Point::Point<2, Double>([source.x, source.y]), image.sampling, edge: image.edge) { from, to, parameter in
             from.interpolated(to: to, at: Float(parameter))
-        }
+        } ?? .transparent
     }
 }

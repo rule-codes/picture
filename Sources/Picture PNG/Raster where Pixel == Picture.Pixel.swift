@@ -21,7 +21,7 @@
                     blue: IEC.`61966`.`2`.`1`.SRGB.Level.linear(entry.b.underlying)
                 )
             }
-            try self.init(
+            let raster = try Self(
                 width: Cardinal(UInt(image.width)),
                 height: Cardinal(UInt(image.height))
             ) { (x: Ordinal, y: Ordinal) throws(Picture.PNG.Error) -> Picture.Pixel in
@@ -54,6 +54,8 @@
                     return Self.pixel(palette[index], 1)
                 }
             }
+            guard let raster else { throw .size }
+            self = raster
         }
 
         static func sRGB(_ image: W3C.PNG.Image) -> Swift.Bool {

@@ -166,7 +166,7 @@
         static let coderInput24: Picture.Pixel = Self.coderInput23
         static let coderInput21: Point::Point<3, Swift.Double> = Point::Point<3, Double>(x: Self.coderInput8, y: Self.coderInput8, z: Self.coderInput8)
         static let coderInput16: Cardinal = 1
-        static let coderInput32: Raster<Picture.Pixel> = Raster<Picture.Pixel>(width: Self.coderInput16, height: Self.coderInput16, repeating: Self.coderInput24)
+        static let coderInput32: Raster<Picture.Pixel> = Raster<Picture.Pixel>(width: Self.coderInput16, height: Self.coderInput16) { _, _ in Self.coderInput24 } ?? .empty
         static let coderInput25: Geometry<Swift.Double, Picture.Space>.Orthotope<2> = Geometry<Double, Picture.Space>.Orthotope<2>.unit
         static let coderInput26: Geometry<Swift.Double, Picture.Space>.Rectangle = Self.coderInput25
         static let coderInput27: Picture.Plane.Rectangle = Self.coderInput26

@@ -43,7 +43,7 @@ extension `Picture CPU Tests` {
         static func read(_ sheet: Tests.Canvas, _ point: Picture.Plane.Point<2>) -> Tests.Pixel {
             sheet.sample(at: Point<2, Double>(x: point[0] + Double(margin), y: point[1] + Double(margin)), .bilinear, edge: .constant(.transparent)) {
                 $0.interpolated(to: $1, at: Float($2))
-            }
+            } ?? .transparent
         }
 
         static func drawn(_ effects: [Picture.Effect]) throws -> Tests.Canvas {
@@ -300,7 +300,7 @@ extension `Picture CPU Tests` {
                 let displacement = Picture.Effect.Displacement(seed: .init(3, 9), frequency: 0.15, amplitude: 4, phase: 0.2)
                 func drawn(_ content: [Picture.Element]) throws -> Raster<Picture.Pixel> {
                     let picture = Picture([.layer(Picture.Layer(Picture(content), effects: [.grain(.init(seed: .init(1, 1), amount: 0.2, size: 2)), .displacement(displacement)], blend: .multiply))])
-                    var raster = Raster<Picture.Pixel>(width: 120, height: 80, repeating: Picture.Color(red: 0.9, green: 0.85, blue: 0.7, alpha: 1).pixel)
+                    var raster = try Raster<Picture.Pixel>(width: 120, height: 80, repeating: Picture.Color(red: 0.9, green: 0.85, blue: 0.7, alpha: 1).pixel)
                     try Picture.Renderer.cpu.render(picture, into: &raster)
                     return raster
                 }

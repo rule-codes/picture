@@ -36,7 +36,7 @@ extension `Picture CPU Tests` {
                 )
                 return Picture.Renderer.CPU.Cache.Key(try #require(Tests.source(of: image)))
             }
-            let raster = Raster(width: 6, height: 5, repeating: Picture.Pixel.transparent)
+            let raster = try Raster(width: 6, height: 5, repeating: Picture.Pixel.transparent)
             var store = Picture.Renderer.CPU.Cache(bound: 70)
             let (a, b, c) = (try key(0.1), try key(0.2), try key(0.3))
             store.keep(raster, for: a)
@@ -47,7 +47,7 @@ extension `Picture CPU Tests` {
             store.keep(raster, for: try key(0.5))
             #expect(store.raster(for: b) == nil)
             #expect(store.raster(for: a) != nil && store.raster(for: c) != nil)
-            store.keep(Raster(width: 9, height: 9, repeating: Picture.Pixel.transparent), for: try key(0.4))
+            try store.keep(Raster(width: 9, height: 9, repeating: Picture.Pixel.transparent), for: try key(0.4))
             #expect(store.raster(for: try key(0.4)) == nil)
             #expect(store.raster(for: a) != nil && store.raster(for: c) != nil)
         }

@@ -6,6 +6,8 @@
             case encoding
 
             case index
+
+            case size
         }
     }
 #endif

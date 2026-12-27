@@ -13,7 +13,7 @@ enum `Picture CPU Tests` {}
         static let renderer = Picture.Renderer.cpu
 
         static func raster(of image: Picture.Image) -> Raster<Picture.Pixel> {
-            guard case .pixels(let raster) = image.content else { return Raster(width: .zero, height: .zero, repeating: .transparent) }
+            guard case .pixels(let raster) = image.content else { return .empty }
             return raster
         }
 
@@ -89,7 +89,7 @@ enum `Picture CPU Tests` {}
         }
 
         static func canvas(_ width: UInt, _ height: UInt, _ pixel: Pixel = .transparent) -> Canvas {
-            Canvas(width: Cardinal(width), height: Cardinal(height), repeating: pixel)
+            Canvas(width: Cardinal(width), height: Cardinal(height)) { _, _ in pixel } ?? .empty
         }
 
         static func drawn(_ picture: Picture, on canvas: Canvas) throws(Picture.Renderer.Error) -> Canvas {
@@ -103,7 +103,7 @@ enum `Picture CPU Tests` {}
         }
 
         static func at(_ raster: Canvas, _ x: UInt, _ y: UInt) -> Pixel {
-            raster[x: Ordinal(x), y: Ordinal(y)]
+            raster[x: Ordinal(x), y: Ordinal(y)] ?? Pixel(color: .init(red: .nan, green: .nan, blue: .nan), alpha: .nan)
         }
 
         static let red = Picture.Color(red: 1, green: 0, blue: 0)

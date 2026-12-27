@@ -27,7 +27,7 @@ import Testing
             for _ in 0..<2 {
                 for (name, picture) in Self.shown {
                     guard let fresh = Picture.Renderer.metal(fallback: { _ in }) else { return }
-                    var plain = Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)
+                    var plain = try Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)
                     try fresh.render(picture, into: &plain)
                     let again = try await keeping.rendered(picture, over: Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel))
                     #expect(again.pixels == plain.pixels, "\(name)")
@@ -50,7 +50,7 @@ import Testing
         @Test(.timeLimit(.minutes(1)))
         func `A picture whose task is cancelled leaves nothing in flight and no kept part counted as read`() async throws {
             guard let owner = Picture.Renderer.Metal.Owner() else { return }
-            let ground = Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)
+            let ground = try Raster<Picture.Pixel>(width: 40, height: 40, repeating: Self.cream.pixel)
             let drawings = (Self.shown + Self.shown).map { _, picture in Task { try await owner.rendered(picture, over: ground) } }
             for drawing in drawings { drawing.cancel() }
             for drawing in drawings { _ = await drawing.result }

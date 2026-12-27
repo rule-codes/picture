@@ -44,7 +44,7 @@ extension `Picture CPU Tests` {
                     return state.failing
                 }
                 if failing { throw .drawing(.init(Missing.gone(7))) }
-                return Raster(width: 6, height: 5, repeating: Picture.Color(red: level, green: level, blue: level).pixel)
+                return try Raster(width: 6, height: 5, over: Picture.Color(red: level, green: level, blue: level).pixel)
             }
         }
 

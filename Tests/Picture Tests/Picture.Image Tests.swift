@@ -97,7 +97,7 @@ extension `Picture Tests`.`A source is hashed once, when it is made` {
     static let rectangle = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 8, ury: 6)
 
     static func picture(_ level: Float) -> Picture {
-        let raster = Raster(width: 64, height: 64, repeating: Picture.Color(red: level, green: 0.5, blue: 0.25).pixel)
+        let raster = Raster(width: 64, height: 64) { _, _ in Picture.Color(red: level, green: 0.5, blue: 0.25).pixel } ?? .empty
         let corners: [Picture.Plane.Point<2>] = [.init([0, 0]), .init([8, 0]), .init([8, 6]), .init([0, 6])]
         let sides = zip(corners, corners.dropFirst() + corners.prefix(1)).map { Picture.Plane.Path.Segment.line(.init(start: $0, end: $1)) }
         let path = Picture.Plane.Path(subpaths: [.init(start: corners[0], segments: sides, isClosed: true)])

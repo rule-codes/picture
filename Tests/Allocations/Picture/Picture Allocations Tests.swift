@@ -192,7 +192,7 @@
         static let pictureInput139: Picture.Smear = Picture.Smear()
         static let pictureInput8: W3C.Compositing.Premultiplied<Swift.Float> = W3C.Compositing.Premultiplied<Float>.transparent
         static let pictureInput9: Picture.Pixel = Self.pictureInput8
-        static let pictureInput72: Raster<Picture.Pixel> = Raster<Picture.Pixel>(width: Self.pictureInput28, height: Self.pictureInput28, repeating: Self.pictureInput9)
+        static let pictureInput72: Raster<Picture.Pixel> = Raster<Picture.Pixel>(width: Self.pictureInput28, height: Self.pictureInput28) { _, _ in Self.pictureInput9 } ?? .empty
         static let pictureInput73: Picture.Image = Picture.Image(Self.pictureInput72)
         static let pictureInput144: Picture.Effect.Blur = Picture.Effect.Blur(deviation: Self.pictureInput3)
         static let pictureInput145: Picture.Effect = Picture.Effect.blur(Self.pictureInput144)

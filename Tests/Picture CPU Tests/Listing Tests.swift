@@ -27,7 +27,7 @@ extension `Picture CPU Tests` {
                 let taps = try #require(spread.taps)
                 #expect(spread.still == (deviation == 0))
                 var line = Tests.canvas(81, 1)
-                line[x: 40, y: 0] = Picture.Color.white.pixel
+                try line.replace(x: 40, y: 0, with: Picture.Color.white.pixel)
                 let blurred = spread.spread(line, down: false)
                 for x in 0..<81 {
                     var mixed: Float = 0

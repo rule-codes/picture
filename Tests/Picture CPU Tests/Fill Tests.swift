@@ -56,9 +56,10 @@ extension `Picture CPU Tests` {
                 ]
                 for paint in paints {
                     let drawn = try Tests.drawn([.shape(.init(Tests.rectangle(0, 0, 40, 12), fill: .init(paint)))], on: Tests.canvas(40, 12, Tests.blue.pixel))
-                    let expected = Tests.Canvas(width: 40, height: 12) { x, y in
-                        paint.pixel(at: Tests.at(Double(Int(bitPattern: x)) + 0.5, Double(Int(bitPattern: y)) + 0.5)).composited(over: Tests.blue.pixel, coverage: 1)
-                    }
+                    let expected =
+                        Tests.Canvas(width: 40, height: 12) { x, y in
+                            paint.pixel(at: Tests.at(Double(Int(bitPattern: x)) + 0.5, Double(Int(bitPattern: y)) + 0.5)).composited(over: Tests.blue.pixel, coverage: 1)
+                        } ?? .empty
                     #expect(drawn == expected)
                 }
             }
@@ -87,7 +88,7 @@ extension `Picture CPU Tests` {
         @Test
         func `An image paint is the image's pixel at each centre`() throws {
             let image = Picture.Image(
-                Tests.Canvas(width: 2, height: 1, repeating: Tests.red.pixel).replacingFirst(with: Tests.translucent.pixel),
+                try Tests.Canvas(width: 2, height: 1, repeating: Tests.red.pixel).replacingFirst(with: Tests.translucent.pixel),
                 placement: .init(rows: [[2, 0, 0], [0, 2, 0]])
             )
             let raster = try Tests.drawn([.shape(.init(Tests.rectangle(0, 0, 4, 2), fill: .init(.image(image))))], on: Tests.canvas(4, 2))
@@ -111,9 +112,9 @@ extension `Picture CPU Tests` {
     }
 
     extension Raster<Picture.Pixel> {
-        func replacingFirst(with pixel: Picture.Pixel) -> Self {
+        func replacingFirst(with pixel: Picture.Pixel) throws -> Self {
             var copy = self
-            copy[x: .zero, y: .zero] = pixel
+            try copy.replace(x: .zero, y: .zero, with: pixel)
             return copy
         }
     }

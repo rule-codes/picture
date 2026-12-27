@@ -59,7 +59,7 @@
             let point = Point<2, Double>(x: (x - Double(box.left)) / scale, y: (y - Double(box.top)) / scale)
             return raster.sample(at: point, .bilinear, edge: .extend) { from, to, parameter in
                 from.interpolated(to: to, at: Float(parameter))
-            }
+            } ?? .transparent
         }
     }
 #endif
