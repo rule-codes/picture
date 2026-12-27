@@ -245,6 +245,14 @@ extension `Picture CPU Tests` {
         }
 
         @Test
+        func `A frost without pixels is transparent everywhere`() {
+            let nothing = Box(left: 0, top: 0, right: 0, bottom: 0)
+            let frost = CPU.Frost(box: nothing, valid: nothing, factor: 1, raster: .empty, clear: nil)
+            #expect(frost.read(0, 0) == .transparent)
+            #expect(frost.read(3.5, -2, frosting: 0.5) == .transparent)
+        }
+
+        @Test
         func `A layer of no opacity number is never idle and keeps nothing, and one flattened has no steps`() throws {
             #expect(!CPU.Sheet.keeps(.init([], opacity: .nan)))
             #expect(!CPU.Sheet.idle(.init([], opacity: .nan)))

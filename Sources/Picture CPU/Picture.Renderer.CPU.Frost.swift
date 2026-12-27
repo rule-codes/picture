@@ -52,7 +52,7 @@
         }
 
         func read(_ x: Double, _ y: Double) -> Picture.Pixel {
-            guard x.isFinite, y.isFinite, raster.width > 0, raster.height > 0 else { return .transparent }
+            guard x.isFinite, y.isFinite else { return .transparent }
             let x = valid.area > 0 ? Swift.min(Swift.max(x, Double(valid.left) + 0.5), Double(valid.right) - 0.5) : x
             let y = valid.area > 0 ? Swift.min(Swift.max(y, Double(valid.top) + 0.5), Double(valid.bottom) - 0.5) : y
             let scale = Double(factor)
