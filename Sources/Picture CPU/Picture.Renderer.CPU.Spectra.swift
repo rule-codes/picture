@@ -23,7 +23,7 @@
 
         static func count(for spread: Double) -> Cardinal {
             guard spread.isFinite, spread > 0.25 else { return spread.isFinite ? .one : limit }
-            return Swift.min(Swift.max(Cardinal(UInt(spread.rounded(.up))) + 2, 3), limit)
+            return Swift.min(Swift.max(Cardinal(UInt(spread.rounded(.up))).add.saturating(2), 3), limit)
         }
     }
 
