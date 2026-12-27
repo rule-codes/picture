@@ -19,5 +19,12 @@
     "claim": "safe",
     "reason": "lists gets columns * rows entries in the stride above. reach is an intersection with box and is not empty (guard reach.area > 0), so its first and last pixel, less the edge of box and divided by side, give a row below rows and a column below columns.",
     "writer": 9619
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Tiles.swift Picture.Renderer.CPU.Tiles.light comparison",
+    "digest": "44b6b52b47021092",
+    "claim": "unnoticeable",
+    "reason": "reach is the square of the radius, so equality puts the point at the radius itself. There Picture.Sprites.Profile.coverage(at:) gives 0 for a distance that is not below 1, and light composited with a coverage of 0 leaves the total as it is. The guard only saves the work.",
+    "writer": 9619
   }
 ]
