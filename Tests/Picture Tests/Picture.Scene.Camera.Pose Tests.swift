@@ -4,7 +4,7 @@ import Testing
 
 extension `Picture Tests`.`A scene places points of a model in the picture` {
     static func near(_ a: Vector<3, Double>, _ b: Vector<3, Double>) -> Bool {
-        (0..<3).allSatisfy { abs(a[Ordinal(UInt($0))] - b[Ordinal(UInt($0))]) < 1e-9 }
+        (0..<3).allSatisfy { abs(a.components[$0] - b.components[$0]) < 1e-9 }
     }
 
     @Test
