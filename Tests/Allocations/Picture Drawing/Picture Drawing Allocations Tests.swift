@@ -5,8 +5,7 @@
     import Testing
 
     extension Allocations {
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let renderer: Picture.Renderer = Picture.Renderer(render: { _, _ in })
+        static let renderer: Picture.Renderer = Picture.Renderer(render: { _, _ in })
 
         @Test
         func `Picture.Drawing.init(_:) allocates 3`() {

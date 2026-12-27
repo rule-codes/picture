@@ -7,26 +7,16 @@
     import Testing
 
     extension Allocations {
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let storeInput1: Cardinal = 1
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let storeInput2: Path::Path = Path::Path(count: Self.storeInput1, initializingWith: { _ in })
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let storeInput3: File.Path = Self.storeInput2
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let storeInput4: File.Directory = File.Directory(Self.storeInput3)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let storeInput5: File.Cache = File.Cache(Self.storeInput4)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let storeInput6: Swift.String = "a"
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let storeInput10: Picture.Store = Picture.Store(Self.storeInput5, edition: Self.storeInput6)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let storeInput7: Picture = Picture.empty
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let storeInput8: W3C.Compositing.Premultiplied<Swift.Float> = W3C.Compositing.Premultiplied<Float>.transparent
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let storeInput9: Picture.Pixel = Self.storeInput8
+        static let storeInput1: Cardinal = 1
+        static let storeInput2: Path::Path = Path::Path(count: Self.storeInput1, initializingWith: { _ in })
+        static let storeInput3: File.Path = Self.storeInput2
+        static let storeInput4: File.Directory = File.Directory(Self.storeInput3)
+        static let storeInput5: File.Cache = File.Cache(Self.storeInput4)
+        static let storeInput6: Swift.String = "a"
+        static let storeInput10: Picture.Store = Picture.Store(Self.storeInput5, edition: Self.storeInput6)
+        static let storeInput7: Picture = Picture.empty
+        static let storeInput8: W3C.Compositing.Premultiplied<Swift.Float> = W3C.Compositing.Premultiplied<Float>.transparent
+        static let storeInput9: Picture.Pixel = Self.storeInput8
 
         @Test
         func `Picture.Store.key(_:width:height:over:form:) allocates 2`() {

@@ -30,30 +30,20 @@
     import W3C_Compositing
 
     extension Allocations {
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let bytes: Raster<Pixel::Pixel.BGRA> = Raster<Pixel::Pixel.BGRA>(
+        static let bytes: Raster<Pixel::Pixel.BGRA> = Raster<Pixel::Pixel.BGRA>(
             width: 1,
             height: 1,
             repeating: Pixel::Pixel.BGRA(linear: Self.picture1, green: Self.picture1, blue: Self.picture1, alpha: Self.picture1)
         )
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let picture1: Swift.Float = 1.5
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let picture2: Picture.Color = Picture.Color.black
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let picture3: Swift.Double = 1.5
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let picture8: Picture = Picture.empty
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let picture12: Picture.Glow = Picture.Glow(deviation: Self.picture3, strength: Self.picture3)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let picture13: Picture.Gradient.Stop = Picture.Gradient.Stop(offset: Self.picture1, color: Self.picture2)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let picture14: [Picture.Gradient.Stop] = [Self.picture13]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let picture18: [Picture.Color] = [Self.picture2]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let picture19: Cardinal = 1
+        static let picture1: Swift.Float = 1.5
+        static let picture2: Picture.Color = Picture.Color.black
+        static let picture3: Swift.Double = 1.5
+        static let picture8: Picture = Picture.empty
+        static let picture12: Picture.Glow = Picture.Glow(deviation: Self.picture3, strength: Self.picture3)
+        static let picture13: Picture.Gradient.Stop = Picture.Gradient.Stop(offset: Self.picture1, color: Self.picture2)
+        static let picture14: [Picture.Gradient.Stop] = [Self.picture13]
+        static let picture18: [Picture.Color] = [Self.picture2]
+        static let picture19: Cardinal = 1
 
         @Test
         func `Picture.Glow.applied(to:sparing:) allocates 3`() {
@@ -95,110 +85,67 @@
             Self.record("Raster.init(_:)", expected: 1) { Benchmark.consume(Raster<Picture.Pixel>(Self.bytes)) }
         }
 
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput1: Geometry<Swift.Double, Picture.Space>.Point<2> = Geometry<Double, Picture.Space>.Point<2>.zero
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput2: Picture.Plane.Point<2> = Self.pictureInput1
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput3: Swift.Double = 1.5
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput17: Picture.Corners = Picture.Corners.capsule
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput14: Geometry<Swift.Double, Picture.Space>.Orthotope<2> = Geometry<Double, Picture.Space>.Orthotope<2>.unit
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput15: Geometry<Swift.Double, Picture.Space>.Rectangle = Self.pictureInput14
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput16: Picture.Plane.Rectangle = Self.pictureInput15
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput7: Picture.Color = Picture.Color.black
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput4: Geometry<Swift.Double, Picture.Space>.Path = Geometry<Double, Picture.Space>.Path.circle(center: Self.pictureInput2, radius: Self.pictureInput3)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput5: Picture.Plane.Path = Self.pictureInput4
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput36: Picture.Paint = Picture.Paint.solid(Self.pictureInput7)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput41: Picture = Picture.empty
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput37: Geometry<Swift.Double, Picture.Space>.Path.Stroke.Join = Geometry<Double, Picture.Space>.Path.Stroke.Join.round
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput38: Picture.Plane.Path.Stroke.Join = Self.pictureInput37
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput39: Geometry<Swift.Double, Picture.Space>.Path.Stroke.Cap = Geometry<Double, Picture.Space>.Path.Stroke.Cap.butt
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput40: Picture.Plane.Path.Stroke.Cap = Self.pictureInput39
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput42: Picture.Framing = Picture.Framing(focus: Self.pictureInput2, center: Self.pictureInput2)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput28: Cardinal = 1
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput43: Picture.Exposure = Picture.Exposure.samples(Self.pictureInput28)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput68: Picture.Image.Part = Picture.Image.Part(Self.pictureInput41, in: Self.pictureInput16, scale: Self.pictureInput3)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput71: Picture.Renderer = Picture.Renderer.absent
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput76: Picture.Image.Source = Picture.Image.Source(Self.pictureInput41, in: Self.pictureInput16, scale: Self.pictureInput3)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput77: Matrix<3, 3, Swift.Double> = Matrix<3, 3, Double>.zero
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput78: Picture.Transform = Picture.Transform(at: Self.pictureInput2)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput47: Byte = Byte(bitPattern: 1)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput79: [Byte] = [Self.pictureInput47]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput80: ISO.`14496`.`22`.HeadTable = ISO.`14496`.`22`.HeadTable()
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput81: Swift.Int16 = 1
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput82: Swift.UInt16 = 1
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput83: ISO.`14496`.`22`.HheaTable = ISO.`14496`.`22`.HheaTable(
+        static let pictureInput1: Geometry<Swift.Double, Picture.Space>.Point<2> = Geometry<Double, Picture.Space>.Point<2>.zero
+        static let pictureInput2: Picture.Plane.Point<2> = Self.pictureInput1
+        static let pictureInput3: Swift.Double = 1.5
+        static let pictureInput17: Picture.Corners = Picture.Corners.capsule
+        static let pictureInput14: Geometry<Swift.Double, Picture.Space>.Orthotope<2> = Geometry<Double, Picture.Space>.Orthotope<2>.unit
+        static let pictureInput15: Geometry<Swift.Double, Picture.Space>.Rectangle = Self.pictureInput14
+        static let pictureInput16: Picture.Plane.Rectangle = Self.pictureInput15
+        static let pictureInput7: Picture.Color = Picture.Color.black
+        static let pictureInput4: Geometry<Swift.Double, Picture.Space>.Path = Geometry<Double, Picture.Space>.Path.circle(center: Self.pictureInput2, radius: Self.pictureInput3)
+        static let pictureInput5: Picture.Plane.Path = Self.pictureInput4
+        static let pictureInput36: Picture.Paint = Picture.Paint.solid(Self.pictureInput7)
+        static let pictureInput41: Picture = Picture.empty
+        static let pictureInput37: Geometry<Swift.Double, Picture.Space>.Path.Stroke.Join = Geometry<Double, Picture.Space>.Path.Stroke.Join.round
+        static let pictureInput38: Picture.Plane.Path.Stroke.Join = Self.pictureInput37
+        static let pictureInput39: Geometry<Swift.Double, Picture.Space>.Path.Stroke.Cap = Geometry<Double, Picture.Space>.Path.Stroke.Cap.butt
+        static let pictureInput40: Picture.Plane.Path.Stroke.Cap = Self.pictureInput39
+        static let pictureInput42: Picture.Framing = Picture.Framing(focus: Self.pictureInput2, center: Self.pictureInput2)
+        static let pictureInput28: Cardinal = 1
+        static let pictureInput43: Picture.Exposure = Picture.Exposure.samples(Self.pictureInput28)
+        static let pictureInput68: Picture.Image.Part = Picture.Image.Part(Self.pictureInput41, in: Self.pictureInput16, scale: Self.pictureInput3)
+        static let pictureInput71: Picture.Renderer = Picture.Renderer.absent
+        static let pictureInput76: Picture.Image.Source = Picture.Image.Source(Self.pictureInput41, in: Self.pictureInput16, scale: Self.pictureInput3)
+        static let pictureInput77: Matrix<3, 3, Swift.Double> = Matrix<3, 3, Double>.zero
+        static let pictureInput78: Picture.Transform = Picture.Transform(at: Self.pictureInput2)
+        static let pictureInput47: Byte = Byte(bitPattern: 1)
+        static let pictureInput79: [Byte] = [Self.pictureInput47]
+        static let pictureInput80: ISO.`14496`.`22`.HeadTable = ISO.`14496`.`22`.HeadTable()
+        static let pictureInput81: Swift.Int16 = 1
+        static let pictureInput82: Swift.UInt16 = 1
+        static let pictureInput83: ISO.`14496`.`22`.HheaTable = ISO.`14496`.`22`.HheaTable(
             ascender: Self.pictureInput81,
             descender: Self.pictureInput81,
             lineGap: Self.pictureInput81,
             advanceWidthMax: Self.pictureInput82,
             numberOfHMetrics: Self.pictureInput82
         )
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput84: ISO.`14496`.`22`.LongHorMetric = ISO.`14496`.`22`.LongHorMetric(advanceWidth: Self.pictureInput82, leftSideBearing: Self.pictureInput81)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput85: [ISO.`14496`.`22`.LongHorMetric] = [Self.pictureInput84]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput86: [Swift.Int16] = [Self.pictureInput81]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput87: ISO.`14496`.`22`.HmtxTable = ISO.`14496`.`22`.HmtxTable(
+        static let pictureInput84: ISO.`14496`.`22`.LongHorMetric = ISO.`14496`.`22`.LongHorMetric(advanceWidth: Self.pictureInput82, leftSideBearing: Self.pictureInput81)
+        static let pictureInput85: [ISO.`14496`.`22`.LongHorMetric] = [Self.pictureInput84]
+        static let pictureInput86: [Swift.Int16] = [Self.pictureInput81]
+        static let pictureInput87: ISO.`14496`.`22`.HmtxTable = ISO.`14496`.`22`.HmtxTable(
             hMetrics: Self.pictureInput85,
             leftSideBearings: Self.pictureInput86,
             numberOfHMetrics: Self.pictureInput82
         )
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput88: ISO.`14496`.`22`.MaxpTable = ISO.`14496`.`22`.MaxpTable(numGlyphs: Self.pictureInput82)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput89: ISO.`14496`.`22`.PlatformID = ISO.`14496`.`22`.PlatformID.unicode
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput11: Swift.UInt32 = 1
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput90: ISO.`14496`.`22`.EncodingRecord = ISO.`14496`.`22`.EncodingRecord(
+        static let pictureInput88: ISO.`14496`.`22`.MaxpTable = ISO.`14496`.`22`.MaxpTable(numGlyphs: Self.pictureInput82)
+        static let pictureInput89: ISO.`14496`.`22`.PlatformID = ISO.`14496`.`22`.PlatformID.unicode
+        static let pictureInput11: Swift.UInt32 = 1
+        static let pictureInput90: ISO.`14496`.`22`.EncodingRecord = ISO.`14496`.`22`.EncodingRecord(
             platformID: Self.pictureInput89,
             encodingID: Self.pictureInput82,
             subtableOffset: Self.pictureInput11
         )
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput91: [ISO.`14496`.`22`.EncodingRecord] = [Self.pictureInput90]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput92: [Swift.UInt32: Swift.UInt16] = [Self.pictureInput11: Self.pictureInput82]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput93: ISO.`14496`.`22`.CmapTable = ISO.`14496`.`22`.CmapTable(
+        static let pictureInput91: [ISO.`14496`.`22`.EncodingRecord] = [Self.pictureInput90]
+        static let pictureInput92: [Swift.UInt32: Swift.UInt16] = [Self.pictureInput11: Self.pictureInput82]
+        static let pictureInput93: ISO.`14496`.`22`.CmapTable = ISO.`14496`.`22`.CmapTable(
             version: Self.pictureInput82,
             encodingRecords: Self.pictureInput91,
             unicodeMapping: Self.pictureInput92
         )
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput94: ISO.`14496`.`22`.NameID = ISO.`14496`.`22`.NameID.copyright
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput95: ISO.`14496`.`22`.NameRecord = ISO.`14496`.`22`.NameRecord(
+        static let pictureInput94: ISO.`14496`.`22`.NameID = ISO.`14496`.`22`.NameID.copyright
+        static let pictureInput95: ISO.`14496`.`22`.NameRecord = ISO.`14496`.`22`.NameRecord(
             platformID: Self.pictureInput89,
             encodingID: Self.pictureInput82,
             languageID: Self.pictureInput82,
@@ -206,32 +153,24 @@
             length: Self.pictureInput82,
             stringOffset: Self.pictureInput82
         )
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput96: [ISO.`14496`.`22`.NameRecord] = [Self.pictureInput95]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput12: Swift.String = "a"
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput97: [ISO.`14496`.`22`.NameID: Swift.String] = [Self.pictureInput94: Self.pictureInput12]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput98: ISO.`14496`.`22`.NameTable = ISO.`14496`.`22`.NameTable(
+        static let pictureInput96: [ISO.`14496`.`22`.NameRecord] = [Self.pictureInput95]
+        static let pictureInput12: Swift.String = "a"
+        static let pictureInput97: [ISO.`14496`.`22`.NameID: Swift.String] = [Self.pictureInput94: Self.pictureInput12]
+        static let pictureInput98: ISO.`14496`.`22`.NameTable = ISO.`14496`.`22`.NameTable(
             format: Self.pictureInput82,
             nameRecords: Self.pictureInput96,
             strings: Self.pictureInput97
         )
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput99: ISO.`14496`.`22`.Fixed = ISO.`14496`.`22`.Fixed(integer: Self.pictureInput81, fraction: Self.pictureInput82)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput100: Swift.Bool = true
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput101: ISO.`14496`.`22`.PostTable = ISO.`14496`.`22`.PostTable(
+        static let pictureInput99: ISO.`14496`.`22`.Fixed = ISO.`14496`.`22`.Fixed(integer: Self.pictureInput81, fraction: Self.pictureInput82)
+        static let pictureInput100: Swift.Bool = true
+        static let pictureInput101: ISO.`14496`.`22`.PostTable = ISO.`14496`.`22`.PostTable(
             version: Self.pictureInput99,
             italicAngle: Self.pictureInput3,
             underlinePosition: Self.pictureInput81,
             underlineThickness: Self.pictureInput81,
             isFixedPitch: Self.pictureInput100
         )
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput102: ISO.`14496`.`22`.FontFile = ISO.`14496`.`22`.FontFile(
+        static let pictureInput102: ISO.`14496`.`22`.FontFile = ISO.`14496`.`22`.FontFile(
             data: Self.pictureInput79,
             head: Self.pictureInput80,
             hhea: Self.pictureInput83,
@@ -241,42 +180,24 @@
             name: Self.pictureInput98,
             post: Self.pictureInput101
         )
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput103: Picture.Ink = Picture.Ink(font: Self.pictureInput102, size: Self.pictureInput3, color: Self.pictureInput7)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput107: Picture.Surface = Picture.Surface.fill(Self.pictureInput7)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput108: Picture.Plate = Picture.Plate(surface: Self.pictureInput107, corners: Self.pictureInput17)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput111: Picture.Reveal.Seed = Picture.Reveal.Seed(Self.pictureInput2, rx: Self.pictureInput3, ry: Self.pictureInput3, size: Self.pictureInput3)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput112: [Picture.Reveal.Seed] = [Self.pictureInput111]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput21: Swift.UInt64 = 1
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput22: Threefry.Key = Threefry.Key(Self.pictureInput21, Self.pictureInput21)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput113: Picture.Reveal = Picture.Reveal(Self.pictureInput112, key: Self.pictureInput22)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput115: [Swift.Double] = [Self.pictureInput3]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput139: Picture.Smear = Picture.Smear()
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput8: W3C.Compositing.Premultiplied<Swift.Float> = W3C.Compositing.Premultiplied<Float>.transparent
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput9: Picture.Pixel = Self.pictureInput8
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput72: Raster<Picture.Pixel> = Raster<Picture.Pixel>(width: Self.pictureInput28, height: Self.pictureInput28, repeating: Self.pictureInput9)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput73: Picture.Image = Picture.Image(Self.pictureInput72)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput144: Picture.Effect.Blur = Picture.Effect.Blur(deviation: Self.pictureInput3)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput145: Picture.Effect = Picture.Effect.blur(Self.pictureInput144)
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput146: [Picture.Effect] = [Self.pictureInput145]
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pictureInput147: Picture.Clip = Picture.Clip(Self.pictureInput5)
+        static let pictureInput103: Picture.Ink = Picture.Ink(font: Self.pictureInput102, size: Self.pictureInput3, color: Self.pictureInput7)
+        static let pictureInput107: Picture.Surface = Picture.Surface.fill(Self.pictureInput7)
+        static let pictureInput108: Picture.Plate = Picture.Plate(surface: Self.pictureInput107, corners: Self.pictureInput17)
+        static let pictureInput111: Picture.Reveal.Seed = Picture.Reveal.Seed(Self.pictureInput2, rx: Self.pictureInput3, ry: Self.pictureInput3, size: Self.pictureInput3)
+        static let pictureInput112: [Picture.Reveal.Seed] = [Self.pictureInput111]
+        static let pictureInput21: Swift.UInt64 = 1
+        static let pictureInput22: Threefry.Key = Threefry.Key(Self.pictureInput21, Self.pictureInput21)
+        static let pictureInput113: Picture.Reveal = Picture.Reveal(Self.pictureInput112, key: Self.pictureInput22)
+        static let pictureInput115: [Swift.Double] = [Self.pictureInput3]
+        static let pictureInput139: Picture.Smear = Picture.Smear()
+        static let pictureInput8: W3C.Compositing.Premultiplied<Swift.Float> = W3C.Compositing.Premultiplied<Float>.transparent
+        static let pictureInput9: Picture.Pixel = Self.pictureInput8
+        static let pictureInput72: Raster<Picture.Pixel> = Raster<Picture.Pixel>(width: Self.pictureInput28, height: Self.pictureInput28, repeating: Self.pictureInput9)
+        static let pictureInput73: Picture.Image = Picture.Image(Self.pictureInput72)
+        static let pictureInput144: Picture.Effect.Blur = Picture.Effect.Blur(deviation: Self.pictureInput3)
+        static let pictureInput145: Picture.Effect = Picture.Effect.blur(Self.pictureInput144)
+        static let pictureInput146: [Picture.Effect] = [Self.pictureInput145]
+        static let pictureInput147: Picture.Clip = Picture.Clip(Self.pictureInput5)
 
         @Test
         func `Geometry.Path.circle(center:radius:) allocates 2`() {

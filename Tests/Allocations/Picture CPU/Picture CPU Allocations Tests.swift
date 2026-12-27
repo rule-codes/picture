@@ -7,8 +7,7 @@
     import Testing
 
     extension Allocations {
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let pixels: Cardinal = 1
+        static let pixels: Cardinal = 1
 
         @Test
         func `Picture.Drawing.cpu allocates 3`() {
