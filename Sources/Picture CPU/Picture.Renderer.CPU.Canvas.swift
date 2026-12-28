@@ -135,11 +135,10 @@
             _ y: Double,
             edge: Raster<Picture.Pixel>.Edge = .constant(.transparent)
         ) -> Picture.Pixel {
-            guard x.isFinite, y.isFinite, box.area > 0 else { return .transparent }
             let point = Point<2, Double>(x: x - Double(box.left), y: y - Double(box.top))
-            return raster.sample(at: point, .bilinear, edge: edge) { from, to, parameter in
-                from.interpolated(to: to, at: Float(parameter))
-            } ?? .transparent
+            guard let pixel = raster.sample(at: point, .bilinear, edge: edge, mixing: { from, to, parameter in from.interpolated(to: to, at: Float(parameter)) })
+            else { return .transparent }
+            return pixel
         }
 
         package static func coverage(
@@ -431,16 +430,14 @@
 
     extension Picture.Renderer.CPU.Canvas {
         mutating func draw(_ pane: Picture.Glass.Pane, _ state: Picture.Renderer.CPU.State) throws(Picture.Renderer.Error) {
-            guard let inverse = state.inverse else { return }
             let transform = state.transform
-            let determinant = transform.linear.determinant.magnitude
-            let scale = determinant.squareRoot()
-            guard scale > 0, scale.isFinite, let rectangle = pane.region.boundingBox else { return }
+            let scale = transform.linear.determinant.magnitude.squareRoot()
+            guard let inverse = state.inverse, scale > 0, scale.isFinite, let rectangle = pane.region.boundingBox else { return }
             let reach = state.reach(in: box)
             let inside = Picture.Renderer.CPU.Box(rectangle, transform).expanded(1, 1).intersection(reach)
             let margin = Picture.Renderer.CPU.Box.pixels(Picture.Renderer.CPU.Slab.reach(of: pane, scale: scale) * scale) + 2
             let spread = margin + Swift.min(Picture.Renderer.CPU.Box.pixels(4 * pane.glass.frost * scale), 4096)
-            let before = inside.area > 0 ? seen(over: inside.expanded(spread, spread), state) : self
+            let before = seen(over: inside.expanded(spread, spread), state)
             let region = pane.region
             let outer = Picture.Renderer.CPU.Slab.bounds(of: pane, transform).intersection(reach)
             let coarse = Picture.Renderer.CPU.Slab.Coarse(region, over: outer, inverse, scale: scale)
@@ -704,10 +701,9 @@
                 let hits = Samples(Picture.Renderer.CPU.Stage.hits(stage.glass, numbers, in: tile, samples: samples), over: tile)
                 let nearest = Samples(Picture.Renderer.CPU.Stage.nearest(stage.opaque, covers, in: tile, samples: samples), over: tile)
                 func bent(_ row: Int, _ column: Int) -> (model: Int, normal: Vector<3, Double>)? {
-                    guard let hit = hits[row, column], let facet = facets.element(at: hit.triangle) else { return nil }
-                    let normal = facet.corners.normal(hit.weights)
-                    let length = normal.length
-                    guard length > 0 else { return nil }
+                    guard let hit = hits[row, column], let facet = facets.element(at: hit.triangle),
+                        case let normal = facet.corners.normal(hit.weights), case let length = normal.length, length > 0
+                    else { return nil }
                     return (facet.model, normal.scaled(by: 1 / length))
                 }
                 unsafe Self.visit(shared, box, tile) { row, column in
@@ -739,11 +735,12 @@
                         let sight = lens.sight(through: place)
                         let own = lens.raster(of: place)
                         let entry = Picture.Glass.Trace.Interface(point: place, normal: normal, distance: 0)
-                        func drawn(_ leaf: Picture.Glass.Trace.Leaf) -> (x: Double, y: Double)? {
-                            guard leaf.direction[2] < 0, let own else { return nil }
+                        func end(of leaf: Picture.Glass.Trace.Leaf) -> Vector<3, Double> {
                             let reach = Swift.max((measure.plane - leaf.origin[2]) / leaf.direction[2], 0)
-                            let end = Vector<3, Double>([leaf.origin[0] + leaf.direction[0] * reach, leaf.origin[1] + leaf.direction[1] * reach, leaf.origin[2] + leaf.direction[2] * reach])
-                            guard let there = lens.raster(of: end) else { return nil }
+                            return Vector([leaf.origin[0] + leaf.direction[0] * reach, leaf.origin[1] + leaf.direction[1] * reach, leaf.origin[2] + leaf.direction[2] * reach])
+                        }
+                        func drawn(_ leaf: Picture.Glass.Trace.Leaf) -> (x: Double, y: Double)? {
+                            guard leaf.direction[2] < 0, let own, let there = lens.raster(of: end(of: leaf)) else { return nil }
                             return (sampleX + there.x - own.x, sampleY + there.y - own.y)
                         }
                         return Picture.Renderer.CPU.Spectra.traced(spectra, at: (sampleX, sampleY)) { index in
