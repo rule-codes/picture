@@ -7,9 +7,11 @@
     import Picture
     import Picture_Coder
     import Point
+    import Projection
     import Raster
     import Testing
     import Threefry
+    import Vector
     import W3C_Compositing
 
     extension Allocations {
@@ -335,6 +337,151 @@
             var argument1 = Self.coderInput1
             // CEILING: The bytes written into an empty buffer, which the writer keeps: one allocation.
             Self.record("Picture.Sprites.write(into:)", expected: 1) { do { Benchmark.consume(try Self.coderInput70.write(into: &argument1)) } catch {} }
+        }
+
+        static let handRectangle: Picture.Plane.Rectangle = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 8, ury: 8)
+        static let handPen: Picture.Plane.Path.Stroke = Picture.Plane.Path.Stroke(width: .quantized(2), join: .round, cap: .round)
+        static let handZeros: [Byte] = [Byte](repeating: Byte(bitPattern: 0), count: 256)
+        static let handBytes: [Byte] = {
+            do {
+                return try Picture.empty.bytes()
+            } catch {
+                return []
+            }
+        }()
+        static let handProjection: Projection<Swift.Double>? = {
+            do {
+                return try Projection<Double>(.perspective, left: -1, right: 1, bottom: -1, top: 1, near: 1, far: 100, depth: .unit)
+            } catch {
+                return nil
+            }
+        }()
+
+        @Test
+        func `Picture.Coder.Part.init(drawings:) allocates 1`() {
+            // CEILING: The array of the drawing kinds it stores.
+            Self.record("Picture.Coder.Part.init(drawings:)", expected: 1) { Benchmark.consume(Picture.Coder.Part<Picture.Color>(drawings: Picture.Image.Part.self)) }
+        }
+
+        @Test
+        func `Picture.Coder.init(drawings:) allocates 1`() {
+            // CEILING: The array of the drawing kinds it stores.
+            Self.record("Picture.Coder.init(drawings:)", expected: 1) { Benchmark.consume(Picture.Coder(drawings: Picture.Image.Part.self)) }
+        }
+
+        @Test
+        func `Picture.Coder.Reader.init(_:drawings:) allocates 1`() {
+            // CEILING: The dictionary of the drawing kinds it stores.
+            Self.record("Picture.Coder.Reader.init(_:drawings:)", expected: 1) { Benchmark.consume(Picture.Coder.Reader(Self.handZeros[...], drawings: Picture.Image.Part.self)) }
+        }
+
+        @Test
+        func `Picture.Coder.Reader.vector(_:) makes no allocation`() {
+            let copy = Picture.Coder.Reader(Self.handZeros[...], drawings: Picture.Image.Part.self)
+            Self.record("Picture.Coder.Reader.vector(_:)", expected: 0) {
+                var reader = copy
+                do { Benchmark.consume(try reader.vector(Vector<3, Double>.self)) } catch {}
+            }
+        }
+
+        @Test
+        func `Picture.Coder.Reader.matrix(_:) makes no allocation`() {
+            let copy = Picture.Coder.Reader(Self.handZeros[...], drawings: Picture.Image.Part.self)
+            Self.record("Picture.Coder.Reader.matrix(_:)", expected: 0) {
+                var reader = copy
+                do { Benchmark.consume(try reader.matrix(Matrix<3, 3, Double>.self)) } catch {}
+            }
+        }
+
+        @Test
+        func `Picture.Coder.Writer.vector(_:) makes no allocation`() {
+            var copy = Self.writer
+            Self.record("Picture.Coder.Writer.vector(_:)", expected: 0) {
+                copy.vector(Vector<3, Double>([1, 2, 3]))
+                Benchmark.consume(copy)
+            }
+        }
+
+        @Test
+        func `Picture.Coder.Writer.matrix(_:) makes no allocation`() {
+            var copy = Self.writer
+            Self.record("Picture.Coder.Writer.matrix(_:)", expected: 0) {
+                copy.matrix(Matrix<3, 3, Double>.identity)
+                Benchmark.consume(copy)
+            }
+        }
+
+        @Test
+        func `Picture.Coder.Writer.segment(_:) makes no allocation`() {
+            var copy = Self.writer
+            Self.record("Picture.Coder.Writer.segment(_:)", expected: 0) {
+                copy.segment(.line(.init(start: Picture.Plane.Point<2>([0, 0]), end: Picture.Plane.Point<2>([1, 1]))))
+                Benchmark.consume(copy)
+            }
+        }
+
+        @Test
+        func `Picture.Coder.Writer.pen(_:) makes no allocation`() {
+            var copy = Self.writer
+            Self.record("Picture.Coder.Writer.pen(_:)", expected: 0) {
+                copy.pen(Self.handPen)
+                Benchmark.consume(copy)
+            }
+        }
+
+        @Test
+        func `Picture.Coder.Writer.region(_:) makes no allocation`() {
+            var copy = Self.writer
+            Self.record("Picture.Coder.Writer.region(_:)", expected: 0) {
+                copy.region(.rectangle(Self.handRectangle, radius: 2))
+                Benchmark.consume(copy)
+            }
+        }
+
+        @Test
+        func `Picture.Coder.Writer.projection(_:) makes no allocation`() {
+            var copy = Self.writer
+            #expect(Self.handProjection != nil)
+            Self.record("Picture.Coder.Writer.projection(_:)", expected: 0) {
+                if let projection = Self.handProjection { copy.projection(projection) }
+                Benchmark.consume(copy)
+            }
+        }
+
+        @Test
+        func `Picture.init(bytes:drawings:) allocates 1`() {
+            // CEILING: The dictionary of the drawing kinds of its reader.
+            Self.record("Picture.init(bytes:drawings:)", expected: 1) { do { Benchmark.consume(try Picture(bytes: Self.handBytes, drawings: Picture.Image.Part.self)) } catch {} }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.write(into:) makes no allocation`() {
+            var copy = Self.writer
+            Self.record("Picture.Glass.Pane.write(into:)", expected: 0) {
+                do { try Picture.Glass.Pane(.rectangle(Self.handRectangle, radius: 2), glass: Picture.Glass()).write(into: &copy) } catch {}
+                Benchmark.consume(copy)
+            }
+        }
+
+        @Test
+        func `Picture.Shape.Stroke.write(into:) makes no allocation`() {
+            var copy = Self.writer
+            Self.record("Picture.Shape.Stroke.write(into:)", expected: 0) {
+                do { try Picture.Shape.Stroke(.solid(.white), pen: Self.handPen).write(into: &copy) } catch {}
+                Benchmark.consume(copy)
+            }
+        }
+
+        @Test
+        func `Picture.Scene.write(into:) makes no allocation`() {
+            var copy = Self.writer
+            #expect(Self.handProjection != nil)
+            Self.record("Picture.Scene.write(into:)", expected: 0) {
+                if let projection = Self.handProjection {
+                    do { try Picture.Scene(camera: Picture.Scene.Camera(projection: projection), viewport: Self.handRectangle, models: []).write(into: &copy) } catch {}
+                }
+                Benchmark.consume(copy)
+            }
         }
     }
 #endif
