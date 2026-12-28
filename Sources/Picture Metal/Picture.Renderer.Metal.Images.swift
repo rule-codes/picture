@@ -206,7 +206,7 @@
                 return sheet
             }
             let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: size.width, bottom: size.height)
-            let small = Picture.Renderer.Metal.Canvas(box: box, buffer: try buffer(box.area * Picture.Renderer.Metal.Canvas.stride))
+            let small = try taken(over: box)
             var sheetBox = sheet.corners
             var grid = SIMD4<Int32>(0, 0, Int32(size.width), Int32(size.height))
             var factor = SIMD2<Int32>(Int32(fine), Int32(fine))

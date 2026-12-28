@@ -16,53 +16,55 @@
         init(_ covered: [Picture.Renderer.WebGPU.Covered], columns: Int, rows: Int) {
             self.columns = covered.reduce(Swift.max(columns, 1)) { Swift.max($0, $1.area.width) }
             self.rows = covered.reduce(Swift.max(rows, 1)) { Swift.max($0, $1.area.height) }
-            spots = [Spot?](repeating: nil, count: covered.count)
+            var found: [Int: Spot] = [:]
+            var page = Page()
+            var opened = false
             var left = 0
             var top = 0
             var tall = 0
-            for index in covered.indices.sorted(by: { covered[$0].area.height > covered[$1].area.height }) {
-                let one = covered[index]
+            for (index, one) in covered.enumerated().sorted(by: { $0.element.area.height > $1.element.area.height }) {
                 let area = one.area
-                guard area.area > 0 else { continue }
+                let size = area.area
+                guard size > 0 else { continue }
                 if case .edges(let edges) = one.coverage, edges.ends.isEmpty { continue }
-                if case .computed(let shares) = one.coverage, shares.count < area.area { continue }
+                if case .computed(let shares) = one.coverage, shares.count < size { continue }
                 if let sides = one.sides {
-                    spots[index] = Spot(page: nil, left: 0, top: 0, area: area, evenOdd: false, sides: sides)
+                    found[index] = Spot(page: nil, left: 0, top: 0, area: area, evenOdd: false, sides: sides)
                     continue
                 }
-                if pages.isEmpty || left + area.width > self.columns {
-                    top += pages.isEmpty ? 0 : tall
+                if !opened || area.width > self.columns &- left {
+                    top &+= tall
                     left = 0
                     tall = area.height
-                    if pages.isEmpty || top + tall > self.rows {
-                        pages.append(Page())
-                        top = 0
-                    }
-                } else if top + area.height > self.rows {
-                    pages.append(Page())
+                }
+                if !opened || area.height > self.rows &- top {
+                    if opened { pages.append(page) }
+                    page = Page()
+                    opened = true
                     left = 0
                     top = 0
                     tall = area.height
                 }
-                let page = pages.endIndex - 1
                 let part = SIMD4<Int32>(Int32(clamping: left), Int32(clamping: top), Int32(clamping: area.width), Int32(clamping: area.height))
                 switch one.coverage {
                 case .edges(let edges):
-                    pages[page].ends += edges.ends
-                    pages[page].parts += [SIMD4<Int32>](repeating: part, count: edges.ends.count)
-                    spots[index] = Spot(page: page, left: left, top: top, area: area, evenOdd: edges.evenOdd)
+                    page.ends += edges.ends
+                    page.parts += edges.ends.map { _ in part }
+                    found[index] = Spot(page: pages.count, left: left, top: top, area: area, evenOdd: edges.evenOdd)
 
                 case .computed(let shares):
-                    pages[page].patches.append(part)
-                    pages[page].starts.append(Int32(clamping: pages[page].values.count))
-                    pages[page].values += shares.prefix(area.area)
-                    spots[index] = Spot(page: page, left: left, top: top, area: area, evenOdd: false)
+                    page.patches.append(part)
+                    page.starts.append(Int32(clamping: page.values.count))
+                    page.values += shares.prefix(size)
+                    found[index] = Spot(page: pages.count, left: left, top: top, area: area, evenOdd: false)
                 }
-                left += area.width
+                left &+= area.width
             }
+            if opened { pages.append(page) }
+            spots = covered.indices.map { found[$0] }
         }
 
-        func apart(_ words: [UInt32], from wanted: [[Float]?]) -> (worst: Float, held: Int) {
+        func apart(_ words: [UInt32], from wanted: [[Float]?]) throws(Picture.Renderer.Error) -> (worst: Float, held: Int) {
             let sums = Picture.Renderer.WebGPU.Canvas.pixels(words).map { $0.color.red + $0.color.green }
             var worst: Float = 0
             var held = 0
@@ -73,19 +75,31 @@
                     for share in expected { worst = Swift.max(worst, share) }
                     continue
                 }
-                for row in 0..<spot.area.height {
-                    for column in 0..<spot.area.width {
+                var shares = expected.makeIterator()
+                for row in stride(from: 0, to: spot.area.height, by: 1) {
+                    for column in stride(from: 0, to: spot.area.width, by: 1) {
+                        let wanted = shares.next() ?? 0
                         guard let number = spot.page else {
-                            worst = Swift.max(worst, abs(spot.share(column: column, row: row) - expected[row * spot.area.width + column]))
+                            worst = Swift.max(worst, (spot.share(column: column, row: row) - wanted).magnitude)
                             continue
                         }
-                        let winding = abs(sums[(number * rows + spot.top + row) * columns + spot.left + column])
-                        let share = spot.evenOdd ? abs(winding - 2 * (winding / 2).rounded(.toNearestOrEven)) : Swift.min(winding, 1)
-                        worst = Swift.max(worst, abs(share - expected[row * spot.area.width + column]))
+                        let index = (number &* rows &+ spot.top &+ row) &* columns &+ spot.left &+ column
+                        let winding = try Picture.Renderer.WebGPU.element(index, of: sums).magnitude
+                        let share = spot.evenOdd ? (winding - 2 * (winding / 2).rounded(.toNearestOrEven)).magnitude : Swift.min(winding, 1)
+                        worst = Swift.max(worst, (share - wanted).magnitude)
                     }
                 }
             }
             return (worst, held)
+        }
+
+        func judged(_ words: [UInt32]?, from wanted: [[Float]?]) -> (worst: Float, held: Int)? {
+            guard let words else { return nil }
+            do throws(Picture.Renderer.Error) {
+                return try apart(words, from: wanted)
+            } catch {
+                return nil
+            }
         }
     }
 #endif

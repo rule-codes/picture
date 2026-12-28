@@ -16,9 +16,9 @@
     extension Picture.Renderer.WebGPU.Atlas.Spot {
         var corner: SIMD4<Int32> { SIMD4(Int32(clamping: left), Int32(clamping: top), evenOdd ? 1 : 0, page == nil ? 1 : 0) }
 
-        func on(_ pages: [Int]) -> Self {
+        func on(_ pages: [Int]) throws(Picture.Renderer.Error) -> Self {
             guard let page else { return self }
-            return Self(page: pages[page], left: left, top: top, area: area, evenOdd: evenOdd, sides: sides)
+            return Self(page: try Picture.Renderer.WebGPU.element(page, of: pages), left: left, top: top, area: area, evenOdd: evenOdd, sides: sides)
         }
 
         func share(column: Int, row: Int) -> Float {

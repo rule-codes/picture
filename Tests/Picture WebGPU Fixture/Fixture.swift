@@ -3,14 +3,10 @@
     import Picture_CPU
     import Picture_Sample
     import Picture_WebGPU
+    import Synchronization
 
-    final class Fixture {
+    struct Fixture: ~Copyable {
         var context: Picture.Renderer.WebGPU.Context
-        var waiting = 0
-        var failed = 0
-        var passed = 0
-        var apart: Float = 0
-        var held = 0
 
         init?() {
             guard let context = Picture.Renderer.WebGPU.Context() else { return nil }
@@ -19,10 +15,6 @@
     }
 
     extension Fixture {
-        // The one fixture of the module.
-        // SAFETY: a WebAssembly module in a page runs on one thread, so nothing reaches the fixture from another.
-        nonisolated(unsafe) static let shared = Fixture()
-
         static let side: Cardinal = 40
         static let share: Float = 1.0 / 255
 
@@ -32,12 +24,16 @@
             return raster
         }
 
-        func fail(_ name: String, _ why: String) {
-            failed += 1
+        static func fail(_ name: String, _ why: String) {
+            Tally.shared.withLock { $0.failed += 1 }
             print("FAIL \(name): \(why)")
         }
 
-        func hold(
+        static func pass() { Tally.shared.withLock { $0.passed += 1 } }
+
+        static func wait(_ more: Int) { Tally.shared.withLock { $0.waiting += more } }
+
+        mutating func hold(
             _ name: String,
             _ picture: Picture,
             over background: Picture.Pixel = Picture.Sample.cream.pixel,
@@ -45,26 +41,24 @@
         ) {
             do throws(Picture.Renderer.Error) {
                 let expected = try Self.expected(picture, over: background)
-                waiting += 1
+                Self.wait(1)
                 try context.render(picture, width: Self.side, height: Self.side, over: background) { raster in
-                    guard let fixture = unsafe Fixture.shared else { return }
-                    fixture.waiting -= 1
-                    guard let raster else { return fixture.fail(name, "the pixels could not be read back") }
-                    if let why = measure(expected, raster) { fixture.fail(name, why) } else { fixture.passed += 1 }
+                    Self.wait(-1)
+                    guard let raster else { return Self.fail(name, "the pixels could not be read back") }
+                    if let why = measure(expected, raster) { Self.fail(name, why) } else { Self.pass() }
                 }
             } catch {
-                fail(name, "\(error)")
+                Self.fail(name, "\(error)")
             }
         }
 
-        func encode(_ name: String, _ picture: Picture) {
+        mutating func encode(_ name: String, _ picture: Picture) {
             do throws(Picture.Renderer.Error) {
                 let expected = try Self.expected(picture).pixels.map { Pixel::Pixel.BGRA($0) }
-                waiting += 1
+                Self.wait(1)
                 try context.encode(picture, width: Self.side, height: Self.side, over: Picture.Sample.cream.pixel) { raster in
-                    guard let fixture = unsafe Fixture.shared else { return }
-                    fixture.waiting -= 1
-                    guard let raster else { return fixture.fail(name, "the pixels could not be read back") }
+                    Self.wait(-1)
+                    guard let raster else { return Self.fail(name, "the pixels could not be read back") }
                     var worst = 0
                     var beyond = 0
                     for (e, f) in zip(expected, raster.pixels) {
@@ -72,14 +66,14 @@
                         worst = Swift.max(worst, apart)
                         if apart > 1 { beyond += 1 }
                     }
-                    if worst <= 2, beyond * 1000 <= expected.count { fixture.passed += 1 } else { fixture.fail(name, "encoded \(worst) levels apart, \(beyond) pixels beyond one") }
+                    if worst <= 2, beyond * 1000 <= expected.count { Self.pass() } else { Self.fail(name, "encoded \(worst) levels apart, \(beyond) pixels beyond one") }
                 }
             } catch {
-                fail(name, "\(error)")
+                Self.fail(name, "\(error)")
             }
         }
 
-        func carry(_ name: String, by offset: SIMD2<Float>) {
+        mutating func carry(_ name: String, by offset: SIMD2<Float>) {
             let side = Int(clamping: Self.side)
             let pixels = (0..<side * side).map { index -> Picture.Pixel in
                 let alpha = Float(index % side + 1) / Float(side)
@@ -95,44 +89,44 @@
             }
             let wanted = pixels.indices.map(expected)
             do throws(Picture.Renderer.Error) {
-                waiting += 1
+                Self.wait(1)
                 try context.carried(pixels, width: side, height: side, by: offset) { landed in
-                    guard let fixture = unsafe Fixture.shared else { return }
-                    fixture.waiting -= 1
-                    guard let landed, landed.count == side * side else { return fixture.fail(name, "the pixels could not be read back") }
+                    Self.wait(-1)
+                    guard let landed, landed.count == side * side else { return Self.fail(name, "the pixels could not be read back") }
                     var worst: Float = 0
                     for (index, pixel) in landed.enumerated() {
                         let apart = pixel.lanes - wanted[index]
                         worst = Swift.max(worst, abs(apart.x), abs(apart.y), abs(apart.z), abs(apart.w))
                     }
-                    if worst <= 1.0 / 1024 { fixture.passed += 1 } else { fixture.fail(name, "\(worst) apart at worst") }
+                    if worst <= 1.0 / 1024 { Self.pass() } else { Self.fail(name, "\(worst) apart at worst") }
                 }
             } catch {
-                waiting -= 1
-                fail(name, "\(error)")
+                Self.wait(-1)
+                Self.fail(name, "\(error)")
             }
         }
 
-        func cover(_ name: String, _ picture: Picture) {
+        mutating func cover(_ name: String, _ picture: Picture) {
             do throws(Picture.Renderer.Error) {
-                waiting += 1
+                Self.wait(1)
                 try context.covering(picture, width: Int(clamping: Self.side), height: Int(clamping: Self.side)) { landed in
-                    guard let fixture = unsafe Fixture.shared else { return }
-                    fixture.waiting -= 1
-                    guard let landed else { return fixture.fail(name, "the pixels could not be read back") }
-                    fixture.apart = Swift.max(fixture.apart, landed.worst)
-                    fixture.held += landed.held
-                    if landed.worst <= Fixture.share { fixture.passed += 1 } else { fixture.fail(name, "coverage \(landed.worst) apart at worst") }
+                    Self.wait(-1)
+                    guard let landed else { return Self.fail(name, "the pixels could not be read back") }
+                    Tally.shared.withLock { tally in
+                        tally.apart = Swift.max(tally.apart, landed.worst)
+                        tally.held += landed.held
+                    }
+                    if landed.worst <= Self.share { Self.pass() } else { Self.fail(name, "coverage \(landed.worst) apart at worst") }
                 }
             } catch .unsupported {
-                waiting -= 1
+                Self.wait(-1)
             } catch {
-                waiting -= 1
-                fail(name, "\(error)")
+                Self.wait(-1)
+                Self.fail(name, "\(error)")
             }
         }
 
-        func run() {
+        mutating func run() {
             carry("carried through textures", by: .zero)
             carry("carried and read between pixels", by: SIMD2(0.5, 0))
             for (name, picture, _) in Picture.Sample.ported { cover("coverage of \(name)", picture) }
@@ -200,7 +194,15 @@
                     Picture.Sample.agree(other, gpu).agree ? "a picture agreed with the CPU's raster of another" : nil
                 }
             } catch {
-                fail("control", "the CPU did not draw the other picture: \(error)")
+                Self.fail("control", "the CPU did not draw the other picture: \(error)")
+            }
+            for (name, picture) in Picture.Sample.combined {
+                hold("combined \(name)", picture) { cpu, gpu in
+                    let agreement = Picture.Sample.agree(cpu, gpu)
+                    return agreement.agree ? nil : "\(agreement.worst) levels apart, \(agreement.beyond) pixels beyond one"
+                }
+                encode("combined, encoded \(name)", picture)
+                cover("combined, coverage of \(name)", picture)
             }
             print("kernels: \(context.kernels.joined(separator: " "))")
         }
@@ -210,22 +212,22 @@
         @_expose(wasm, "picture_webgpu_fixture_run")
         @_cdecl("picture_webgpu_fixture_run")
         public func run() -> Int32 {
-            guard let fixture = unsafe Fixture.shared else { return 0 }
+            guard var fixture = Fixture() else { return 0 }
             fixture.run()
             return 1
         }
 
         @_expose(wasm, "picture_webgpu_fixture_waiting")
         @_cdecl("picture_webgpu_fixture_waiting")
-        public func waiting() -> Int32 { Int32(unsafe Fixture.shared?.waiting ?? 0) }
+        public func waiting() -> Int32 { Fixture.Tally.shared.withLock { Int32($0.waiting) } }
 
         @_expose(wasm, "picture_webgpu_fixture_failed")
         @_cdecl("picture_webgpu_fixture_failed")
         public func failed() -> Int32 {
-            guard let fixture = unsafe Fixture.shared else { return -1 }
-            print("coverage of \(fixture.held) paints \(fixture.apart) apart at worst")
-            print("\(fixture.passed) passed, \(fixture.failed) failed")
-            return Int32(fixture.failed)
+            let tally = Fixture.Tally.shared.withLock { $0 }
+            print("coverage of \(tally.held) paints \(tally.apart) apart at worst")
+            print("\(tally.passed) passed, \(tally.failed) failed")
+            return Int32(tally.failed)
         }
     #endif
 #endif

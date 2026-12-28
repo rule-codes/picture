@@ -143,7 +143,7 @@
             level.box = Picture.Renderer.Metal.Canvas.corners(grid.box)
             level.size = SIMD4(Int32(clamping: grid.width), Int32(clamping: grid.height), Int32(clamping: grid.factor), 1)
             let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: grid.width, bottom: grid.height)
-            let small = Picture.Renderer.Metal.Canvas(box: box, buffer: try buffer(box.area * Picture.Renderer.Metal.Canvas.stride))
+            let small = try taken(over: box)
             var beforeBox = before.corners
             try Self.dispatch(encoding(), held == nil, gpu.frosted, grid.width, grid.height) { encoder in
                 encoder.setBuffer(before.buffer, offset: 0, index: 0)
@@ -231,9 +231,9 @@
             let columns = box.width * fine
             let rows = box.height * fine
             var shape = SIMD4<Int32>(Int32(clamping: columns), Int32(clamping: rows), Int32(clamping: staged.reach * fine), 0)
-            let inner = try buffer(columns * rows)
-            let found = try buffer(columns * rows * 4)
-            let distances = try buffer(columns * rows * 4)
+            let inner = try buffer(Self.size(columns, rows))
+            let found = try buffer(Self.size(Self.size(columns, rows), 4))
+            let distances = try buffer(Self.size(Self.size(columns, rows), 4))
             try Self.dispatch(encoding(), held == nil, gpu.silhouette, columns, rows) { encoder in
                 encoder.setBuffer(inner, offset: 0, index: 0)
                 unsafe encoder.setBytes(&staging, length: Staging.bytes, index: 1)
@@ -330,7 +330,11 @@
             }
             var offsets = [Int32](repeating: 0, count: tiles + 1)
             for reach in reaches { each(reach) { offsets[$0 + 1] += 1 } }
-            for tile in (0..<tiles) { offsets[tile + 1] += offsets[tile] }
+            for tile in (0..<tiles) {
+                let (sum, overflow) = offsets[tile + 1].addingReportingOverflow(offsets[tile])
+                guard !overflow else { throw .unsupported }
+                offsets[tile + 1] = sum
+            }
             var next = offsets
             var numbers = [Int32](repeating: 0, count: Int(offsets[tiles]))
             for (number, reach) in reaches.enumerated() {
@@ -417,7 +421,7 @@
             case .blur, .threshold, .grain, .displacement, .pixelation:
                 throw .unsupported
             }
-            let result = Picture.Renderer.Metal.Canvas(box: box, buffer: try buffer(box.area * Picture.Renderer.Metal.Canvas.stride))
+            let result = try taken(over: box)
             var sheetBox = sheet.corners
             var resultBox = result.corners
             let given = try buffer(values)
