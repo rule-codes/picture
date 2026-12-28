@@ -25,3 +25,8 @@ jobs:
     if: ${{ !github.event.repository.private }}
     name: ci / matrix
     uses: rule-codes/.github/.github/workflows/swift-ci.yml@main
+    with:
+      # The two kernel files are fresh, and Picture Shader still compiles for the GPU. The workspace is the runner's
+      # user's and the container root's, so Git is told to read it.
+      extra-name: shader
+      extra-command: git config --global --add safe.directory "$PWD" && rule codes shader --check
