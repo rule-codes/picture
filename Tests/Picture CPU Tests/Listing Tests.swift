@@ -42,6 +42,25 @@ extension `Picture CPU Tests` {
         }
 
         @Test
+        func `Grain is the same for a pixel beside the columns it was made for as for one within them`() throws {
+            let effect = Picture.Effect.grain(.init(seed: .init(3, 4), amount: 0.5, size: 3))
+            let step = try #require(try CPU.Step.steps(effect, .identity, .identity).first)
+            guard case .tone(let make) = step else {
+                Issue.record("grain is no tone")
+                return
+            }
+            let grey = Picture.Color.white.pixel
+            let (near, wide) = (make(10..<12), make(0..<40))
+            for y in 0..<7 {
+                for x in 0..<40 {
+                    let alone = make(x..<(x + 1))(x, y, grey)
+                    #expect(near(x, y, grey) == alone, "\(x) \(y)")
+                    #expect(wide(x, y, grey) == alone, "\(x) \(y)")
+                }
+            }
+        }
+
+        @Test
         func `A wide blur is drawn on fewer pixels, over a grid that holds the box and its reach; a narrow one is not`() throws {
             #expect([1, 7.9, 8, 15, 16, 40].map(Picture.Renderer.Reduction.factor) == [1, 1, 2, 2, 4, 8])
             #expect(Picture.Renderer.Reduction.factor(Double(Box.reach)) == nil && Picture.Renderer.Reduction.factor(Double(Box.reach).nextDown) != nil)

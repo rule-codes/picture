@@ -92,7 +92,7 @@ extension Painter.Glazed {
             let mixed = normal(triangle, shares)
             let length = (mixed.x * mixed.x + mixed.y * mixed.y + mixed.z * mixed.z).squareRoot()
             let turned = SIMD4(mixed.x / length, mixed.y / length, mixed.z / length, 0)
-            let own = Int32(glass.row(triangle, 3).w)
+            let own = Painter.whole(glass.row(triangle, 3).w)
             if end == 0 {
                 one = turned
                 model = own
@@ -113,11 +113,11 @@ extension Painter.Glazed {
         let size = (mixed.x * mixed.x + mixed.y * mixed.y + mixed.z * mixed.z).squareRoot()
         let normal =
             size > 0 && size.isFinite ? Vector<3, Float>([mixed.x / size, mixed.y / size, mixed.z / size]) : Vector([0, 0, 0])
-        let frosting = Swift.min(Swift.max(abs(normal[2]), 0), 1).squareRoot()
-        let model = Painter.Model(words: models, number: Int32(glass.row(triangle, 3).w))
+        let frosting = Swift.min(normal[2].magnitude, 1).squareRoot()
+        let model = Painter.Model(words: models, number: Painter.whole(glass.row(triangle, 3).w))
         let tree = model.tree
-        let level = Int32(tree.w)
-        let solid = Int32(glass.row(triangle, 4).w)
+        let level = Painter.whole(tree.w)
+        let solid = Painter.whole(glass.row(triangle, 4).w)
         let point = Point<2, Float>(x: seen.x + Float(stage.area.left), y: seen.y + Float(stage.area.top))
         if model.body.y != 0, solid >= 0 {
             let at =
@@ -138,7 +138,7 @@ extension Painter.Glazed {
                 own: model.raster(at)
             )
             return spectra.pixel(seeing, entering: .init(origin: at, direction: sight, from: solid), normal: normal) { ray in
-                solids.next(root: Int32(tree.x), least: tree.z, ray)
+                solids.next(root: Painter.whole(tree.x), least: tree.z, ray)
             }
         }
         return Painter.bent(model, stage, behind, level: level, frosting: frosting, normal: normal, point)

@@ -55,7 +55,7 @@ extension Painter.Staged {
 
     @inline(always)
     func color(_ triangle: Int32, _ x: Float, _ y: Float) -> Painter.Pixel {
-        let shade = Int32(facets.row(triangle, 3).w)
+        let shade = Painter.whole(facets.row(triangle, 3).w)
         guard shade >= 0 else { return Painter.Pixel(facets.row(triangle, 6)) }
         let lamp = shades[2 &* shade]
         let sheen = shades[2 &* shade &+ 1]
@@ -70,7 +70,7 @@ extension Painter.Staged {
                 light += sheen.x * (edge > 0 ? Shader.Math.pow(edge, sheen.y) : sheen.y == 0 ? 1 : 0)
             }
         }
-        return Painter.Stops(bounds: bounds, reciprocals: reciprocals, pixels: stops, start: Int32(sheen.z), count: Int32(sheen.w))
+        return Painter.Stops(bounds: bounds, reciprocals: reciprocals, pixels: stops, start: Painter.whole(sheen.z), count: Painter.whole(sheen.w))
             .pixel(at: light)
     }
 }

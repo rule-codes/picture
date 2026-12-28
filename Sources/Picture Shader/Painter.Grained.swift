@@ -20,8 +20,8 @@ extension Painter {
 extension Painter.Grained {
     @inline(always)
     package func run(at point: SIMD2<Float>, _ handed: Shader.Handed) -> SIMD4<Float> {
-        let column = Int32(point.x.rounded(.down))
-        let row = Int32(point.y.rounded(.down))
+        let column = Painter.whole(point.x.rounded(.down))
+        let row = Painter.whole(point.y.rounded(.down))
         let x = frame.left &+ column
         let y = frame.top &+ row
         var pixel = Painter.Pixel.transparent

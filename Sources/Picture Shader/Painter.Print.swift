@@ -18,8 +18,8 @@ extension Painter.Print {
     package func run(at point: SIMD2<Float>, _ handed: Shader.Handed) -> SIMD4<Float> {
         let canvas = pictured.canvas
         let area = pictured.part.coverage.box
-        let x = canvas.sheet.box.left &+ Int32(point.x.rounded(.down))
-        let y = canvas.sheet.box.top &+ Int32(point.y.rounded(.down))
+        let x = canvas.sheet.box.left &+ Painter.whole(point.x.rounded(.down))
+        let y = canvas.sheet.box.top &+ Painter.whole(point.y.rounded(.down))
         let place = Shader.Place(column: UInt32(bitPattern: x &- area.left), row: UInt32(bitPattern: y &- area.top))
         let covered = winding.share(at: place) * canvas.share(x, y)
         guard covered > 0 else { return .zero }

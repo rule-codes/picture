@@ -24,7 +24,7 @@ extension Painter.Model {
     @inline(always)
     var index: SIMD4<Float> { self[8] }
     @inline(always)
-    var indices: Int32 { Int32(self[9].x) }
+    var indices: Int32 { Painter.whole(self[9].x) }
 
     @inline(always)
     private func line(_ place: Int32, _ point: Vector<3, Float>) -> Float {
@@ -64,7 +64,7 @@ extension Painter.Model {
             let color = pixel.color.map { Swift.min(Swift.max($0 / pixel.alpha, 0), 1) }
             place = Painter.oklab(color)
         }
-        let portion = tone.z * abs(tone.w - place.x)
+        let portion = tone.z * (tone.w - place.x).magnitude
         guard portion > 0 else { return pixel }
         let linear = Bottosson.Oklab.linear(l: place.x + (tone.w - place.x) * portion, a: place.y, b: place.z)
         return Painter.Pixel(

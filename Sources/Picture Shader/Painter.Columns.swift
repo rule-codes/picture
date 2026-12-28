@@ -21,11 +21,11 @@ extension Painter.Columns {
     package func run(at place: Shader.Place) {
         let x = Int32(bitPattern: place.column)
         let y = Int32(bitPattern: place.row)
-        guard x < shape.x, y < shape.y else { return }
+        guard x >= 0, y >= 0, x < shape.x, y < shape.y else { return }
         let (within, without) = Raster<Float>.steps(
-            row: Ordinal(UInt(Int(y))),
-            rows: Cardinal(UInt(Int(shape.y))),
-            reach: Cardinal(UInt(Int(shape.z))),
+            row: Ordinal(UInt(place.row)),
+            rows: Cardinal(UInt(clamping: Int(shape.y))),
+            reach: Cardinal(UInt(clamping: Int(shape.z))),
             inside: { row in
                 inner[Int32(truncatingIfNeeded: row) &* shape.x &+ x] != 0
             }

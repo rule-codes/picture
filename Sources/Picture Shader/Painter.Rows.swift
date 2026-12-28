@@ -23,12 +23,12 @@ extension Painter.Rows {
     package func run(at place: Shader.Place) {
         let x = Int32(bitPattern: place.column)
         let y = Int32(bitPattern: place.row)
-        guard x < shape.x, y < shape.y else { return }
+        guard x >= 0, y >= 0, x < shape.x, y < shape.y else { return }
         let index = y &* shape.x &+ x
         let distance: Float = Raster<Float>.outline(
-            column: Ordinal(UInt(Int(x))),
-            columns: Cardinal(UInt(Int(shape.x))),
-            reach: Cardinal(UInt(Int(shape.z))),
+            column: Ordinal(UInt(place.column)),
+            columns: Cardinal(UInt(clamping: Int(shape.x))),
+            reach: Cardinal(UInt(clamping: Int(shape.z))),
             coverage: inner[index] != 0 ? .covered : .uncovered,
             steps: { column in
                 let pair = found[y &* shape.x &+ Int32(truncatingIfNeeded: column)]

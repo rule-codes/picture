@@ -18,8 +18,8 @@ extension Painter {
 extension Painter.Shifted {
     @inline(always)
     package func run(at point: SIMD2<Float>, _ handed: Shader.Handed) -> SIMD4<Float> {
-        let column = Int32(point.x.rounded(.down))
-        let row = Int32(point.y.rounded(.down))
+        let column = Painter.whole(point.x.rounded(.down))
+        let row = Painter.whole(point.y.rounded(.down))
         let moved = drift.read(at: Shader.Place(column: UInt32(bitPattern: column), row: UInt32(bitPattern: row)))
         let across = Float(frame.left &+ column) + 0.5 + moved.x
         let down = Float(frame.top &+ row) + 0.5 + moved.y

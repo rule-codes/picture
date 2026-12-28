@@ -54,9 +54,9 @@ extension Painter.Cover {
             let running = carried + Shader.Lane.sum(x < width ? sums[start &+ x] : 0)
             carried = Shader.Lane.last(running)
             if x < width {
-                let winding = abs(running)
+                let winding = running.magnitude
                 coverage[row &* width &+ x] =
-                    shape.w != 0 ? abs(winding - 2 * (winding / 2).rounded(.toNearestOrEven)) : Swift.min(winding, 1)
+                    shape.w != 0 ? (winding - 2 * (winding / 2).rounded(.toNearestOrEven)).magnitude : Swift.min(winding, 1)
             }
             block &+= lanes
         }
@@ -85,20 +85,20 @@ extension Painter.Cover {
         let right = Float(shape.x)
         var (near, far) = from.x > to.x ? (to, from) : (from, to)
         if !(far.x > near.x) {
-            let height = abs(far.y - near.y) * direction
+            let height = (far.y - near.y).magnitude * direction
             if near.x <= 0 { sums[start] += height } else if near.x < right { accumulate(near.x, near.x, height, start) }
             return
         }
         let slope = (far.y - near.y) / (far.x - near.x)
         if near.x < 0 {
             let cut = far.x <= 0 ? far.y : near.y + (0 - near.x) * slope
-            sums[start] += abs(cut - near.y) * direction
+            sums[start] += (cut - near.y).magnitude * direction
             if far.x <= 0 { return }
             near = SIMD2(0, cut)
         }
         if near.x >= right { return }
         if far.x > right { far = SIMD2(right, near.y + (right - near.x) * slope) }
-        accumulate(near.x, far.x, abs(far.y - near.y) * direction, start)
+        accumulate(near.x, far.x, (far.y - near.y).magnitude * direction, start)
     }
 
     @inline(always)
@@ -111,8 +111,8 @@ extension Painter.Cover {
         let from = Swift.min(x, next)
         let to = Swift.max(x, next)
         let floor = from.rounded(.down)
-        let first = start &+ Int32(floor)
-        let last = start &+ Int32(to.rounded(.up))
+        let first = start &+ Painter.whole(floor)
+        let last = start &+ Painter.whole(to.rounded(.up))
         if last <= first &+ 1 {
             let middle = 0.5 * (x + next) - floor
             sums[first] += height - height * middle

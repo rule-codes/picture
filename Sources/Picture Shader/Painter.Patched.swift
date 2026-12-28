@@ -12,8 +12,8 @@ extension Painter {
 extension Painter.Patched {
     @inline(always)
     package func run(at point: SIMD2<Float>, _ handed: Shader.Handed) -> SIMD4<Float> {
-        let column = Int32((point.x - handed.second.x).rounded(.down))
-        let row = Int32((point.y - handed.second.y).rounded(.down))
+        let column = Painter.whole((point.x - handed.second.x).rounded(.down))
+        let row = Painter.whole((point.y - handed.second.y).rounded(.down))
         let start = Int32(bitPattern: handed.flat.x)
         let columns = Int32(bitPattern: handed.flat.y)
         return SIMD4(values[start &+ row &* columns &+ column], 0, 0, 0)

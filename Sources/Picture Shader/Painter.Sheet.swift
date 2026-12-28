@@ -63,7 +63,7 @@ extension Painter.Sheet {
         _ x: Float,
         _ y: Float
     ) -> SIMD4<Float> {
-        guard x.isFinite, y.isFinite, right > left, bottom > top else { return .zero }
+        guard x.isFinite, y.isFinite else { return .zero }
         let columns = right &- left
         let rows = bottom &- top
         return Painter.bilinear(x - Float(left) - 0.5, y - Float(top) - 0.5) { column, row in

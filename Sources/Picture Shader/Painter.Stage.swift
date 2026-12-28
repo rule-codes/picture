@@ -50,7 +50,8 @@ extension Painter.Stage {
 
     @inline(always)
     func tile(_ x: Int32, _ y: Int32) -> Int32 {
-        (y &- area.top) / counts.y &* counts.z &+ (x &- area.left) / counts.y
+        let side = Swift.max(counts.y, 1)
+        return (y &- area.top) / side &* counts.z &+ (x &- area.left) / side
     }
 
     @inline(always)

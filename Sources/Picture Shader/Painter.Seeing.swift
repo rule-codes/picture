@@ -73,8 +73,8 @@ extension Painter.Seeing {
             own.depth == extent.depth
         else { return false }
         let strongest = Swift.max(own.strongest, Swift.max(brief.strongest, extent.strongest))
-        guard strongest > 0, !(abs(brief.strongest - own.strongest) > 0.05 * strongest),
-            !(abs(extent.strongest - own.strongest) > 0.05 * strongest)
+        guard strongest > 0, !((brief.strongest - own.strongest).magnitude > 0.05 * strongest),
+            !((extent.strongest - own.strongest).magnitude > 0.05 * strongest)
         else { return false }
         @inline(always)
         func cosine(_ other: Painter.Gathered) -> Float {
@@ -87,7 +87,7 @@ extension Painter.Seeing {
         let offsetX = own.place[0] - brief.place[0]
         let offsetY = own.place[1] - brief.place[1]
         let along = reach > 0 ? (offsetX * acrossX + offsetY * acrossY) / reach : 0
-        let aside = reach > 0 ? abs(offsetX * acrossY - offsetY * acrossX) / reach : Painter.length(offsetX, offsetY)
+        let aside = reach > 0 ? (offsetX * acrossY - offsetY * acrossX).magnitude / reach : Painter.length(offsetX, offsetY)
         return along >= -0.5 && along <= reach + 0.5 && aside <= 0.25 * reach + 0.5
     }
 }

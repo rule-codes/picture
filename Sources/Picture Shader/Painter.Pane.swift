@@ -32,7 +32,6 @@ extension Painter.Pane {
             let sample = region.sample(origin[0] + direction[0] * crossed, -(origin[1] + direction[1] * crossed))
             return .init(distance: crossed, normal: profile.normal(sample))
         }
-        guard bottom.isFinite else { return nil }
         return .init(distance: bottom, normal: Vector([0, 0, -1]))
     }
 }

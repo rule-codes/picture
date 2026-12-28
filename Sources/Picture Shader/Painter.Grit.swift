@@ -22,8 +22,8 @@ extension Painter {
 extension Painter.Grit {
     @inline(always)
     package func run(at point: SIMD2<Float>, _ handed: Shader.Handed) -> SIMD4<Float> {
-        let x = frame.left &+ Int32(point.x.rounded(.down))
-        let y = frame.top &+ Int32(point.y.rounded(.down))
+        let x = frame.left &+ Painter.whole(point.x.rounded(.down))
+        let y = frame.top &+ Painter.whole(point.y.rounded(.down))
         let centre = map.centre(x, y)
         @inline(always)
         func change(_ which: Int32) -> Float {

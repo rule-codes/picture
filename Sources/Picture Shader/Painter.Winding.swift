@@ -24,8 +24,12 @@ extension Painter.Winding {
             return across * down
         }
         let read = Shader.Place(column: UInt32(bitPattern: spot.x) &+ place.column, row: UInt32(bitPattern: spot.y) &+ place.row)
-        let held = page.read(at: read)
-        let winding = abs(held.x + held.y)
-        return spot.z != 0 ? abs(winding - 2 * (winding / 2).rounded(.toNearestOrEven)) : Swift.min(winding, 1)
+        return Self.share(page.read(at: read), odd: spot.z != 0)
+    }
+
+    @inline(always)
+    static func share(_ held: SIMD4<Float>, odd: Bool) -> Float {
+        let winding = (held.x + held.y).magnitude
+        return odd ? (winding - 2 * (winding / 2).rounded(.toNearestOrEven)).magnitude : Swift.min(winding, 1)
     }
 }
