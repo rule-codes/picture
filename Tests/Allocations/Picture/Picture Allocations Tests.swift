@@ -30,11 +30,17 @@
     import W3C_Compositing
 
     extension Allocations {
-        static let bytes: Raster<Pixel::Pixel.BGRA> = Raster<Pixel::Pixel.BGRA>(
-            width: 1,
-            height: 1,
-            repeating: Pixel::Pixel.BGRA(linear: Self.picture1, green: Self.picture1, blue: Self.picture1, alpha: Self.picture1)
-        )
+        static let bytes: Raster<Pixel::Pixel.BGRA> = {
+            do {
+                return try Raster<Pixel::Pixel.BGRA>(
+                    width: 1,
+                    height: 1,
+                    repeating: Pixel::Pixel.BGRA(linear: Self.picture1, green: Self.picture1, blue: Self.picture1, alpha: Self.picture1)
+                )
+            } catch {
+                return .empty
+            }
+        }()
         static let picture1: Swift.Float = 1.5
         static let picture2: Picture.Color = Picture.Color.black
         static let picture3: Swift.Double = 1.5
@@ -386,6 +392,15 @@
             // CEILING: The returned picture holds itself kept and its light: per streak a box and its effects, and two drawings.
             Self.record("Picture.rays(from:in:threshold:length:streaks:strength:scale:resolution:)", expected: 23) {
                 Benchmark.consume(Self.pictureInput41.rays(from: Self.pictureInput2, in: Self.pictureInput16))
+            }
+        }
+
+        @Test
+        func `Raster.init(width:height:over:) allocates its pixels`() {
+            Self.record("Raster.init(width:height:over:)", expected: 1) {
+                do throws(Picture.Renderer.Error) {
+                    Benchmark.consume(try Raster<Picture.Pixel>(width: 1, height: 1, over: .transparent))
+                } catch {}
             }
         }
     }
