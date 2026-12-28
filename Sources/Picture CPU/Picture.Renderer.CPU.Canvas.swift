@@ -110,7 +110,17 @@
         }
 
         mutating func copy(_ other: Self) {
-            update(other.box) { x, y, _ in other[x, y] }
+            other.pixels.withUnsafeBufferPointer { source in
+                guard !source.isEmpty, let source = source.baseAddress else { return }
+                unsafe rows(other.box) { y, area, pixels, start in
+                    let shift = other.box.index(area.left, y) &- start
+                    var index = start
+                    while index < start &+ area.width {
+                        unsafe pixels[index] = unsafe source[index &+ shift]
+                        index &+= 1
+                    }
+                }
+            }
         }
 
         subscript(x: Int, y: Int) -> Picture.Pixel {

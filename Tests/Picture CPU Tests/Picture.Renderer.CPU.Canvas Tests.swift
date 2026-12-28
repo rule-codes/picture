@@ -37,6 +37,7 @@
         func `A copy takes the pixels both boxes hold and leaves the rest`() {
             var canvas = CPU.Canvas(Box(left: 0, top: 0, right: 3, bottom: 2), repeating: .transparent)
             canvas.copy(CPU.Canvas(Box(left: 2, top: 1, right: 9, bottom: 9), repeating: Self.white))
+            canvas.copy(CPU.Canvas(.empty, repeating: Self.white))
 
             #expect(canvas.pixels == [.transparent, .transparent, .transparent, .transparent, .transparent, Self.white])
         }

@@ -1,21 +1,21 @@
 [
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift init index",
-    "digest": "b155f680fd5578fd-dd1745cc4f5155a7",
+    "digest": "b155f680fd5578fd-446ef2ae456f18be",
     "claim": "safe",
     "reason": "found is written only by the first two strides of Silhouette.init, which append one entry for each row below rows and column below columns, in this order. row runs in the stride around this line, inside the stride over columns, so columns is above 0, and this line holds the asked column within 0 and columns - 1.",
     "writer": 9619
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift distance index",
-    "digest": "63c9d583963958c9-2e09b459a4fa6e45",
+    "digest": "63c9d583963958c9-95f244872f08f4c0",
     "claim": "safe",
     "reason": "distances is written only by Silhouette.init, which appends one entry for each row below rows and column below columns. The guard at the top of distance(_:_:) leaves when either is 0, and this line holds the row within 0 and rows - 1 and the column within 0 and columns - 1.",
     "writer": 9619
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Tiles.swift init index",
-    "digest": "06de9287c6019b28-3c98c1ef364a9965",
+    "digest": "06de9287c6019b28-56123ed20801223a",
     "claim": "safe",
     "reason": "lists gets columns * rows entries in the stride above. reach is an intersection with box and is not empty (guard reach.area > 0), so its first and last pixel, less the edge of box and divided by side, give a row below rows and a column below columns.",
     "writer": 9619
@@ -26,5 +26,12 @@
     "claim": "unnoticeable",
     "reason": "reach is the square of the radius, so equality puts the point at the radius itself. There Picture.Sprites.Profile.coverage(at:) gives 0 for a distance that is not below 1, and light composited with a coverage of 0 leaves the total as it is. The guard only saves the work.",
     "writer": 9619
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Canvas.swift raster precondition",
+    "digest": "05545ec1b4b98707-8c7832c027ad8f92",
+    "claim": "safe",
+    "reason": "Canvas.init(box:pixels:) throws unless there are box.area pixels, and init(_:repeating:) makes box.area of them. box is a let, and pixels can be set only in this file, which writes single pixels through shared(_:) and never their number. Box.area is Box.width times Box.height, each below 2 to the power 31, so the product is exact and Raster is given width times height pixels.",
+    "writer": 9775
   }
 ]
