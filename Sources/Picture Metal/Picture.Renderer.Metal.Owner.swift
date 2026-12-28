@@ -178,7 +178,7 @@
             if let failed { throw .device(failed) }
             _ = try sent.get()
             guard case .stored(let box, let stored) = landed else { return landed }
-            return .render(await Self.raster(box, stored))
+            return .render(try await Self.raster(box, stored))
         }
 
         func dispatch(
@@ -196,8 +196,8 @@
         }
 
         @concurrent
-        static func raster(_ box: Picture.Renderer.CPU.Box, _ stored: [SIMD4<Float16>]) async -> Raster<Picture.Pixel> {
-            Picture.Renderer.CPU.Canvas(box: box, pixels: Picture.Renderer.Metal.Canvas.pixels(stored)).raster
+        static func raster(_ box: Picture.Renderer.CPU.Box, _ stored: [SIMD4<Float16>]) async throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> {
+            try Picture.Renderer.CPU.Canvas(box: box, pixels: Picture.Renderer.Metal.Canvas.pixels(stored)).raster
         }
     }
 #endif

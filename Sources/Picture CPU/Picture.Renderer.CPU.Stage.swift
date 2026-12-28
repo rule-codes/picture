@@ -221,7 +221,7 @@
     }
 
     extension Picture.Renderer.CPU {
-        static let samples: Int = 4
+        static var samples: Int { 4 }
 
         static let tile: Int = 32
     }

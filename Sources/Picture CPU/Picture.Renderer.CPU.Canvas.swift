@@ -1,26 +1,29 @@
 #if CPU
     import Numeric
     package import Picture
+    import Standard_Library_Extensions
 
     extension Picture.Renderer.CPU {
         package struct Canvas {
-            package var box: Box
-            package var pixels: [Picture.Pixel]
+            package let box: Box
+            package private(set) var pixels: [Picture.Pixel]
 
-            package init(box: Box, pixels: [Picture.Pixel]) {
+            package init(box: Box, pixels: [Picture.Pixel]) throws(Picture.Renderer.Error) {
+                guard pixels.count == box.area else { throw .unsupported }
                 self.box = box
                 self.pixels = pixels
+            }
+
+            package init(_ box: Box, repeating pixel: Picture.Pixel) {
+                self.box = box
+                self.pixels = [Picture.Pixel](repeating: pixel, count: Swift.max(box.area, 0))
             }
         }
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        package init(_ box: Picture.Renderer.CPU.Box, repeating pixel: Picture.Pixel) {
-            self.init(box: box, pixels: [Picture.Pixel](repeating: pixel, count: box.area))
-        }
-
-        package init(_ raster: Raster<Picture.Pixel>) {
-            self.init(
+        package init(_ raster: Raster<Picture.Pixel>) throws(Picture.Renderer.Error) {
+            try self.init(
                 box: Picture.Renderer.CPU.Box(left: 0, top: 0, right: Int(clamping: raster.width), bottom: Int(clamping: raster.height)),
                 pixels: raster.pixels
             )
@@ -28,7 +31,7 @@
 
         package var raster: Raster<Picture.Pixel> {
             do throws(Raster<Picture.Pixel>.Error) {
-                return try Raster(width: Cardinal(UInt(box.width)), height: Cardinal(UInt(box.height)), pixels: pixels)
+                return try Raster(width: Cardinal(box.width.magnitude), height: Cardinal(box.height.magnitude), pixels: pixels)
             } catch {
                 preconditionFailure("A canvas holds one pixel for each pixel of its box")
             }
@@ -53,6 +56,13 @@
             )
         }
 
+        mutating func shared(_ body: (Pixels) -> Void) {
+            pixels.withUnsafeMutableBufferPointer { buffer in
+                guard !buffer.isEmpty, let base = buffer.baseAddress else { return }
+                unsafe body(Pixels(base: base))
+            }
+        }
+
         mutating func update(
             _ area: Picture.Renderer.CPU.Box,
             _ pixel: (_ x: Int, _ y: Int, _ old: Picture.Pixel) -> Picture.Pixel
@@ -67,69 +77,45 @@
             making make: () -> (_ x: Int, _ y: Int, _ old: Picture.Pixel) -> Picture.Pixel
         ) {
             let area = area.intersection(box)
-            guard area.area > 0 else { return }
             let box = self.box
-            let band = Self.rows(across: area.width)
-            let bands = (area.height + band - 1) / band
-            pixels.withUnsafeMutableBufferPointer { buffer in
-                guard let base = buffer.baseAddress else { return }
-                let shared = unsafe Pixels(base: base)
-                for part in (0..<bands) {
-                    let pixel = make()
-                    var y = area.top + part * band
-                    let end = Swift.min(y + band, area.bottom)
-                    while y < end {
-                        var x = area.left
-                        var index = box.index(x, y)
-                        while x < area.right {
-                            unsafe shared[index] = pixel(x, y, unsafe shared[index])
-                            x += 1
-                            index += 1
-                        }
-                        y += 1
+            let pixel = make()
+            unsafe shared { shared in
+                var y = area.top
+                while y < area.bottom {
+                    var x = area.left
+                    var index = box.index(x, y)
+                    while x < area.right {
+                        unsafe shared[index] = pixel(x, y, unsafe shared[index])
+                        x += 1
+                        index &+= 1
                     }
+                    y += 1
                 }
             }
         }
 
         mutating func rows(
             _ area: Picture.Renderer.CPU.Box,
-            _ body: (_ y: Int, _ columns: Range<Int>, _ pixels: Pixels, _ start: Int) -> Void
+            _ body: (_ y: Int, _ area: Picture.Renderer.CPU.Box, _ pixels: Pixels, _ start: Int) -> Void
         ) {
             let area = area.intersection(box)
-            guard area.area > 0 else { return }
             let box = self.box
-            let band = Self.rows(across: area.width)
-            let bands = (area.height + band - 1) / band
-            pixels.withUnsafeMutableBufferPointer { buffer in
-                guard let base = buffer.baseAddress else { return }
-                let shared = unsafe Pixels(base: base)
-                for part in (0..<bands) {
-                    var y = area.top + part * band
-                    let end = Swift.min(y + band, area.bottom)
-                    while y < end {
-                        unsafe body(y, area.left..<area.right, shared, box.index(area.left, y))
-                        y += 1
-                    }
+            unsafe shared { shared in
+                var y = area.top
+                while y < area.bottom {
+                    unsafe body(y, area, shared, box.index(area.left, y))
+                    y += 1
                 }
             }
         }
 
         mutating func copy(_ other: Self) {
-            let common = box.intersection(other.box)
-            var y = common.top
-            while y < common.bottom {
-                var x = common.left
-                while x < common.right {
-                    pixels[box.index(x, y)] = other.pixels[other.box.index(x, y)]
-                    x += 1
-                }
-                y += 1
-            }
+            update(other.box) { x, y, _ in other[x, y] }
         }
 
         subscript(x: Int, y: Int) -> Picture.Pixel {
-            box.contains(x, y) ? pixels[box.index(x, y)] : .transparent
+            guard box.contains(x, y), let pixel = pixels.element(at: box.index(x, y)) else { return .transparent }
+            return pixel
         }
 
         static func sample(
@@ -216,30 +202,27 @@
         ) throws(Picture.Renderer.Error) {
             let area = Self.bounds(of: path).intersection(state.reach(in: box))
             guard area.area > 0 else { return }
-            let coverage = try Self.coverage(of: path, rule: rule, in: area)
+            let shape = Picture.Renderer.CPU.Mask(box: area, values: try Self.coverage(of: path, rule: rule, in: area))
             let map = inverse
             let clip = state.mask
-            let width = area.width
-            coverage.withUnsafeBufferPointer { coverage in
+            unsafe Picture.Renderer.CPU.Mask.reading(shape) { shape in
                 unsafe Picture.Renderer.CPU.Mask.reading(clip) { clip in
                     @inline(__always)
                     func painted(_ source: (_ x: Double, _ y: Double) -> Picture.Pixel) {
-                        unsafe rows(area) { y, columns, pixels, start in
+                        unsafe rows(area) { y, area, pixels, start in
+                            let covered = unsafe shape.row(y)
                             let shares = unsafe clip.row(y)
                             let centre = Double(y) + 0.5
-                            var place = (y - area.top) * width + (columns.lowerBound - area.left)
                             var index = start
-                            var x = columns.lowerBound
-                            while x < columns.upperBound {
-                                let share = unsafe coverage[place]
-                                if share > 0 {
+                            var x = area.left
+                            while x < area.right {
+                                if let share = unsafe covered.share(x), share > 0 {
                                     let old = unsafe pixels[index]
                                     let pixel = source(Double(x) + 0.5, centre).composited(over: old, coverage: share)
                                     unsafe pixels[index] = Picture.Renderer.CPU.limited(old, pixel, unsafe shares.share(x))
                                 }
                                 x += 1
-                                place += 1
-                                index += 1
+                                index &+= 1
                             }
                         }
                     }
@@ -303,19 +286,7 @@
             if let clip = group.clip {
                 let path = clip.path.transformed(by: inner.transform)
                 let area = Self.bounds(of: path).intersection(state.reach(in: box))
-                var values = area.area > 0 ? try Self.coverage(of: path, rule: clip.rule, in: area) : []
-                if let outer = state.mask {
-                    var y = area.top
-                    while y < area.bottom {
-                        var x = area.left
-                        while x < area.right {
-                            values[area.index(x, y)] *= outer[x, y]
-                            x += 1
-                        }
-                        y += 1
-                    }
-                }
-                inner.mask = Picture.Renderer.CPU.Mask(box: area, values: values)
+                inner.mask = try Picture.Renderer.CPU.Mask(Picture.Renderer.Plan.Clip(path: path, rule: clip.rule, area: area, outer: .none), within: state.mask)
             }
             return inner
         }
@@ -329,17 +300,17 @@
             let opacity = layer.opacity
             let common = layer.blend == .normal && (layer.operator == .sourceOver || layer.operator == .lighter)
             let lighter = layer.operator == .lighter
+            let inside = sheet.box
             sheet.pixels.withUnsafeBufferPointer { above in
                 unsafe Picture.Renderer.CPU.Mask.reading(mask) { clip in
-                    unsafe rows(visit) { y, columns, pixels, start in
+                    unsafe rows(visit) { y, area, pixels, start in
                         let shares = unsafe clip.row(y)
-                        let held = y >= sheet.box.top && y < sheet.box.bottom
-                        let first = held ? sheet.box.index(sheet.box.left, y) : 0
+                        let line = y >= inside.top && y < inside.bottom ? unsafe above.baseAddress.map { unsafe $0 + inside.index(inside.left, y) } : nil
                         var index = start
-                        var x = columns.lowerBound
-                        while x < columns.upperBound {
+                        var x = area.left
+                        while x < area.right {
                             let old = unsafe pixels[index]
-                            let pixel = held && x >= sheet.box.left && x < sheet.box.right ? unsafe above[first + x - sheet.box.left] : .transparent
+                            let pixel = if let line = unsafe line, x >= inside.left, x < inside.right { unsafe line[x &- inside.left] } else { Picture.Pixel.transparent }
                             let put: Picture.Pixel
                             if common {
                                 if lighter {
@@ -353,7 +324,7 @@
                             }
                             unsafe pixels[index] = Picture.Renderer.CPU.limited(old, put, unsafe shares.share(x))
                             x += 1
-                            index += 1
+                            index &+= 1
                         }
                     }
                 }
@@ -365,18 +336,15 @@
         func seen(over area: Picture.Renderer.CPU.Box, _ state: Picture.Renderer.CPU.State) -> Self {
             guard let outermost = state.beneath.last else { return self }
             let area = area.intersection(outermost.box)
-            let beneath = state.beneath
+            let between = [Self](state.beneath.dropLast().reversed())
             let top = self
-            return Self(area) { x, y in
-                let (column, row) = (Int(x.rounded(.down)), Int(y.rounded(.down)))
+            var seen = Self(area, repeating: .transparent)
+            seen.update(area) { column, row, _ in
                 var pixel = outermost[column, row]
-                var index = beneath.count - 2
-                while index >= 0 {
-                    pixel = beneath[index][column, row].composited(over: pixel)
-                    index -= 1
-                }
+                for sheet in between { pixel = sheet[column, row].composited(over: pixel) }
                 return top[column, row].composited(over: pixel)
             }
+            return seen
         }
     }
 
@@ -455,7 +423,7 @@
         mutating func draw(_ pane: Picture.Glass.Pane, _ state: Picture.Renderer.CPU.State) throws(Picture.Renderer.Error) {
             guard let inverse = state.inverse else { return }
             let transform = state.transform
-            let determinant = abs(transform.linear.determinant)
+            let determinant = transform.linear.determinant.magnitude
             let scale = determinant.squareRoot()
             guard scale > 0, scale.isFinite, let rectangle = pane.region.boundingBox else { return }
             let reach = state.reach(in: box)
@@ -471,7 +439,7 @@
                 let area = outer
                 let color = shadow.color.with(alpha: 1).pixel
                 let strength = shadow.color.alpha
-                let shift = (abs(shadow.offset[0]) + abs(shadow.offset[1])) * scale
+                let shift = (shadow.offset[0].magnitude + shadow.offset[1].magnitude) * scale
                 let far = 8 * Swift.max(shadow.softness, 0) * scale
                 update(
                     area,
@@ -600,9 +568,7 @@
             let profile = sprites.profile
             let box = self.box
             unsafe Picture.Renderer.CPU.Mask.reading(state.mask) { clip in
-                pixels.withUnsafeMutableBufferPointer { buffer in
-                    guard let base = buffer.baseAddress else { return }
-                    let shared = unsafe Pixels(base: base)
+                unsafe shared { shared in
                     for position in tiles.lists.indices {
                         tiles.lists[position].withUnsafeBufferPointer { list in
                             guard !list.isEmpty else { return }
@@ -642,22 +608,24 @@
             let haze = scene.haze.map { haze in (haze: haze, pixel: haze.color.pixel, camera: scene.camera) }
             let opaque = Picture.Renderer.CPU.Stage.tiles(stage.opaque, over: area)
             let shaded = stage.lights.contains { $0 != nil }
-            unsafe tiles(opaque.count) { shared, box, part in
-                let (tile, numbers) = opaque[part]
+            unsafe tiles(opaque) { shared, box, part in
+                let (tile, numbers) = part
                 guard !numbers.isEmpty else { return }
-                let weighed = shaded ? Picture.Renderer.CPU.Stage.hits(stage.opaque, numbers, in: tile, samples: samples) : []
-                let hits =
+                let hits = Samples(shaded ? Picture.Renderer.CPU.Stage.hits(stage.opaque, numbers, in: tile, samples: samples) : [], over: tile)
+                let nearest = Samples(
                     shaded
-                    ? weighed.map { Picture.Renderer.CPU.Hit.Nearest(triangle: $0.triangle, depth: $0.depth) }
-                    : Picture.Renderer.CPU.Stage.nearest(stage.opaque, numbers, in: tile, samples: samples)
-                unsafe Self.visit(shared, box, tile, samples, smooth: nil) { row, column in
-                    let hit = hits[row * tile.width * samples + column]
-                    return hit.triangle >= 0 && hit.depth <= upper
-                } value: { _, _, row, column, _, old in
-                    let position = row * tile.width * samples + column
-                    let hit = hits[position]
-                    var color = stage.colors[hit.triangle]
-                    if shaded, let light = stage.lights[hit.triangle] { color = light.pixel(weighed[position].weights, stage.ramps[light.ramp]) }
+                        ? hits.values.map { Picture.Renderer.CPU.Hit.Nearest(triangle: $0.triangle, depth: $0.depth) }
+                        : Picture.Renderer.CPU.Stage.nearest(stage.opaque, numbers, in: tile, samples: samples),
+                    over: tile
+                )
+                unsafe Self.visit(shared, box, tile) { row, column -> (triangle: Int, depth: Double, color: Picture.Pixel)? in
+                    guard let hit = nearest[row, column], hit.depth <= upper, let color = stage.colors.element(at: hit.triangle) else { return nil }
+                    return (hit.triangle, hit.depth, color)
+                } value: { hit, _, _, row, column, _, old in
+                    var color = hit.color
+                    if let weights = hits[row, column]?.weights, let light = stage.lights.element(at: hit.triangle).flatMap({ $0 }), let ramp = stage.ramps.element(at: light.ramp) {
+                        color = light.pixel(weights, ramp)
+                    }
                     guard let haze else { return color.composited(over: old) }
                     let distance: Double = if let near = haze.camera.distance(at: hit.depth) { near } else { .infinity }
                     let share = haze.haze.share(at: distance)
@@ -668,31 +636,23 @@
                 }
             }
             guard !stage.glass.isEmpty else { return }
-            let scale = abs(state.transform.linear.determinant).squareRoot()
+            let scale = state.transform.linear.determinant.magnitude.squareRoot()
             let frosted = Swift.min(Picture.Renderer.CPU.Box.pixels(4 * stage.surfaces.reduce(0) { Swift.max($0, $1.glass.frost) } * scale), 4096)
             let reach = Swift.max(area.width, area.height) / 2 + frosted
             let before = seen(over: area.expanded(reach, reach), state)
             let around = area.expanded(Swift.max(area.width, area.height) / 2, Swift.max(area.width, area.height) / 2).intersection(before.box)
-            var levels: [Double] = []
-            var frosts: [Picture.Renderer.CPU.Frost] = []
-            var frostOf = [Int](repeating: -1, count: scene.models.count)
-            for surface in stage.surfaces where frostOf[surface.model] < 0 {
+            var frosts: [Double: Picture.Renderer.CPU.Frost] = [:]
+            for surface in stage.surfaces {
                 let level = surface.glass.frost
-                if let known = levels.firstIndex(of: level) {
-                    frostOf[surface.model] = known
-                } else if !level.isNaN {
-                    frostOf[surface.model] = frosts.count
-                    levels.append(level)
-                    frosts.append(try Picture.Renderer.CPU.Frost(before, over: around, deviation: level * scale))
-                }
+                guard !level.isNaN, frosts[level] == nil else { continue }
+                frosts[level] = try Picture.Renderer.CPU.Frost(before, over: around, deviation: level * scale)
             }
             let glass = Picture.Renderer.CPU.Stage.tiles(stage.glass, over: area)
-            let eyes = scene.models.map { scene.camera.eye(of: $0.transform) }
             let shadows = scene.shadows
             var reachOfShadows = 0.0
             var fading = 0.0
             for shadow in shadows {
-                reachOfShadows = Swift.max(reachOfShadows, (abs(shadow.offset[0]) + abs(shadow.offset[1]) + 4 * Swift.max(shadow.softness, 0)) * scale)
+                reachOfShadows = Swift.max(reachOfShadows, (shadow.offset[0].magnitude + shadow.offset[1].magnitude + 4 * Swift.max(shadow.softness, 0)) * scale)
                 fading = Swift.max(fading, 4 * Swift.max(shadow.softness, 0) * scale)
             }
             let outlined =
@@ -721,66 +681,50 @@
                     }
                 }
             }
-            let glasses = scene.models.map { model -> Picture.Glass? in
-                if case .glass(let glass, _) = model.material { return glass }
-                return nil
-            }
-            let skins = glasses.map { $0 ?? Picture.Glass() }
-            let shadings = skins.map { Picture.Glass.Shading($0, studio: state.studio) }
-            let indices = glasses.map { $0?.body.map(Picture.Renderer.CPU.Spectra.Indices.init) }
-            let corners = stage.surfaces.map(\.corners)
-            let models = stage.surfaces.map(\.model)
             let linear = state.transform
             let lens = Picture.Renderer.CPU.Lens(scene, state.transform)
-            let measures = zip(scene.models, eyes).map { model, eye in Picture.Renderer.CPU.Body(model, eye: eye, lens: lens, scale: scale) }
             let surfaces = Dictionary(grouping: stage.surfaces, by: \.model)
-            let solids = scene.models.indices.map { number -> Picture.Renderer.CPU.Solid? in
-                guard glasses[number]?.body != nil else { return nil }
-                return Picture.Renderer.CPU.Solid(surfaces[number] ?? [], eye: eyes[number])
+            let glazings = zip(scene.models.indices, scene.models).map { number, model in
+                Glazing(model, surfaces[number] ?? [], frosts, studio: state.studio, eye: scene.camera.eye(of: model.transform), lens: lens, scale: scale)
             }
-            unsafe tiles(glass.count) { shared, box, part in
-                let (tile, numbers) = glass[part]
-                let covers = opaque[part].triangles
+            let facets = stage.surfaces.map { (corners: $0.corners, model: $0.model) }
+            unsafe tiles(zip(glass, opaque)) { shared, box, part in
+                let ((tile, numbers), (_, covers)) = part
                 guard !numbers.isEmpty else { return }
-                let hits = Picture.Renderer.CPU.Stage.hits(stage.glass, numbers, in: tile, samples: samples)
-                let nearest = Picture.Renderer.CPU.Stage.nearest(stage.opaque, covers, in: tile, samples: samples)
+                let hits = Samples(Picture.Renderer.CPU.Stage.hits(stage.glass, numbers, in: tile, samples: samples), over: tile)
+                let nearest = Samples(Picture.Renderer.CPU.Stage.nearest(stage.opaque, covers, in: tile, samples: samples), over: tile)
                 func bent(_ row: Int, _ column: Int) -> (model: Int, normal: Vector<3, Double>)? {
-                    let hit = hits[row * tile.width * samples + column]
-                    guard hit.triangle >= 0 else { return nil }
-                    let normal = corners[hit.triangle].normal(hit.weights)
+                    guard let hit = hits[row, column], let facet = facets.element(at: hit.triangle) else { return nil }
+                    let normal = facet.corners.normal(hit.weights)
                     let length = normal.length
                     guard length > 0 else { return nil }
-                    return (models[hit.triangle], normal.scaled(by: 1 / length))
+                    return (facet.model, normal.scaled(by: 1 / length))
                 }
-                unsafe Self.visit(shared, box, tile, samples) { row, column in
+                unsafe Self.visit(shared, box, tile) { row, column in
                     guard let first = bent(row, column) else { return false }
-                    let last = samples - 1
+                    let last = Picture.Renderer.CPU.samples - 1
                     for (down, across) in [(0, last), (last, 0), (last, last)] {
-                        guard let other = bent(row + down, column + across), other.model == first.model,
+                        guard let other = bent(row &+ down, column &+ across), other.model == first.model,
                             other.normal.dot(first.normal) >= Picture.Renderer.CPU.Canvas.smooth
                         else { return false }
                     }
                     return true
-                } taken: { row, column in
-                    let position = row * tile.width * samples + column
-                    let hit = hits[position]
-                    let cover = nearest[position]
-                    let hidden = cover.triangle >= 0 && cover.depth <= upper && cover.depth <= hit.depth
-                    return hit.triangle >= 0 && hit.depth <= upper && !hidden
-                } value: { x, y, row, column, centred, _ in
-                    let hit = hits[row * tile.width * samples + column]
-                    let model = models[hit.triangle]
-                    let surface = corners[hit.triangle]
-                    let normal = Picture.Scene.Camera.direction(surface.normal(hit.weights), through: eyes[model])
-                    let shading = shadings[model]
-                    let level = frostOf[model]
+                } taken: { row, column -> (weights: InlineArray<3, Double>, surface: Picture.Renderer.CPU.Surface.Corners, glazing: Glazing)? in
+                    guard let hit = hits[row, column], hit.depth <= upper, let facet = facets.element(at: hit.triangle), let glazing = glazings.element(at: facet.model) else { return nil }
+                    if let cover = nearest[row, column], cover.depth <= hit.depth { return nil }
+                    return (hit.weights, facet.corners, glazing)
+                } value: { hit, x, y, row, column, centred, _ in
+                    let (surface, glazing) = (hit.surface, hit.glazing)
+                    let normal = Picture.Scene.Camera.direction(surface.normal(hit.weights), through: glazing.eye)
+                    let shading = glazing.shading
+                    let frost = glazing.frost
                     let frosting = Picture.Glass.frosting(facing: normal)
-                    let sampleX = Double(x) + (centred ? 0.5 : (Double(column % samples) + 0.5) / Double(samples))
-                    let sampleY = Double(y) + (centred ? 0.5 : (Double(row % samples) + 0.5) / Double(samples))
+                    let sampleX = Double(x) + (centred ? 0.5 : (Double(column % Picture.Renderer.CPU.samples) + 0.5) / Double(samples))
+                    let sampleY = Double(y) + (centred ? 0.5 : (Double(row % Picture.Renderer.CPU.samples) + 0.5) / Double(samples))
                     func read(_ x: Double, _ y: Double) -> Picture.Pixel {
-                        level >= 0 ? frosts[level].read(x, y, frosting: frosting) : .transparent
+                        frost?.read(x, y, frosting: frosting) ?? .transparent
                     }
-                    if let solid = solids[model], let spectra = indices[model], let measure = measures[model] {
+                    if let (solid, spectra, measure) = glazing.bulk {
                         let place = surface.place(hit.weights)
                         let sight = lens.sight(through: place)
                         let own = lens.raster(of: place)
@@ -802,7 +746,7 @@
                             gather.moved(to: place, shading: shading, sample: read)
                         }
                     }
-                    let offset = skins[model].offset(for: normal)
+                    let offset = glazing.glass.offset(for: normal)
                     let across = linear[0, 0] * offset[0] + linear[0, 1] * offset[1]
                     let down = linear[1, 0] * offset[0] + linear[1, 1] * offset[1]
                     return shading.pixel(over: read(sampleX + across, sampleY + down))
@@ -814,35 +758,37 @@
 
         static let smooth = 0.9995
 
-        static func central(_ index: Int, _ samples: Int) -> Bool {
-            index % samples == samples / 2
+        static func central(_ index: Int) -> Bool {
+            index % Picture.Renderer.CPU.samples == Picture.Renderer.CPU.samples / 2
         }
 
-        static func visit(
+        static func visit<Hit>(
             _ pixels: Picture.Renderer.CPU.Canvas.Pixels,
             _ box: Picture.Renderer.CPU.Box,
             _ tile: Picture.Renderer.CPU.Box,
-            _ samples: Int,
             smooth: ((_ row: Int, _ column: Int) -> Bool)? = nil,
-            taken: (_ row: Int, _ column: Int) -> Bool,
-            value: (_ x: Int, _ y: Int, _ row: Int, _ column: Int, _ centred: Bool, _ old: Picture.Pixel) -> Picture.Pixel,
+            taken: (_ row: Int, _ column: Int) -> Hit?,
+            value: (_ hit: Hit, _ x: Int, _ y: Int, _ row: Int, _ column: Int, _ centred: Bool, _ old: Picture.Pixel) -> Picture.Pixel,
             finish: (_ x: Int, _ y: Int, _ old: Picture.Pixel, _ mean: Picture.Pixel) -> Picture.Pixel
         ) {
+            let samples = Picture.Renderer.CPU.samples
             let thin = smooth != nil
             var y = tile.top
             while y < tile.bottom {
+                let top = (y &- tile.top) &* samples
                 var x = tile.left
                 while x < tile.right {
+                    let left = (x &- tile.left) &* samples
                     var any = false
                     var all = true
                     var point = 0
-                    while point < samples * samples, !any || (thin && all) {
-                        let hit = taken((y - tile.top) * samples + point / samples, (x - tile.left) * samples + point % samples)
+                    while point < Picture.Renderer.CPU.samples * Picture.Renderer.CPU.samples, !any || (thin && all) {
+                        let hit = taken(top &+ point / Picture.Renderer.CPU.samples, left &+ point % Picture.Renderer.CPU.samples) != nil
                         any = any || hit
                         all = all && hit
                         point += 1
                     }
-                    let sparse = all && samples >= 2 && smooth?((y - tile.top) * samples, (x - tile.left) * samples) == true
+                    let sparse = all && smooth?(top, left) == true
                     guard any else {
                         x += 1
                         continue
@@ -854,20 +800,20 @@
                     var uniform = true
                     var changed = false
                     var count = 0
-                    var row = (y - tile.top) * samples
-                    while row < (y - tile.top + 1) * samples {
-                        var column = (x - tile.left) * samples
-                        while column < (x - tile.left + 1) * samples {
-                            if sparse, !Self.central(row, samples) || !Self.central(column, samples) {
+                    var row = top
+                    while row < top &+ samples {
+                        var column = left
+                        while column < left &+ samples {
+                            if sparse, !Self.central(row) || !Self.central(column) {
                                 column += 1
                                 continue
                             }
-                            let sample = taken(row, column) ? value(x, y, row, column, sparse, old) : old
+                            let sample = if let hit = taken(row, column) { value(hit, x, y, row, column, sparse, old) } else { old }
                             changed = changed || sample != old
                             sum += Picture.Renderer.CPU.components(sample)
                             if count == 0 { first = sample } else { uniform = uniform && sample == first }
                             count += 1
-                            column += 1
+                            column &+= 1
                         }
                         row += 1
                     }
@@ -880,15 +826,13 @@
     }
 
     extension Picture.Renderer.CPU.Canvas {
-        mutating func tiles(
-            _ count: Int,
-            _ body: (_ pixels: Pixels, _ box: Picture.Renderer.CPU.Box, _ part: Int) -> Void
+        mutating func tiles<Parts: Swift.Sequence>(
+            _ parts: Parts,
+            _ body: (_ pixels: Pixels, _ box: Picture.Renderer.CPU.Box, _ part: Parts.Element) -> Void
         ) {
             let box = self.box
-            pixels.withUnsafeMutableBufferPointer { buffer in
-                guard let base = buffer.baseAddress else { return }
-                let shared = unsafe Pixels(base: base)
-                for part in (0..<count) { unsafe body(shared, box, part) }
+            unsafe shared { shared in
+                for part in parts { unsafe body(shared, box, part) }
             }
         }
     }
@@ -903,29 +847,22 @@
             reach: Int
         ) -> Picture.Renderer.CPU.Silhouette {
             let fine = Picture.Renderer.CPU.Silhouette.fine
-            let columns = box.width * fine
-            var inside = [Bool](repeating: false, count: columns * box.height * fine)
-            var found = [[Bool]?](repeating: nil, count: glass.count)
-            for part in glass.indices {
-                let (tile, numbers) = glass[part]
-                guard !numbers.isEmpty, tile.intersection(box).area > 0 else { continue }
+            let columns = box.width &* fine
+            var inside = [Bool](repeating: false, count: Swift.max(columns &* box.height &* fine, 0))
+            for ((tile, numbers), (_, covers)) in zip(glass, opaque) {
+                guard !numbers.isEmpty else { continue }
                 let hits = Picture.Renderer.CPU.Stage.nearest(stage.glass, numbers, in: tile, samples: fine)
-                let covers = Picture.Renderer.CPU.Stage.nearest(stage.opaque, opaque[part].triangles, in: tile, samples: fine)
-                let taken = zip(hits, covers).map { hit, cover in
-                    let hidden = cover.triangle >= 0 && cover.depth <= upper && cover.depth <= hit.depth
-                    return hit.triangle >= 0 && hit.depth <= upper && !hidden
-                }
-                found[part] = taken
-            }
-            for (part, taken) in zip(found.indices, found) {
-                guard let taken else { continue }
-                let tile = glass[part].tile
-                let width = tile.width * fine
-                for (position, value) in zip(taken.indices, taken) where value {
-                    let x = (tile.left - box.left) * fine + position % width
-                    let y = (tile.top - box.top) * fine + position / width
-                    guard x >= 0, y >= 0, x < columns, y < box.height * fine else { continue }
-                    inside[y * columns + x] = true
+                let hiding = Picture.Renderer.CPU.Stage.nearest(stage.opaque, covers, in: tile, samples: fine)
+                let left = (tile.left &- box.left) &* fine
+                let right = (tile.right &- box.left) &* fine
+                var (x, y) = (left, (tile.top &- box.top) &* fine)
+                for (hit, cover) in zip(hits, hiding) {
+                    let index = y &* columns &+ x
+                    if hit.triangle >= 0, hit.depth <= upper, cover.depth > hit.depth, index >= 0, index < inside.count {
+                        inside[index] = true
+                    }
+                    x &+= 1
+                    if x == right { (x, y) = (left, y &+ 1) }
                 }
             }
             return Picture.Renderer.CPU.Silhouette(box, inside: inside, reach: Int32(clamping: reach))
@@ -938,12 +875,15 @@
             given: Picture.Renderer.CPU.Mask? = nil,
             beneath: [Self] = []
         ) throws(Picture.Renderer.Error) {
-            var canvases = [Self?](repeating: nil, count: plan.sheets.count)
-            var masks = [Picture.Renderer.CPU.Mask?](repeating: nil, count: plan.clips.count)
-            canvases[0] = self
-            self = Self(box: .empty, pixels: [])
+            var canvases = [0: self]
+            var masks: [Int: Picture.Renderer.CPU.Mask] = [:]
+            self = Self(.empty, repeating: .transparent)
             defer { if let drawn = canvases[0] { self = drawn } }
 
+            func held<Entry>(_ list: [Entry], _ index: Int) throws(Picture.Renderer.Error) -> Entry {
+                guard let entry = list.element(at: index) else { throw .unsupported }
+                return entry
+            }
             func mask(_ clipping: Picture.Renderer.Plan.Clipping) -> Picture.Renderer.CPU.Mask? {
                 switch clipping {
                 case .none: nil
@@ -951,8 +891,8 @@
                 case .clip(let clip): masks[clip]
                 }
             }
-            func state(_ index: Int, reading sheet: Int? = nil) -> Picture.Renderer.CPU.State {
-                let state = plan.states[index]
+            func state(_ index: Int, reading sheet: Int? = nil) throws(Picture.Renderer.Error) -> Picture.Renderer.CPU.State {
+                let state = try held(plan.states, index)
                 var under: [Self] = []
                 if let sheet {
                     under = plan.beneath(sheet).compactMap { canvases[$0] } + beneath
@@ -963,51 +903,51 @@
             for command in plan.commands {
                 switch command {
                 case .shape(let shape, let sheet, let index):
-                    let state = state(index)
+                    let state = try state(index)
                     try canvases[sheet]?.draw(shape, state)
 
                 case .sprites(let sprites, let sheet, let index):
-                    let state = state(index)
+                    let state = try state(index)
                     canvases[sheet]?.draw(sprites, state)
 
                 case .scene(let scene, let sheet, let index):
-                    let state = state(index, reading: sheet)
+                    let state = try state(index, reading: sheet)
                     try canvases[sheet]?.draw(scene, state)
 
                 case .pane(let pane, let sheet, let index):
-                    let state = state(index, reading: sheet)
+                    let state = try state(index, reading: sheet)
                     try canvases[sheet]?.draw(pane, state)
 
                 case .layer:
                     throw .unsupported
 
                 case .clip(let index):
-                    let clip = plan.clips[index]
+                    let clip = try held(plan.clips, index)
                     masks[index] = try Picture.Renderer.CPU.Mask(clip, within: mask(clip.outer))
 
                 case .unclip(let index):
                     masks[index] = nil
 
                 case .open(let index):
-                    let sheet = plan.layers[index].content
-                    canvases[sheet] = Self(plan.sheets[sheet].box, repeating: .transparent)
+                    let sheet = try held(plan.layers, index).content
+                    canvases[sheet] = Self(try held(plan.sheets, sheet).box, repeating: .transparent)
 
                 case .step(let step):
                     guard let inverse = Picture.Renderer.CPU.State(transform: step.transform, mask: nil).inverse else { continue }
-                    let made = try Picture.Renderer.CPU.Step.steps(step.effect, step.transform, inverse)[step.ordinal]
+                    let made = try held(try Picture.Renderer.CPU.Step.steps(step.effect, step.transform, inverse), step.ordinal)
                     if step.from == step.to {
-                        if var sheet = canvases[step.to].take() {
+                        if var sheet = canvases.removeValue(forKey: step.to) {
                             made.toned(&sheet)
                             canvases[step.to] = sheet
                         }
-                    } else if let sheet = canvases[step.from].take() {
-                        canvases[step.to] = made.applied(to: sheet, over: plan.sheets[step.to].box)
+                    } else if let sheet = canvases.removeValue(forKey: step.from) {
+                        canvases[step.to] = try made.applied(to: sheet, over: try held(plan.sheets, step.to).box)
                     }
 
                 case .composite(let index):
-                    let layer = plan.layers[index]
-                    guard let sheet = canvases[layer.result].take() else { continue }
-                    let mask = mask(plan.states[layer.state].clip)
+                    let layer = try held(plan.layers, index)
+                    guard let sheet = canvases.removeValue(forKey: layer.result) else { continue }
+                    let mask = mask(try held(plan.states, layer.state).clip)
                     canvases[layer.onto]?.put(sheet, of: layer.layer, over: layer.visit, within: mask)
                 }
             }

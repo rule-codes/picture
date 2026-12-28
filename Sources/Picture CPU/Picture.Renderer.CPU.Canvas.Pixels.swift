@@ -13,12 +13,4 @@
             nonmutating set { unsafe base[index] = newValue }
         }
     }
-
-    extension Picture.Renderer.CPU.Canvas {
-        static let worth: Int = 1 << 14
-
-        static func rows(across width: Int) -> Int {
-            Swift.max(1, worth / Swift.max(width, 1))
-        }
-    }
 #endif

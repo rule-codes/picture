@@ -288,11 +288,11 @@
             default:
                 if telling, let fallback = Picture.Renderer.Metal.Fallback(effect) { report(fallback) }
                 try flush()
-                var cpu = Picture.Renderer.CPU.Canvas(box: sheet.box, pixels: sheet.pixels)
+                var cpu = try Picture.Renderer.CPU.Canvas(box: sheet.box, pixels: sheet.pixels)
                 if step.tones, cpu.box == box {
                     step.toned(&cpu)
                 } else {
-                    cpu = step.applied(to: cpu, over: box)
+                    cpu = try step.applied(to: cpu, over: box)
                 }
                 return try canvas(cpu)
             }

@@ -256,7 +256,10 @@
             }
         }
 
-        package func applied(to sheet: Picture.Renderer.CPU.Canvas, over box: Picture.Renderer.CPU.Box) -> Picture.Renderer.CPU.Canvas {
+        package func applied(
+            to sheet: Picture.Renderer.CPU.Canvas,
+            over box: Picture.Renderer.CPU.Box
+        ) throws(Picture.Renderer.Error) -> Picture.Renderer.CPU.Canvas {
             guard box.area > 0 else { return Picture.Renderer.CPU.Canvas(box, repeating: .transparent) }
             let raster = sheet.raster
             func read(_ x: Double, _ y: Double) -> Picture.Pixel {
@@ -269,7 +272,7 @@
                 source.copy(sheet)
                 let blurred = Picture.Renderer.CPU.Spread.applied(across, down, to: source.raster)
                 var result = Picture.Renderer.CPU.Canvas(box, repeating: .transparent)
-                result.copy(Picture.Renderer.CPU.Canvas(box: padded, pixels: blurred.pixels))
+                result.copy(try Picture.Renderer.CPU.Canvas(box: padded, pixels: blurred.pixels))
                 return result
 
             case .zoom(let source):

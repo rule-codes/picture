@@ -154,7 +154,7 @@
             over raster: Raster<Picture.Pixel>
         ) throws(Picture.Renderer.Error) -> Picture.Renderer.Metal.Canvas {
             let resolved = try self.resolved(picture, under: .dark)
-            let whole = Picture.Renderer.CPU.Canvas(raster)
+            let whole = try Picture.Renderer.CPU.Canvas(raster)
             try resolve(resolved, under: .dark, in: whole.box)
             let canvas = try self.canvas(whole)
             let state = Picture.Renderer.CPU.State(transform: .identity, mask: nil, studio: .dark)

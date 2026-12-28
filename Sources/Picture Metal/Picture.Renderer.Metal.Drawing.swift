@@ -385,9 +385,15 @@
             report(reason)
             if reason == .pane || reason == .scene { readBeneath = true }
             try flush()
-            var cpu = Picture.Renderer.CPU.Canvas(box: canvas.box, pixels: canvas.pixels)
+            var cpu = try Picture.Renderer.CPU.Canvas(box: canvas.box, pixels: canvas.pixels)
             var inner = state.cpu
-            inner.beneath = reason == .pane || reason == .scene ? beneath.map { Picture.Renderer.CPU.Canvas(box: $0.box, pixels: $0.pixels) } : []
+            if reason == .pane || reason == .scene {
+                inner.beneath = try beneath.map { (sheet: Picture.Renderer.Metal.Canvas) throws(Picture.Renderer.Error) in
+                    try Picture.Renderer.CPU.Canvas(box: sheet.box, pixels: sheet.pixels)
+                }
+            } else {
+                inner.beneath = []
+            }
             try cpu.draw(Picture([element]), inner)
             canvas.write(cpu.pixels)
         }

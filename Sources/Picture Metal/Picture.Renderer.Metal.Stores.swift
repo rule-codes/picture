@@ -58,9 +58,14 @@
                     pool.give(Shader.Metal.Pool.Sheet(buffer: canvas.buffer))
                     return .stored(canvas.box, stored)
                 }
-                let raster = completed ? Picture.Renderer.CPU.Canvas(box: canvas.box, pixels: canvas.pixels).raster : nil
+                let pixels = completed ? canvas.pixels : nil
                 pool.give(Shader.Metal.Pool.Sheet(buffer: canvas.buffer))
-                return raster.map(Landed.render)
+                guard let pixels else { return nil }
+                do throws(Picture.Renderer.Error) {
+                    return .render(try Picture.Renderer.CPU.Canvas(box: canvas.box, pixels: pixels).raster)
+                } catch {
+                    return nil
+                }
 
             case .encode(let canvas, let encoded, let width, let height):
                 let pixels = completed ? encoded.pixels(canvas.box.area) : nil

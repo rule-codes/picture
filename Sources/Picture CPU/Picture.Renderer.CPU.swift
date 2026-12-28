@@ -59,7 +59,7 @@
             let resolved = try kept.resolved(picture, under: studio) { (key: Cache.Key) throws(Picture.Renderer.Error) in
                 try key.source.raster(through: Picture.Renderer.cpu(held, studio: key.studio))
             }
-            var canvas = Canvas(raster)
+            var canvas = try Canvas(raster)
             try canvas.draw(resolved, State(transform: .identity, mask: nil, studio: studio))
             raster = canvas.raster
         }
