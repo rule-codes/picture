@@ -169,7 +169,19 @@ extension `Picture CPU Tests` {
                 #expect(Edges.area(both) == 4)
                 #expect(both.allSatisfy { (2...4).contains($0.x) && (1...3).contains($0.y) })
             }
-            #expect(Edges.clipped(subject, by: [(5, 0), (6, 0), (6, 4)]).isEmpty)
+            #expect(Edges.clipped(subject, by: [(6, 4), (5, 0), (6, 0)]).isEmpty)
+        }
+
+        @Test
+        func `A shape is added turning one way and taken out turning the other, and one without area is neither`() {
+            let square: Edges.Polygon = [(0, 0), (2, 0), (2, 2), (0, 2)]
+            var polygons: [Edges.Polygon] = []
+            for polygon: Edges.Polygon in [square, square.reversed(), [], [(0, 0), (1, 1), (3, 3)]] {
+                Edges.add(polygon, to: &polygons)
+                Edges.subtract(polygon, from: &polygons)
+            }
+            #expect(polygons.map(Edges.area) == [4, -4, 4, -4])
+            #expect(Edges.area([]) == 0)
         }
 
         @Test
