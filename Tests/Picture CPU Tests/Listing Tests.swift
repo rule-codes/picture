@@ -44,11 +44,16 @@ extension `Picture CPU Tests` {
         @Test
         func `A wide blur is drawn on fewer pixels, over a grid that holds the box and its reach; a narrow one is not`() throws {
             #expect([1, 7.9, 8, 15, 16, 40].map(Picture.Renderer.Reduction.factor) == [1, 1, 2, 2, 4, 8])
+            #expect(Picture.Renderer.Reduction.factor(Double(Box.reach)) == nil && Picture.Renderer.Reduction.factor(Double(Box.reach).nextDown) != nil)
             let box = Box(left: -13, top: 5, right: 90, bottom: 60)
             #expect(try Picture.Renderer.Reduction(.init(deviation: 3), under: .identity, over: box) == nil)
             let wide = Picture.Transform(rows: [[2, 0, 0], [0, 0.5, 0]])
             let reduction = try #require(try Picture.Renderer.Reduction(.init(deviation: 9), under: wide, over: box))
             #expect(reduction.factors == (4, 1))
+            for (made, deviation): (CPU.Spread, Double) in [(reduction.across, (324.0 - 15.0 / 12 - 16.0 / 6).squareRoot() / 4), (reduction.down, 4.5)] {
+                let (taps, expected) = (try #require(made.taps), try #require(CPU.Spread(deviation: deviation)?.taps))
+                #expect(taps.offsets == expected.offsets && taps.parameters == expected.parameters)
+            }
             #expect(reduction.left.isMultiple(of: 4) && reduction.left <= box.left - reduction.across.reach * 4)
             #expect(reduction.left + reduction.columns * 4 >= box.right + reduction.across.reach * 4)
             #expect(reduction.top <= box.top - reduction.down.reach && reduction.top + reduction.rows >= box.bottom + reduction.down.reach)
@@ -64,7 +69,48 @@ extension `Picture CPU Tests` {
             #expect(lattice.count == Int(lattice.size.x) * Int(lattice.size.y) * Int(lattice.size.z))
             #expect(Picture.Renderer.Lattice(.empty, back: back, frequency: 0.25, phase: 0).count == 0)
             #expect(Picture.Renderer.Lattice(Self.box, back: back, frequency: 1000, phase: 0).count == 0)
-            #expect(Picture.Renderer.Lattice(Self.box, back: back, frequency: .infinity, phase: 0).count == 0)
+            for (frequency, phase) in [(.infinity, 0), (1e9, 0), (0x1p35, 0), (.nan, 0), (0.25, 0x1p41), (0.25, .infinity)] as [(Double, Double)] {
+                #expect(Picture.Renderer.Lattice(Self.box, back: back, frequency: frequency, phase: phase).count == 0, "\(frequency), \(phase)")
+            }
+        }
+
+        @Test
+        func `A lattice of as many cells as are allowed is made, and one of a row more is not`() {
+            func cells(_ width: Int, _ height: Int) -> Int {
+                let back = (across: SIMD4<Float>(1, 0, 0, 0), down: SIMD4<Float>(0, 1, 0, 0))
+                return Picture.Renderer.Lattice(Box(left: 0, top: 0, right: width, bottom: height), back: back, frequency: 1, phase: 0).count
+            }
+            #expect(cells(416, 409) == 421 * 414 * 6)
+            #expect(cells(416, 411) == 0)
+            #expect(cells(394, 433) == Picture.Renderer.Lattice.points)
+            #expect(Picture.Renderer.Lattice.cells(from: -0x1p40, through: 0) == nil && Picture.Renderer.Lattice.cells(from: (-0x1p40).nextUp, through: 0) != nil)
+        }
+
+        @Test
+        func `A grid of fewer pixels stands on the multiples of its factor that a whole division gives`() throws {
+            func floored(_ value: Int, _ factor: Int) -> Int { value >= 0 ? value / factor * factor : -((-value + factor - 1) / factor * factor) }
+            for (left, right) in [(-13, 90), (0, 1), (7, 8), (-64, -1), (Int(-0x3FFF_FF00), 0x3FFF_FF00)] {
+                for deviation in [8.0, 16, 21.5, 40, 1000, 0x1p29] {
+                    let box = Box(left: left, top: -right, right: right, bottom: -left)
+                    let reduction = try #require(try Picture.Renderer.Reduction(.init(deviation: deviation), under: .identity, over: box))
+                    let factor = reduction.factors.across
+                    let margin = (reduction.across.reach + 2) * factor
+                    #expect(deviation / Double(factor) >= 4 && deviation / Double(factor) < 8)
+                    #expect(reduction.left == floored(box.left - margin, factor))
+                    #expect(reduction.top == floored(box.top - margin, factor))
+                    #expect(reduction.columns == (box.right + margin - reduction.left + factor - 1) / factor)
+                    #expect(reduction.rows == (box.bottom + margin - reduction.top + factor - 1) / factor)
+                }
+            }
+        }
+
+        @Test(arguments: [0x1p30, 1e300, .infinity] as [Double])
+        func `A blur wider than any box is unsupported, either way`(deviation: Double) {
+            for transform in [Picture.Transform(rows: [[1, 0, 0], [0, 0, 0]]), Picture.Transform(rows: [[0, 0, 0], [0, 1, 0]])] {
+                #expect(throws: Picture.Renderer.Error.unsupported) {
+                    try Picture.Renderer.Reduction(.init(deviation: deviation), under: transform, over: Self.box)
+                }
+            }
         }
 
         @Test
@@ -79,6 +125,13 @@ extension `Picture CPU Tests` {
             #expect(try #require(Parts.size(part)) == (10, 8))
             for (scale, samples): (Double, Cardinal) in [(0, 1), (.infinity, 1), (10_000, 1), (1, 65), (2000, 2)] {
                 #expect(Parts.size(.init(content, in: frame, scale: scale, samples: samples)) == nil, "scale \(scale), \(samples) samples")
+            }
+            #expect(Parts.size(.init(content, in: frame, scale: 8191.9, samples: 64)) == nil)
+            #expect(try #require(Parts.size(.init(content, in: frame, scale: 32, samples: 64))) == (128, 96))
+            let (wide, tall) = (Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 4, ury: 0.001), Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 0.001, ury: 4))
+            for (rectangle, size) in [(wide, (32_764, 9)), (tall, (9, 32_764))] {
+                #expect(Parts.size(.init(content, in: rectangle, scale: 8192)) == nil)
+                #expect(try #require(Parts.size(.init(content, in: rectangle, scale: 8191))) == size)
             }
             #expect(Parts.part(Picture.Image(content, in: frame, scale: 1, sampling: .nearest)) == nil)
             #expect(Parts.part(Picture.Image(Tests.canvas(2, 2), placement: Picture.Transform.identity)) == nil)
@@ -126,9 +179,22 @@ extension `Picture CPU Tests` {
             let given = Box(left: 3, top: 3, right: 9, bottom: 60)
             var clipped = try Picture.Renderer.Plan([], transform: .identity, studio: .dark, over: Self.box, given: given)
             #expect(clipped.reach(0, in: Self.box) == Box(left: 3, top: 3, right: 9, bottom: 40))
+            #expect(clipped.reach(1, in: Self.box) == Self.box && clipped.reach(-1, in: Self.box) == Self.box)
+            #expect(clipped.beneath(0).isEmpty && clipped.beneath(1).isEmpty && clipped.beneath(-1).isEmpty)
             clipped.given = nil
             #expect(clipped.reach(0, in: Self.box) == Self.box)
             #expect(given.corners == SIMD4(3, 3, 9, 60))
+        }
+
+        @Test
+        func `A plan ends a group's clip after what the group draws, and tones a sheet where it stands`() throws {
+            let shape = Picture.Shape(Tests.rectangle(2, 2, 9, 9), fill: .init(.solid(.white)))
+            let group = Picture.Group([.shape(shape)], clip: .init(Tests.rectangle(4, 4, 9, 9)))
+            let clipped = try Picture.Renderer.Plan([.group(group)], transform: .identity, studio: .dark, over: Self.box)
+            #expect(clipped.commands == [.clip(0), .shape(shape, on: 0, state: 1), .unclip(0)])
+            let layer = Picture.Layer([.shape(shape)], effects: [.threshold(.init())])
+            let toned = try Picture.Renderer.Plan([.layer(layer)], transform: .identity, studio: .dark, over: Self.box)
+            #expect(toned.sheets.count == 2)
         }
 
         @Test
@@ -357,6 +423,125 @@ extension `Picture CPU Tests` {
             #expect(staged.outlined.union(staged.area) == staged.outlined && staged.reach > 2)
             #expect(CPU.Staged.samples > 0 && CPU.Staged.side > 0 && CPU.Staged.fine > 0)
             #expect(CPU.Staged(scene, .init(transform: .translation(Vector([900, 0])), mask: nil), in: Self.box) == nil)
+        }
+
+        static func square(_ side: Double, _ z: Double) throws -> Mesh<Point::Point<3, Double>> {
+            try Mesh(vertices: [Point([-side, -side, z]), Point([side, -side, z]), Point([side, side, z]), Point([-side, side, z])], faces: [Polygon(0, 1, 2, 3)])
+        }
+
+        @Test
+        func `Each shaded triangle names the light and the ramp of its own model, and a flat one names none`() throws {
+            let first = Picture.Scene.Material.Shade(ramp: .init(evenly: [.black, Tests.red]), direction: Vector([0, 0, 2]), sheen: 0.25, sharpness: 3)
+            let second = Picture.Scene.Material.Shade(ramp: .init(evenly: [.white, Tests.blue, .black]), direction: Vector([0, .infinity, 0]), sharpness: 1)
+            let scene = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([
+                .init(try Self.square(1, -8), material: .shaded(first)), .init(try Self.square(0.5, -7), material: .flat(Tests.red)),
+                .init(try Self.square(0.25, -6), material: .shaded(second)),
+            ])
+            let staged = try #require(CPU.Staged(scene, Self.state, in: Self.box))
+            let stops = staged.ramps.map { Float($0.pixels.count) }
+            try #require(stops.count == 2)
+            #expect(
+                staged.shades == [
+                    SIMD4(0, 0, 2, 2), SIMD4(0.25, 3, 0, stops[0]),
+                    SIMD4(0, .infinity, 0, 0), SIMD4(0, 1, stops[0], stops[1]),
+                ]
+            )
+            let rows = staged.opaque.rows
+            try #require(rows.count == 6 * 7)
+            #expect((0..<6).map { rows[$0 * 7 + 3].w } == [0, 0, -1, -1, 1, 1])
+            #expect((0..<6).allSatisfy { rows[$0 * 7 + 4].w == 0 && rows[$0 * 7 + 5].w == 0 })
+            #expect((0..<6).map { rows[$0 * 7 + 6] } == [.zero, .zero, CPU.components(Tests.red.pixel), CPU.components(Tests.red.pixel), .zero, .zero])
+            let lens = CPU.Lens(scene, .identity)
+            let corner = try #require(lens.raster(of: Vector([-1, -1, -8])))
+            #expect(abs(Double(rows[0].x) + Double(staged.area.left) - corner.x) < 1e-4 && abs(Double(rows[0].y) + Double(staged.area.top) - corner.y) < 1e-4)
+        }
+
+        @Test
+        func `Each triangle of glass with a body links to its own place in the solid light is traced through`() throws {
+            let glass = Picture.Glass(.body(.init(index: 1.5, abbe: 30)))
+            let scene = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([
+                .init(try Self.square(1.8, -9), material: .flat(Tests.blue)), try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.ball(glass),
+                .init(try Self.square(0.4, -3), material: .glass(.init(.skin(bend: 1)))), try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.slab(glass),
+            ])
+            let staged = try #require(CPU.Staged(scene, Self.state, in: Self.box))
+            let lens = CPU.Lens(scene, .identity)
+            func place(_ row: SIMD4<Float>) -> Vector<3, Double> { Vector([Double(row.x), Double(row.y), Double(row.z)]) }
+            var links: [Int: [Int]] = [:]
+            for triangle in stride(from: 0, to: staged.glass.rows.count, by: 6) {
+                let model = Int(staged.glass.rows[triangle + 3].w)
+                let link = Int(staged.glass.rows[triangle + 4].w)
+                links[model, default: []].append(link)
+                #expect(staged.glass.rows[triangle + 5].w == 0)
+                guard link >= 0 else { continue }
+                let centre = place(staged.models[model * 10 + 3])
+                for side in 0..<3 {
+                    let drawn = try #require(lens.raster(of: place(staged.solids[link * 6 + side]) + centre))
+                    let row = staged.glass.rows[triangle + side]
+                    #expect(abs(drawn.x - Double(row.x) - Double(staged.area.left)) < 1e-3 && abs(drawn.y - Double(row.y) - Double(staged.area.top)) < 1e-3)
+                    let normal = place(staged.solids[link * 6 + 3 + side])
+                    let facing = place(staged.glass.rows[triangle + 3 + side])
+                    #expect(normal.dot(facing) > 0.999 * normal.length * facing.length)
+                }
+            }
+            let ball = try #require(links[1]).count
+            #expect(links[2] == [-1, -1])
+            #expect(links[1]?.sorted() == Array(0..<ball) && links[3]?.sorted() == Array(ball..<(ball + 4)))
+            #expect(staged.solids.count == 6 * (ball + 4))
+            #expect(staged.models[10 + 9].x == 0 && Int(staged.models[30 + 9].x) * 2 == staged.indices.count)
+        }
+
+        @Test
+        func `The boxes light is traced through hold every triangle under them`() throws {
+            let glass = Picture.Glass(.body(.init(index: 1.5)))
+            let staged = try #require(
+                CPU.Staged(
+                    try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([
+                        try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.slab(glass),
+                        try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.ball(glass),
+                    ]),
+                    Self.state,
+                    in: Self.box
+                )
+            )
+            let nodes = staged.nodes.count / 2
+            let roots = [0, 1].map { Int(staged.models[$0 * 10 + 7].x) }
+            #expect(roots[0] == 0 && roots[1] > 0 && roots[1] < nodes)
+            func holds(_ node: Int, _ row: SIMD4<Float>) -> Bool {
+                let (lower, upper) = (staged.nodes[node * 2], staged.nodes[node * 2 + 1])
+                return lower.x <= row.x && lower.y <= row.y && lower.z <= row.z && row.x <= upper.x && row.y <= upper.y && row.z <= upper.z
+            }
+            var seen: [Int] = []
+            func walk(_ node: Int, under above: [Int]) {
+                let count = Int(staged.nodes[node * 2 + 1].w)
+                let link = Int(staged.nodes[node * 2].w)
+                guard count == 0 else {
+                    for triangle in link..<(link + count) {
+                        seen.append(triangle)
+                        for side in 0..<3 { #expect((above + [node]).allSatisfy { holds($0, staged.solids[triangle * 6 + side]) }) }
+                    }
+                    return
+                }
+                walk(node + 1, under: above + [node])
+                walk(link, under: above + [node])
+            }
+            for root in roots { walk(root, under: []) }
+            #expect(seen.sorted() == Array(0..<(staged.solids.count / 6)))
+        }
+
+        @Test(arguments: [(1.0, 9, 6), (0, 5, 2), (0.1, 5, 3), (1e9, 4098, 4098), (.infinity, 4098, 4098)])
+        func `Glass is outlined as far as its widest shadow that shows reaches, and no further than 4096 pixels`(_ softness: Double, _ grown: Int, _ reach: Int) throws {
+            let glass = Picture.Glass(.skin(bend: 1))
+            let shadows: [Picture.Glass.Shadow] = [
+                .init(color: .black, softness: softness, offset: Vector([-2, 1])),
+                .init(color: Tests.red.with(alpha: 0), softness: 40, offset: Vector([90, 90])),
+            ]
+            let scene = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat(
+                [.init(try Self.square(0.4, -3), material: .glass(glass))],
+                shadows: shadows
+            )
+            let wide = Box(left: -9000, top: -9000, right: 9000, bottom: 9000)
+            let staged = try #require(CPU.Staged(scene, Self.state, in: wide))
+            #expect(staged.outlined == staged.area.expanded(grown, grown) && staged.reach == reach)
         }
 
         @Test

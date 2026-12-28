@@ -800,7 +800,7 @@
                 if area.area > 0 {
                     let rings = try Picture.Renderer.Edges.filling(path)
                     let made = Picture.Renderer.Edges(rings, evenOdd: fill.rule == .evenodd, in: area)
-                    let edges = binned ? made.binned(rows: area.height) : made
+                    let edges = binned ? try made.binned(rows: area.height) : made
                     covered.append(.init(paint: fill.paint, area: area, coverage: .edges(edges)))
                 }
             }
@@ -811,7 +811,7 @@
                     let area = outer.intersection(reach)
                     if area.area > 0 {
                         let made = Picture.Renderer.Edges(rings, under: transform, evenOdd: false, in: area)
-                        let edges = binned ? made.binned(rows: area.height) : made
+                        let edges = binned ? try made.binned(rows: area.height) : made
                         covered.append(.init(paint: stroke.paint, area: area, coverage: .edges(edges), stroke: true))
                     }
                 } else {

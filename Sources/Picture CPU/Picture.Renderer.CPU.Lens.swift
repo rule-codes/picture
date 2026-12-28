@@ -42,15 +42,5 @@
             guard moved.0.isFinite, moved.1.isFinite else { return nil }
             return moved
         }
-
-        func faces(_ places: InlineArray<3, Vector<3, Double>>, _ normals: InlineArray<3, Vector<3, Double>>) -> Bool {
-            let mean = normals[0] + normals[1] + normals[2]
-            var flat = (places[1] - places[0]).cross(places[2] - places[0])
-            if flat.dot(mean) < 0 { flat = .zero - flat }
-            if flat == .zero { flat = mean }
-            let centre: Vector<3, Double> = (places[0] + places[1] + places[2]).map { $0 / 3 }
-            let sight = sight(through: centre)
-            return flat.dot(sight) < 0
-        }
     }
 #endif

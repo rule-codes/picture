@@ -32,7 +32,7 @@
             for step in (0...steps) {
                 let inward = start + (Swift.max(pane.boundary, start) - start) * Double(step) / Double(steps)
                 let normal = pane.normal(for: .init(distance: -inward, gradient: Vector([1, 0])))
-                let index = pane.glass.body?.index(at: Picture.Renderer.CPU.Spectra.range.lowerBound) ?? .vacuum
+                let index = pane.glass.body?.index(at: Picture.Renderer.CPU.Spectra.shortest) ?? .vacuum
                 let length = Self.offset(height: pane.height(at: inward), distance: pane.distance, normal: normal, index: index)
                 if length.isFinite { largest = Swift.max(largest, 2 * length) }
             }

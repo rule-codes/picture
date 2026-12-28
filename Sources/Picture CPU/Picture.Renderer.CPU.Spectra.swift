@@ -2,28 +2,29 @@
     import Color
     import Picture
     import Refraction
+    import Standard_Library_Extensions
 
     extension Picture.Renderer.CPU {
         enum Spectra {}
     }
 
     extension Picture.Renderer.CPU.Spectra {
-        static let limit: Cardinal = 32
+        static var limit: Int { 32 }
 
-        static let table: [Color::Color.Spectrum] = (0...limit.rawValue).map { count in
+        static let table: [Color::Color.Spectrum] = (0...limit).map { count in
             Color::Color.Spectrum(
-                sampling: range.lowerBound.nanometres...range.upperBound.nanometres,
-                count: Cardinal(count),
+                sampling: 400...700,
+                count: Cardinal(count.magnitude),
                 observer: .analytic
             )
         }
 
-        static let range: ClosedRange<Refraction.Wavelength<Double>> =
-            Refraction.Wavelength(nanometres: 400)...Refraction.Wavelength(nanometres: 700)
+        static var shortest: Refraction.Wavelength<Double> { Refraction.Wavelength(nanometres: 400) }
 
-        static func count(for spread: Double) -> Cardinal {
-            guard spread.isFinite, spread > 0.25 else { return spread.isFinite ? .one : limit }
-            return Swift.min(Swift.max(Cardinal(UInt(spread.rounded(.up))).add.saturating(2), 3), limit)
+        static var longest: Refraction.Wavelength<Double> { Refraction.Wavelength(nanometres: 700) }
+
+        static func count(for spread: Double) -> Int {
+            spread > 0.25 ? Swift.min(Picture.Renderer.CPU.Box.pixels(spread) + 2, limit) : 1
         }
     }
 
@@ -35,7 +36,7 @@
             placed: (_ gather: Picture.Renderer.CPU.Gather, _ place: (x: Double, y: Double)) -> Picture.Pixel
         ) -> Picture.Pixel {
             let own = trace(indices.own)
-            guard indices.dispersive, let read = own.place, indices.own.value > 1 else { return own.pixel }
+            guard indices.dispersive, let read = own.place else { return own.pixel }
             let moved = ((read.x - point.x) * (read.x - point.x) + (read.y - point.y) * (read.y - point.y)).squareRoot()
             let parting = (indices.short.value - indices.long.value) / (indices.own.value - 1)
             guard moved * parting >= 0.25 else { return own.pixel }
@@ -43,16 +44,12 @@
             let long = trace(indices.long)
             guard let a = short.place, let b = long.place else { return own.pixel }
             let spread = ((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)).squareRoot()
-            let count = Int(bitPattern: count(for: spread))
-            guard count > 1 else { return own.pixel }
-            let spectrum = table[count]
-            let start = indices.starts[count]
+            let count = count(for: spread)
+            guard count > 1, let spectrum = table.element(at: count), let start = indices.starts.element(at: count) else { return own.pixel }
             var red: Float = 0
             var green: Float = 0
             var blue: Float = 0
             var alpha: Float = 0
-            var number = 0
-            let wavelengths = spectrum.wavelengths.count
             let agreeing = Self.agreeing(own, short, long)
             let n0 = indices.short.value
             let n1 = indices.own.value
@@ -60,8 +57,7 @@
             let p0 = a
             let p1 = read
             let p2 = b
-            while number < wavelengths {
-                let index = indices.indices[start + number]
+            for (index, weight) in zip(indices.indices.dropFirst(start), spectrum.weights) {
                 let pixel: Picture.Pixel
                 if agreeing {
                     let n = index.value
@@ -72,14 +68,12 @@
                 } else {
                     pixel = trace(index).pixel
                 }
-                let weight = spectrum.weights[number]
                 red += Float(weight.red) * pixel.color.red
                 green += Float(weight.green) * pixel.color.green
                 blue += Float(weight.blue) * pixel.color.blue
                 alpha += pixel.alpha
-                number += 1
             }
-            return Picture.Pixel(color: .init(red: red, green: green, blue: blue), alpha: alpha / Float(wavelengths))
+            return Picture.Pixel(color: .init(red: red, green: green, blue: blue), alpha: alpha / Float(count))
         }
     }
 
@@ -90,14 +84,14 @@
             guard a.leaf.depth == b.leaf.depth, a.leaf.depth == c.leaf.depth else { return false }
             let strongest = Swift.max(own.strongest, short.strongest, long.strongest)
             guard strongest > 0 else { return false }
-            guard Swift.abs(short.strongest - own.strongest) <= 0.05 * strongest, Swift.abs(long.strongest - own.strongest) <= 0.05 * strongest else { return false }
+            guard (short.strongest - own.strongest).magnitude <= 0.05 * strongest, (long.strongest - own.strongest).magnitude <= 0.05 * strongest else { return false }
             guard Self.cosine(a.leaf.direction, b.leaf.direction) > 0.995, Self.cosine(a.leaf.direction, c.leaf.direction) > 0.995 else { return false }
             guard let p = own.place, let s = short.place, let l = long.place else { return false }
             let across = (l.x - s.x, l.y - s.y)
             let length = (across.0 * across.0 + across.1 * across.1).squareRoot()
             let offset = (p.x - s.x, p.y - s.y)
             let along = length > 0 ? (offset.0 * across.0 + offset.1 * across.1) / length : 0
-            let aside = length > 0 ? Swift.abs(offset.0 * across.1 - offset.1 * across.0) / length : (offset.0 * offset.0 + offset.1 * offset.1).squareRoot()
+            let aside = length > 0 ? (offset.0 * across.1 - offset.1 * across.0).magnitude / length : (offset.0 * offset.0 + offset.1 * offset.1).squareRoot()
             return along >= -0.5 && along <= length + 0.5 && aside <= 0.25 * length + 0.5
         }
 

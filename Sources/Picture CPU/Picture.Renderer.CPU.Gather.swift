@@ -27,7 +27,7 @@
 
         var pixel: Picture.Pixel {
             let kept = total > 0 ? sum / Float(total) : sum
-            return Picture.Glass.Shading.held(Picture.Pixel(color: .init(red: kept[0], green: kept[1], blue: kept[2]), alpha: kept[3]))
+            return Picture.Glass.Shading.held(Picture.Pixel(color: .init(red: kept.x, green: kept.y, blue: kept.z), alpha: kept.w))
         }
 
         static func leaf(
@@ -66,7 +66,7 @@
                 return Float(main.leaf.weight) * Picture.Renderer.CPU.components(shading.coated(mixed, through: main.coat))
             }
             let kept = (sum - contribution(old) + contribution(place)) / Float(total)
-            return Picture.Glass.Shading.held(Picture.Pixel(color: .init(red: kept[0], green: kept[1], blue: kept[2]), alpha: kept[3]))
+            return Picture.Glass.Shading.held(Picture.Pixel(color: .init(red: kept.x, green: kept.y, blue: kept.z), alpha: kept.w))
         }
     }
 #endif

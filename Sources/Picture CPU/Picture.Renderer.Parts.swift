@@ -19,10 +19,10 @@
             let across = (part.rectangle.urx.underlying - part.rectangle.llx.underlying) * part.scale
             let down = (part.rectangle.ury.underlying - part.rectangle.lly.underlying) * part.scale
             guard part.scale > 0, part.scale.isFinite, across > 0, down > 0, across.isFinite, down.isFinite, across < 32768.0, down < 32768.0 else { return nil }
-            let width = Int(across.rounded(.up))
-            let height = Int(down.rounded(.up))
+            let width = Picture.Renderer.CPU.Box.pixels(across)
+            let height = Picture.Renderer.CPU.Box.pixels(down)
             let fine = fine(part)
-            guard fine <= 64, width * height * fine * fine <= pixels else { return nil }
+            guard fine <= 64, width &* height &* fine &* fine <= pixels else { return nil }
             return (width, height)
         }
 

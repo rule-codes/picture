@@ -3,19 +3,16 @@
 
     extension Picture.Renderer {
         package struct Lattice {
-            package var origin: SIMD4<UInt32>
-            package var size: SIMD4<Int32>
+            package let origin: SIMD4<UInt32>
+            package let size: SIMD4<Int32>
+            package let count: Int
         }
     }
 
     extension Picture.Renderer.Lattice {
-        package static let points = 1 << 20
-
-        package var count: Int { Int(size.x) * Int(size.y) * Int(size.z) }
+        package static let points = 174_762 * 6
 
         package init(_ box: Picture.Renderer.CPU.Box, back: (across: SIMD4<Float>, down: SIMD4<Float>), frequency: Double, phase: Double) {
-            self.init(origin: .zero, size: .zero)
-            guard box.area > 0 else { return }
             let xs = [Double(box.left) + 0.5, Double(box.right) - 0.5]
             let ys = [Double(box.top) + 0.5, Double(box.bottom) - 0.5]
             var low = (x: Double.infinity, y: Double.infinity)
@@ -29,14 +26,24 @@
                 }
             }
             let z = Double(Float(phase))
-            let bounds = [low.x, low.y, high.x, high.y, z]
-            guard bounds.allSatisfy({ $0.isFinite && Swift.abs($0) < 0x1p40 }) else { return }
-            let first = (x: Int64(low.x.rounded(.down)) - 2, y: Int64(low.y.rounded(.down)) - 2, z: Int64(z.rounded(.down)) - 2)
-            let last = (x: Int64(high.x.rounded(.down)) + 3, y: Int64(high.y.rounded(.down)) + 3, z: Int64(z.rounded(.down)) + 3)
-            let size = (x: last.x - first.x + 1, y: last.y - first.y + 1, z: last.z - first.z + 1)
-            guard size.x * size.y * size.z <= Int64(Self.points) else { return }
-            origin = SIMD4(UInt32(truncatingIfNeeded: first.x), UInt32(truncatingIfNeeded: first.y), UInt32(truncatingIfNeeded: first.z), 0)
-            self.size = SIMD4(Int32(size.x), Int32(size.y), Int32(size.z), 0)
+            guard box.area > 0, let across = Self.cells(from: low.x, through: high.x), let down = Self.cells(from: low.y, through: high.y),
+                let deep = Self.cells(from: z, through: z), Double(across.count) * Double(down.count) * Double(deep.count) <= Double(Self.points)
+            else {
+                self.init(origin: .zero, size: .zero, count: 0)
+                return
+            }
+            let size = SIMD4(Int32(clamping: across.count), Int32(clamping: down.count), Int32(clamping: deep.count), 0)
+            self.init(
+                origin: SIMD4(UInt32(truncatingIfNeeded: across.first), UInt32(truncatingIfNeeded: down.first), UInt32(truncatingIfNeeded: deep.first), 0),
+                size: size,
+                count: Int(size.x) &* Int(size.y) &* Int(size.z)
+            )
+        }
+
+        static func cells(from low: Double, through high: Double) -> (first: Int64, count: Int64)? {
+            guard low.magnitude < 0x1p40, high.magnitude < 0x1p40, let first = Int64(exactly: low.rounded(.down)), let last = Int64(exactly: high.rounded(.down))
+            else { return nil }
+            return (first &- 2, last &- first &+ 6)
         }
     }
 #endif

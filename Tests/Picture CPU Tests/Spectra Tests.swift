@@ -39,5 +39,27 @@ extension `Picture CPU Tests` {
             #expect(!Picture.Renderer.CPU.Spectra.agreeing(Self.gather(at: (5, 8)), short, long))
             #expect(!Picture.Renderer.CPU.Spectra.agreeing(Self.gather(at: (20, 0)), short, long))
         }
+
+        @Test(arguments: [(0.0, 1), (0.25, 1), (0.26, 3), (1, 3), (1.5, 4), (29.5, 32), (30.5, 32), (1e19, 32), (.greatestFiniteMagnitude, 32), (.infinity, 32)])
+        func `The wavelengths taken grow with the pixels the ends lie apart, up to the widest spectrum`(_ spread: Double, _ count: Int) {
+            #expect(Picture.Renderer.CPU.Spectra.count(for: spread) == count)
+        }
+
+        @Test
+        func `Light whose ends are read further apart than an integer counts is still weighed to one pixel`() {
+            let indices = Picture.Renderer.CPU.Spectra.Indices(.init(index: 1.5, abbe: 30))
+            var traced = 0
+            let pixel = Picture.Renderer.CPU.Spectra.traced(indices, at: (0, 0)) { index in
+                traced += 1
+                var gather = Self.gather(at: (index.value * 1e100, 0), leaves: traced)
+                gather.sum = SIMD4(1, 1, 1, 1)
+                gather.total = 1
+                return gather
+            } placed: { _, _ in
+                .transparent
+            }
+            #expect(traced == 3 + 32)
+            #expect(abs(pixel.alpha - 1) < 1e-5 && abs(pixel.color.red - 1) < 1e-5 && abs(pixel.color.blue - 1) < 1e-5)
+        }
     }
 #endif

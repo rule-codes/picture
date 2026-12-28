@@ -403,5 +403,504 @@
                 } catch {}
             }
         }
+
+        static let handPoint: Picture.Plane.Point<2> = Picture.Plane.Point<2>([4, 4])
+        static let handRectangle: Picture.Plane.Rectangle = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 8, ury: 8)
+        static let handSpace: Point::Point<3, Swift.Double> = Point::Point<3, Double>([0.25, 0.25, -2])
+        static let handVector: Vector<3, Swift.Double> = Vector<3, Double>([0, 0, 1])
+        static let handModel: Matrix<4, 4, Swift.Double> = Matrix<4, 4, Double>.identity
+        static let handProjection: Projection<Swift.Double>? = {
+            do {
+                return try Projection<Double>(.perspective, left: -1, right: 1, bottom: -1, top: 1, near: 1, far: 100, depth: .unit)
+            } catch {
+                return nil
+            }
+        }()
+        static let handCamera: Picture.Scene.Camera? = Self.handProjection.map { Picture.Scene.Camera(projection: $0) }
+        static let handScene: Picture.Scene? = Self.handCamera.map { Picture.Scene(camera: $0, viewport: Self.handRectangle, models: []) }
+        static let handFieldOfView: Angle.Radian.Value<Swift.Double> = Angle.Radian.Value<Double>(1)
+        static let handPen: Picture.Plane.Path.Stroke = Picture.Plane.Path.Stroke(width: .quantized(2), join: .round, cap: .round)
+        static let handStroke: Picture.Shape.Stroke = Picture.Shape.Stroke(.solid(.white), pen: Self.handPen)
+        static let handRegion: Picture.Plane.Region = Picture.Plane.Region.rectangle(Self.handRectangle, radius: 2)
+        static let handPane: Picture.Glass.Pane = Picture.Glass.Pane(Self.handRegion, glass: Picture.Glass(.body(Picture.Glass.Body())), thickness: 2, boundary: 2)
+        static let handSample: Picture.Plane.Region.Sample = Self.handRegion.sample(at: Self.handPoint)
+        static let handPassage: Picture.Glass.Pane.Passage = Picture.Glass.Pane.Passage(through: Self.handPane, at: Self.handPoint, for: Self.handSample)
+        static let handLeaf: Picture.Glass.Trace.Leaf? = Self.handPassage.strongest(for: 1.5)
+        static let handPicture: Picture = Picture([.fill(Picture.Plane.Path(Self.handRectangle), .solid(.white))])
+        static let handPart: Picture.Image.Part = Picture.Image.Part(Self.handPicture, in: Self.handRectangle, scale: 2)
+        static let handCorners: InlineArray<4, Picture.Plane.Point<2>> = [
+            Picture.Plane.Point<2>([0, 0]), Picture.Plane.Point<2>([8, 0]), Picture.Plane.Point<2>([8, 8]), Picture.Plane.Point<2>([0, 8]),
+        ]
+        static let handAnchors: InlineArray<6, Vector<2, Swift.Double>> = [Vector([0, 0]), Vector([8, 0]), Vector([0, 8]), Vector([8, 8]), Vector([4, 0]), Vector([0, 4])]
+        static let handFailure: Picture.Image.Failure = Picture.Image.Failure(Trouble.one)
+        static let handReveal: Picture.Reveal = Picture.Reveal([Picture.Reveal.Seed(Self.handPoint, rx: 2, ry: 2, size: 2)], key: Threefry.Key(1, 1))
+        static let handOutline: [Swift.UInt8] = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 1, 1, 0, 0, 1, 244, 255, 6, 0, 0, 0, 0, 2, 188]
+        static let handFont: ISO.`14496`.`22`.FontFile = ISO.`14496`.`22`.FontFile(
+            data: [],
+            head: ISO.`14496`.`22`.HeadTable(unitsPerEm: 1000),
+            hhea: ISO.`14496`.`22`.HheaTable(ascender: 800, descender: -200, lineGap: 100, advanceWidthMax: 600, numberOfHMetrics: 1),
+            hmtx: ISO.`14496`.`22`.HmtxTable(hMetrics: [ISO.`14496`.`22`.LongHorMetric(advanceWidth: 600, leftSideBearing: 0)], leftSideBearings: [], numberOfHMetrics: 1),
+            maxp: ISO.`14496`.`22`.MaxpTable(numGlyphs: 1),
+            cmap: ISO.`14496`.`22`.CmapTable(version: 0, encodingRecords: [], unicodeMapping: [97: 0]),
+            name: ISO.`14496`.`22`.NameTable(format: 0, nameRecords: [], strings: [:]),
+            post: ISO.`14496`.`22`.PostTable(version: ISO.`14496`.`22`.Fixed(integer: 3, fraction: 0), italicAngle: 0, underlinePosition: -100, underlineThickness: 50, isFixedPitch: false),
+            loca: ISO.`14496`.`22`.LocaTable(offsets: [0, 29]),
+            glyf: ISO.`14496`.`22`.GlyfTable(data: Self.handOutline.map { Byte(bitPattern: $0) }, tableOffset: 0)
+        )
+        static let handText: Typesetting.Text? = {
+            do {
+                return try Typesetting.Text("a", font: Self.handFont, size: 8)
+            } catch {
+                return nil
+            }
+        }()
+        static let handTypeset: Typesetting.Plane.Path = Self.handText?.path ?? Typesetting.Plane.Path(subpaths: [])
+
+        enum Trouble: Swift.Error, Swift.Hashable { case one }
+        final class Held {}
+
+        @Test
+        func `Geometry.Path.init(_:) allocates 2`() {
+            // CEILING: The array of subpaths and the array of segments of the new path.
+            Self.record("Geometry.Path.init(_:)", expected: 2) { Benchmark.consume(Picture.Plane.Path(Self.handTypeset)) }
+        }
+
+        @Test
+        func `Picture.Element.stroke(_:_:pen:) allocates 1`() {
+            // CEILING: The returned element is an indirect case, one box.
+            Self.record("Picture.Element.stroke(_:_:pen:)", expected: 1) { Benchmark.consume(Picture.Element.stroke(Self.pictureInput5, Self.pictureInput36, pen: Self.handPen)) }
+        }
+
+        @Test
+        func `Picture.Element.image(_:in:scale:samples:sampling:edge:onto:) allocates 6`() {
+            // CEILING: The boxed drawing and its list of pictures, the path of the corners and the element box.
+            Self.record("Picture.Element.image(_:in:scale:samples:sampling:edge:onto:)", expected: 6) {
+                do { Benchmark.consume(try Picture.Element.image(Self.handPicture, in: Self.handRectangle, scale: 1, onto: Self.handCorners)) } catch {}
+            }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.Passage.init(pane:entry:) makes no allocation`() {
+            Self.record("Picture.Glass.Pane.Passage.init(pane:entry:)", expected: 0) { Benchmark.consume(Picture.Glass.Pane.Passage(pane: Self.handPane, entry: Self.handPassage.entry)) }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.Passage.init(through:at:for:) makes no allocation`() {
+            Self.record("Picture.Glass.Pane.Passage.init(through:at:for:)", expected: 0) {
+                Benchmark.consume(Picture.Glass.Pane.Passage(through: Self.handPane, at: Self.handPoint, for: Self.handSample))
+            }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.Passage.next(from:along:on:) makes no allocation`() {
+            Self.record("Picture.Glass.Pane.Passage.next(from:along:on:)", expected: 0) {
+                Benchmark.consume(Self.handPassage.next(from: Self.handPassage.entry.point, along: Picture.Glass.Pane.Passage.sight, on: .inside))
+            }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.Passage.offset(of:) makes no allocation`() {
+            #expect(Self.handLeaf != nil)
+            Self.record("Picture.Glass.Pane.Passage.offset(of:)", expected: 0) { if let leaf = Self.handLeaf { Benchmark.consume(Self.handPassage.offset(of: leaf)) } }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.Passage.normal makes no allocation`() {
+            Self.record("Picture.Glass.Pane.Passage.normal", expected: 0) { Benchmark.consume(Self.handPassage.normal) }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.Passage.offset makes no allocation`() {
+            Self.record("Picture.Glass.Pane.Passage.offset", expected: 0) { Benchmark.consume(Self.handPassage.offset) }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.Passage.length makes no allocation`() {
+            Self.record("Picture.Glass.Pane.Passage.length", expected: 0) { Benchmark.consume(Self.handPassage.length) }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.Passage.offset(for:) makes no allocation`() {
+            Self.record("Picture.Glass.Pane.Passage.offset(for:)", expected: 0) { Benchmark.consume(Self.handPassage.offset(for: 1.5)) }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.Passage.strongest(for:) makes no allocation`() {
+            Self.record("Picture.Glass.Pane.Passage.strongest(for:)", expected: 0) { Benchmark.consume(Self.handPassage.strongest(for: 1.5)) }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.init(_:glass:thickness:boundary:profile:distance:shadows:) makes no allocation`() {
+            Self.record("Picture.Glass.Pane.init(_:glass:thickness:boundary:profile:distance:shadows:)", expected: 0) { Benchmark.consume(Picture.Glass.Pane(Self.handRegion, glass: Picture.Glass())) }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.height(at:) makes no allocation`() {
+            Self.record("Picture.Glass.Pane.height(at:)", expected: 0) { Benchmark.consume(Self.handPane.height(at: 1)) }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.slope(at:) makes no allocation`() {
+            Self.record("Picture.Glass.Pane.slope(at:)", expected: 0) { Benchmark.consume(Self.handPane.slope(at: 1)) }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.normal(at:) makes no allocation`() {
+            Self.record("Picture.Glass.Pane.normal(at:)", expected: 0) { Benchmark.consume(Self.handPane.normal(at: Self.handPoint)) }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.normal(for:) makes no allocation`() {
+            Self.record("Picture.Glass.Pane.normal(for:)", expected: 0) { Benchmark.consume(Self.handPane.normal(for: Self.handSample)) }
+        }
+
+        @Test
+        func `Picture.Glass.Pane.passage(at:) makes no allocation`() {
+            Self.record("Picture.Glass.Pane.passage(at:)", expected: 0) { Benchmark.consume(Self.handPane.passage(at: Self.handPoint)) }
+        }
+
+        @Test
+        func `Picture.Image.Failure.init(_:) allocates 3`() {
+            // CEILING: The boxed error and the two closures that compare and hash it.
+            Self.record("Picture.Image.Failure.init(_:)", expected: 3) { Benchmark.consume(Picture.Image.Failure(Trouble.one)) }
+        }
+
+        @Test
+        func `Picture.Image.Failure.error(as:) makes no allocation`() {
+            Self.record("Picture.Image.Failure.error(as:)", expected: 0) { Benchmark.consume(Self.handFailure.error(as: Trouble.self)) }
+        }
+
+        @Test
+        func `Picture.Image.Failure.==(_:_:) makes no allocation`() {
+            Self.record("Picture.Image.Failure.==(_:_:)", expected: 0) { Benchmark.consume(Self.handFailure == Self.handFailure) }
+        }
+
+        @Test
+        func `Picture.Image.Failure.hash(into:) makes no allocation`() {
+            Self.record("Picture.Image.Failure.hash(into:)", expected: 0) {
+                var hasher = Hasher()
+                Self.handFailure.hash(into: &hasher)
+                Benchmark.consume(hasher.finalize())
+            }
+        }
+
+        @Test
+        func `Picture.Image.Failure.description allocates 5`() {
+            // CEILING: The string of the boxed error, made by reflection.
+            Self.record("Picture.Image.Failure.description", expected: 5) { Benchmark.consume(Self.handFailure.description) }
+        }
+
+        @Test
+        func `Picture.Image.Part.pictures allocates 1`() {
+            // CEILING: The returned array of one picture.
+            Self.record("Picture.Image.Part.pictures", expected: 1) { Benchmark.consume(Self.handPart.pictures) }
+        }
+
+        @Test
+        func `Picture.Image.Part.drawing(at:) allocates 2`() {
+            // CEILING: The drafted picture: its array and its element box.
+            Self.record("Picture.Image.Part.drawing(at:)", expected: 2) { Benchmark.consume(Self.handPart.drawing(at: 0.5)) }
+        }
+
+        @Test
+        func `Picture.Kept.value(_:make:) allocates 2`() {
+            // CEILING: A new store makes the value and its dictionary entry.
+            Self.record("Picture.Kept.value(_:make:)", expected: 2) { Benchmark.consume(Picture.Kept().value(Held.self, make: { Held() })) }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.init(projection:view:) makes no allocation`() {
+            #expect(Self.handProjection != nil)
+            Self.record("Picture.Scene.Camera.init(projection:view:)", expected: 0) { if let projection = Self.handProjection { Benchmark.consume(Picture.Scene.Camera(projection: projection)) } }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.init(projection:pose:) makes no allocation`() {
+            #expect(Self.handProjection != nil)
+            Self.record("Picture.Scene.Camera.init(projection:pose:)", expected: 0) {
+                if let projection = Self.handProjection { Benchmark.consume(Picture.Scene.Camera(projection: projection, pose: Picture.Scene.Camera.Pose(at: Self.handSpace))) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.init(projection:at:yaw:pitch:roll:) makes no allocation`() {
+            #expect(Self.handProjection != nil)
+            Self.record("Picture.Scene.Camera.init(projection:at:yaw:pitch:roll:)", expected: 0) {
+                if let projection = Self.handProjection { Benchmark.consume(Picture.Scene.Camera(projection: projection, at: Self.handSpace)) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.init(projection:around:distance:yaw:pitch:roll:) makes no allocation`() {
+            #expect(Self.handProjection != nil)
+            Self.record("Picture.Scene.Camera.init(projection:around:distance:yaw:pitch:roll:)", expected: 0) {
+                if let projection = Self.handProjection { Benchmark.consume(Picture.Scene.Camera(projection: projection, around: Self.handSpace, distance: 4)) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.init(projection:at:looking:up:) makes no allocation`() {
+            #expect(Self.handProjection != nil)
+            Self.record("Picture.Scene.Camera.init(projection:at:looking:up:)", expected: 0) {
+                if let projection = Self.handProjection {
+                    do { Benchmark.consume(try Picture.Scene.Camera(projection: projection, at: Point::Point<3, Double>([0, 0, 4]), looking: Self.handSpace)) } catch {}
+                }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.looking(at:from:up:projection:) makes no allocation`() {
+            #expect(Self.handProjection != nil)
+            Self.record("Picture.Scene.Camera.looking(at:from:up:projection:)", expected: 0) {
+                if let projection = Self.handProjection { Benchmark.consume(Picture.Scene.Camera.looking(at: Self.handSpace, from: Point::Point<3, Double>([0, 0, 4]), projection: projection)) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.clip(_:in:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.clip(_:in:)", expected: 0) { if let camera = Self.handCamera { Benchmark.consume(camera.clip(Self.handSpace)) } }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.normalized(_:in:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.normalized(_:in:)", expected: 0) { if let camera = Self.handCamera { Benchmark.consume(camera.normalized(Self.handSpace)) } }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.map(of:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.map(of:)", expected: 0) { if let camera = Self.handCamera { Benchmark.consume(camera.map(of: Self.handModel)) } }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.direction(_:in:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.direction(_:in:)", expected: 0) { if let camera = Self.handCamera { Benchmark.consume(camera.direction(Self.handVector)) } }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.eye(of:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.eye(of:)", expected: 0) { if let camera = Self.handCamera { Benchmark.consume(camera.eye(of: Self.handModel)) } }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.pose makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.pose", expected: 0) { if let camera = Self.handCamera { Benchmark.consume(camera.pose) } }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.point(under:distance:viewport:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.point(under:distance:viewport:)", expected: 0) {
+                if let camera = Self.handCamera { Benchmark.consume(camera.point(under: Self.handPoint, distance: 4, viewport: Self.handRectangle)) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.placement(at:distance:viewport:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.placement(at:distance:viewport:)", expected: 0) {
+                if let camera = Self.handCamera { Benchmark.consume(camera.placement(at: Self.handPoint, distance: 4, viewport: Self.handRectangle)) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.distance(of:in:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.distance(of:in:)", expected: 0) { if let camera = Self.handCamera { Benchmark.consume(camera.distance(of: Self.handSpace)) } }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.distance(at:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.distance(at:)", expected: 0) { if let camera = Self.handCamera { Benchmark.consume(camera.distance(at: 0.5)) } }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.sight(of:in:viewport:focus:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.sight(of:in:viewport:focus:)", expected: 0) {
+                if let camera = Self.handCamera { Benchmark.consume(camera.sight(of: Self.handSpace, viewport: Self.handRectangle)) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.place(of:in:viewport:beyond:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.place(of:in:viewport:beyond:)", expected: 0) {
+                if let camera = Self.handCamera { Benchmark.consume(camera.place(of: Self.handSpace, viewport: Self.handRectangle)) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.interpolated(to:at:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.interpolated(to:at:)", expected: 0) {
+                if let camera = Self.handCamera { Benchmark.consume(camera.interpolated(to: Picture.Scene.Camera(projection: camera.projection, view: .translation(Vector([0, 0, -1]))), at: 0.5)) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.radius(of:at:in:viewport:) makes no allocation`() {
+            #expect(Self.handCamera != nil)
+            Self.record("Picture.Scene.Camera.radius(of:at:in:viewport:)", expected: 0) {
+                if let camera = Self.handCamera { Benchmark.consume(camera.radius(of: 1, at: Self.handSpace, viewport: Self.handRectangle)) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.perspective(fieldOfView:aspect:near:far:depth:view:) makes no allocation`() {
+            Self.record("Picture.Scene.Camera.perspective(fieldOfView:aspect:near:far:depth:view:)", expected: 0) {
+                Benchmark.consume(Picture.Scene.Camera.perspective(fieldOfView: Self.handFieldOfView, aspect: 1, near: 1, far: 100, depth: .unit))
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.perspective(focal:viewport:near:far:depth:view:) makes no allocation`() {
+            Self.record("Picture.Scene.Camera.perspective(focal:viewport:near:far:depth:view:)", expected: 0) {
+                Benchmark.consume(Picture.Scene.Camera.perspective(focal: 8, viewport: Self.handRectangle, near: 1, far: 100, depth: .unit))
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.perspective(distance:scale:viewport:near:far:depth:) makes no allocation`() {
+            Self.record("Picture.Scene.Camera.perspective(distance:scale:viewport:near:far:depth:)", expected: 0) {
+                Benchmark.consume(Picture.Scene.Camera.perspective(distance: 4, scale: 2, viewport: Self.handRectangle, near: 1, far: 100, depth: .unit))
+            }
+        }
+
+        @Test
+        func `Picture.Scene.Camera.perspective(distance:fieldOfView:viewport:near:far:depth:) makes no allocation`() {
+            Self.record("Picture.Scene.Camera.perspective(distance:fieldOfView:viewport:near:far:depth:)", expected: 0) {
+                Benchmark.consume(Picture.Scene.Camera.perspective(distance: 4, fieldOfView: Self.handFieldOfView, viewport: Self.handRectangle, near: 1, far: 100, depth: .unit))
+            }
+        }
+
+        @Test
+        func `Picture.Scene.position(of:in:) makes no allocation`() {
+            #expect(Self.handScene != nil)
+            Self.record("Picture.Scene.position(of:in:)", expected: 0) {
+                if let scene = Self.handScene { Benchmark.consume(scene.position(of: Self.handSpace, in: Picture.Scene.Model(Mesh<Point::Point<3, Double>>([]), material: .flat(.white)))) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.position(of:through:) makes no allocation`() {
+            #expect(Self.handScene != nil)
+            Self.record("Picture.Scene.position(of:through:)", expected: 0) {
+                if let scene = Self.handScene { Benchmark.consume(scene.position(of: Self.handSpace, through: scene.camera.map(of: Self.handModel))) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.point(under:distance:) makes no allocation`() {
+            #expect(Self.handScene != nil)
+            Self.record("Picture.Scene.point(under:distance:)", expected: 0) { if let scene = Self.handScene { Benchmark.consume(scene.point(under: Self.handPoint, distance: 4)) } }
+        }
+
+        @Test
+        func `Picture.Scene.placement(at:distance:) makes no allocation`() {
+            #expect(Self.handScene != nil)
+            Self.record("Picture.Scene.placement(at:distance:)", expected: 0) { if let scene = Self.handScene { Benchmark.consume(scene.placement(at: Self.handPoint, distance: 4)) } }
+        }
+
+        @Test
+        func `Picture.Scene.sight(of:in:) makes no allocation`() {
+            #expect(Self.handScene != nil)
+            Self.record("Picture.Scene.sight(of:in:)", expected: 0) {
+                if let scene = Self.handScene { Benchmark.consume(scene.sight(of: Self.handSpace, in: Picture.Scene.Model(Mesh<Point::Point<3, Double>>([]), material: .flat(.white)))) }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.projected(_:in:tolerance:) allocates 12`() {
+            #expect(Self.handScene != nil)
+            // CEILING: The flattened path and, for each subpath, its vertices, points, lines and the returned path.
+            Self.record("Picture.Scene.projected(_:in:tolerance:)", expected: 12) {
+                if let scene = Self.handScene {
+                    do { Benchmark.consume(try scene.projected(Self.pictureInput5, in: Matrix<4, 4, Double>.translation(Vector([0, 0, -4])), tolerance: .quantized(0.5))) } catch {}
+                }
+            }
+        }
+
+        @Test
+        func `Picture.Scene.exposure(since:shutter:_:) allocates 2`() {
+            #expect(Self.handScene != nil)
+            // CEILING: The returned picture array and its element box.
+            Self.record("Picture.Scene.exposure(since:shutter:_:)", expected: 2) { if let scene = Self.handScene { Benchmark.consume(scene.exposure(since: scene, Self.pictureInput43)) } }
+        }
+
+        @Test
+        func `Picture.Scene.smear(since:) makes no allocation`() {
+            #expect(Self.handScene != nil)
+            Self.record("Picture.Scene.smear(since:)", expected: 0) { if let scene = Self.handScene { Benchmark.consume(scene.smear(since: scene)) } }
+        }
+
+        @Test
+        func `Picture.Shape.Stroke.init(_:pen:) makes no allocation`() {
+            Self.record("Picture.Shape.Stroke.init(_:pen:)", expected: 0) { Benchmark.consume(Picture.Shape.Stroke(Self.pictureInput36, pen: Self.handPen)) }
+        }
+
+        @Test
+        func `Picture.Shape.Stroke.outline(of:tolerance:) allocates 21`() {
+            // CEILING: The offset sides, joins and caps of the stroked outline and the returned path.
+            Self.record("Picture.Shape.Stroke.outline(of:tolerance:)", expected: 21) {
+                do { Benchmark.consume(try Self.handStroke.outline(of: Self.pictureInput5, tolerance: .quantized(0.5))) } catch {}
+            }
+        }
+
+        @Test
+        func `Picture.Smear.init(from:to:length:most:) makes no allocation`() {
+            Self.record("Picture.Smear.init(from:to:length:most:)", expected: 0) { Benchmark.consume(Picture.Smear(from: Self.handAnchors, to: Self.handAnchors, length: 1, most: 4)) }
+        }
+
+        @Test
+        func `Typesetting.Text.shape(_:) allocates 6`() {
+            #expect(Self.handText != nil)
+            // CEILING: The joined path of the text and the path it is converted to.
+            Self.record("Typesetting.Text.shape(_:)", expected: 6) { if let text = Self.handText { Benchmark.consume(text.shape(Picture.Shape.Fill(.solid(.white)))) } }
+        }
+
+        @Test
+        func `Typesetting.Text.placed(_:at:anchor:level:) allocates 9`() {
+            #expect(Self.handText != nil)
+            // CEILING: The shape of the text, its boxed element, the group array and the group box.
+            Self.record("Typesetting.Text.placed(_:at:anchor:level:)", expected: 9) {
+                if let text = Self.handText { Benchmark.consume(text.placed(Picture.Shape.Fill(.solid(.white)), at: Self.handPoint)) }
+            }
+        }
+
+        @Test
+        func `Typesetting.Text.bounds(at:anchor:level:) allocates 8`() {
+            #expect(Self.handText != nil)
+            // CEILING: The joined path of the text and its moved copy.
+            Self.record("Typesetting.Text.bounds(at:anchor:level:)", expected: 8) { if let text = Self.handText { Benchmark.consume(text.bounds(at: Self.handPoint)) } }
+        }
+
+        @Test
+        func `Typesetting.Text.centered(_:at:anchor:top:) allocates 9`() {
+            #expect(Self.handText != nil)
+            // CEILING: The shape of the text, its boxed element, the group array and the group box.
+            Self.record("Typesetting.Text.centered(_:at:anchor:top:)", expected: 9) {
+                if let text = Self.handText { Benchmark.consume(text.centered(Picture.Shape.Fill(.solid(.white)), at: Self.handPoint)) }
+            }
+        }
+
+        @Test
+        func `Typesetting.Text.wrapped(radius:start:anchor:level:) allocates 2`() {
+            #expect(Self.handText != nil)
+            // CEILING: The arrays the returned picture is made of.
+            Self.record("Typesetting.Text.wrapped(radius:start:anchor:level:)", expected: 2) { if let text = Self.handText { Benchmark.consume(text.wrapped(radius: 8)) } }
+        }
+
+        @Test
+        func `Picture.Reveal.outline(_:inset:) allocates 1`() {
+            // CEILING: The returned array of points.
+            Self.record("Picture.Reveal.outline(_:inset:)", expected: 1) { Benchmark.consume(Self.handReveal.outline(0)) }
+        }
     }
 #endif
