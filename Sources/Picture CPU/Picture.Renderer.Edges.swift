@@ -94,13 +94,15 @@
         }
 
         package static func filling(_ path: Picture.Plane.Path) throws(Picture.Renderer.Error) -> Rings {
-            let flat: Picture.Plane.Path
+            try flattened(path, tolerance: Picture.Renderer.CPU.tolerance).subpaths.map { Self.points(of: $0) }.filter { $0.count > 1 }
+        }
+
+        private static func flattened(_ path: Picture.Plane.Path, tolerance: Double) throws(Picture.Renderer.Error) -> Picture.Plane.Path {
             do throws(Picture.Plane.Path.Error) {
-                flat = try path.flattened(tolerance: .quantized(Picture.Renderer.CPU.tolerance))
+                return try path.flattened(tolerance: .quantized(tolerance))
             } catch {
                 throw .path(error)
             }
-            return flat.subpaths.map { Self.points(of: $0) }.filter { $0.count > 1 }
         }
 
         package static func stroking(
@@ -140,19 +142,13 @@
             tolerance: Double
         ) throws(Picture.Renderer.Error) -> [(point: (x: Double, y: Double), smooth: Bool)] {
             var vertices: [(point: (x: Double, y: Double), smooth: Bool)] = [((subpath.start[0], subpath.start[1]), false)]
-            for segment in subpath.segments {
-                guard let start = segment.start else { continue }
+            for case (let segment, let start?) in subpath.segments.lazy.map({ ($0, $0.start) }) {
                 if case .line(let line) = segment {
                     vertices.append(((line.start[0], line.start[1]), false))
                     vertices.append(((line.end[0], line.end[1]), false))
                     continue
                 }
-                let flat: Picture.Plane.Path
-                do throws(Picture.Plane.Path.Error) {
-                    flat = try Picture.Plane.Path(subpaths: [.init(start: start, segments: [segment], isClosed: false)]).flattened(tolerance: .quantized(tolerance))
-                } catch {
-                    throw .path(error)
-                }
+                let flat = try flattened(Picture.Plane.Path(subpaths: [.init(start: start, segments: [segment], isClosed: false)]), tolerance: tolerance)
                 for piece in flat.subpaths {
                     let points = points(of: piece)
                     for (index, point) in points.enumerated() { vertices.append((point, index > 0 && index + 1 < points.count)) }
@@ -163,8 +159,7 @@
 
         static func points(of subpath: Picture.Plane.Path.Subpath) -> [(x: Double, y: Double)] {
             var points: [(x: Double, y: Double)] = [(subpath.start[0], subpath.start[1])]
-            for segment in subpath.segments {
-                guard case .line(let line) = segment else { continue }
+            for case .line(let line) in subpath.segments {
                 points.append((line.end[0], line.end[1]))
             }
             return points
@@ -193,7 +188,7 @@
                 let (first, second) = (before.normal, after.normal)
                 let sum = (first.x + second.x, first.y + second.y)
                 let square = sum.0 * sum.0 + sum.1 * sum.1
-                guard square > 1e-12 * half * half else { return false }
+                guard (-40...2).contains((square / (half * half)).exponent) else { return false }
                 let side: Double = first.x * second.y - first.y * second.x > 0 ? -1 : 1
                 let reach = 2 * half * half / square
                 inner[after.start.vertex] = (after.start.point.x - side * sum.0 * reach, after.start.point.y - side * sum.1 * reach)
@@ -233,9 +228,7 @@
                 add(band, to: &polygons)
             }
             for (joint, band) in zip(joints, Self.joints(bands, closed: closed)) where inner[joint.1.start.vertex] == nil {
-                let overlap = clipped(band.0, by: band.1)
-                guard overlap.count > 2 else { continue }
-                subtract(overlap, from: &polygons)
+                subtract(clipped(band.0, by: band.1), from: &polygons)
             }
             for (before, after) in joints {
                 let corner = after.start
@@ -304,10 +297,6 @@
                 let b = (side * second.x, side * second.y)
                 let middle = (a.0 + b.0, a.1 + b.1)
                 let length = (middle.0 * middle.0 + middle.1 * middle.1).squareRoot()
-                guard length > 0 else {
-                    add(circle(at: vertex, radius: half, tolerance: tolerance), to: &polygons)
-                    return
-                }
                 let through = (middle.0 / length * half, middle.1 / length * half)
                 add([vertex] + arc(around: vertex, from: a, through: through, to: b, radius: half, tolerance: tolerance), to: &polygons)
 
@@ -317,16 +306,12 @@
             case .miter(let limit):
                 let cosine = (first.x * second.x + first.y * second.y) / (half * half)
                 let ratio = 1 / ((1 + cosine) / 2).squareRoot()
-                guard cosine > -1, ratio.isFinite, ratio <= limit.value else {
+                guard ratio.isFinite, ratio <= limit.value else {
                     add([vertex, outer1, outer2], to: &polygons)
                     return
                 }
                 let middle = (side * (first.x + second.x), side * (first.y + second.y))
                 let length = (middle.0 * middle.0 + middle.1 * middle.1).squareRoot()
-                guard length > 0 else {
-                    add([vertex, outer1, outer2], to: &polygons)
-                    return
-                }
                 let reach = half * ratio
                 let tip = (vertex.x + middle.0 / length * reach, vertex.y + middle.1 / length * reach)
                 add([vertex, outer1, tip, outer2], to: &polygons)

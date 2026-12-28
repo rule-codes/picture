@@ -44,11 +44,16 @@ extension `Picture CPU Tests` {
         @Test
         func `A wide blur is drawn on fewer pixels, over a grid that holds the box and its reach; a narrow one is not`() throws {
             #expect([1, 7.9, 8, 15, 16, 40].map(Picture.Renderer.Reduction.factor) == [1, 1, 2, 2, 4, 8])
+            #expect(Picture.Renderer.Reduction.factor(Double(Box.reach)) == nil && Picture.Renderer.Reduction.factor(Double(Box.reach).nextDown) != nil)
             let box = Box(left: -13, top: 5, right: 90, bottom: 60)
             #expect(try Picture.Renderer.Reduction(.init(deviation: 3), under: .identity, over: box) == nil)
             let wide = Picture.Transform(rows: [[2, 0, 0], [0, 0.5, 0]])
             let reduction = try #require(try Picture.Renderer.Reduction(.init(deviation: 9), under: wide, over: box))
             #expect(reduction.factors == (4, 1))
+            for (made, deviation): (CPU.Spread, Double) in [(reduction.across, (324.0 - 15.0 / 12 - 16.0 / 6).squareRoot() / 4), (reduction.down, 4.5)] {
+                let (taps, expected) = (try #require(made.taps), try #require(CPU.Spread(deviation: deviation)?.taps))
+                #expect(taps.offsets == expected.offsets && taps.parameters == expected.parameters)
+            }
             #expect(reduction.left.isMultiple(of: 4) && reduction.left <= box.left - reduction.across.reach * 4)
             #expect(reduction.left + reduction.columns * 4 >= box.right + reduction.across.reach * 4)
             #expect(reduction.top <= box.top - reduction.down.reach && reduction.top + reduction.rows >= box.bottom + reduction.down.reach)
@@ -77,6 +82,8 @@ extension `Picture CPU Tests` {
             }
             #expect(cells(416, 409) == 421 * 414 * 6)
             #expect(cells(416, 411) == 0)
+            #expect(cells(394, 433) == Picture.Renderer.Lattice.points)
+            #expect(Picture.Renderer.Lattice.cells(from: -0x1p40, through: 0) == nil && Picture.Renderer.Lattice.cells(from: (-0x1p40).nextUp, through: 0) != nil)
         }
 
         @Test
@@ -121,6 +128,11 @@ extension `Picture CPU Tests` {
             }
             #expect(Parts.size(.init(content, in: frame, scale: 8191.9, samples: 64)) == nil)
             #expect(try #require(Parts.size(.init(content, in: frame, scale: 32, samples: 64))) == (128, 96))
+            let (wide, tall) = (Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 4, ury: 0.001), Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 0.001, ury: 4))
+            for (rectangle, size) in [(wide, (32_764, 9)), (tall, (9, 32_764))] {
+                #expect(Parts.size(.init(content, in: rectangle, scale: 8192)) == nil)
+                #expect(try #require(Parts.size(.init(content, in: rectangle, scale: 8191))) == size)
+            }
             #expect(Parts.part(Picture.Image(content, in: frame, scale: 1, sampling: .nearest)) == nil)
             #expect(Parts.part(Picture.Image(Tests.canvas(2, 2), placement: Picture.Transform.identity)) == nil)
 
@@ -172,6 +184,17 @@ extension `Picture CPU Tests` {
             clipped.given = nil
             #expect(clipped.reach(0, in: Self.box) == Self.box)
             #expect(given.corners == SIMD4(3, 3, 9, 60))
+        }
+
+        @Test
+        func `A plan ends a group's clip after what the group draws, and tones a sheet where it stands`() throws {
+            let shape = Picture.Shape(Tests.rectangle(2, 2, 9, 9), fill: .init(.solid(.white)))
+            let group = Picture.Group([.shape(shape)], clip: .init(Tests.rectangle(4, 4, 9, 9)))
+            let clipped = try Picture.Renderer.Plan([.group(group)], transform: .identity, studio: .dark, over: Self.box)
+            #expect(clipped.commands == [.clip(0), .shape(shape, on: 0, state: 1), .unclip(0)])
+            let layer = Picture.Layer([.shape(shape)], effects: [.threshold(.init())])
+            let toned = try Picture.Renderer.Plan([.layer(layer)], transform: .identity, studio: .dark, over: Self.box)
+            #expect(toned.sheets.count == 2)
         }
 
         @Test

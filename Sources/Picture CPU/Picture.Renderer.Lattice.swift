@@ -10,7 +10,7 @@
     }
 
     extension Picture.Renderer.Lattice {
-        package static let points = 1 << 20
+        package static let points = 174_762 * 6
 
         package init(_ box: Picture.Renderer.CPU.Box, back: (across: SIMD4<Float>, down: SIMD4<Float>), frequency: Double, phase: Double) {
             let xs = [Double(box.left) + 0.5, Double(box.right) - 0.5]

@@ -32,6 +32,9 @@ extension `Picture CPU Tests` {
         static let paths: [(name: String, path: Path)] = [
             ("line", open([Tests.at(8, 10), Tests.at(31, 24)])),
             ("corner", open([Tests.at(8, 30), Tests.at(20, 9), Tests.at(32, 30)])),
+            ("corner the other way", open([Tests.at(8, 9), Tests.at(20, 30), Tests.at(32, 9)])),
+            ("sharp turn, then a short side", open([Tests.at(8, 30), Tests.at(20, 10), Tests.at(22, 14), Tests.at(34, 14)])),
+            ("short side, then a sharp turn", open([Tests.at(34, 14), Tests.at(22, 14), Tests.at(20, 10), Tests.at(8, 30)])),
             ("short turns", open([Tests.at(8, 20), Tests.at(18, 20), Tests.at(19, 22), Tests.at(20, 20), Tests.at(32, 20)])),
             ("ring", Path.circle(center: Tests.at(20, 20), radius: 11)),
             ("square", Tests.rectangle(10, 10, 20, 20)),
@@ -102,6 +105,64 @@ extension `Picture CPU Tests` {
         }
 
         @Test
+        func `A side too short for the turn at its end keeps its whole band, and what two bands share is taken out once`() throws {
+            func rings(_ side: Double) throws -> [Double] {
+                let path = Self.open([Tests.at(0, 0), Tests.at(side, 0), Tests.at(side, 10)])
+                return try #require(try Edges.stroking(path, with: .init(width: 2, join: .bevel, cap: .butt), tolerance: 0.05)).map(Edges.area)
+            }
+            #expect(try rings(1.5).allSatisfy { $0 > 0 } && rings(1.5).count == 3)
+            #expect(try rings(0.5) == [1, 20, -0.5, 0.5])
+            #expect(try rings(1).count == 3)
+        }
+
+        @Test
+        func `A turn to within a millionth of straight back is left, and one a little wider is drawn`() throws {
+            func rings(_ rise: Double) throws -> Int? {
+                let path = Self.open([Tests.at(0, 0), Tests.at(1, 0), Tests.at(0, rise)])
+                return try Edges.stroking(path, with: .init(width: 2, join: .bevel, cap: .butt), tolerance: 0.05)?.count
+            }
+            #expect(try rings(0x1.4p-20) != nil)
+            #expect(try rings(0x1.8p-21) == nil)
+            #expect(try rings(.nan) == nil)
+        }
+
+        @Test
+        func `A line that starts away from where the last one ended is joined to it`() throws {
+            let path = Path(subpaths: [.init(start: Tests.at(0, 0), segments: [.line(.init(start: Tests.at(0, 10), end: Tests.at(20, 10)))], isClosed: false)])
+            #expect(try Edges.stroking(path, with: .init(width: 2, join: .bevel, cap: .butt), tolerance: 0.05)?.count == 3)
+        }
+
+        @Test
+        func `A ring of no side has no edges, whatever its point`() {
+            #expect(Edges([[], [(3, .nan)]], evenOdd: false, in: Self.area).ends.isEmpty)
+        }
+
+        @Test
+        func `A curve under a tolerance of nothing is refused, and a line under any is not`() throws {
+            func rings(_ path: Path) throws -> Edges.Rings? { try Edges.stroking(path, with: .init(width: 2, join: .bevel, cap: .butt), tolerance: 0) }
+            #expect(throws: Picture.Renderer.Error.path(.tolerance)) { try rings(Path.circle(center: Tests.at(20, 20), radius: 11)) }
+            #expect(try rings(Self.paths[0].path)?.count == 1)
+        }
+
+        @Test
+        func `A pen no wider than its tolerance has round ends of quarter turns, halved`() throws {
+            let line = try #require(try Edges.stroking(Self.paths[0].path, with: .init(width: 2, join: .round, cap: .round), tolerance: 1))
+            #expect(line.map(\.count) == [6, 6, 6])
+        }
+
+        @Test
+        func `A shape clipped by another is what both hold, whichever way the other turns`() {
+            let subject: Edges.Polygon = [(0, 0), (4, 0), (4, 4), (0, 4)]
+            let clip: Edges.Polygon = [(2, 1), (6, 1), (6, 3), (2, 3)]
+            for clip in [clip, clip.reversed()] {
+                let both = Edges.clipped(subject, by: clip)
+                #expect(Edges.area(both) == 4)
+                #expect(both.allSatisfy { (2...4).contains($0.x) && (1...3).contains($0.y) })
+            }
+            #expect(Edges.clipped(subject, by: [(5, 0), (6, 0), (6, 4)]).isEmpty)
+        }
+
+        @Test
         func `Edges are listed in each row they cross, and in no other`() throws {
             let edges = Edges(try Edges.filling(Path.circle(center: Tests.at(20, 14), radius: 17)), evenOdd: false, in: Self.area)
             let binned = try edges.binned(rows: 24)
@@ -168,6 +229,7 @@ extension `Picture CPU Tests` {
                 #expect(tolerance(scale) * max(scale, 1e-9) <= Picture.Renderer.CPU.tolerance * 1.000_001, "\(scale)")
             }
             #expect(tolerance(3) == tolerance(3.1))
+            #expect(Edges.tolerance(Picture.Transform(rows: [[0x1p-40, 0, 0], [0, 0, 0]])) == Picture.Renderer.CPU.tolerance)
             #expect(tolerance(3) > tolerance(6))
         }
     }
