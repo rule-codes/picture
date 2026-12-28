@@ -435,6 +435,7 @@ extension `Picture CPU Tests` {
             #expect(staged.opaque.offsets.last == Int32(staged.opaque.numbers.count))
             #expect(staged.shades.count == 2 && staged.ramps.count == 1)
             #expect(staged.glass.rows.count == 6 * 6 && staged.solids.count == 6 * 4)
+            #expect(Set(staged.glass.numbers) == Set(0..<6) && staged.glass.offsets.last == Int32(staged.glass.numbers.count))
             #expect(staged.models.count == 10 * scene.models.count)
             #expect(staged.models[20 + 2].y == 1 && staged.models[30 + 2].y == 0 && staged.models[30 + 2].z == 1)
             #expect(!staged.indices.isEmpty && staged.nodes.count.isMultiple(of: 2))

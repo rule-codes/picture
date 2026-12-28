@@ -32,7 +32,8 @@
             let down = (top: (reach.top - box.top) / Self.side, bottom: (reach.bottom - 1 - box.top) / Self.side)
             for row in stride(from: down.top, through: down.bottom, by: 1) {
                 for column in stride(from: across.left, through: across.right, by: 1) where !misses(square(column, row).expanded(1, 1)) {
-                    lists[row &* columns &+ column].append(element)
+                    let place = row &* columns &+ column
+                    if place >= 0, place < lists.count { lists[place].append(element) }
                 }
             }
         }

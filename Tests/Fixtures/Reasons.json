@@ -1,14 +1,14 @@
 [
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift init index",
-    "digest": "b155f680fd5578fd-c8a293abb39b0b50",
+    "digest": "b155f680fd5578fd-0e5304d972716c6d",
     "claim": "safe",
     "reason": "found is written only by the first two strides of Silhouette.init, which append one entry for each row below rows and column below columns, in this order. row runs in the stride around this line, inside the stride over columns, so columns is above 0, and this line holds the asked column within 0 and columns - 1.",
     "writer": 9619
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift distance index",
-    "digest": "63c9d583963958c9-235ab8b370999fa2",
+    "digest": "63c9d583963958c9-bdd02bd65b5e9db3",
     "claim": "safe",
     "reason": "distances is written only by Silhouette.init, which appends one entry for each row below rows and column below columns. The guard at the top of distance(_:_:) leaves when either is 0, and this line holds the row within 0 and rows - 1 and the column within 0 and columns - 1.",
     "writer": 9619
@@ -19,20 +19,6 @@
     "claim": "unnoticeable",
     "reason": "reach is the square of the radius, so equality puts the point at the radius itself. There Picture.Sprites.Profile.coverage(at:) gives 0 for a distance that is not below 1, and light composited with a coverage of 0 leaves the total as it is. The guard only saves the work.",
     "writer": 9619
-  },
-  {
-    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Grid.swift add index",
-    "digest": "d4375cd7396ba7a6-1f42c22a457b6534",
-    "claim": "safe",
-    "reason": "lists is written only here and in Grid.init, which appends one list for each whole(box.width) * whole(box.height), so the count stays columns * rows. reach is an intersection with box and is not empty (guard reach.area > 0), so its first and last pixel, less the edge of box and divided by side, give a row below rows and a column below columns.",
-    "writer": 9776
-  },
-  {
-    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Spectra.swift traced precondition",
-    "digest": "87752924978b9977-35912addc15d96ae",
-    "claim": "safe",
-    "reason": "start is an element of indices.starts, which only Spectra.Indices.init writes, by `starts.append(indices.count)`: the count of an array, which is never below 0.",
-    "writer": 9776
   },
   {
     "place": "Sources/Picture Metal/Picture.Renderer.Metal.Drawing.swift Picture.Renderer.Metal.Drawing func commit nonisolated(unsafe)",

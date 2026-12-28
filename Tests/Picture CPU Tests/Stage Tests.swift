@@ -236,17 +236,22 @@ extension `Picture CPU Tests` {
             let leaning = try #require(
                 (-8...8).map { Vector<3, Double>([across + Double($0) * across.ulp, 0, -0.995]) }.first { CPU.Spectra.cosine($0, straight) == 0.995 }
             )
-            let own = `Picture CPU Tests`.`Wavelengths between the ends are placed only where the three traced paths agree`.gather(at: (5, 0), weight: 20, leaving: leaning)
-            #expect(
-                !agree(own)
-                    && agree(
-                        `Picture CPU Tests`.`Wavelengths between the ends are placed only where the three traced paths agree`.gather(
-                            at: (5, 0),
-                            weight: 20,
-                            leaving: Vector([across * 0.99, 0, -0.995])
-                        )
-                    )
-            )
+            let middle = `Picture CPU Tests`.`Wavelengths between the ends are placed only where the three traced paths agree`.gather(at: (5, 0), weight: 20)
+            func holds(_ direction: Vector<3, Double>) -> [Bool] {
+                [
+                    CPU.Spectra.agreeing(
+                        middle,
+                        `Picture CPU Tests`.`Wavelengths between the ends are placed only where the three traced paths agree`.gather(at: (0, 0), weight: 20, leaving: direction),
+                        long
+                    ),
+                    CPU.Spectra.agreeing(
+                        middle,
+                        short,
+                        `Picture CPU Tests`.`Wavelengths between the ends are placed only where the three traced paths agree`.gather(at: (10, 0), weight: 20, leaving: direction)
+                    ),
+                ]
+            }
+            #expect(holds(leaning) == [false, false] && holds(Vector([across * 0.99, 0, -0.995])) == [true, true])
         }
     }
 
@@ -292,6 +297,7 @@ extension `Picture CPU Tests` {
             let scene = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([.init(try Self.square(-5), material: .flat(Tests.red))], shadows: [shadow])
             let staged = try #require(CPU.Staged(scene, Self.state, in: Box(left: 0, top: 0, right: 40, bottom: 40)))
             #expect(staged.glass.isEmpty && !staged.opaque.isEmpty)
+            #expect(staged.glass.offsets.isEmpty && staged.glass.numbers.isEmpty)
             #expect(staged.outlined == staged.area.expanded(2, 2) && staged.reach == 2)
         }
     }
