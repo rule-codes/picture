@@ -18,11 +18,10 @@
 
         package static let kept: Double = 4
 
-        package static func factor(_ deviation: Double) -> Int {
+        package static func factor(_ deviation: Double) -> Int? {
             guard deviation >= reducing else { return 1 }
-            var factor = 1
-            while deviation / Double(factor * 2) >= kept { factor *= 2 }
-            return factor
+            guard deviation < Double(Picture.Renderer.CPU.Box.reach) else { return nil }
+            return 1 << (deviation / kept).exponent
         }
 
         package init?(_ blur: Picture.Effect.Blur, under transform: Picture.Transform, over box: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) {
@@ -30,7 +29,8 @@
                 blur.deviation * (transform[0, 0] * transform[0, 0] + transform[0, 1] * transform[0, 1]).squareRoot(),
                 blur.deviation * (transform[1, 0] * transform[1, 0] + transform[1, 1] * transform[1, 1]).squareRoot()
             )
-            let factors = (Self.factor(deviations.0), Self.factor(deviations.1))
+            guard let first = Self.factor(deviations.0), let second = Self.factor(deviations.1) else { throw .unsupported }
+            let factors = (first, second)
             guard factors.0 > 1 || factors.1 > 1 else { return nil }
             func remaining(_ deviation: Double, _ factor: Int) -> Double {
                 guard factor > 1 else { return deviation }
@@ -42,18 +42,19 @@
                 let across = Picture.Renderer.CPU.Spread(deviation: remaining(deviations.0, factors.0)),
                 let down = Picture.Renderer.CPU.Spread(deviation: remaining(deviations.1, factors.1))
             else { throw .unsupported }
-            func aligned(_ value: Int, _ factor: Int) -> Int {
-                value >= 0 ? value / factor * factor : -((-value + factor - 1) / factor * factor)
-            }
-            let left = aligned(box.left - (across.reach + 2) * factors.0, factors.0)
-            let top = aligned(box.top - (down.reach + 2) * factors.1, factors.1)
+            let (wide, tall) = (factors.0.trailingZeroBitCount, factors.1.trailingZeroBitCount)
+            let margins = (Self.margin(across) << wide, Self.margin(down) << tall)
+            let left = ((box.left &- margins.0) >> wide) << wide
+            let top = ((box.top &- margins.1) >> tall) << tall
             self.factors = factors
             self.across = across
             self.down = down
             self.left = left
             self.top = top
-            self.columns = (box.right + (across.reach + 2) * factors.0 - left + factors.0 - 1) / factors.0
-            self.rows = (box.bottom + (down.reach + 2) * factors.1 - top + factors.1 - 1) / factors.1
+            self.columns = (box.right &+ margins.0 &- left &+ factors.0 &- 1) >> wide
+            self.rows = (box.bottom &+ margins.1 &- top &+ factors.1 &- 1) >> tall
         }
+
+        private static func margin(_ spread: Picture.Renderer.CPU.Spread) -> Int { Int(Picture.Renderer.CPU.Box.held(spread.reach)) &+ 2 }
     }
 #endif

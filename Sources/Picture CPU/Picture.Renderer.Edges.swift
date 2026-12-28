@@ -13,45 +13,47 @@
     }
 
     extension Picture.Renderer.Edges {
-        package func binned(rows: Int) -> Self {
-            var binned = self
+        package func binned(rows: Int) throws(Picture.Renderer.Error) -> Self {
             let rows = Swift.max(rows, 0)
-            var spans: [(first: Int, last: Int)] = []
+            guard rows < Int(Int32.max), Int32(exactly: ends.count) != nil else { throw .unsupported }
+            var spans: [Range<Int>] = []
             spans.reserveCapacity(ends.count)
-            var counts = [Int32](repeating: 0, count: rows + 1)
+            var total = 0
             for end in ends {
                 let low = Double(Swift.min(end.y, end.w))
                 let high = Double(Swift.max(end.y, end.w))
-                guard high > low, rows > 0 else {
-                    spans.append((0, -1))
-                    continue
-                }
-                let first = Int(Swift.min(Swift.max(low.rounded(.down), 0), Double(rows)))
-                let last = Int(Swift.min(Swift.max(high.rounded(.up) - 1, -1), Double(rows - 1)))
-                spans.append((first, last))
-                if first <= last {
-                    for row in (first...last) { counts[row] += 1 }
-                }
+                let below = high > low ? Swift.max(Self.row(high.rounded(.up)), 0) : 0
+                let span = (0..<rows).prefix(below).dropFirst(Swift.max(Self.row(low.rounded(.down)), 0))
+                spans.append(span)
+                total &+= span.count
             }
-            var offsets = [Int32](repeating: 0, count: rows + 1)
-            var total: Int32 = 0
-            for row in (0..<rows) {
-                offsets[row] = total
-                total += counts[row]
+            guard let total = Int32(exactly: total) else { throw .unsupported }
+            var counts = [Int32](repeating: 0, count: rows + 1)
+            for span in spans {
+                for row in span where (0..<counts.count).contains(row) { counts[row] &+= 1 }
             }
-            offsets[rows] = total
+            var filled: Int32 = 0
+            let offsets = counts.map { count in
+                defer { filled &+= count }
+                return filled
+            }
             var next = offsets
-            var indices = [Int32](repeating: 0, count: Int(total))
-            for (index, span) in spans.enumerated() where span.first <= span.last {
-                for row in (span.first...span.last) {
-                    indices[Int(next[row])] = Int32(index)
-                    next[row] += 1
+            var indices = [Int32](repeating: 0, count: Int(total.magnitude))
+            for (index, span) in spans.enumerated() {
+                let number = Int32(clamping: index)
+                for row in span where (0..<next.count).contains(row) {
+                    let place = Int(next[row])
+                    if (0..<indices.count).contains(place) { indices[place] = number }
+                    next[row] &+= 1
                 }
             }
+            var binned = self
             binned.offsets = offsets
             binned.indices = indices
             return binned
         }
+
+        private static func row(_ edge: Double) -> Int { Int(Int32(exactly: edge) ?? (edge < 0 ? .min : .max)) }
     }
 
     extension Picture.Renderer.Edges {
@@ -61,19 +63,18 @@
 
         package init(_ rings: Rings, under transform: Picture.Transform? = nil, evenOdd: Bool, in area: Picture.Renderer.CPU.Box) {
             var ends: [SIMD4<Float>] = []
-            ends.reserveCapacity(rings.reduce(0) { $0 + $1.count })
+            ends.reserveCapacity(rings.reduce(0) { $0 &+ $1.count })
             let map = transform.map { t in (t[0, 0], t[0, 1], t[0, 2], t[1, 0], t[1, 1], t[1, 2]) }
+            func mapped(_ p: (x: Double, y: Double)) -> (x: Double, y: Double) {
+                guard let t = map else { return p }
+                return (x: t.0 * p.x + t.1 * p.y + t.2, y: t.3 * p.x + t.4 * p.y + t.5)
+            }
             for ring in rings {
-                guard ring.count > 1 else { continue }
-                func point(_ index: Int) -> (x: Double, y: Double) {
-                    let p = ring[index]
-                    guard let t = map else { return p }
-                    return (x: t.0 * p.x + t.1 * p.y + t.2, y: t.3 * p.x + t.4 * p.y + t.5)
-                }
-                let first = point(0)
+                guard ring.count > 1, let head = ring.first else { continue }
+                let first = mapped(head)
                 var start = first
-                for index in 1..<ring.count {
-                    let end = point(index)
+                for point in ring.dropFirst() {
+                    let end = mapped(point)
                     Self.add(start, end, in: area, to: &ends)
                     start = end
                 }
@@ -117,7 +118,7 @@
                     if within { smooth.insert(points.count) }
                     points.append(point)
                 }
-                if subpath.isClosed, points.count > 1, let last = points.last, Self.same(points[0], last) { points.removeLast() }
+                if subpath.isClosed, points.count > 1, let first = points.first, let last = points.last, Self.same(first, last) { points.removeLast() }
                 guard points.count > 1 else {
                     if pen.cap == .butt { continue }
                     guard pen.cap == .round, let dot = points.first else { return nil }
@@ -130,8 +131,8 @@
         }
 
         static func same(_ a: (x: Double, y: Double), _ b: (x: Double, y: Double)) -> Bool {
-            let scale = Swift.max(1, abs(a.x), abs(a.y), abs(b.x), abs(b.y))
-            return abs(a.x - b.x) <= 1e-9 * scale && abs(a.y - b.y) <= 1e-9 * scale
+            let scale = Swift.max(1, a.x.magnitude, a.y.magnitude, b.x.magnitude, b.y.magnitude)
+            return (a.x - b.x).magnitude <= 1e-9 * scale && (a.y - b.y).magnitude <= 1e-9 * scale
         }
 
         static func vertices(
@@ -185,84 +186,63 @@
             tolerance: Double,
             into polygons: inout [Polygon]
         ) -> Bool {
-            let count = points.count
-            let pieces = closed ? count : count - 1
-            func normal(_ piece: Int) -> (x: Double, y: Double) {
-                let a = points[piece]
-                let b = points[(piece + 1) % count]
-                let length = ((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)).squareRoot()
-                return (-(b.y - a.y) / length * half, (b.x - a.x) / length * half)
-            }
-            let joined = closed ? Array(0..<count) : Array(1..<Swift.max(count - 1, 1))
+            let sides = Self.sides(of: points, closed: closed, half: half)
+            let joints = Self.joints(sides, closed: closed)
             var inner: [Int: (x: Double, y: Double)] = [:]
-            for vertex in joined {
-                let first = normal((vertex - 1 + pieces) % pieces)
-                let second = normal(vertex % pieces)
+            for (before, after) in joints {
+                let (first, second) = (before.normal, after.normal)
                 let sum = (first.x + second.x, first.y + second.y)
                 let square = sum.0 * sum.0 + sum.1 * sum.1
                 guard square > 1e-12 * half * half else { return false }
                 let side: Double = first.x * second.y - first.y * second.x > 0 ? -1 : 1
                 let reach = 2 * half * half / square
-                inner[vertex] = (points[vertex].x - side * sum.0 * reach, points[vertex].y - side * sum.1 * reach)
+                inner[after.start.vertex] = (after.start.point.x - side * sum.0 * reach, after.start.point.y - side * sum.1 * reach)
             }
-            func into(_ vertex: Int, along piece: Int) -> Double {
-                guard let crossing = inner[vertex] else { return 0 }
-                let a = points[piece]
-                let b = points[(piece + 1) % count]
-                let length = ((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)).squareRoot()
-                return abs((crossing.x - points[vertex].x) * (b.x - a.x) / length + (crossing.y - points[vertex].y) * (b.y - a.y) / length)
+            func into(_ end: Side.End, along side: Side) -> Double {
+                guard let crossing = inner[end.vertex] else { return 0 }
+                let (a, b) = (side.start.point, side.end.point)
+                return ((crossing.x - end.point.x) * (b.x - a.x) / side.length + (crossing.y - end.point.y) * (b.y - a.y) / side.length).magnitude
             }
-            for piece in (0..<pieces) {
-                let start = piece
-                let end = (piece + 1) % count
-                let a = points[start]
-                let b = points[end]
-                let length = ((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)).squareRoot()
-                while into(start, along: piece) + into(end, along: piece) > length {
-                    if into(start, along: piece) >= into(end, along: piece) { inner[start] = nil } else { inner[end] = nil }
+            for side in sides {
+                while into(side.start, along: side) + into(side.end, along: side) > side.length {
+                    if into(side.start, along: side) >= into(side.end, along: side) { inner[side.start.vertex] = nil } else { inner[side.end.vertex] = nil }
                 }
             }
             var bands: [Polygon] = []
-            for piece in (0..<pieces) {
-                let start = piece
-                let end = (piece + 1) % count
-                let a = points[start]
-                let b = points[end]
-                let n = normal(piece)
-                let length = ((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)).squareRoot()
-                let along: (Double, Double) = ((b.x - a.x) / length, (b.y - a.y) / length)
-                func corners(at vertex: Int, _ point: (x: Double, y: Double)) -> (left: (x: Double, y: Double), right: (x: Double, y: Double), into: Double) {
-                    guard let crossing = inner[vertex] else {
+            bands.reserveCapacity(sides.count)
+            for side in sides {
+                let (a, b, n) = (side.start.point, side.end.point, side.normal)
+                let along: (Double, Double) = ((b.x - a.x) / side.length, (b.y - a.y) / side.length)
+                func corners(at end: Side.End) -> (left: (x: Double, y: Double), right: (x: Double, y: Double), into: Double) {
+                    let point = end.point
+                    guard let crossing = inner[end.vertex] else {
                         return ((point.x + n.x, point.y + n.y), (point.x - n.x, point.y - n.y), 0)
                     }
                     let dx: Double = crossing.x - point.x
                     let dy: Double = crossing.y - point.y
-                    let into: Double = abs(dx * along.0 + dy * along.1)
+                    let into: Double = (dx * along.0 + dy * along.1).magnitude
                     let left: (x: Double, y: Double) = (point.x + n.x, point.y + n.y)
                     let right: (x: Double, y: Double) = (point.x - n.x, point.y - n.y)
                     if dx * n.x + dy * n.y > 0 { return (crossing, right, into) }
                     return (left, crossing, into)
                 }
-                let head = corners(at: start, a)
-                let tail = corners(at: end, b)
+                let head = corners(at: side.start)
+                let tail = corners(at: side.end)
                 let band: Polygon = [head.left, tail.left, b, tail.right, head.right, a]
                 bands.append(band)
                 add(band, to: &polygons)
             }
-            for vertex in joined where inner[vertex] == nil {
-                let before = bands[(vertex - 1 + pieces) % pieces]
-                let after = bands[vertex % pieces]
-                let overlap = clipped(before, by: after)
+            for (joint, band) in zip(joints, Self.joints(bands, closed: closed)) where inner[joint.1.start.vertex] == nil {
+                let overlap = clipped(band.0, by: band.1)
                 guard overlap.count > 2 else { continue }
                 subtract(overlap, from: &polygons)
             }
-            for vertex in joined {
-                let before = (vertex - 1 + pieces) % pieces
-                let after = vertex % pieces
-                join(at: points[vertex], from: normal(before), to: normal(after), half: half, join: smooth.contains(vertex) ? .round : pen.join, tolerance: tolerance, into: &polygons)
+            for (before, after) in joints {
+                let corner = after.start
+                join(at: corner.point, from: before.normal, to: after.normal, half: half, join: smooth.contains(corner.vertex) ? .round : pen.join, tolerance: tolerance, into: &polygons)
             }
-            guard !closed else { return true }
-            for (end, inward) in [(points[0], points[1]), (points[count - 1], points[count - 2])] {
+            guard !closed, let first = sides.first, let last = sides.last else { return true }
+            for (end, inward) in [(first.start.point, first.end.point), (last.end.point, last.start.point)] {
                 switch pen.cap {
                 case .butt:
                     break
@@ -287,6 +267,22 @@
                 }
             }
             return true
+        }
+
+        static func sides(of points: Polygon, closed: Bool, half: Double) -> [Side] {
+            var sides: [Side] = []
+            sides.reserveCapacity(points.count)
+            for (vertex, (start, end)) in zip(points, points.dropFirst()).enumerated() {
+                sides.append(Side(from: (vertex, start), to: (vertex &+ 1, end), half: half))
+            }
+            if closed, let last = points.last, let first = points.first {
+                sides.append(Side(from: (points.count &- 1, last), to: (0, first), half: half))
+            }
+            return sides
+        }
+
+        static func joints<Part>(_ parts: [Part], closed: Bool) -> Zip2Sequence<ArraySlice<Part>, ArraySlice<Part>> {
+            closed ? zip(parts.suffix(1) + parts.dropLast(), parts[...]) : zip(parts.dropLast(), parts.dropFirst())
         }
 
         static func join(
@@ -355,7 +351,7 @@
             for (from, to) in [(start, middle), (middle, end)] {
                 let cosine = Swift.min(Swift.max((from.0 * to.0 + from.1 * to.1) / (radius * radius), -1), 1)
                 let angle = Double.math.acos(cosine) * (from.0 * to.1 - from.1 * to.0 < 0 ? -1 : 1)
-                let sides = Swift.min(Swift.max(Int((abs(angle) / step).rounded(.up)), 1), 512)
+                let sides = Swift.min(Swift.max(Picture.Renderer.CPU.Box.pixels(angle.magnitude / step), 1), 512)
                 for index in (1...sides) {
                     let turn = angle * Double(index) / Double(sides)
                     let c = Double.math.cos(turn)
@@ -368,7 +364,7 @@
 
         static func circle(at center: (x: Double, y: Double), radius: Double, tolerance: Double) -> Polygon {
             let step = tolerance < radius ? 2 * Double.math.acos(1 - tolerance / radius) : Double.pi / 4
-            let sides = Swift.min(Swift.max(Int((2 * Double.pi / step).rounded(.up)), 8), 1024)
+            let sides = Swift.min(Swift.max(Picture.Renderer.CPU.Box.pixels(2 * Double.pi / step), 8), 1024)
             return (0..<sides).map { index in
                 let angle = 2 * Double.pi * Double(index) / Double(sides)
                 return (center.x + radius * Double.math.cos(angle), center.y + radius * Double.math.sin(angle))
@@ -378,10 +374,7 @@
         static func clipped(_ subject: Polygon, by clip: Polygon) -> Polygon {
             let turning = area(clip) > 0 ? 1.0 : -1.0
             var output = subject
-            for index in clip.indices {
-                let a = clip[index]
-                let b = clip[(index + 1) % clip.count]
-                guard !output.isEmpty else { return [] }
+            around(clip) { a, b in
                 func inside(_ p: (x: Double, y: Double)) -> Bool {
                     turning * ((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)) >= 0
                 }
@@ -395,10 +388,8 @@
                 }
                 let input = output
                 output = []
-                output.reserveCapacity(input.count + 1)
-                for index in input.indices {
-                    let p = input[index]
-                    let q = input[(index + 1) % input.count]
+                output.reserveCapacity(input.count &+ 1)
+                around(input) { p, q in
                     switch (inside(p), inside(q)) {
                     case (true, true): output.append(q)
                     case (true, false): output.append(crossing(p, q))
@@ -414,15 +405,28 @@
             return output
         }
 
-        static func area(_ polygon: Polygon) -> Double {
-            var total = 0.0
-            for index in polygon.indices {
-                let a = polygon[index]
-                let b = polygon[(index + 1) % polygon.count]
-                total += a.x * b.y - b.x * a.y
+        private static func around(_ polygon: Polygon, _ side: ((x: Double, y: Double), (x: Double, y: Double)) -> Void) {
+            guard let first = polygon.first else { return }
+            var start = first
+            for end in polygon.dropFirst() {
+                side(start, end)
+                start = end
             }
-            return total / 2
+            side(start, first)
         }
+
+        private static func double(_ polygon: Polygon) -> Double {
+            guard let first = polygon.first else { return 0 }
+            var total = 0.0
+            var start = first
+            for end in polygon.dropFirst() {
+                total += start.x * end.y - end.x * start.y
+                start = end
+            }
+            return total + (start.x * first.y - first.x * start.y)
+        }
+
+        static func area(_ polygon: Polygon) -> Double { double(polygon) / 2 }
 
         static func subtract(_ polygon: Polygon, from polygons: inout [Polygon]) {
             let total = area(polygon)
@@ -431,12 +435,7 @@
         }
 
         static func add(_ polygon: Polygon, to polygons: inout [Polygon]) {
-            var area = 0.0
-            for index in polygon.indices {
-                let a = polygon[index]
-                let b = polygon[(index + 1) % polygon.count]
-                area += a.x * b.y - b.x * a.y
-            }
+            let area = double(polygon)
             guard area != 0, area.isFinite else { return }
             polygons.append(area > 0 ? polygon : polygon.reversed())
         }

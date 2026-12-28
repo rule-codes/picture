@@ -23,6 +23,12 @@ extension `Picture CPU Tests` {
             return Path(subpaths: [.init(start: points[0], segments: sides, isClosed: false)])
         }
 
+        static func ring(_ points: [Picture.Plane.Point<2>]) -> Path {
+            var path = open(points + points.prefix(1))
+            path.subpaths = path.subpaths.map { .init(start: $0.start, segments: $0.segments, isClosed: true) }
+            return path
+        }
+
         static let paths: [(name: String, path: Path)] = [
             ("line", open([Tests.at(8, 10), Tests.at(31, 24)])),
             ("corner", open([Tests.at(8, 30), Tests.at(20, 9), Tests.at(32, 30)])),
@@ -98,7 +104,7 @@ extension `Picture CPU Tests` {
         @Test
         func `Edges are listed in each row they cross, and in no other`() throws {
             let edges = Edges(try Edges.filling(Path.circle(center: Tests.at(20, 14), radius: 17)), evenOdd: false, in: Self.area)
-            let binned = edges.binned(rows: 24)
+            let binned = try edges.binned(rows: 24)
             #expect(binned.ends == edges.ends)
             #expect(binned.offsets.count == 25)
             for row in 0..<24 {
@@ -109,7 +115,50 @@ extension `Picture CPU Tests` {
                 }
                 #expect(listed == Set(crossing), "row \(row)")
             }
-            #expect(edges.binned(rows: 0).indices.isEmpty)
+            #expect(try edges.binned(rows: 0).indices.isEmpty)
+        }
+
+        @Test
+        func `Edges that cross more rows together than a list can count are unsupported`() throws {
+            let side: SIMD4<Float> = SIMD4(0, 0, 0, 0x1p30)
+            #expect(throws: Picture.Renderer.Error.unsupported) { try Edges(ends: [side, side, side], evenOdd: false).binned(rows: 1 << 30) }
+            for rows in [Int(Int32.max), .max] {
+                #expect(throws: Picture.Renderer.Error.unsupported) { try Edges(ends: [], evenOdd: false).binned(rows: rows) }
+            }
+        }
+
+        @Test
+        func `Edges beyond the first and the last row are listed in the rows there are, and a level edge in none`() throws {
+            let edges = Edges(ends: [SIMD4(0, -0x1p40, 0, 0x1p40), SIMD4(0, 1.5, 9, 1.5), SIMD4(0, 3, 0, 1), SIMD4(0, 5, 0, 9), SIMD4(0, .nan, 0, 2)], evenOdd: false)
+            let binned = try edges.binned(rows: 4)
+            #expect(binned.offsets == [0, 1, 3, 5, 6])
+            #expect(binned.indices == [0, 0, 2, 0, 2, 0])
+            #expect(try edges.binned(rows: -1).offsets == [0])
+        }
+
+        @Test
+        func `A round pen too wide for its tolerance is drawn with the most sides a circle and an arc have`() throws {
+            let point = Self.open([Tests.at(20, 20), Tests.at(20, 20)])
+            let pen = Path.Stroke(width: 0x1p80, join: .round, cap: .round)
+            let dot = try #require(try Edges.stroking(point, with: pen, tolerance: 0.05))
+            #expect(dot.map(\.count) == [1024])
+            let line = try #require(try Edges.stroking(Self.paths[0].path, with: pen, tolerance: 0.05))
+            #expect(line.map(\.count) == [6, 1026, 1026])
+            #expect(Edges.circle(at: (0, 0), radius: 1, tolerance: 1).count == 8)
+        }
+
+        @Test
+        func `A closed outline has a corner more than the open one through the same points`() throws {
+            let points = [Tests.at(10, 10), Tests.at(30, 10), Tests.at(20, 28)]
+            func rings(_ path: Path) throws -> Edges.Rings {
+                try #require(try Edges.stroking(path, with: .init(width: 2, join: .miter(limit: 10), cap: .butt), tolerance: 0.05))
+            }
+            let closed = try rings(Self.ring(points))
+            #expect(closed.count == 6)
+            #expect(try rings(Self.open(points + points.prefix(1))).count == 5)
+            let covered: Double = closed.reduce(0.0) { $0 + Edges.area($1) }
+            let around: Double = 20 + 2 * (424.0 as Double).squareRoot()
+            #expect(abs(covered - 2 * around) < 1e-9)
         }
 
         @Test

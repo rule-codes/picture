@@ -506,7 +506,7 @@
                     guard area.area > 0 else { return .bare }
                     let outline = try outline(keys.rings, \.rings) { () throws(Picture.Renderer.Error) in .rings(try Picture.Renderer.Edges.filling(path)) }
                     guard case .rings(let rings) = outline else { return .bare }
-                    return .edges(area, Picture.Renderer.Edges(rings, evenOdd: evenOdd, in: area).binned(rows: area.height))
+                    return .edges(area, try Picture.Renderer.Edges(rings, evenOdd: evenOdd, in: area).binned(rows: area.height))
                 }
                 if case .edges(let area, let edges) = kept {
                     covered.append(Covered(paint: fill.paint, area: area, coverage: .edges(edges)))
@@ -522,7 +522,7 @@
                     guard let outer, case .rings(let rings) = outline else { return .left }
                     let area = outer.intersection(reach)
                     guard area.area > 0 else { return .bare }
-                    return .edges(area, Picture.Renderer.Edges(rings, under: transform, evenOdd: false, in: area).binned(rows: area.height))
+                    return .edges(area, try Picture.Renderer.Edges(rings, under: transform, evenOdd: false, in: area).binned(rows: area.height))
                 }
                 switch kept {
                 case .edges(let area, let edges):
@@ -595,7 +595,7 @@
 
         mutating func coverage(_ edges: Picture.Renderer.Edges, over area: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) -> any MTLBuffer {
             let expected = area.height + 1
-            let edges = edges.offsets.count == expected ? edges : edges.binned(rows: area.height)
+            let edges = edges.offsets.count == expected ? edges : try edges.binned(rows: area.height)
             let ends = try buffer(edges.ends)
             let offsets = try buffer(edges.offsets)
             let indices = try buffer(edges.indices)

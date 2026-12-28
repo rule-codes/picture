@@ -3,7 +3,7 @@
 
     extension Picture.Renderer {
         public static var cpu: Self {
-            cpu(keeping: Cardinal(UInt(CPU.keeping)))
+            cpu(keeping: Cardinal(CPU.keeping.magnitude))
         }
 
         public static func cpu(keeping pixels: Cardinal) -> Self {
@@ -30,8 +30,8 @@
             return (1...255).map { (target: Int) -> Float in
                 var low = Float(0).bitPattern
                 var high = Float(1).bitPattern
-                while high - low > 1 {
-                    let middle = low + (high - low) / 2
+                while high &- low > 1 {
+                    let middle = low &+ (high &- low) / 2
                     if Int(level(Float(bitPattern: middle))) >= target { high = middle } else { low = middle }
                 }
                 return Float(bitPattern: high)

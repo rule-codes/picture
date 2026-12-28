@@ -64,7 +64,46 @@ extension `Picture CPU Tests` {
             #expect(lattice.count == Int(lattice.size.x) * Int(lattice.size.y) * Int(lattice.size.z))
             #expect(Picture.Renderer.Lattice(.empty, back: back, frequency: 0.25, phase: 0).count == 0)
             #expect(Picture.Renderer.Lattice(Self.box, back: back, frequency: 1000, phase: 0).count == 0)
-            #expect(Picture.Renderer.Lattice(Self.box, back: back, frequency: .infinity, phase: 0).count == 0)
+            for (frequency, phase) in [(.infinity, 0), (1e9, 0), (0x1p35, 0), (.nan, 0), (0.25, 0x1p41), (0.25, .infinity)] as [(Double, Double)] {
+                #expect(Picture.Renderer.Lattice(Self.box, back: back, frequency: frequency, phase: phase).count == 0, "\(frequency), \(phase)")
+            }
+        }
+
+        @Test
+        func `A lattice of as many cells as are allowed is made, and one of a row more is not`() {
+            func cells(_ width: Int, _ height: Int) -> Int {
+                let back = (across: SIMD4<Float>(1, 0, 0, 0), down: SIMD4<Float>(0, 1, 0, 0))
+                return Picture.Renderer.Lattice(Box(left: 0, top: 0, right: width, bottom: height), back: back, frequency: 1, phase: 0).count
+            }
+            #expect(cells(416, 409) == 421 * 414 * 6)
+            #expect(cells(416, 411) == 0)
+        }
+
+        @Test
+        func `A grid of fewer pixels stands on the multiples of its factor that a whole division gives`() throws {
+            func floored(_ value: Int, _ factor: Int) -> Int { value >= 0 ? value / factor * factor : -((-value + factor - 1) / factor * factor) }
+            for (left, right) in [(-13, 90), (0, 1), (7, 8), (-64, -1), (Int(-0x3FFF_FF00), 0x3FFF_FF00)] {
+                for deviation in [8.0, 16, 21.5, 40, 1000, 0x1p29] {
+                    let box = Box(left: left, top: -right, right: right, bottom: -left)
+                    let reduction = try #require(try Picture.Renderer.Reduction(.init(deviation: deviation), under: .identity, over: box))
+                    let factor = reduction.factors.across
+                    let margin = (reduction.across.reach + 2) * factor
+                    #expect(deviation / Double(factor) >= 4 && deviation / Double(factor) < 8)
+                    #expect(reduction.left == floored(box.left - margin, factor))
+                    #expect(reduction.top == floored(box.top - margin, factor))
+                    #expect(reduction.columns == (box.right + margin - reduction.left + factor - 1) / factor)
+                    #expect(reduction.rows == (box.bottom + margin - reduction.top + factor - 1) / factor)
+                }
+            }
+        }
+
+        @Test(arguments: [0x1p30, 1e300, .infinity] as [Double])
+        func `A blur wider than any box is unsupported, either way`(deviation: Double) {
+            for transform in [Picture.Transform(rows: [[1, 0, 0], [0, 0, 0]]), Picture.Transform(rows: [[0, 0, 0], [0, 1, 0]])] {
+                #expect(throws: Picture.Renderer.Error.unsupported) {
+                    try Picture.Renderer.Reduction(.init(deviation: deviation), under: transform, over: Self.box)
+                }
+            }
         }
 
         @Test
@@ -80,6 +119,8 @@ extension `Picture CPU Tests` {
             for (scale, samples): (Double, Cardinal) in [(0, 1), (.infinity, 1), (10_000, 1), (1, 65), (2000, 2)] {
                 #expect(Parts.size(.init(content, in: frame, scale: scale, samples: samples)) == nil, "scale \(scale), \(samples) samples")
             }
+            #expect(Parts.size(.init(content, in: frame, scale: 8191.9, samples: 64)) == nil)
+            #expect(try #require(Parts.size(.init(content, in: frame, scale: 32, samples: 64))) == (128, 96))
             #expect(Parts.part(Picture.Image(content, in: frame, scale: 1, sampling: .nearest)) == nil)
             #expect(Parts.part(Picture.Image(Tests.canvas(2, 2), placement: Picture.Transform.identity)) == nil)
 
@@ -126,6 +167,8 @@ extension `Picture CPU Tests` {
             let given = Box(left: 3, top: 3, right: 9, bottom: 60)
             var clipped = try Picture.Renderer.Plan([], transform: .identity, studio: .dark, over: Self.box, given: given)
             #expect(clipped.reach(0, in: Self.box) == Box(left: 3, top: 3, right: 9, bottom: 40))
+            #expect(clipped.reach(1, in: Self.box) == Self.box && clipped.reach(-1, in: Self.box) == Self.box)
+            #expect(clipped.beneath(0).isEmpty && clipped.beneath(1).isEmpty && clipped.beneath(-1).isEmpty)
             clipped.given = nil
             #expect(clipped.reach(0, in: Self.box) == Self.box)
             #expect(given.corners == SIMD4(3, 3, 9, 60))
