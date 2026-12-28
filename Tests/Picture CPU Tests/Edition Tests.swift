@@ -6,6 +6,7 @@ extension `Picture CPU Tests` {
 }
 
 #if CPU
+    import IETF_RFC_9923
     import Numeric
     import Picture
 
@@ -237,17 +238,17 @@ extension `Picture CPU Tests` {
         }
 
         static func digest(_ raster: Raster<Picture.Pixel>) -> UInt64 {
-            var hash: UInt64 = 0xcbf2_9ce4_8422_2325
+            var hasher = IETF.RFC.`9923`.`FNV-1a`<UInt64>()
             for pixel in raster.pixels {
                 for component in [pixel.color.red, pixel.color.green, pixel.color.blue, pixel.alpha] {
                     var bits = component.bitPattern
                     for _ in 0..<4 {
-                        hash = (hash ^ UInt64(bits & 0xff)) &* 0x100_0000_01b3
+                        hasher.update(with: UInt8(bits & 0xff))
                         bits >>= 8
                     }
                 }
             }
-            return hash
+            return hasher.value
         }
 
         @Test

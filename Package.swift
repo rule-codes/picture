@@ -72,6 +72,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
         .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9923", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966-2-1", branch: "main", traits: ["Pixel"]),
         .package(url: "https://github.com/rule-codes/iso-14496-22", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-18004", branch: "main"),
@@ -249,6 +250,7 @@ let package = Package(
                 .target(name: "Picture"),
                 .target(name: "Picture Coder"),
                 .target(name: "Picture Sample"),
+                .product(name: "IETF RFC 9923 Test Support", package: "ietf-rfc-9923"),
             ],
             path: "Tests/Support"
         ),
@@ -284,6 +286,7 @@ let package = Package(
                 .target(name: "Picture Dependency"),
                 .product(name: "Color", package: "color"),
                 .product(name: "Dependency", package: "dependency"),
+                .product(name: "IETF RFC 9923", package: "ietf-rfc-9923"),
                 .product(name: "ISO 14496-22 Test Support", package: "iso-14496-22"),
                 .product(name: "Numeric", package: "numeric"),
                 .product(name: "Vector", package: "vector"),
@@ -318,6 +321,7 @@ let package = Package(
                 .target(name: "Picture Coder"),
                 .target(name: "Picture Test Support"),
                 .product(name: "Byte", package: "byte"),
+                .product(name: "IETF RFC 9923", package: "ietf-rfc-9923"),
                 .product(name: "NIST FIPS 180", package: "nist-fips-180"),
             ]
         ),
