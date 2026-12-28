@@ -18,7 +18,7 @@
         }
 
         mutating func keep(_ plan: Picture.Renderer.Plan) throws(Picture.Renderer.Error) {
-            heap.reset(to: Ordinal(UInt(clamping: mark)))
+            reset(to: mark)
             taken = [:]
             spare = [:]
             parts = [:]
@@ -28,30 +28,31 @@
                 guard case .shape(let shape, _, let state) = command else { continue }
                 for paint in [shape.fill?.paint, shape.stroke?.paint] {
                     guard case .image(let image)? = paint, let (part, source) = Picture.Renderer.Parts.part(image) else { continue }
-                    let key = Picture.Renderer.CPU.Cache.Key(source, under: plan.states[state].studio)
+                    let key = Picture.Renderer.CPU.Cache.Key(source, under: try Picture.Renderer.WebGPU.element(state, of: plan.states).studio)
                     if listed.insert(key).inserted { wanted.append((part, source, key)) }
                 }
             }
             let coming = wanted.filter { shown.contains($0.key) && kept[$0.key] == nil }
             shown = listed
             guard !coming.isEmpty else { return }
-            if (mark - base) * 2 > Int(bitPattern: heap.capacity) {
+            if mark &- base > Int(clamping: heap.capacity) / 2 {
                 kept = [:]
-                for texture in lasting.values { texture.release() }
+                for texture in lasting.values { release(texture) }
                 lasting = [:]
                 mark = base
-                heap.reset(to: Ordinal(UInt(clamping: base)))
+                reset(to: base)
             }
             var jobs: [Job] = []
             var queued: Set<Picture.Renderer.CPU.Cache.Key> = []
             for (part, source, key) in coming { try list(part, source, under: key.studio, &jobs, &queued) }
             try run(jobs, then: nil)
             for (_, _, key) in coming {
-                guard let sheet = parts[key] else { continue }
-                kept[key] = sheet
-                let texture = Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: sheet.box.width)), rows: Cardinal(UInt(clamping: sheet.box.height)))
-                try raise(sheet, into: texture)
-                lasting[sheet.place] = texture
+                if let sheet = parts[key] {
+                    kept[key] = sheet
+                    let texture = Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: sheet.box.width)), rows: Cardinal(UInt(clamping: sheet.box.height)))
+                    try raise(sheet, into: texture)
+                    lasting[sheet.place] = texture
+                }
             }
             mark = Int(bitPattern: heap.top)
             taken = [:]
@@ -81,7 +82,7 @@
             let fine = Picture.Renderer.Parts.fine(part)
             let zoom = part.scale * Double(fine)
             let moved = Picture.Transform(rows: [[zoom, 0, -left * zoom], [0, zoom, -top * zoom]])
-            let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: size.width * fine, bottom: size.height * fine)
+            let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: try Picture.Renderer.WebGPU.product(size.width, fine), bottom: try Picture.Renderer.WebGPU.product(size.height, fine))
             let plan = try Picture.Renderer.Plan(part.picture, transform: moved, studio: studio, over: box)
             try list(before: plan, &jobs, &listed)
             jobs.append(Job(plan: plan, key: key, width: size.width, height: size.height, fine: fine))
@@ -97,7 +98,7 @@
                 for paint in [shape.fill?.paint, shape.stroke?.paint] {
                     guard case .image(let image)? = paint else { continue }
                     guard let (part, source) = Picture.Renderer.Parts.part(image) else { throw .unsupported }
-                    try list(part, source, under: plan.states[index].studio, &jobs, &listed)
+                    try list(part, source, under: try Picture.Renderer.WebGPU.element(index, of: plan.states).studio, &jobs, &listed)
                 }
             }
         }
@@ -117,26 +118,26 @@
                 listed += all.map { ($0.covered, $0.name, $0.place) }
             }
             let settled = try settled(listed, columns: main?.canvas.box.width ?? 1, rows: main?.canvas.box.height ?? 1)
-            var first = 0
-            for (number, plan) in plans.enumerated() {
-                let spots = Array(settled[first..<first + covered[number].count])
-                first += covered[number].count
-                guard number < jobs.count else {
-                    if let main { try run(plan, on: main.canvas, covered[number], spots, settled: false) }
+            var rest = settled[...]
+            var waiting = jobs.makeIterator()
+            for (plan, covered) in zip(plans, covered) {
+                let spots = Array(rest.prefix(covered.count))
+                rest = rest.dropFirst(covered.count)
+                guard let job = waiting.next() else {
+                    if let main { try run(plan, on: main.canvas, covered, spots, settled: false) }
                     continue
                 }
-                let job = jobs[number]
-                var sheet = try canvas(plan.sheets[0].box)
-                try run(plan, on: sheet, covered[number], spots)
+                var sheet = try canvas(Picture.Renderer.WebGPU.element(0, of: plan.sheets).box)
+                try run(plan, on: sheet, covered, spots)
                 if job.fine > 1 {
                     let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: job.width, bottom: job.height)
-                    let small = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
+                    let small = try taken(over: box)
                     var bound = Picture.Renderer.WebGPU.Bound()
                     bound.place(sheet.place)
                     bound.value(sheet.box.corners)
                     bound.place(small.place)
-                    bound.value(SIMD4<Int32>(0, 0, Int32(job.width), Int32(job.height)))
-                    bound.value(SIMD2<Int32>(Int32(job.fine), Int32(job.fine)))
+                    bound.value(SIMD4<Int32>(0, 0, Int32(clamping: job.width), Int32(clamping: job.height)))
+                    bound.value(SIMD2<Int32>(Int32(clamping: job.fine), Int32(clamping: job.fine)))
                     try dispatch("shrink", job.width, job.height, bound)
                     retire(sheet.place)
                     sheet = small
@@ -171,7 +172,7 @@
             bound.value(spot.corner)
             bound.value(spot.sides)
             guard let within = Self.within(area, of: canvas) else { return }
-            try draw(.init(vertex: "whole", fragment: "print", blend: .over), vertices: 3, bound, textures: [pages[spot.page ?? 0], texture], within: within, on: canvas)
+            try draw(.init(vertex: "whole", fragment: "print", blend: .over), vertices: 3, bound, textures: [page(spot.page), texture], within: within, on: canvas)
         }
     }
 #endif

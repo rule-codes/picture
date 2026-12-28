@@ -114,6 +114,15 @@ extension `Picture CPU Tests` {
         }
 
         @Test
+        func `A blur whose spread either way is no number is unsupported`() {
+            for transform in [Picture.Transform(rows: [[.nan, 0, 0], [0, 1, 0]]), Picture.Transform(rows: [[1, 0, 0], [0, .nan, 0]])] {
+                #expect(throws: Picture.Renderer.Error.unsupported) {
+                    try Picture.Renderer.Reduction(.init(deviation: 10), under: transform, over: Self.box)
+                }
+            }
+        }
+
+        @Test
         func `An image is drawn as part of the picture only when its pixels are bounded and it is read as laid out`() throws {
             typealias Parts = Picture.Renderer.Parts
             let content: Picture = [Tests.fill(Tests.rectangle(0, 0, 4, 4), Tests.red)]
@@ -175,6 +184,9 @@ extension `Picture CPU Tests` {
             let opened = try Picture.Renderer.Plan(opening: layer, transform: .identity, studio: .dark, over: Self.box)
             #expect(opened == (try Picture.Renderer.Plan([.layer(layer)], transform: .identity, studio: .dark, over: Self.box)))
             #expect(opened.commands.first == .open(0) && opened.commands.last == .composite(0))
+            let flat = try Picture.Renderer.Plan(opening: layer, transform: .init(rows: [[0, 0, 0], [0, 0, 0]]), studio: .dark, over: Self.box)
+            #expect(flat.commands == [.open(0), .composite(0)])
+            #expect(flat.sheets.map(\.box) == [Self.box, .empty])
 
             let given = Box(left: 3, top: 3, right: 9, bottom: 60)
             var clipped = try Picture.Renderer.Plan([], transform: .identity, studio: .dark, over: Self.box, given: given)
@@ -184,6 +196,8 @@ extension `Picture CPU Tests` {
             clipped.given = nil
             #expect(clipped.reach(0, in: Self.box) == Self.box)
             #expect(given.corners == SIMD4(3, 3, 9, 60))
+            clipped.states[0].clip = .clip(7)
+            #expect(clipped.reach(0, in: Self.box) == Self.box)
         }
 
         @Test
@@ -193,6 +207,10 @@ extension `Picture CPU Tests` {
             let clipped = try Picture.Renderer.Plan([.group(group)], transform: .identity, studio: .dark, over: Self.box)
             #expect(clipped.commands == [.clip(0), .shape(shape, on: 0, state: 1), .unclip(0)])
             let layer = Picture.Layer([.shape(shape)], effects: [.threshold(.init())])
+            let away = Picture.Group([.layer(layer)], clip: .init(Tests.rectangle(50, 50, 9, 9)))
+            #expect(try Picture.Renderer.Plan([.group(away)], transform: .identity, studio: .dark, over: Self.box).commands == [.clip(0), .unclip(0)])
+            let whole = try Picture.Renderer.Plan([.layer(layer)], transform: .identity, studio: .dark, over: Self.box, whole: true)
+            #expect(whole.commands == [.layer(layer, on: 0, state: 0)] && whole.sheets.count == 1)
             let toned = try Picture.Renderer.Plan([.layer(layer)], transform: .identity, studio: .dark, over: Self.box)
             #expect(toned.sheets.count == 2)
         }
@@ -417,6 +435,7 @@ extension `Picture CPU Tests` {
             #expect(staged.opaque.offsets.last == Int32(staged.opaque.numbers.count))
             #expect(staged.shades.count == 2 && staged.ramps.count == 1)
             #expect(staged.glass.rows.count == 6 * 6 && staged.solids.count == 6 * 4)
+            #expect(Set(staged.glass.numbers) == Set(0..<6) && staged.glass.offsets.last == Int32(staged.glass.numbers.count))
             #expect(staged.models.count == 10 * scene.models.count)
             #expect(staged.models[20 + 2].y == 1 && staged.models[30 + 2].y == 0 && staged.models[30 + 2].z == 1)
             #expect(!staged.indices.isEmpty && staged.nodes.count.isMultiple(of: 2))

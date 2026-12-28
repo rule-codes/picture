@@ -92,6 +92,7 @@
         mutating func commit(
             waited: Bool = false
         ) throws(Picture.Renderer.Error) -> (flight: UInt64, finish: Picture.Renderer.Metal.Finish) {
+            guard let next = queue.makeCommandBuffer() else { throw .device(.init("makeCommandBuffer()")) }
             if !resolving {
                 for (_, sheet) in drawnImages { retire(sheet.buffer) }
                 drawnImages = []
@@ -108,6 +109,7 @@
             let number = stores.next
             stores.next += 1
             let sent = commands
+            commands = next
             let finish = Picture.Renderer.Metal.Finish()
             stores.flights[number] = Picture.Renderer.Metal.Stores.Flight(
                 finish: finish,
@@ -122,13 +124,11 @@
                 if finish.end(failure) { done?(number, failure) }
             }
             sent.addCompletedHandler { commands in ended(Shader.Metal.Failure(commands).map(Picture.Renderer.Error.Device.init)) }
-            // SAFETY: Nothing else touches the commands between here and their being sent: the drawing takes new ones.
+            // SAFETY: Nothing else touches the commands from here on: the drawing has new ones already, and this closure runs once.
             nonisolated(unsafe) let held = sent
             Picture.Renderer.Metal.Finish.all(after) { failure in
                 if let failure { ended(failure) } else { unsafe held.commit() }
             }
-            guard let next = queue.makeCommandBuffer() else { throw .device(.init("makeCommandBuffer()")) }
-            commands = next
             return (number, finish)
         }
 
@@ -152,7 +152,18 @@
             }
         }
 
+        static func size(_ count: Int, _ each: Int) throws(Picture.Renderer.Error) -> Int {
+            let (size, overflow) = count.multipliedReportingOverflow(by: each)
+            guard !overflow else { throw .unsupported }
+            return size
+        }
+
+        mutating func taken(over box: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) -> Picture.Renderer.Metal.Canvas {
+            Picture.Renderer.Metal.Canvas(box: box, buffer: try buffer(Self.size(box.area, Picture.Renderer.Metal.Canvas.stride)))
+        }
+
         mutating func buffer(_ length: Int) throws(Picture.Renderer.Error) -> any MTLBuffer {
+            guard length >= 0, length <= gpu.device.maxBufferLength else { throw .device(.init("makeBuffer(length: \(length))")) }
             let size = Int(bitPattern: Shader.Metal.Pool.size(Cardinal(UInt(length))))
             if let fitting = spare[size] == nil ? Shader.Metal.Pool.fitting(Cardinal(UInt(size)), among: spare.keys.lazy.map { Cardinal(UInt($0)) }).map({ Int(bitPattern: $0) }) : size,
                 let reused = spare[fitting]?.popLast()
@@ -183,13 +194,13 @@
         }
 
         mutating func canvas(_ box: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) -> Picture.Renderer.Metal.Canvas {
-            let canvas = Picture.Renderer.Metal.Canvas(box: box, buffer: try buffer(box.area * Picture.Renderer.Metal.Canvas.stride))
+            let canvas = try taken(over: box)
             try copy(into: canvas, from: nil)
             return canvas
         }
 
         mutating func copied(_ box: Picture.Renderer.CPU.Box, from source: Picture.Renderer.Metal.Canvas) throws(Picture.Renderer.Error) -> Picture.Renderer.Metal.Canvas {
-            let canvas = Picture.Renderer.Metal.Canvas(box: box, buffer: try buffer(box.area * Picture.Renderer.Metal.Canvas.stride))
+            let canvas = try taken(over: box)
             try copy(into: canvas, from: source)
             return canvas
         }
@@ -224,7 +235,7 @@
 
     extension Picture.Renderer.Metal.Drawing {
         mutating func flooded(_ box: Picture.Renderer.CPU.Box, with pixel: Picture.Pixel) throws(Picture.Renderer.Error) -> Picture.Renderer.Metal.Canvas {
-            let canvas = Picture.Renderer.Metal.Canvas(box: box, buffer: try buffer(box.area * Picture.Renderer.Metal.Canvas.stride))
+            let canvas = try taken(over: box)
             var lanes = Self.lanes(pixel)
             var count = Int32(clamping: box.area)
             try Self.dispatch(encoding(), held == nil, gpu.flood, box.area, 1) { encoder in
@@ -250,7 +261,7 @@
 
         mutating func encoded(_ canvas: Picture.Renderer.Metal.Canvas) throws(Picture.Renderer.Error) -> Encoded {
             guard MemoryLayout<Pixel::Pixel.BGRA>.size == 4, MemoryLayout<Pixel::Pixel.BGRA>.stride == 4 else { throw .unsupported }
-            let target = try buffer(canvas.box.area * 4)
+            let target = try buffer(Self.size(canvas.box.area, 4))
             var count = Int32(clamping: canvas.box.area)
             try Self.dispatch(encoding(), held == nil, gpu.encode, canvas.box.area, 1) { encoder in
                 encoder.setBuffer(canvas.buffer, offset: 0, index: 0)
@@ -605,8 +616,8 @@
             let ends = try buffer(edges.ends)
             let offsets = try buffer(edges.offsets)
             let indices = try buffer(edges.indices)
-            let sums = try buffer((area.width + 2) * area.height * 4)
-            let coverage = try buffer(area.area * 4)
+            let sums = try buffer(Self.size(Self.size(area.width + 2, area.height), 4))
+            let coverage = try buffer(Self.size(area.area, 4))
             var shape = SIMD4<Int32>(Int32(clamping: area.width), Int32(clamping: area.height), Int32(clamping: edges.ends.count), edges.evenOdd ? 1 : 0)
             try Self.dispatch(encoding(), held == nil, gpu.cover, gpu.cover.pipeline.threadExecutionWidth, area.height, group: (gpu.cover.pipeline.threadExecutionWidth, 1)) { encoder in
                 encoder.setBuffer(ends, offset: 0, index: 0)

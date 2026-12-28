@@ -17,12 +17,12 @@
             var parts: [Picture.Renderer.CPU.Cache.Key: Canvas] = [:]
             var kept: [Picture.Renderer.CPU.Cache.Key: Canvas] = [:]
             var shown: Set<Picture.Renderer.CPU.Cache.Key> = []
-            var pages: [Shader.WebGPU.Texture] = []
+            var pages: [Int: Shader.WebGPU.Texture] = [:]
             var known: [Picture.Renderer.WebGPU.Covered.Key: Int] = [:]
             var held: [Int: Picture.Renderer.WebGPU.Covered.Held] = [:]
             var next = 0
-            var tenants: [[Int]] = []
-            var read: [Int] = []
+            var tenants: [Int: [Int]] = [:]
+            var read: [Int: Int] = [:]
             var number = 0
             var sheets: [UInt32: Shader.WebGPU.Texture] = [:]
             var lasting: [UInt32: Shader.WebGPU.Texture] = [:]
@@ -31,7 +31,10 @@
             var spent: [Shader.WebGPU.Texture] = []
             var pool: [SIMD2<Int32>: [Shader.WebGPU.Texture]] = [:]
             var peak = 0
-            var last: UInt32?
+            var last: (place: UInt32, stage: Shader.WebGPU.Stage)?
+            #if DEBUG
+                var work: [Picture.Renderer.WebGPU.Work]?
+            #endif
 
             public init?(words: Cardinal = Cardinal(UInt(1) << 24)) {
                 var heap = Shader.WebGPU.Heap(words: words)
@@ -71,24 +74,17 @@
         ) throws(Picture.Renderer.Error) {
             last = nil
             let canvas = try drawn(picture, width: width, height: height, over: background)
-            emit(canvas.place)
-            Shader.WebGPU.submit()
-            last = canvas.place
+            submit()
+            last = (canvas.place, try pipelines.stage(.init(vertex: "whole", fragment: "presented", format: nil)))
         }
 
         @discardableResult
         public mutating func show() -> Bool {
-            guard let last, let texture = sheets[last] else { return false }
-            let stage: Shader.WebGPU.Stage
-            do throws(Picture.Renderer.Error) {
-                stage = try pipelines.stage(.init(vertex: "whole", fragment: "presented", format: nil))
-            } catch {
-                return false
-            }
-            Shader.WebGPU.Pass.begin(nil, clear: .zero)
-            stage.draw(vertices: 3, instances: 1, bases: [levels], textures: [texture], within: nil)
-            Shader.WebGPU.Pass.end()
-            Shader.WebGPU.submit()
+            guard let last, let texture = sheets[last.place] else { return false }
+            begin(nil, clear: .zero)
+            draw(last.stage, vertices: 3, bases: [levels], textures: [texture], within: nil)
+            end()
+            submit()
             return true
         }
 
@@ -100,19 +96,13 @@
             landed: @escaping @Sendable (Raster<Picture.Pixel>?) -> Void
         ) throws(Picture.Renderer.Error) {
             let canvas = try drawn(picture, width: width, height: height, over: background)
+            let count = try Picture.Renderer.WebGPU.Canvas.words(in: canvas.box)
             try settle(canvas)
-            Shader.WebGPU.submit()
-            Shader.WebGPU.read(
+            submit()
+            read(
                 at: canvas.place,
-                words: Cardinal(UInt(clamping: canvas.box.area * Picture.Renderer.WebGPU.Canvas.words)),
-                { words in
-                    guard let words else { return landed(nil) }
-                    do throws(Raster<Picture.Pixel>.Error) {
-                        landed(try Raster(width: width, height: height, pixels: Picture.Renderer.WebGPU.Canvas.pixels(words)))
-                    } catch {
-                        landed(nil)
-                    }
-                }
+                words: count,
+                { landed(Picture.Renderer.WebGPU.Canvas.raster($0, width: width, height: height)) }
             )
         }
 
@@ -126,20 +116,11 @@
             let canvas = try drawn(picture, width: width, height: height, over: background)
             let area = canvas.box.area
             let target = try encoded(canvas)
-            Shader.WebGPU.submit()
-            Shader.WebGPU.read(
+            submit()
+            read(
                 at: target,
-                words: Cardinal(UInt(clamping: area)),
-                { words in
-                    guard let words else { return landed(nil) }
-                    let pixels = Picture.Renderer.WebGPU.Canvas.encoded(words)
-                    guard pixels.count == words.count else { return landed(nil) }
-                    do throws(Raster<Pixel::Pixel.BGRA>.Error) {
-                        landed(try Raster(width: width, height: height, pixels: pixels))
-                    } catch {
-                        landed(nil)
-                    }
-                }
+                words: area,
+                { landed(Picture.Renderer.WebGPU.Canvas.encoded($0, width: width, height: height)) }
             )
         }
     }
@@ -149,7 +130,6 @@
             let area = canvas.box.area
             guard area <= Self.row else { throw .unsupported }
             let target = try take(words: area)
-            emit(canvas.place)
             if let texture = sheets[canvas.place], canvas.box.height <= 65_535 {
                 var bound = Picture.Renderer.WebGPU.Bound()
                 bound.place(target)
@@ -178,19 +158,18 @@
             let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: Int(clamping: width), bottom: Int(clamping: height))
             guard box.area > 0, box.area <= Self.row, box.height <= 65_535 else { throw .unsupported }
             let plan = try Picture.Renderer.Plan(picture, transform: .identity, studio: .dark, over: box)
-            number += 1
-            for (name, one) in held where one.seen + 1 < number {
+            number &+= 1
+            for (name, one) in held where number &- one.seen > 1 {
                 known[one.key] = nil
                 held[name] = nil
             }
-            for (field, one) in fields where one.seen + 1 < number {
-                one.texture.release()
+            for (field, one) in fields where number &- one.seen > 1 {
+                release(one.texture)
                 fields[field] = nil
             }
             forget()
             try keep(plan)
-            forget()
-            let canvas = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
+            let canvas = try taken(over: box)
             sheets[canvas.place] = spare(for: box)
             waiting[canvas.place] = .init(clear: background.lanes)
             var jobs: [Job] = []
@@ -203,15 +182,16 @@
         mutating func take<Value>(_ values: [Value]) throws(Picture.Renderer.Error) -> UInt32 {
             guard !values.isEmpty else { return empty }
             guard let place = heap.take(values) else { throw .device(.init("Shader.WebGPU.Heap.take(_:)", reason: "the heap is full")) }
+            note(.write(at: place, words: Picture.Renderer.WebGPU.Work.words(values)))
             peak = Swift.max(peak, Int(bitPattern: heap.top))
             return place
         }
 
         static func size(_ words: Int) -> Int {
-            let words = Swift.max(words, 1)
-            guard words > 64 else { return 64 }
-            let step = 1 << Swift.max(Int.bitWidth - (words - 1).leadingZeroBitCount - 4, 0)
-            return (words + step - 1) / step * step
+            let words = Swift.max(words, 64)
+            let low = (1 << (Int.bitWidth - (words - 1).leadingZeroBitCount - 4)) &- 1
+            let (sum, overflow) = words.addingReportingOverflow(low)
+            return overflow ? words : sum & ~low
         }
 
         mutating func take(words: Int) throws(Picture.Renderer.Error) -> UInt32 {
@@ -239,27 +219,41 @@
             guard columns > 0, rows > 0 else { return }
             guard rows <= 65_535, columns <= Self.row else { throw .unsupported }
             let kernel = try pipelines.kernel(name)
-            kernel.dispatch(columns: Cardinal(UInt(clamping: columns)), rows: Cardinal(UInt(clamping: rows)), bases: try bases(bound), textures: textures)
+            dispatch(kernel, columns, rows, try bases(bound), textures)
         }
 
         mutating func bases(_ bound: Picture.Renderer.WebGPU.Bound) throws(Picture.Renderer.Error) -> [UInt32] {
             let values = bound.words.isEmpty ? empty : try take(bound.words)
-            return bound.slots.map { slot in
+            var bases: [UInt32] = []
+            bases.reserveCapacity(bound.slots.count)
+            for slot in bound.slots {
                 switch slot {
-                case .place(let place): place
-                case .value(let offset): values + UInt32(offset)
+                case .place(let place): bases.append(place)
+                case .value(let offset): bases.append(try Self.place(offset, after: values))
                 }
             }
+            return bases
+        }
+
+        static func place(_ offset: Int, after place: UInt32) throws(Picture.Renderer.Error) -> UInt32 {
+            guard let offset = UInt32(exactly: offset) else { throw .unsupported }
+            let (sum, overflow) = place.addingReportingOverflow(offset)
+            guard !overflow else { throw .unsupported }
+            return sum
+        }
+
+        mutating func taken(over box: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
+            Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: Picture.Renderer.WebGPU.Canvas.words(in: box)))
         }
 
         mutating func canvas(_ box: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
-            let canvas = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
+            let canvas = try taken(over: box)
             try copy(into: canvas, from: nil)
             return canvas
         }
 
         mutating func copied(_ box: Picture.Renderer.CPU.Box, from source: Picture.Renderer.WebGPU.Canvas) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
-            let canvas = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
+            let canvas = try taken(over: box)
             try copy(into: canvas, from: source)
             return canvas
         }
@@ -281,17 +275,17 @@
             var all: [(command: Int, covered: Picture.Renderer.WebGPU.Covered, name: Int, place: Int)] = []
             for (place, command) in plan.commands.enumerated() {
                 guard case .shape(let shape, let sheet, let index) = command else { continue }
-                let reach = plan.reach(index, in: plan.sheets[sheet].box)
-                let (name, laid) = try laid(shape, plan.states[index].transform, reach)
+                let reach = plan.reach(index, in: try Picture.Renderer.WebGPU.element(sheet, of: plan.sheets).box)
+                let (name, laid) = try laid(shape, Picture.Renderer.WebGPU.element(index, of: plan.states).transform, reach)
                 for (number, covered) in laid.enumerated() { all.append((place, covered, name, number)) }
             }
             return all
         }
 
         mutating func unsettle() {
-            for name in tenants.joined() { held[name]?.spots = nil }
-            tenants = []
-            read = []
+            for name in tenants.values.joined() { held[name]?.spots = nil }
+            tenants = [:]
+            read = [:]
         }
 
         mutating func settled(
@@ -299,60 +293,79 @@
             columns: Int,
             rows: Int
         ) throws(Picture.Renderer.Error) -> [Picture.Renderer.WebGPU.Atlas.Spot?] {
-            let wide = listed.reduce(Swift.max(columns, pages.first?.columns ?? 1)) { Swift.max($0, $1.covered.area.width) }
-            let tall = listed.reduce(Swift.max(rows, pages.first?.rows ?? 1)) { Swift.max($0, $1.covered.area.height) }
-            if let first = pages.first, first.columns != wide || first.rows != tall {
+            let wide = listed.reduce(Swift.max(columns, pages[0]?.columns ?? 1)) { Swift.max($0, $1.covered.area.width) }
+            let tall = listed.reduce(Swift.max(rows, pages[0]?.rows ?? 1)) { Swift.max($0, $1.covered.area.height) }
+            if let first = pages[0], first.columns != wide || first.rows != tall {
                 unsettle()
-                for page in pages { page.release() }
-                pages = []
+                for page in pages.values { release(page) }
+                pages = [:]
             }
             var fresh: [Picture.Renderer.WebGPU.Covered] = []
-            var starts: [Int: Int] = [:]
+            var owners: [Int] = []
+            var ordered: Set<Int> = []
             for one in listed where one.place == 0 {
-                guard let shape = held[one.name] else { continue }
+                guard let shape = held[one.name] else { throw .unsupported }
                 if let spots = shape.spots {
                     for spot in spots { if let page = spot?.page { read[page] = number } }
-                } else if starts[one.name] == nil {
-                    starts[one.name] = fresh.count
+                } else if ordered.insert(one.name).inserted {
+                    owners += shape.covered.map { _ in one.name }
                     fresh += shape.covered
                 }
             }
             let atlas = Picture.Renderer.WebGPU.Atlas(fresh, columns: wide, rows: tall)
-            var free = read.indices.filter { read[$0] != number }
+            var free = read.filter { $0.value != number }.keys.sorted()
             var numbers: [Int] = []
             for _ in atlas.pages {
                 if let page = free.popLast() {
-                    for name in tenants[page] { held[name]?.spots = nil }
-                    tenants[page] = []
+                    for name in tenants[page, default: []] { held[name]?.spots = nil }
+                    tenants[page] = nil
                     read[page] = number
                     numbers.append(page)
                 } else {
-                    tenants.append([])
-                    read.append(number)
-                    numbers.append(read.endIndex - 1)
+                    let page = read.count
+                    read[page] = number
+                    numbers.append(page)
                 }
             }
             try cover(atlas, onto: numbers)
-            for (name, start) in starts {
-                guard let count = held[name]?.covered.count else { continue }
-                let spots = atlas.spots[start..<start + count].map { $0?.on(numbers) }
-                held[name]?.spots = spots
-                for spot in spots { if let page = spot?.page { tenants[page].append(name) } }
+            var found: [Int: [Picture.Renderer.WebGPU.Atlas.Spot?]] = [:]
+            for (name, spot) in zip(owners, atlas.spots) {
+                let spot = try spot?.on(numbers)
+                found[name, default: []].append(spot)
+                if let page = spot?.page { tenants[page, default: []].append(name) }
             }
-            return listed.map { one in held[one.name]?.spots.flatMap { $0.indices.contains(one.place) ? $0[one.place] : nil } }
+            for (name, spots) in found { held[name]?.spots = spots }
+            var settled: [Picture.Renderer.WebGPU.Atlas.Spot?] = []
+            settled.reserveCapacity(listed.count)
+            for one in listed {
+                guard let spots = held[one.name]?.spots else { throw .unsupported }
+                settled.append(try Picture.Renderer.WebGPU.element(one.place, of: spots))
+            }
+            return settled
+        }
+
+        static func page(for atlas: Picture.Renderer.WebGPU.Atlas) -> Shader.WebGPU.Texture {
+            Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: atlas.columns)), rows: Cardinal(UInt(clamping: atlas.rows)), format: .rg16float)
+        }
+
+        func page(_ number: Int?) throws(Picture.Renderer.Error) -> Shader.WebGPU.Texture {
+            guard let page = pages[number ?? 0] else { throw .unsupported }
+            return page
         }
 
         mutating func cover(_ atlas: Picture.Renderer.WebGPU.Atlas, onto numbers: [Int]) throws(Picture.Renderer.Error) {
             let size = SIMD4<Float>(Float(atlas.columns), Float(atlas.rows), 0, 0)
-            if pages.isEmpty { pages.append(Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: atlas.columns)), rows: Cardinal(UInt(clamping: atlas.rows)), format: .rg16float)) }
+            if pages.isEmpty { pages[0] = Self.page(for: atlas) }
             for (number, page) in zip(numbers, atlas.pages) {
-                if number < pages.count, pages[number].columns != atlas.columns || pages[number].rows != atlas.rows {
-                    pages[number].release()
-                    pages[number] = Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: atlas.columns)), rows: Cardinal(UInt(clamping: atlas.rows)), format: .rg16float)
-                } else if number >= pages.count {
-                    pages.append(Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: atlas.columns)), rows: Cardinal(UInt(clamping: atlas.rows)), format: .rg16float))
+                let texture: Shader.WebGPU.Texture
+                if let known = pages[number], known.columns == atlas.columns, known.rows == atlas.rows {
+                    texture = known
+                } else {
+                    if let known = pages[number] { release(known) }
+                    texture = Self.page(for: atlas)
+                    pages[number] = texture
                 }
-                Shader.WebGPU.Pass.begin(pages[number], clear: .zero)
+                begin(texture, clear: .zero)
                 if !page.ends.isEmpty {
                     var bound = Picture.Renderer.WebGPU.Bound()
                     bound.place(try take(page.ends))
@@ -368,7 +381,7 @@
                     bound.place(try take(page.values))
                     try draw(.init(vertex: "patch", fragment: "patched", format: .rg16float, blend: .sum), vertices: 6, instances: page.patches.count, bound)
                 }
-                Shader.WebGPU.Pass.end()
+                end()
             }
         }
 
@@ -381,16 +394,39 @@
             let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: width, bottom: height)
             guard box.area > 0 else { throw .unsupported }
             let plan = try Picture.Renderer.Plan(picture, transform: .identity, studio: .dark, over: box)
-            heap.reset(to: Ordinal(UInt(clamping: mark)))
+            reset(to: mark)
             taken = [:]
             spare = [:]
+            let (all, wanted) = try Self.wanted(plan)
+            let atlas = Picture.Renderer.WebGPU.Atlas(all, columns: width, rows: height)
+            unsettle()
+            try cover(atlas, onto: Array(atlas.pages.indices))
+            let page = Picture.Renderer.CPU.Box(left: 0, top: 0, right: atlas.columns, bottom: atlas.rows)
+            let words = try Picture.Renderer.WebGPU.Canvas.words(in: page)
+            let total = try Picture.Renderer.WebGPU.product(atlas.pages.count, words)
+            let place = try take(words: total)
+            for number in atlas.pages.indices {
+                var bound = Picture.Renderer.WebGPU.Bound()
+                bound.place(try Self.place(Picture.Renderer.WebGPU.product(number, words), after: place))
+                bound.value(page.corners)
+                try dispatch("lower", page.width, page.height, bound, textures: [self.page(number)])
+            }
+            submit()
+            read(
+                at: place,
+                words: total,
+                { landed(atlas.judged($0, from: wanted)) }
+            )
+        }
+
+        static func wanted(_ plan: Picture.Renderer.Plan) throws(Picture.Renderer.Error) -> (covered: [Picture.Renderer.WebGPU.Covered], shares: [[Float]?]) {
             var all: [Picture.Renderer.WebGPU.Covered] = []
             var expected: [[Float]?] = []
             for command in plan.commands {
                 guard case .shape(let shape, let sheet, let index) = command else { continue }
-                let transform = plan.states[index].transform
-                let reach = plan.reach(index, in: plan.sheets[sheet].box)
-                var rest = ArraySlice(try Self.covered(shape, transform, reach, binned: false))
+                let transform = try Picture.Renderer.WebGPU.element(index, of: plan.states).transform
+                let reach = plan.reach(index, in: try Picture.Renderer.WebGPU.element(sheet, of: plan.sheets).box)
+                var rest = ArraySlice(try Self.covered(shape, transform, reach))
                 all += rest
                 if let fill = shape.fill {
                     let path = shape.path.transformed(by: transform)
@@ -402,28 +438,7 @@
                 }
                 expected += [[Float]?](repeating: nil, count: rest.count)
             }
-            let atlas = Picture.Renderer.WebGPU.Atlas(all, columns: width, rows: height)
-            unsettle()
-            try cover(atlas, onto: Array(atlas.pages.indices))
-            let page = Picture.Renderer.CPU.Box(left: 0, top: 0, right: atlas.columns, bottom: atlas.rows)
-            let words = page.area * Picture.Renderer.WebGPU.Canvas.words
-            let place = try take(words: Swift.max(atlas.pages.count, 1) * words)
-            for number in atlas.pages.indices {
-                var bound = Picture.Renderer.WebGPU.Bound()
-                bound.place(place + UInt32(number * words))
-                bound.value(page.corners)
-                try dispatch("lower", page.width, page.height, bound, textures: [pages[number]])
-            }
-            Shader.WebGPU.submit()
-            let wanted = expected
-            Shader.WebGPU.read(
-                at: place,
-                words: Cardinal(UInt(clamping: atlas.pages.count * words)),
-                { words in
-                    guard let words else { return landed(nil) }
-                    landed(atlas.apart(words, from: wanted))
-                }
-            )
+            return (all, expected)
         }
     }
 
@@ -436,13 +451,9 @@
             under transform: Picture.Transform
         ) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
             switch (step, effect) {
-            case (.blur(let across, let down), .blur(let blur)):
-                guard box.area > 0 else { return try canvas(box) }
-                if let reduced = try self.reduced(blur, under: transform, sheet, over: box) { return reduced }
-                return try blurred(across, down, sheet, over: box)
-
             case (.blur(let across, let down), _):
                 guard box.area > 0 else { return try canvas(box) }
+                if case .blur(let blur) = effect, let reduced = try self.reduced(blur, under: transform, sheet, over: box) { return reduced }
                 return try blurred(across, down, sheet, over: box)
 
             case (.tone, .threshold(let threshold)):
@@ -465,7 +476,7 @@
                     (SIMD4(Float(map[0, 0]), Float(map[0, 1]), Float(map[0, 2]), 0), SIMD4(Float(map[1, 0]), Float(map[1, 1]), Float(map[1, 2]), 0))
                 }
                 let lattice = Picture.Renderer.Lattice(box, back: rows(back), frequency: displacement.frequency, phase: displacement.phase)
-                let seeds = [displacement.seed.first, displacement.seed.second, displacement.seed.first, displacement.seed.second &+ 1]
+                let seeds = (across: [displacement.seed.first, displacement.seed.second], along: [displacement.seed.first, displacement.seed.second &+ 1])
                 var values = Picture.Renderer.WebGPU.Bound()
                 values.value(box.corners)
                 values.value(rows(back).across)
@@ -473,14 +484,14 @@
                 values.value(rows(transform).across)
                 values.value(rows(transform).down)
                 values.value(SIMD4<Float>(Float(displacement.frequency), Float(displacement.amplitude), Float(displacement.phase), 0))
-                values.value(seeds)
+                values.value(seeds.across + seeds.along)
                 let field = Picture.Renderer.WebGPU.Field(stage: "drift", frame: box, values: values.words)
                 let drift: Shader.WebGPU.Texture
                 if let found = fields[field] {
                     drift = found.texture
                 } else {
-                    let across = try gradients(seed: Array(seeds[0..<2]), lattice)
-                    let along = try gradients(seed: Array(seeds[2..<4]), lattice)
+                    let across = try gradients(seed: seeds.across, lattice)
+                    let along = try gradients(seed: seeds.along, lattice)
                     values.place(across)
                     values.place(along)
                     values.value([lattice.origin, lattice.origin])
@@ -504,7 +515,7 @@
         mutating func gradients(seed: [UInt64], _ lattice: Picture.Renderer.Lattice) throws(Picture.Renderer.Error) -> UInt32 {
             let count = lattice.count
             guard count > 0 else { return empty }
-            let table = try take(words: count * 4)
+            let table = try take(words: Picture.Renderer.WebGPU.product(count, 4))
             var bound = Picture.Renderer.WebGPU.Bound()
             bound.place(table)
             bound.value(seed)
@@ -526,7 +537,6 @@
             if spread.box != box { try settle(spread) }
             let result = spread.box == box ? spread : try copied(box, from: spread)
             if spreadAcross.place != result.place, spreadAcross.place != sheet.place { retire(spreadAcross.place) }
-            if spread.place != result.place, spread.place != sheet.place, spread.place != spreadAcross.place { retire(spread.place) }
             return result
         }
 
@@ -540,16 +550,17 @@
         ) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
             var result = sheet
             guard let back = Picture.Renderer.CPU.State(transform: transform, mask: nil).inverse else { throw .unsupported }
-            var first = 0
-            while first < grains.count {
-                let some = grains[first..<Swift.min(first + Self.grains, grains.count)]
+            var rest = grains[...]
+            while !rest.isEmpty {
+                let some = rest.prefix(Self.grains)
+                rest = rest.dropFirst(Self.grains)
                 var values = Picture.Renderer.WebGPU.Bound()
                 values.value(box.corners)
                 values.value(SIMD4<Float>(Float(back[0, 0]), Float(back[0, 1]), Float(back[0, 2]), 0))
                 values.value(SIMD4<Float>(Float(back[1, 0]), Float(back[1, 1]), Float(back[1, 2]), 0))
                 values.value(some.map { SIMD4<Float>(Float($0.size), Float($0.amount), 0, 0) })
                 values.value(some.flatMap { [$0.seed.first, $0.seed.second] })
-                values.value(Int32(some.count))
+                values.value(Int32(clamping: some.count))
                 let field = Picture.Renderer.WebGPU.Field(stage: "grit", frame: box, values: values.words)
                 let changes: Shader.WebGPU.Texture =
                     if let found = fields[field] {
@@ -562,11 +573,10 @@
                 var bound = Picture.Renderer.WebGPU.Bound()
                 bound.value(box.corners)
                 bound.value(result.box.corners)
-                bound.value(Int32(some.count))
+                bound.value(Int32(clamping: some.count))
                 let made = try staged("grained", over: box, bound, textures: [texture, changes])
                 if result.place != sheet.place { retire(result.place) }
                 result = made
-                first += Self.grains
             }
             return result
         }
@@ -580,9 +590,9 @@
             guard let plan = try Picture.Renderer.Reduction(blur, under: transform, over: box) else { return nil }
             try settle(sheet)
             let grid = SIMD4<Int32>(Int32(clamping: plan.left), Int32(clamping: plan.top), Int32(clamping: plan.columns), Int32(clamping: plan.rows))
-            let factor = SIMD2<Int32>(Int32(plan.factors.across), Int32(plan.factors.down))
+            let factor = SIMD2<Int32>(Int32(clamping: plan.factors.across), Int32(clamping: plan.factors.down))
             let smallBox = Picture.Renderer.CPU.Box(left: 0, top: 0, right: plan.columns, bottom: plan.rows)
-            let small = Picture.Renderer.WebGPU.Canvas(box: smallBox, place: try take(words: smallBox.area * Picture.Renderer.WebGPU.Canvas.words))
+            let small = try taken(over: smallBox)
             var shrink = Picture.Renderer.WebGPU.Bound()
             shrink.place(sheet.place)
             shrink.value(sheet.box.corners)
@@ -593,7 +603,7 @@
             let spreadAcross = try spread(plan.across, small, over: small.box, down: false)
             let spread = try self.spread(plan.down, spreadAcross, over: small.box, down: true)
             try settle(spread)
-            let result = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
+            let result = try taken(over: box)
             var grow = Picture.Renderer.WebGPU.Bound()
             grow.place(spread.place)
             grow.value(grid)
@@ -621,7 +631,7 @@
             var bound = Picture.Renderer.WebGPU.Bound()
             bound.value(frame.corners)
             bound.value(source.box.corners)
-            bound.value(SIMD4<Int32>(Int32(columns), Int32(rows), down ? 1 : 0, Int32(offsets.count)))
+            bound.value(SIMD4<Int32>(Int32(clamping: columns), Int32(clamping: rows), down ? 1 : 0, Int32(clamping: offsets.count)))
             bound.place(try take(offsets))
             bound.place(try take(parameters))
             return try staged("spread", over: frame, bound, textures: [texture])
@@ -636,38 +646,38 @@
             _ spots: [Picture.Renderer.WebGPU.Atlas.Spot?],
             settled: Bool = true
         ) throws(Picture.Renderer.Error) {
-            var canvases = [Picture.Renderer.WebGPU.Canvas?](repeating: nil, count: plan.sheets.count)
-            var masks = [(cpu: Picture.Renderer.CPU.Mask, gpu: Picture.Renderer.WebGPU.Mask)?](repeating: nil, count: plan.clips.count)
-            canvases[0] = canvas
+            var canvases = [0: canvas]
+            var masks: [Int: (cpu: Picture.Renderer.CPU.Mask, gpu: Picture.Renderer.WebGPU.Mask)] = [:]
 
             func mask(_ clipping: Picture.Renderer.Plan.Clipping) -> (cpu: Picture.Renderer.CPU.Mask, gpu: Picture.Renderer.WebGPU.Mask)? {
                 guard case .clip(let clip) = clipping else { return nil }
                 return masks[clip]
             }
-            func state(_ index: Int) -> Picture.Renderer.WebGPU.State {
-                let state = plan.states[index]
+            func state(_ index: Int) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.State {
+                let state = try Picture.Renderer.WebGPU.element(index, of: plan.states)
                 return .init(cpu: Picture.Renderer.CPU.State(transform: state.transform, mask: nil, studio: state.studio), mask: mask(state.clip)?.gpu)
             }
 
-            var next = 0
-            var place = 0
-            while place < plan.commands.count {
-                let command = plan.commands[place]
-                place += 1
+            var laid = covered[...]
+            var places = spots[...]
+            var commands = ArraySlice(plan.commands)
+            var passed = 0
+            while let command = commands.popFirst() {
+                let place = passed
+                passed &+= 1
                 switch command {
                 case .shape(_, let sheet, let index):
-                    while next < covered.count, covered[next].command == place - 1 {
-                        let one = next
-                        next += 1
-                        guard let canvas = canvases[sheet], let spot = spots[one] else { continue }
-                        try draw(covered[one].covered, spot, on: canvas, state(index))
+                    while let one = laid.first, one.command == place {
+                        laid = laid.dropFirst()
+                        guard case let spot?? = places.popFirst(), let canvas = canvases[sheet] else { continue }
+                        try draw(one.covered, spot, on: canvas, state(index))
                     }
 
                 case .sprites, .scene, .pane, .layer:
                     throw .unsupported
 
                 case .clip(let index):
-                    let clip = plan.clips[index]
+                    let clip = try Picture.Renderer.WebGPU.element(index, of: plan.clips)
                     let made = try Picture.Renderer.CPU.Mask(clip, within: mask(clip.outer)?.cpu)
                     masks[index] = (made, Picture.Renderer.WebGPU.Mask(box: made.box, place: try take(made.values)))
 
@@ -675,28 +685,29 @@
                     masks[index] = nil
 
                 case .open(let index):
-                    let sheet = plan.layers[index].content
-                    canvases[sheet] = try blank(plan.sheets[sheet].box)
+                    let sheet = try Picture.Renderer.WebGPU.element(index, of: plan.layers).content
+                    canvases[sheet] = try blank(Picture.Renderer.WebGPU.element(sheet, of: plan.sheets).box)
 
                 case .step(let step):
                     guard let sheet = canvases[step.from] else { continue }
-                    let box = plan.sheets[step.to].box
+                    let box = try Picture.Renderer.WebGPU.element(step.to, of: plan.sheets).box
                     var grains: [Picture.Effect.Grain] = []
                     var last = step
                     if case .grain(let grain) = step.effect {
                         grains.append(grain)
-                        while place < plan.commands.count, case .step(let following) = plan.commands[place], following.layer == step.layer,
-                            case .grain(let grain) = following.effect, plan.sheets[following.to].box == box
+                        while case .step(let following)? = commands.first, following.layer == step.layer,
+                            case .grain(let grain) = following.effect, try Picture.Renderer.WebGPU.element(following.to, of: plan.sheets).box == box
                         {
                             grains.append(grain)
                             last = following
-                            place += 1
+                            commands = commands.dropFirst()
+                            passed &+= 1
                         }
                     }
                     let made: Picture.Renderer.WebGPU.Canvas
                     if grains.isEmpty {
                         guard let inverse = Picture.Renderer.CPU.State(transform: step.transform, mask: nil).inverse else { continue }
-                        let cpu = try Picture.Renderer.CPU.Step.steps(step.effect, step.transform, inverse)[step.ordinal]
+                        let cpu = try Picture.Renderer.WebGPU.element(step.ordinal, of: Picture.Renderer.CPU.Step.steps(step.effect, step.transform, inverse))
                         made = try applied(cpu, step.effect, to: sheet, over: box, under: step.transform)
                     } else {
                         made = try grained(grains, sheet, over: box, under: step.transform)
@@ -706,10 +717,10 @@
                     canvases[last.to] = made
 
                 case .composite(let index):
-                    let layer = plan.layers[index]
+                    let layer = try Picture.Renderer.WebGPU.element(index, of: plan.layers)
                     guard let sheet = canvases[layer.result], let canvas = canvases[layer.onto] else { continue }
                     canvases[layer.result] = nil
-                    let mask = mask(plan.states[layer.state].clip)?.gpu
+                    let mask = mask(try Picture.Renderer.WebGPU.element(layer.state, of: plan.states).clip)?.gpu
                     let blends: (kind: Int32, [Shader.WebGPU.Blend])?
                     switch (Picture.Renderer.index(layer.layer.operator), Picture.Renderer.index(layer.layer.blend)) {
                     case (3, 0): blends = (0, [.over])
@@ -769,15 +780,14 @@
                 covered = one.covered
                 held[found]?.seen = number
             } else {
-                covered = try Self.covered(shape, transform, reach, binned: false)
+                covered = try Self.covered(shape, transform, reach)
                 name = next
-                next += 1
+                next &+= 1
                 known[key] = name
                 held[name] = .init(key: key, covered: covered, spots: nil, seen: number)
             }
             for index in covered.indices {
-                guard let paint = covered[index].stroke ? shape.stroke?.paint : shape.fill?.paint else { continue }
-                covered[index].paint = paint
+                if let paint = covered[index].stroke ? shape.stroke?.paint : shape.fill?.paint { covered[index].paint = paint }
             }
             return (name, covered)
         }
@@ -785,8 +795,7 @@
         static func covered(
             _ shape: Picture.Shape,
             _ transform: Picture.Transform,
-            _ reach: Picture.Renderer.CPU.Box,
-            binned: Bool = true
+            _ reach: Picture.Renderer.CPU.Box
         ) throws(Picture.Renderer.Error) -> [Picture.Renderer.WebGPU.Covered] {
             let cpu = Picture.Renderer.CPU.State(transform: transform, mask: nil)
             guard cpu.inverse != nil else {
@@ -799,8 +808,7 @@
                 let area = Picture.Renderer.CPU.Canvas.bounds(of: path).intersection(reach)
                 if area.area > 0 {
                     let rings = try Picture.Renderer.Edges.filling(path)
-                    let made = Picture.Renderer.Edges(rings, evenOdd: fill.rule == .evenodd, in: area)
-                    let edges = binned ? try made.binned(rows: area.height) : made
+                    let edges = Picture.Renderer.Edges(rings, evenOdd: fill.rule == .evenodd, in: area)
                     covered.append(.init(paint: fill.paint, area: area, coverage: .edges(edges)))
                 }
             }
@@ -810,8 +818,7 @@
                 if let outer, let rings = try Picture.Renderer.Edges.stroking(shape.path, with: stroke.pen, tolerance: tolerance) {
                     let area = outer.intersection(reach)
                     if area.area > 0 {
-                        let made = Picture.Renderer.Edges(rings, under: transform, evenOdd: false, in: area)
-                        let edges = binned ? try made.binned(rows: area.height) : made
+                        let edges = Picture.Renderer.Edges(rings, under: transform, evenOdd: false, in: area)
                         covered.append(.init(paint: stroke.paint, area: area, coverage: .edges(edges), stroke: true))
                     }
                 } else {
@@ -833,11 +840,7 @@
             _ state: Picture.Renderer.WebGPU.State
         ) throws(Picture.Renderer.Error) {
             guard let inverse = state.cpu.inverse else { return }
-            if case .image(let image) = covered.paint {
-                try paint(image, spot, inverse, on: canvas, state)
-            } else {
-                try paint(covered.paint, spot, inverse, on: canvas, state)
-            }
+            try paint(covered.paint, spot, inverse, on: canvas, state)
         }
 
         mutating func paint(
@@ -863,7 +866,7 @@
                 let down = linear.end[1] - linear.start[1]
                 let length = across * across + down * down
                 if length > 0 {
-                    kind[0] = 1
+                    kind.x = 1
                     ramp = made
                     gradient = SIMD4(
                         Float((map.xx * across + map.yx * down) / length),
@@ -879,7 +882,7 @@
                 let made = Picture.Gradient.Ramp(radial.gradient)
                 let radius = radial.radius
                 if radius > 0 {
-                    kind[0] = 2
+                    kind.x = 2
                     ramp = made
                     color = SIMD4(Float(map.xx / radius), Float(map.xy / radius), Float((map.x0 - radial.center[0]) / radius), 0)
                     gradient = SIMD4(Float(map.yx / radius), Float(map.yy / radius), Float((map.y0 - radial.center[1]) / radius), 0)
@@ -887,10 +890,10 @@
                     color = made.pixel(at: Float(0.0)).lanes
                 }
 
-            case .image:
-                return
+            case .image(let image):
+                return try self.paint(image, spot, inverse, on: canvas, state)
             }
-            kind[2] = Int32(ramp?.pixels.count ?? 0)
+            kind.z = Int32(clamping: ramp?.pixels.count ?? 0)
             var bound = Picture.Renderer.WebGPU.Bound()
             bound.place(canvas.place)
             bound.value(canvas.box.corners)
@@ -913,7 +916,7 @@
             bound.value(spot.corner)
             bound.value(spot.sides)
             guard let within = Self.within(area, of: canvas) else { return }
-            try draw(.init(vertex: "whole", fragment: "brush", blend: .over), vertices: 3, bound, textures: [pages[spot.page ?? 0]], within: within, on: canvas)
+            try draw(.init(vertex: "whole", fragment: "brush", blend: .over), vertices: 3, bound, textures: [page(spot.page)], within: within, on: canvas)
         }
     }
 
@@ -926,7 +929,7 @@
         }
 
         mutating func lowered(_ texture: Shader.WebGPU.Texture, over box: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
-            let canvas = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
+            let canvas = try taken(over: box)
             var bound = Picture.Renderer.WebGPU.Bound()
             bound.place(canvas.place)
             bound.value(box.corners)
@@ -960,7 +963,7 @@
         }
 
         mutating func blank(_ box: Picture.Renderer.CPU.Box) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
-            let canvas = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
+            let canvas = try taken(over: box)
             sheets[canvas.place] = spare(for: box)
             waiting[canvas.place] = .init(clear: .zero)
             return canvas
@@ -972,12 +975,12 @@
             _ bound: Picture.Renderer.WebGPU.Bound,
             textures: [Shader.WebGPU.Texture?]
         ) throws(Picture.Renderer.Error) -> Picture.Renderer.WebGPU.Canvas {
-            let canvas = Picture.Renderer.WebGPU.Canvas(box: box, place: try take(words: box.area * Picture.Renderer.WebGPU.Canvas.words))
+            let canvas = try taken(over: box)
             let texture = spare(for: box)
             sheets[canvas.place] = texture
-            Shader.WebGPU.Pass.begin(texture, clear: .zero)
+            begin(texture, clear: .zero)
             try draw(.init(vertex: "whole", fragment: fragment), vertices: 3, bound, textures: textures)
-            Shader.WebGPU.Pass.end()
+            end()
             return canvas
         }
 
@@ -987,20 +990,20 @@
             _ bound: Picture.Renderer.WebGPU.Bound
         ) throws(Picture.Renderer.Error) -> Shader.WebGPU.Texture {
             let texture = Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: box.width)), rows: Cardinal(UInt(clamping: box.height)))
-            Shader.WebGPU.Pass.begin(texture, clear: .zero)
+            begin(texture, clear: .zero)
             try draw(.init(vertex: "whole", fragment: fragment), vertices: 3, bound)
-            Shader.WebGPU.Pass.end()
+            end()
             return texture
         }
 
         mutating func emit(_ place: UInt32) {
             guard let one = waiting.removeValue(forKey: place) else { return }
-            if let texture = sheets[place], one.clear != nil || !one.draws.isEmpty {
-                Shader.WebGPU.Pass.begin(texture, clear: one.clear)
+            if let texture = sheets[place] {
+                begin(texture, clear: one.clear)
                 for draw in one.draws {
-                    draw.stage.draw(vertices: Cardinal(UInt(clamping: draw.vertices)), instances: 1, bases: draw.bases, textures: draw.textures, within: draw.within)
+                    self.draw(draw.stage, vertices: draw.vertices, bases: draw.bases, textures: draw.textures, within: draw.within)
                 }
-                Shader.WebGPU.Pass.end()
+                end()
             }
             for texture in one.after { pooled(texture) }
         }
@@ -1070,7 +1073,7 @@
             within area: SIMD4<Int32>? = nil
         ) throws(Picture.Renderer.Error) {
             let stage = try pipelines.stage(drawing)
-            stage.draw(vertices: Cardinal(UInt(clamping: vertices)), instances: Cardinal(UInt(clamping: instances)), bases: try bases(bound), textures: textures, within: area)
+            draw(stage, vertices: vertices, instances: instances, bases: try bases(bound), textures: textures, within: area)
         }
 
         package mutating func carried(
@@ -1082,9 +1085,10 @@
         ) throws(Picture.Renderer.Error) {
             let box = Picture.Renderer.CPU.Box(left: 0, top: 0, right: width, bottom: height)
             guard box.area > 0, pixels.count == box.area else { throw .unsupported }
-            heap.reset(to: Ordinal(UInt(clamping: mark)))
+            reset(to: mark)
             taken = [:]
             spare = [:]
+            let count = try Picture.Renderer.WebGPU.Canvas.words(in: box)
             let words = pixels.flatMap { pixel -> [UInt32] in
                 let lanes = SIMD4<Float16>(pixel.lanes)
                 return [UInt32(lanes.x.bitPattern) | UInt32(lanes.y.bitPattern) << 16, UInt32(lanes.z.bitPattern) | UInt32(lanes.w.bitPattern) << 16]
@@ -1093,22 +1097,19 @@
             let first = Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: width)), rows: Cardinal(UInt(clamping: height)))
             let second = Shader.WebGPU.Texture(columns: Cardinal(UInt(clamping: width)), rows: Cardinal(UInt(clamping: height)))
             try raise(source, into: first)
-            Shader.WebGPU.Pass.begin(second, clear: .zero)
+            begin(second, clear: .zero)
             var bound = Picture.Renderer.WebGPU.Bound()
             bound.value(SIMD4<Float>(offset.x, offset.y, 0, 0))
             try draw(.init(vertex: "whole", fragment: "shown"), vertices: 3, bound, textures: [first])
-            Shader.WebGPU.Pass.end()
+            end()
             let canvas = try lowered(second, over: box)
-            first.release()
-            second.release()
-            Shader.WebGPU.submit()
-            Shader.WebGPU.read(
+            release(first)
+            release(second)
+            submit()
+            read(
                 at: canvas.place,
-                words: Cardinal(UInt(clamping: box.area * Picture.Renderer.WebGPU.Canvas.words)),
-                { words in
-                    guard let words else { return landed(nil) }
-                    landed(Picture.Renderer.WebGPU.Canvas.pixels(words))
-                }
+                words: count,
+                { landed(Picture.Renderer.WebGPU.Canvas.carried($0)) }
             )
         }
     }

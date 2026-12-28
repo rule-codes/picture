@@ -45,7 +45,9 @@
             guard let a = short.place, let b = long.place else { return own.pixel }
             let spread = ((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)).squareRoot()
             let count = count(for: spread)
-            guard count > 1, let spectrum = table.element(at: count), let start = indices.starts.element(at: count) else { return own.pixel }
+            guard count > 1, let spectrum = table.element(at: count), let start = indices.starts.element(at: count),
+                let (_, sampled) = indices.indices.split(at: start)
+            else { return own.pixel }
             var red: Float = 0
             var green: Float = 0
             var blue: Float = 0
@@ -57,7 +59,7 @@
             let p0 = a
             let p1 = read
             let p2 = b
-            for (index, weight) in zip(indices.indices.dropFirst(start), spectrum.weights) {
+            for (index, weight) in zip(sampled, spectrum.weights) {
                 let pixel: Picture.Pixel
                 if agreeing {
                     let n = index.value

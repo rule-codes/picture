@@ -116,6 +116,16 @@ extension `Picture CPU Tests` {
         }
 
         @Test
+        func `A corner that reaches just as far as its limit is pointed, and one a step further is cut off`() throws {
+            let path = Self.open([Tests.at(0, 0), Tests.at(10, 0), Tests.at(10, 10)])
+            let reach = 1 / 0.5.squareRoot()
+            for (limit, corners) in [(reach, 4), (reach.nextDown, 3)] {
+                let rings = try Edges.stroking(path, with: .init(width: 2, join: .miter(limit: .init(limit)), cap: .butt), tolerance: 0.05)
+                #expect(rings?.last?.count == corners)
+            }
+        }
+
+        @Test
         func `A turn to within a millionth of straight back is left, and one a little wider is drawn`() throws {
             func rings(_ rise: Double) throws -> Int? {
                 let path = Self.open([Tests.at(0, 0), Tests.at(1, 0), Tests.at(0, rise)])
@@ -159,7 +169,19 @@ extension `Picture CPU Tests` {
                 #expect(Edges.area(both) == 4)
                 #expect(both.allSatisfy { (2...4).contains($0.x) && (1...3).contains($0.y) })
             }
-            #expect(Edges.clipped(subject, by: [(5, 0), (6, 0), (6, 4)]).isEmpty)
+            #expect(Edges.clipped(subject, by: [(6, 4), (5, 0), (6, 0)]).isEmpty)
+        }
+
+        @Test
+        func `A shape is added turning one way and taken out turning the other, and one without area is neither`() {
+            let square: Edges.Polygon = [(0, 0), (2, 0), (2, 2), (0, 2)]
+            var polygons: [Edges.Polygon] = []
+            for polygon: Edges.Polygon in [square, square.reversed(), [], [(0, 0), (1, 1), (3, 3)]] {
+                Edges.add(polygon, to: &polygons)
+                Edges.subtract(polygon, from: &polygons)
+            }
+            #expect(polygons.map(Edges.area) == [4, -4, 4, -4])
+            #expect(Edges.area([]) == 0)
         }
 
         @Test

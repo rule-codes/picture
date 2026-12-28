@@ -105,6 +105,30 @@
         }
 
         @Test
+        func `The bounds of sprites, panes, groups and layers hold what each draws`() throws {
+            let sprites = Picture.Sprites(
+                [.init(center: Tests.at(20, 20), radius: 5, color: Tests.red), .init(center: Tests.at(100, 100), radius: 0, color: Tests.red)],
+                profile: .hard
+            )
+            let filled = Tests.fill(Self.square, .black)
+            let region = Picture.Plane.Region.rectangle(.init(llx: 10, lly: 10, urx: 30, ury: 30), radius: 4)
+            let inside = Box(left: 10, top: 10, right: 30, bottom: 30)
+            let pane = try #require(CPU.Canvas.bounds(of: .pane(Picture.Glass.Pane(region, glass: .init())), .identity))
+
+            #expect(CPU.Canvas.bounds(of: .sprites(sprites), .identity) == Box(left: 14, top: 14, right: 26, bottom: 26))
+            #expect(pane.intersection(inside) == inside)
+            #expect(CPU.Canvas.bounds(of: .group(.init([filled], transform: .translation(Vector([5, 0])))), .identity) == Box(left: 14, top: 9, right: 36, bottom: 31))
+            #expect(CPU.Canvas.bounds(of: .layer(.init([filled])), .identity) == Box(left: 9, top: 9, right: 31, bottom: 31))
+        }
+
+        @Test
+        func `A read of no raster, or at no place, is transparent`() {
+            #expect(CPU.Canvas.sample(.empty, .empty, 1, 1, edge: .extend) == .transparent)
+            #expect(CPU.Canvas.sample(Self.field().raster, Self.field().box, .nan, 1, edge: .extend) == .transparent)
+            #expect(CPU.Canvas.sample(Self.field().raster, Self.field().box, 50, 50, edge: .extend) == Self.white)
+        }
+
+        @Test
         func `A drawing under a mask changes no more than the mask's share`() throws {
             var canvas = Self.field()
             let mask = CPU.Mask(box: Box(left: 10, top: 10, right: 12, bottom: 11), values: [1, 0.5])

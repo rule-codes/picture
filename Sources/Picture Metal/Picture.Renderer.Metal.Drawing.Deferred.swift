@@ -267,7 +267,7 @@
                 return try grained([grain], sheet, over: box, under: transform)
 
             case (.field, .displacement(let displacement)):
-                let result = Picture.Renderer.Metal.Canvas(box: box, buffer: try buffer(box.area * Picture.Renderer.Metal.Canvas.stride))
+                let result = try taken(over: box)
                 var sheetBox = sheet.corners
                 var resultBox = result.corners
                 var field = try self.field(displacement, over: box, under: transform)
@@ -323,18 +323,23 @@
             let back = try Self.rows(state: transform, inverted: true)
             var across = back.across
             var down = back.down
-            var shapes = grains.map { SIMD4<Float>(Float($0.size), Float($0.amount), 0, 0) }
-            var seeds = grains.map { SIMD2<UInt64>($0.seed.first, $0.seed.second) }
-            var count = Int32(grains.count)
             var resultBox = result.corners
-            try Self.dispatch(encoding(), held == nil, gpu.grain, box.width, box.height) { encoder in
-                encoder.setBuffer(result.buffer, offset: 0, index: 0)
-                unsafe encoder.setBytes(&resultBox, length: 16, index: 1)
-                unsafe encoder.setBytes(&across, length: 16, index: 2)
-                unsafe encoder.setBytes(&down, length: 16, index: 3)
-                unsafe encoder.setBytes(&shapes, length: 16 * shapes.count, index: 4)
-                unsafe encoder.setBytes(&seeds, length: 16 * seeds.count, index: 5)
-                unsafe encoder.setBytes(&count, length: 4, index: 6)
+            var rest = grains[...]
+            while !rest.isEmpty {
+                let some = rest.prefix(Self.grains)
+                rest = rest.dropFirst(Self.grains)
+                var shapes = some.map { SIMD4<Float>(Float($0.size), Float($0.amount), 0, 0) }
+                var seeds = some.map { SIMD2<UInt64>($0.seed.first, $0.seed.second) }
+                var count = Int32(some.count)
+                try Self.dispatch(encoding(), held == nil || !rest.isEmpty, gpu.grain, box.width, box.height) { encoder in
+                    encoder.setBuffer(result.buffer, offset: 0, index: 0)
+                    unsafe encoder.setBytes(&resultBox, length: 16, index: 1)
+                    unsafe encoder.setBytes(&across, length: 16, index: 2)
+                    unsafe encoder.setBytes(&down, length: 16, index: 3)
+                    unsafe encoder.setBytes(&shapes, length: 16 * shapes.count, index: 4)
+                    unsafe encoder.setBytes(&seeds, length: 16 * seeds.count, index: 5)
+                    unsafe encoder.setBytes(&count, length: 4, index: 6)
+                }
             }
             return result
         }
@@ -371,7 +376,7 @@
         mutating func gradients(seed: SIMD2<UInt64>, _ block: Block) throws(Picture.Renderer.Error) -> any MTLBuffer {
             let count = Int(block.size.x) * Int(block.size.y) * Int(block.size.z)
             guard count > 0 else { return empty }
-            let table = try buffer(count * 16)
+            let table = try buffer(Self.size(count, 16))
             var seed = seed
             var origin = block.origin
             var size = block.size
@@ -396,10 +401,7 @@
             let (left, top, columns, rows) = (plan.left, plan.top, plan.columns, plan.rows)
             var grid = SIMD4<Int32>(Int32(clamping: left), Int32(clamping: top), Int32(clamping: columns), Int32(clamping: rows))
             var factor = SIMD2<Int32>(Int32(factors.0), Int32(factors.1))
-            let small = Picture.Renderer.Metal.Canvas(
-                box: Picture.Renderer.CPU.Box(left: 0, top: 0, right: columns, bottom: rows),
-                buffer: try buffer(columns * rows * Picture.Renderer.Metal.Canvas.stride)
-            )
+            let small = try taken(over: Picture.Renderer.CPU.Box(left: 0, top: 0, right: columns, bottom: rows))
             var sheetBox = sheet.corners
             try Self.dispatch(encoding(), held == nil, gpu.shrink, columns, rows) { encoder in
                 encoder.setBuffer(sheet.buffer, offset: 0, index: 0)
@@ -410,7 +412,7 @@
             }
             let spreadAcross = try spread(across, small, over: small.box, down: false)
             let spread = try self.spread(down, spreadAcross, over: small.box, down: true)
-            let result = Picture.Renderer.Metal.Canvas(box: box, buffer: try buffer(box.area * Picture.Renderer.Metal.Canvas.stride))
+            let result = try taken(over: box)
             var resultBox = result.corners
             try Self.dispatch(encoding(), held == nil, gpu.grow, box.width, box.height) { encoder in
                 encoder.setBuffer(spread.buffer, offset: 0, index: 0)
@@ -438,7 +440,7 @@
             guard columns > 0, rows > 0 else { return source }
             guard let (offsets, parameters) = spread.taps else { return source }
             guard offsets != [0] else { return source }
-            let target = Picture.Renderer.Metal.Canvas(box: frame, buffer: try buffer(frame.area * Picture.Renderer.Metal.Canvas.stride))
+            let target = try taken(over: frame)
             var shape = SIMD4<Int32>(Int32(columns), Int32(rows), down ? 1 : 0, Int32(offsets.count))
             var frameBox = target.corners
             var sourceBox = source.corners

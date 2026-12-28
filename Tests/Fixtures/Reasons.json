@@ -1,14 +1,14 @@
 [
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift init index",
-    "digest": "b155f680fd5578fd-c8a293abb39b0b50",
+    "digest": "b155f680fd5578fd-0e5304d972716c6d",
     "claim": "safe",
     "reason": "found is written only by the first two strides of Silhouette.init, which append one entry for each row below rows and column below columns, in this order. row runs in the stride around this line, inside the stride over columns, so columns is above 0, and this line holds the asked column within 0 and columns - 1.",
     "writer": 9619
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift distance index",
-    "digest": "63c9d583963958c9-235ab8b370999fa2",
+    "digest": "63c9d583963958c9-bdd02bd65b5e9db3",
     "claim": "safe",
     "reason": "distances is written only by Silhouette.init, which appends one entry for each row below rows and column below columns. The guard at the top of distance(_:_:) leaves when either is 0, and this line holds the row within 0 and rows - 1 and the column within 0 and columns - 1.",
     "writer": 9619
@@ -21,18 +21,53 @@
     "writer": 9619
   },
   {
-    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Grid.swift add index",
-    "digest": "d4375cd7396ba7a6-1f42c22a457b6534",
-    "claim": "safe",
-    "reason": "lists is written only here and in Grid.init, which appends one list for each whole(box.width) * whole(box.height), so the count stays columns * rows. reach is an intersection with box and is not empty (guard reach.area > 0), so its first and last pixel, less the edge of box and divided by side, give a row below rows and a column below columns.",
-    "writer": 9776
+    "place": "Sources/Picture Metal/Picture.Renderer.Metal.Drawing.swift Picture.Renderer.Metal.Drawing func commit nonisolated(unsafe)",
+    "digest": "56dd5e534619b816",
+    "claim": "owned",
+    "reason": "Not Sendable: MTLCommandBuffer is Metal's own protocol. sending and a Mutex: the compiler refuses both, since the buffer comes out of the stored property commands and stays in the drawing's region. An actor: commit() must stay synchronous, so that drawings are sent in their order. An atomic holds no such object. Why it is safe: commit() puts a new buffer in commands before this line and ends the only encoder, so the drawing never touches this one again; the completed handler is added before; and Finish.all runs its closure once, which is the only place left that uses it.",
+    "writer": 9779
   },
   {
-    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Spectra.swift traced precondition",
-    "digest": "87752924978b9977-35912addc15d96ae",
-    "claim": "safe",
-    "reason": "start is an element of indices.starts, which only Spectra.Indices.init writes, by `starts.append(indices.count)`: the count of an array, which is never below 0.",
-    "writer": 9776
+    "place": "Sources/Picture WebGPU/Picture.Renderer.WebGPU.Work.swift Picture.Renderer.WebGPU.Context.dispatch call",
+    "digest": "92f5efe6519deed2",
+    "claim": "unnoticeable",
+    "reason": "On every platform but WebAssembly the function of Shader WebGPU called here has an empty body (#if os(WASI)), so a test that runs elsewhere has nothing to notice; that the call is asked for, and with what, is held by note(_:) above it and the Work Tests. With this line deleted, 168 of 200 pictures fail in Picture WebGPU Fixture in a browser.",
+    "writer": 9779
+  },
+  {
+    "place": "Sources/Picture WebGPU/Picture.Renderer.WebGPU.Work.swift Picture.Renderer.WebGPU.Context.begin call",
+    "digest": "3795ceaa0ed58c35",
+    "claim": "unnoticeable",
+    "reason": "On every platform but WebAssembly the function of Shader WebGPU called here has an empty body (#if os(WASI)), so a test that runs elsewhere has nothing to notice; that the call is asked for, and with what, is held by note(_:) above it and the Work Tests. With this line deleted, 160 of 200 pictures fail in Picture WebGPU Fixture in a browser.",
+    "writer": 9779
+  },
+  {
+    "place": "Sources/Picture WebGPU/Picture.Renderer.WebGPU.Work.swift Picture.Renderer.WebGPU.Context.draw call",
+    "digest": "8c79735bd9b1acc8",
+    "claim": "unnoticeable",
+    "reason": "On every platform but WebAssembly the function of Shader WebGPU called here has an empty body (#if os(WASI)), so a test that runs elsewhere has nothing to notice; that the call is asked for, and with what, is held by note(_:) above it and the Work Tests. With this line deleted, 160 of 200 pictures fail in Picture WebGPU Fixture in a browser.",
+    "writer": 9779
+  },
+  {
+    "place": "Sources/Picture WebGPU/Picture.Renderer.WebGPU.Work.swift Picture.Renderer.WebGPU.Context.end call",
+    "digest": "c8fe20cde3d7824d",
+    "claim": "unnoticeable",
+    "reason": "On every platform but WebAssembly the function of Shader WebGPU called here has an empty body (#if os(WASI)), so a test that runs elsewhere has nothing to notice; that the call is asked for, and with what, is held by note(_:) above it and the Work Tests. In a browser no picture changes either: the script of Shader WebGPU ends an open pass before it begins another and before it sends the work.",
+    "writer": 9779
+  },
+  {
+    "place": "Sources/Picture WebGPU/Picture.Renderer.WebGPU.Work.swift Picture.Renderer.WebGPU.Context.submit call",
+    "digest": "484c3a75a498f6d1",
+    "claim": "unnoticeable",
+    "reason": "On every platform but WebAssembly the function of Shader WebGPU called here has an empty body (#if os(WASI)), so a test that runs elsewhere has nothing to notice; that the call is asked for, and with what, is held by note(_:) above it and the Work Tests. With this line deleted, 168 of 200 pictures fail in Picture WebGPU Fixture in a browser.",
+    "writer": 9779
+  },
+  {
+    "place": "Sources/Picture WebGPU/Picture.Renderer.WebGPU.Work.swift Picture.Renderer.WebGPU.Context.release call",
+    "digest": "5c323b50610669da",
+    "claim": "unnoticeable",
+    "reason": "On every platform but WebAssembly the function of Shader WebGPU called here has an empty body (#if os(WASI)), so a test that runs elsewhere has nothing to notice; that the call is asked for, and with what, is held by note(_:) above it and the Work Tests. In a browser it only frees the texture's memory: no work names a texture after it is released.",
+    "writer": 9779
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Canvas.swift raster precondition",
