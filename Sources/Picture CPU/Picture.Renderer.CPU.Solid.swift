@@ -3,6 +3,7 @@
     import Picture
     import Polygon
     import Ray
+    import Standard_Library_Extensions
 
     extension Picture.Renderer.CPU {
         struct Solid {
@@ -45,20 +46,16 @@
                 return nil
             }
             func crossing(_ triangle: Int) -> (parameter: Double, weights: Vector<3, Double>)? {
-                guard let crossing = triangles[triangle].intersection(with: ray), crossing.parameter > epsilon else { return nil }
+                guard let crossing = triangles.element(at: triangle)?.intersection(with: ray), crossing.parameter > epsilon else { return nil }
                 return crossing
             }
             guard
                 let found = hierarchy.nearest(
                     from: origin,
                     along: direction,
-                    hit: { triangle, before in
-                        guard let crossing = crossing(triangle), crossing.parameter < before else { return nil }
-                        return crossing.parameter
-                    }
-                ), let hit = crossing(found.primitive)
+                    hit: { triangle, _ in crossing(triangle)?.parameter }
+                ), let hit = crossing(found.primitive), let corners = normals.element(at: found.primitive)
             else { return nil }
-            let corners = normals[found.primitive]
             let mixed = corners[0].scaled(by: hit.weights[0]) + corners[1].scaled(by: hit.weights[1]) + corners[2].scaled(by: hit.weights[2])
             let length = mixed.length
             let normal = length > 0 ? mixed.scaled(by: 1 / length) : Vector([0, 0, 1])

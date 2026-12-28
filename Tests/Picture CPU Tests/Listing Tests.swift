@@ -402,6 +402,125 @@ extension `Picture CPU Tests` {
             #expect(CPU.Staged(scene, .init(transform: .translation(Vector([900, 0])), mask: nil), in: Self.box) == nil)
         }
 
+        static func square(_ side: Double, _ z: Double) throws -> Mesh<Point::Point<3, Double>> {
+            try Mesh(vertices: [Point([-side, -side, z]), Point([side, -side, z]), Point([side, side, z]), Point([-side, side, z])], faces: [Polygon(0, 1, 2, 3)])
+        }
+
+        @Test
+        func `Each shaded triangle names the light and the ramp of its own model, and a flat one names none`() throws {
+            let first = Picture.Scene.Material.Shade(ramp: .init(evenly: [.black, Tests.red]), direction: Vector([0, 0, 2]), sheen: 0.25, sharpness: 3)
+            let second = Picture.Scene.Material.Shade(ramp: .init(evenly: [.white, Tests.blue, .black]), direction: Vector([0, .infinity, 0]), sharpness: 1)
+            let scene = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([
+                .init(try Self.square(1, -8), material: .shaded(first)), .init(try Self.square(0.5, -7), material: .flat(Tests.red)),
+                .init(try Self.square(0.25, -6), material: .shaded(second)),
+            ])
+            let staged = try #require(CPU.Staged(scene, Self.state, in: Self.box))
+            let stops = staged.ramps.map { Float($0.pixels.count) }
+            try #require(stops.count == 2)
+            #expect(
+                staged.shades == [
+                    SIMD4(0, 0, 2, 2), SIMD4(0.25, 3, 0, stops[0]),
+                    SIMD4(0, .infinity, 0, 0), SIMD4(0, 1, stops[0], stops[1]),
+                ]
+            )
+            let rows = staged.opaque.rows
+            try #require(rows.count == 6 * 7)
+            #expect((0..<6).map { rows[$0 * 7 + 3].w } == [0, 0, -1, -1, 1, 1])
+            #expect((0..<6).allSatisfy { rows[$0 * 7 + 4].w == 0 && rows[$0 * 7 + 5].w == 0 })
+            #expect((0..<6).map { rows[$0 * 7 + 6] } == [.zero, .zero, CPU.components(Tests.red.pixel), CPU.components(Tests.red.pixel), .zero, .zero])
+            let lens = CPU.Lens(scene, .identity)
+            let corner = try #require(lens.raster(of: Vector([-1, -1, -8])))
+            #expect(abs(Double(rows[0].x) + Double(staged.area.left) - corner.x) < 1e-4 && abs(Double(rows[0].y) + Double(staged.area.top) - corner.y) < 1e-4)
+        }
+
+        @Test
+        func `Each triangle of glass with a body links to its own place in the solid light is traced through`() throws {
+            let glass = Picture.Glass(.body(.init(index: 1.5, abbe: 30)))
+            let scene = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([
+                .init(try Self.square(1.8, -9), material: .flat(Tests.blue)), try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.ball(glass),
+                .init(try Self.square(0.4, -3), material: .glass(.init(.skin(bend: 1)))), try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.slab(glass),
+            ])
+            let staged = try #require(CPU.Staged(scene, Self.state, in: Self.box))
+            let lens = CPU.Lens(scene, .identity)
+            func place(_ row: SIMD4<Float>) -> Vector<3, Double> { Vector([Double(row.x), Double(row.y), Double(row.z)]) }
+            var links: [Int: [Int]] = [:]
+            for triangle in stride(from: 0, to: staged.glass.rows.count, by: 6) {
+                let model = Int(staged.glass.rows[triangle + 3].w)
+                let link = Int(staged.glass.rows[triangle + 4].w)
+                links[model, default: []].append(link)
+                #expect(staged.glass.rows[triangle + 5].w == 0)
+                guard link >= 0 else { continue }
+                let centre = place(staged.models[model * 10 + 3])
+                for side in 0..<3 {
+                    let drawn = try #require(lens.raster(of: place(staged.solids[link * 6 + side]) + centre))
+                    let row = staged.glass.rows[triangle + side]
+                    #expect(abs(drawn.x - Double(row.x) - Double(staged.area.left)) < 1e-3 && abs(drawn.y - Double(row.y) - Double(staged.area.top)) < 1e-3)
+                    let normal = place(staged.solids[link * 6 + 3 + side])
+                    let facing = place(staged.glass.rows[triangle + 3 + side])
+                    #expect(normal.dot(facing) > 0.999 * normal.length * facing.length)
+                }
+            }
+            let ball = try #require(links[1]).count
+            #expect(links[2] == [-1, -1])
+            #expect(links[1]?.sorted() == Array(0..<ball) && links[3]?.sorted() == Array(ball..<(ball + 4)))
+            #expect(staged.solids.count == 6 * (ball + 4))
+            #expect(staged.models[10 + 9].x == 0 && Int(staged.models[30 + 9].x) * 2 == staged.indices.count)
+        }
+
+        @Test
+        func `The boxes light is traced through hold every triangle under them`() throws {
+            let glass = Picture.Glass(.body(.init(index: 1.5)))
+            let staged = try #require(
+                CPU.Staged(
+                    try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([
+                        try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.slab(glass),
+                        try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.ball(glass),
+                    ]),
+                    Self.state,
+                    in: Self.box
+                )
+            )
+            let nodes = staged.nodes.count / 2
+            let roots = [0, 1].map { Int(staged.models[$0 * 10 + 7].x) }
+            #expect(roots[0] == 0 && roots[1] > 0 && roots[1] < nodes)
+            func holds(_ node: Int, _ row: SIMD4<Float>) -> Bool {
+                let (lower, upper) = (staged.nodes[node * 2], staged.nodes[node * 2 + 1])
+                return lower.x <= row.x && lower.y <= row.y && lower.z <= row.z && row.x <= upper.x && row.y <= upper.y && row.z <= upper.z
+            }
+            var seen: [Int] = []
+            func walk(_ node: Int, under above: [Int]) {
+                let count = Int(staged.nodes[node * 2 + 1].w)
+                let link = Int(staged.nodes[node * 2].w)
+                guard count == 0 else {
+                    for triangle in link..<(link + count) {
+                        seen.append(triangle)
+                        for side in 0..<3 { #expect((above + [node]).allSatisfy { holds($0, staged.solids[triangle * 6 + side]) }) }
+                    }
+                    return
+                }
+                walk(node + 1, under: above + [node])
+                walk(link, under: above + [node])
+            }
+            for root in roots { walk(root, under: []) }
+            #expect(seen.sorted() == Array(0..<(staged.solids.count / 6)))
+        }
+
+        @Test(arguments: [(1.0, 9, 6), (0, 5, 2), (0.1, 5, 3), (1e9, 4098, 4098), (.infinity, 4098, 4098)])
+        func `Glass is outlined as far as its widest shadow that shows reaches, and no further than 4096 pixels`(_ softness: Double, _ grown: Int, _ reach: Int) throws {
+            let glass = Picture.Glass(.skin(bend: 1))
+            let shadows: [Picture.Glass.Shadow] = [
+                .init(color: .black, softness: softness, offset: Vector([-2, 1])),
+                .init(color: Tests.red.with(alpha: 0), softness: 40, offset: Vector([90, 90])),
+            ]
+            let scene = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat(
+                [.init(try Self.square(0.4, -3), material: .glass(glass))],
+                shadows: shadows
+            )
+            let wide = Box(left: -9000, top: -9000, right: 9000, bottom: 9000)
+            let staged = try #require(CPU.Staged(scene, Self.state, in: wide))
+            #expect(staged.outlined == staged.area.expanded(grown, grown) && staged.reach == reach)
+        }
+
         @Test
         func `Glass whose frost is no number has no level, and a scene without haze has none`() throws {
             let odd = Picture.Glass(.skin(bend: 1), frost: .nan, adaptation: .init(toward: .white, strength: 0.5))

@@ -6,7 +6,6 @@
             let model: Int
             let glass: Picture.Glass
             let corners: Corners
-            let front: Bool
         }
     }
 
@@ -16,10 +15,9 @@
             glass: Picture.Glass,
             normals: InlineArray<3, Vector<3, Double>>,
             divisors: InlineArray<3, Double>,
-            places: InlineArray<3, Vector<3, Double>>,
-            front: Bool
+            places: InlineArray<3, Vector<3, Double>>
         ) {
-            self.init(model: model, glass: glass, corners: Corners(normals: normals, divisors: divisors, places: places), front: front)
+            self.init(model: model, glass: glass, corners: Corners(normals: normals, divisors: divisors, places: places))
         }
     }
 #endif

@@ -2,6 +2,7 @@
     import Bounding
     import Color
     package import Picture
+    import Standard_Library_Extensions
 
     extension Picture.Renderer.CPU {
         package struct Staged {
@@ -43,7 +44,7 @@
             var places: [SIMD2<Int32>] = []
             var weights: [SIMD4<Float>] = []
             places.reserveCapacity(Picture.Renderer.CPU.Spectra.table.count)
-            weights.reserveCapacity(Picture.Renderer.CPU.Spectra.table.reduce(0) { $0 + $1.weights.count })
+            weights.reserveCapacity(Picture.Renderer.CPU.Spectra.table.reduce(0) { $0 &+ $1.weights.count })
             for spectrum in Picture.Renderer.CPU.Spectra.table {
                 places.append(SIMD2(Int32(clamping: weights.count), Int32(clamping: spectrum.wavelengths.count)))
                 for weight in spectrum.weights { weights.append(SIMD4(Float(weight.red), Float(weight.green), Float(weight.blue), 0)) }
@@ -71,7 +72,7 @@
             let clip = projection.coefficients
             let perspective = projection.kind == .perspective
             let infinity = perspective ? -clip[2][2] : clip[2][3]
-            let scale = abs(state.transform.linear.determinant).squareRoot()
+            let scale = state.transform.linear.determinant.magnitude.squareRoot()
             func corner(_ point: Point<3, Double>, _ divisor: Double) -> SIMD4<Float> {
                 SIMD4(Float(point[0] - Double(area.left)), Float(point[1] - Double(area.top)), Float(point[2] - infinity), Float(divisor))
             }
@@ -88,30 +89,30 @@
 
             var opaque = Listed()
             var shades: [SIMD4<Float>] = []
-            var shadeOf = [Int](repeating: -1, count: stage.ramps.count)
-            var starts: [Int] = [0]
+            var places: [SIMD2<Float>] = []
+            places.reserveCapacity(stage.ramps.count)
             var total = 0
             for ramp in stage.ramps {
-                total += ramp.pixels.count
-                starts.append(total)
+                places.append(SIMD2(Float(total), Float(ramp.pixels.count)))
+                total &+= ramp.pixels.count
             }
-            for (number, triangle) in stage.opaque.enumerated() {
-                let facet = stage.lights[number]
+            var written = -1
+            for ((triangle, facet), color) in zip(zip(stage.opaque, stage.lights), stage.colors) {
                 var shade: Float = -1
                 if let facet {
-                    if shadeOf[facet.ramp] < 0 {
-                        shadeOf[facet.ramp] = shades.count / 2
+                    if facet.ramp != written, let place = places.element(at: facet.ramp) {
+                        written = facet.ramp
                         let reach = facet.shade.reach.isFinite ? facet.shade.reach : 0
                         shades.append(row(facet.shade.toward, Float(reach)))
-                        shades.append(SIMD4(Float(facet.shade.sheen), Float(facet.shade.power), Float(starts[facet.ramp]), Float(stage.ramps[facet.ramp].pixels.count)))
+                        shades.append(SIMD4(Float(facet.shade.sheen), Float(facet.shade.power), place.x, place.y))
                     }
-                    shade = Float(shadeOf[facet.ramp])
+                    shade = Float(shades.count / 2 - 1)
                 }
                 for side in (0..<3) { opaque.rows.append(corner(triangle[side], facet?.divisors[side] ?? 1)) }
                 for side in (0..<3) {
                     opaque.rows.append(facet.map { row(turned($0.normals[side], $0.eye), side == 0 ? shade : 0) } ?? SIMD4(0, 0, 0, side == 0 ? -1 : 0))
                 }
-                opaque.rows.append(Picture.Renderer.CPU.components(stage.colors[number]))
+                opaque.rows.append(Picture.Renderer.CPU.components(color))
             }
             opaque.list(Picture.Renderer.CPU.Stage.tiles(stage.opaque, over: area))
 
@@ -122,12 +123,14 @@
             var nodes: [SIMD4<Float>] = []
             var solids: [SIMD4<Float>] = []
             var indices: [Float] = []
-            var placed = [Int](repeating: -1, count: stage.surfaces.count)
-            var numbers = [[Int]](repeating: [], count: scene.models.count)
-            for (number, surface) in stage.surfaces.enumerated() { numbers[surface.model].append(number) }
-            for (number, model) in scene.models.enumerated() {
+            var placed: [Int] = []
+            placed.reserveCapacity(stage.surfaces.count)
+            var rest = stage.surfaces[...]
+            for ((number, model), eye) in zip(scene.models.enumerated(), eyes) {
+                let own = Array(rest.prefix { $0.model == number })
+                rest = rest.dropFirst(own.count)
                 guard case .glass(let glass, _) = model.material else {
-                    models += repeatElement(SIMD4<Float>.zero, count: 10)
+                    for _ in 0..<10 { models.append(.zero) }
                     continue
                 }
                 let shading = Picture.Glass.Shading(glass, studio: state.studio)
@@ -137,33 +140,37 @@
                 let strength = shading.adaptation.map { Float(Swift.min(Swift.max($0.strength, 0), 1)) } ?? 0
                 models.append(Picture.Renderer.CPU.components(shading.tint))
                 models.append(SIMD4(shading.gain, shading.saturation, strength, shading.target))
-                guard let body = glass.body, let measure = Picture.Renderer.CPU.Body(model, eye: eyes[number], lens: lens, scale: scale), !numbers[number].isEmpty else {
+                guard let body = glass.body, let measure = Picture.Renderer.CPU.Body(model, eye: eye, lens: lens, scale: scale),
+                    case let solid = Picture.Renderer.CPU.Solid(own, eye: eye), let root = solid.hierarchy.nodes.first?.box
+                else {
                     models.append(SIMD4(Float(shading.through), 0, bend, 0))
-                    models += repeatElement(SIMD4<Float>.zero, count: 4)
+                    for _ in 0..<4 { models.append(.zero) }
                     models.append(SIMD4(0, 0, 0, Float(level)))
-                    models += repeatElement(SIMD4<Float>.zero, count: 2)
+                    for _ in 0..<2 { models.append(.zero) }
+                    for _ in own { placed.append(-1) }
                     continue
                 }
-                let own = numbers[number].map { stage.surfaces[$0] }
-                let solid = Picture.Renderer.CPU.Solid(own, eye: eyes[number])
-                let root = solid.hierarchy.nodes[0].box
                 let centre = Vector<3, Double>([(root.lower[0] + root.upper[0]) / 2, (root.lower[1] + root.upper[1]) / 2, (root.lower[2] + root.upper[2]) / 2])
                 let size = (root.upper - root.lower).length
                 let base = nodes.count / 2
                 let first = solids.count / 6
                 for node in solid.hierarchy.nodes {
-                    let link = node.count > 0 ? first + node.first : base + node.second
+                    let link = node.count > 0 ? first &+ node.first : base &+ node.second
                     let slack = Float(size) * 1e-6
                     let lower = row(node.box.lower - centre, Float(link)) - SIMD4(slack, slack, slack, 0)
                     let upper = row(node.box.upper - centre, Float(node.count)) + SIMD4(slack, slack, slack, 0)
                     nodes.append(lower)
                     nodes.append(upper)
                 }
+                var links = [Int](repeating: -1, count: own.count)
                 for (position, primitive) in solid.hierarchy.order.enumerated() {
-                    placed[numbers[number][primitive]] = first + position
-                    for side in (0..<3) { solids.append(row(own[primitive].corners.places[side] - centre)) }
-                    for side in (0..<3) { solids.append(row(solid.normals[primitive][side])) }
+                    if primitive >= 0, primitive < links.count, let surface = own.element(at: primitive), let normals = solid.normals.element(at: primitive) {
+                        links[primitive] = first &+ position
+                        for side in (0..<3) { solids.append(row(surface.corners.places[side] - centre)) }
+                        for side in (0..<3) { solids.append(row(normals[side])) }
+                    }
                 }
+                placed += links
                 models.append(SIMD4(Float(shading.through), 1, 0, Float(measure.thickness)))
                 models.append(row(centre, Float(measure.plane - centre[2])))
                 for row in lens.rows(around: centre, from: area) { models.append(row) }
@@ -175,12 +182,13 @@
             }
 
             var glass = Listed()
-            for (number, triangle) in stage.glass.enumerated() {
-                let surface = stage.surfaces[number]
-                for side in (0..<3) { glass.rows.append(corner(triangle[side], surface.corners.divisors[side])) }
-                for side in (0..<3) {
-                    let last = side == 0 ? Float(surface.model) : (side == 1 ? Float(placed[number]) : 0)
-                    glass.rows.append(row(turned(surface.corners.normals[side], eyes[surface.model]), last))
+            for ((triangle, surface), link) in zip(zip(stage.glass, stage.surfaces), placed) {
+                if let eye = eyes.element(at: surface.model) {
+                    for side in (0..<3) { glass.rows.append(corner(triangle[side], surface.corners.divisors[side])) }
+                    for side in (0..<3) {
+                        let last = side == 0 ? Float(surface.model) : (side == 1 ? Float(link) : 0)
+                        glass.rows.append(row(turned(surface.corners.normals[side], eye), last))
+                    }
                 }
             }
             if !stage.glass.isEmpty { glass.list(Picture.Renderer.CPU.Stage.tiles(stage.glass, over: area)) }
@@ -193,10 +201,10 @@
                 for shadow in scene.shadows where shadow.color.alpha > 0 {
                     let fading = 4 * Swift.max(shadow.softness, 0) * scale
                     soft = Swift.max(soft, fading)
-                    shadowed = Swift.max(shadowed, (abs(shadow.offset[0]) + abs(shadow.offset[1])) * scale + fading)
+                    shadowed = Swift.max(shadowed, (shadow.offset[0].magnitude + shadow.offset[1].magnitude) * scale + fading)
                 }
             }
-            let grown = Int(Swift.min(shadowed, 4096)) + 2
+            let grown = Picture.Renderer.CPU.Box.held(Swift.min(shadowed, 4096).rounded(.down)) + 2
             self.init(
                 area: area,
                 depth: SIMD4(Float(projection.depth.range.upperBound - infinity), Float(haze?.density ?? 0), Float(measured), perspective ? 1 : 0),
@@ -212,7 +220,7 @@
                 frosts: levels.map { $0 * scale },
                 aside: Swift.max(area.width, area.height) / 2,
                 outlined: area.expanded(grown, grown).intersection(state.reach(in: box)),
-                reach: Int(Swift.min(soft, 4096).rounded(.up)) + 2
+                reach: Picture.Renderer.CPU.Box.pixels(Swift.min(soft, 4096)) + 2
             )
         }
     }
@@ -227,7 +235,7 @@
             }
             let (origin, right, up) = (moved(0, 0), moved(1, 0), moved(0, 1))
             func row(_ across: Double, _ along: Double, _ still: Double) -> SIMD4<Float> {
-                func entry(_ column: Int) -> Double { across * clip[0][column] + along * clip[1][column] + still * clip[3][column] }
+                func entry(_ column: Finite.Ordinal<4>) -> Double { across * clip[0][column] + along * clip[1][column] + still * clip[3][column] }
                 let last = entry(0) * centre[0] + entry(1) * centre[1] + entry(2) * centre[2] + entry(3)
                 return SIMD4(Float(entry(0)), Float(entry(1)), Float(entry(2)), Float(last))
             }
