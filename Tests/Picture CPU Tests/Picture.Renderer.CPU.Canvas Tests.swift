@@ -178,9 +178,66 @@
             return Picture.Scene(camera: .init(projection: projection), viewport: .init(llx: 0, lly: 0, urx: 40, ury: 40), models: models, haze: haze, shadows: shadows)
         }
 
-        static func plate(_ x: Double, _ y: Double, side: Double, sides: [Polygon<Tagged<Point<3, Double>, Ordinal>>] = [Polygon(0, 1, 2, 3)]) throws -> Mesh<Point<3, Double>> {
+        static func plate(_ x: Double, _ y: Double, side: Double, depth z: Double = -5, sides: [Polygon<Tagged<Point<3, Double>, Ordinal>>] = [Polygon(0, 1, 2, 3)]) throws -> Mesh<Point<3, Double>> {
             let h = side / 2
-            return try Mesh(vertices: [.init([x - h, y - h, -5]), .init([x + h, y - h, -5]), .init([x + h, y + h, -5]), .init([x - h, y + h, -5])], faces: sides)
+            return try Mesh(vertices: [.init([x - h, y - h, z]), .init([x + h, y - h, z]), .init([x + h, y + h, z]), .init([x - h, y + h, z])], faces: sides)
+        }
+
+        @Test
+        func `Under half a mask a pane's shadow darkens deep beneath the pane as it does at its rim`() throws {
+            let region = Picture.Plane.Region.rectangle(.init(llx: 0, lly: 0, urx: 80, ury: 80), radius: 2)
+            let shadow = Picture.Glass.Shadow(color: Picture.Color(red: 0, green: 0, blue: 0, alpha: 0.5), softness: 0, offset: Vector([0, 0]))
+            let box = Box(left: 0, top: 0, right: 80, bottom: 80)
+            var canvas = CPU.Canvas(box, repeating: Self.white)
+            let half = CPU.State(transform: .identity, mask: CPU.Mask(box: box, values: [Float](repeating: 0.5, count: box.area)))
+            try canvas.draw(Picture.Glass.Pane(region, glass: .init(.skin(bend: 0)), thickness: 4, boundary: 2, shadows: [shadow]), half)
+
+            #expect(Tests.close(canvas[40, 40], Tests.pixel(0.875, 0.875, 0.875, 1)))
+            #expect(Tests.close(canvas[40, 40], canvas[6, 40]))
+        }
+
+        @Test
+        func `Normals are alike up to a stated turn`() {
+            let across = Vector<3, Double>([1, 0, 0])
+            #expect(CPU.Canvas.alike(across, Vector([0.9995, 0, 0.031])))
+            #expect(!CPU.Canvas.alike(across, Vector([0.9994, 0, 0.034])))
+        }
+
+        @Test
+        func `A face exactly at the far plane is drawn, flat or glass`() throws {
+            let glass = Picture.Glass(.skin(bend: 0), tint: Picture.Color(red: 1, green: 0, blue: 0, alpha: 0.5))
+            for (material, expected) in [
+                (Picture.Scene.Material.flat(Tests.red), Tests.red.pixel), (.glass(glass), Picture.Glass.Shading(glass).pixel(over: Self.white)),
+            ] {
+                var canvas = Self.field()
+                try canvas.draw(Self.scene([.init(Self.plate(0, 0, side: 2, depth: -10), material: material)]), Self.still)
+                #expect(Tests.close(canvas[20, 20], expected))
+            }
+        }
+
+        static func lines() throws -> CPU.Canvas {
+            let box = Self.field().box
+            return try CPU.Canvas(box: box, pixels: (0..<box.area).map { $0.isMultiple(of: 2) ? Self.white : Picture.Color.black.pixel })
+        }
+
+        @Test
+        func `A level plate of clear glass shows lines of one pixel sharp`() throws {
+            var canvas = try Self.lines()
+            try canvas.draw(Self.scene([.init(Self.plate(0, 0, side: 2), material: .glass(.init(.skin(bend: 0))))]), Self.still)
+            #expect(Tests.close(canvas[20, 20], Self.white) && Tests.close(canvas[21, 20], Picture.Color.black.pixel))
+        }
+
+        @Test
+        func `Glass half hidden behind a face within one pixel shows on the other half alone`() throws {
+            let glass = Picture.Glass(.skin(bend: 0), tint: .black)
+            let cover = Picture.Scene.Model(try Self.plate(-0.95, 0, side: 2, depth: -2), material: .flat(Tests.red))
+            var canvas = Self.field()
+            try canvas.draw(Self.scene([.init(Self.plate(0, 0, side: 2), material: .glass(glass)), cover]), Self.still)
+
+            #expect(canvas[19, 20] == Tests.red.pixel)
+            #expect(Tests.close(canvas[21, 20], Picture.Color.black.pixel))
+            let edge = canvas[20, 20]
+            #expect(edge.color.red > 0.3 && edge.color.red < 0.7)
         }
 
         @Test

@@ -454,7 +454,7 @@
                         let region = Picture.Renderer.CPU.Slab.unshared(region)
                         return { x, y, old in
                             let bound = coarse.bound(x, y)
-                            guard bound.upper > -(shift + 1.5), bound.lower < shift + far + 1 else { return old }
+                            guard state.mask != nil || bound.upper > -(shift + 1.5), bound.lower < shift + far + 1 else { return old }
                             let point = Picture.Renderer.CPU.point(inverse, Double(x) + 0.5, Double(y) + 0.5)
                             let moved = Picture.Plane.Point<2>([point[0] - shadow.offset[0], point[1] - shadow.offset[1]])
                             let share = Float(shadow.share(at: region.distance(to: moved))) * strength
@@ -710,9 +710,7 @@
                     guard let first = bent(row, column) else { return false }
                     let last = Picture.Renderer.CPU.samples - 1
                     for (down, across) in [(0, last), (last, 0), (last, last)] {
-                        guard let other = bent(row &+ down, column &+ across), other.model == first.model,
-                            other.normal.dot(first.normal) >= Picture.Renderer.CPU.Canvas.smooth
-                        else { return false }
+                        guard let other = bent(row &+ down, column &+ across), other.model == first.model, Self.alike(first.normal, other.normal) else { return false }
                     }
                     return true
                 } taken: { row, column -> (weights: InlineArray<3, Double>, surface: Picture.Renderer.CPU.Surface.Corners, glazing: Glazing)? in
@@ -763,7 +761,9 @@
             }
         }
 
-        static let smooth = 0.9995
+        static func alike(_ first: Vector<3, Double>, _ second: Vector<3, Double>) -> Bool {
+            second.dot(first) >= 0.9995
+        }
 
         static func central(_ index: Int) -> Bool {
             index % Picture.Renderer.CPU.samples == Picture.Renderer.CPU.samples / 2
@@ -882,7 +882,8 @@
             given: Picture.Renderer.CPU.Mask? = nil,
             beneath: [Self] = []
         ) throws(Picture.Renderer.Error) {
-            var canvases = [0: self]
+            var canvases: [Int: Self] = [:]
+            canvases[0] = self
             var masks: [Int: Picture.Renderer.CPU.Mask] = [:]
             self = Self(.empty, repeating: .transparent)
             defer { if let drawn = canvases[0] { self = drawn } }
