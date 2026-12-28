@@ -646,7 +646,8 @@
             _ spots: [Picture.Renderer.WebGPU.Atlas.Spot?],
             settled: Bool = true
         ) throws(Picture.Renderer.Error) {
-            var canvases = [0: canvas]
+            var canvases: [Int: Picture.Renderer.WebGPU.Canvas] = [:]
+            canvases[0] = canvas
             var masks: [Int: (cpu: Picture.Renderer.CPU.Mask, gpu: Picture.Renderer.WebGPU.Mask)] = [:]
 
             func mask(_ clipping: Picture.Renderer.Plan.Clipping) -> (cpu: Picture.Renderer.CPU.Mask, gpu: Picture.Renderer.WebGPU.Mask)? {
