@@ -364,9 +364,9 @@
         }
 
         @Test
-        func `Picture.Smear.callAsFunction(_:in:) allocates 6`() {
-            // CEILING: The box's corners, the moved outline, its path (two), the fill's box and the returned array.
-            Self.record("Picture.Smear.callAsFunction(_:in:)", expected: 6) { Benchmark.consume(Self.pictureInput139.callAsFunction(Self.pictureInput73, in: Self.pictureInput16)) }
+        func `Picture.Smear.callAsFunction(_:in:) allocates 4`() {
+            // CEILING: The moved outline, its path, the fill's box and the returned array.
+            Self.record("Picture.Smear.callAsFunction(_:in:)", expected: 4) { Benchmark.consume(Self.pictureInput139.callAsFunction(Self.pictureInput73, in: Self.pictureInput16)) }
         }
 
         @Test
@@ -472,9 +472,9 @@
         }
 
         @Test
-        func `Picture.Element.image(_:in:scale:samples:sampling:edge:onto:) allocates 6`() {
+        func `Picture.Element.image(_:in:scale:samples:sampling:edge:onto:) allocates 5`() {
             // CEILING: The boxed drawing and its list of pictures, the path of the corners and the element box.
-            Self.record("Picture.Element.image(_:in:scale:samples:sampling:edge:onto:)", expected: 6) {
+            Self.record("Picture.Element.image(_:in:scale:samples:sampling:edge:onto:)", expected: 5) {
                 do { Benchmark.consume(try Picture.Element.image(Self.handPicture, in: Self.handRectangle, scale: 1, onto: Self.handCorners)) } catch {}
             }
         }
@@ -649,14 +649,6 @@
         }
 
         @Test
-        func `Picture.Scene.Camera.looking(at:from:up:projection:) makes no allocation`() {
-            #expect(Self.handProjection != nil)
-            Self.record("Picture.Scene.Camera.looking(at:from:up:projection:)", expected: 0) {
-                if let projection = Self.handProjection { Benchmark.consume(Picture.Scene.Camera.looking(at: Self.handSpace, from: Point::Point<3, Double>([0, 0, 4]), projection: projection)) }
-            }
-        }
-
-        @Test
         func `Picture.Scene.Camera.clip(_:in:) makes no allocation`() {
             #expect(Self.handCamera != nil)
             Self.record("Picture.Scene.Camera.clip(_:in:)", expected: 0) { if let camera = Self.handCamera { Benchmark.consume(camera.clip(Self.handSpace)) } }
@@ -753,34 +745,6 @@
         }
 
         @Test
-        func `Picture.Scene.Camera.perspective(fieldOfView:aspect:near:far:depth:view:) makes no allocation`() {
-            Self.record("Picture.Scene.Camera.perspective(fieldOfView:aspect:near:far:depth:view:)", expected: 0) {
-                Benchmark.consume(Picture.Scene.Camera.perspective(fieldOfView: Self.handFieldOfView, aspect: 1, near: 1, far: 100, depth: .unit))
-            }
-        }
-
-        @Test
-        func `Picture.Scene.Camera.perspective(focal:viewport:near:far:depth:view:) makes no allocation`() {
-            Self.record("Picture.Scene.Camera.perspective(focal:viewport:near:far:depth:view:)", expected: 0) {
-                Benchmark.consume(Picture.Scene.Camera.perspective(focal: 8, viewport: Self.handRectangle, near: 1, far: 100, depth: .unit))
-            }
-        }
-
-        @Test
-        func `Picture.Scene.Camera.perspective(distance:scale:viewport:near:far:depth:) makes no allocation`() {
-            Self.record("Picture.Scene.Camera.perspective(distance:scale:viewport:near:far:depth:)", expected: 0) {
-                Benchmark.consume(Picture.Scene.Camera.perspective(distance: 4, scale: 2, viewport: Self.handRectangle, near: 1, far: 100, depth: .unit))
-            }
-        }
-
-        @Test
-        func `Picture.Scene.Camera.perspective(distance:fieldOfView:viewport:near:far:depth:) makes no allocation`() {
-            Self.record("Picture.Scene.Camera.perspective(distance:fieldOfView:viewport:near:far:depth:)", expected: 0) {
-                Benchmark.consume(Picture.Scene.Camera.perspective(distance: 4, fieldOfView: Self.handFieldOfView, viewport: Self.handRectangle, near: 1, far: 100, depth: .unit))
-            }
-        }
-
-        @Test
         func `Picture.Scene.position(of:in:) makes no allocation`() {
             #expect(Self.handScene != nil)
             Self.record("Picture.Scene.position(of:in:)", expected: 0) {
@@ -817,10 +781,10 @@
         }
 
         @Test
-        func `Picture.Scene.projected(_:in:tolerance:) allocates 12`() {
+        func `Picture.Scene.projected(_:in:tolerance:) allocates 4`() {
             #expect(Self.handScene != nil)
-            // CEILING: The flattened path and, for each subpath, its vertices, points, lines and the returned path.
-            Self.record("Picture.Scene.projected(_:in:tolerance:)", expected: 12) {
+            // CEILING: The flattened path and, for each subpath, its lines and the returned path.
+            Self.record("Picture.Scene.projected(_:in:tolerance:)", expected: 4) {
                 if let scene = Self.handScene {
                     do { Benchmark.consume(try scene.projected(Self.pictureInput5, in: Matrix<4, 4, Double>.translation(Vector([0, 0, -4])), tolerance: .quantized(0.5))) } catch {}
                 }

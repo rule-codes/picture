@@ -38,10 +38,10 @@ extension Picture.Gradient.Ramp {
         guard !pixels.isEmpty else { return nil }
         return Painter.Ramp.value(
             at: parameter,
-            count: Int32(pixels.count),
+            count: Int32(clamping: pixels.count),
             empty: (from: 0, to: 0, fraction: Float(0)),
-            bound: { bounds[Int($0)] },
-            reciprocal: { reciprocals[Int($0)] },
+            bound: { Self.entry(of: Int($0), in: bounds) },
+            reciprocal: { Self.entry(of: Int($0), in: reciprocals) },
             value: { (from: Int($0), to: Int($0), fraction: Float(0)) },
             mixing: { (from: $0.from, to: $1.from, fraction: $2) }
         )
@@ -50,12 +50,17 @@ extension Picture.Gradient.Ramp {
     public func pixel(at parameter: Float) -> Picture.Pixel {
         Painter.Ramp.value(
             at: parameter,
-            count: Int32(pixels.count),
+            count: Int32(clamping: pixels.count),
             empty: .transparent,
-            bound: { bounds[Int($0)] },
-            reciprocal: { reciprocals[Int($0)] },
-            value: { pixels[Int($0)] },
+            bound: { Self.entry(of: Int($0), in: bounds) },
+            reciprocal: { Self.entry(of: Int($0), in: reciprocals) },
+            value: { Self.entry(of: Int($0), in: pixels) },
             mixing: { $0.interpolated(to: $1, at: $2) }
         )
     }
+}
+
+extension Picture.Gradient.Ramp {
+    @inline(__always)
+    static func entry<Value>(of stop: Int, in values: [Value]) -> Value { values[stop] }
 }

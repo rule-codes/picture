@@ -195,4 +195,27 @@ extension `Picture Tests`.`A glass adapts to its backdrop and lights its rim` {
         #expect(Tests.close(after.a, before.a, within: 2e-3) && Tests.close(after.b, before.b, within: 2e-3))
         #expect(toward.pixel(Picture.Color.white.pixel) == Picture.Color.white.pixel)
     }
+
+    @Test
+    func `A ray that starts at the foot or outside meets nothing, and one level to an upright rim leaves through it`() throws {
+        let slab = Picture.Glass.Pane(
+            .rectangle(.init(llx: 0, lly: 0, urx: 200, ury: 100), radius: 0),
+            glass: Picture.Glass(.body(.init(index: 1.5))),
+            thickness: 20,
+            boundary: 0
+        )
+        let passage = slab.passage(at: Picture.Plane.Point<2>([190, 50]))
+        let right = Vector<3, Double>([1, 0, 0])
+        #expect(passage.next(from: Vector([190, -50, 0]), along: Vector([0, 0, -1]), on: .inside) == nil)
+        #expect(passage.next(from: Vector([190, -50, 10]), along: right, on: .outside) == nil)
+        let wall = try #require(passage.next(from: Vector([190, -50, 10]), along: right, on: .inside))
+        #expect(wall.distance == 10)
+        #expect(wall.point == Vector([200, -50, 10]))
+        let along = try #require(passage.next(from: Vector([190, -50, 0]), along: right, on: .inside))
+        #expect(along.distance == 10 && along.point == Vector([200, -50, 0]))
+        let foot = try #require(passage.next(from: Vector([190, -50, 10]), along: Vector([0, 0, -1]), on: .inside))
+        #expect(foot.distance == 10 && foot.point == Vector([190, -50, 0]) && foot.normal == Vector([0, 0, -1]))
+        let top = try #require(passage.next(from: Vector([100, -50, 10]), along: Vector([0, 0, 1]), on: .inside))
+        #expect(top.distance == 10 && top.point == Vector([100, -50, 20]) && top.normal == Vector([0, 0, 1]))
+    }
 }

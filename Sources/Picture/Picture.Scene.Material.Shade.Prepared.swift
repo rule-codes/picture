@@ -22,7 +22,7 @@ extension Picture.Scene.Material.Shade.Prepared {
     }
 
     package func light(facing normal: Vector<3, Double>) -> Double {
-        guard let n = Picture.Scene.Material.Shade.facing(normal) else { return 0 + 0 }
+        guard let n = Picture.Scene.Material.Shade.facing(normal) else { return 0 }
         let cosine = reach > 0 && reach.isFinite ? Swift.max((n.0 * toward[0] + n.1 * toward[1] + n.2 * toward[2]) / reach, 0) : 0
         let edge = 1 - Swift.min(Swift.max(n.2, 0), 1)
         let falloff = edge > 0 ? Double.math.pow(edge, power) : (power == 0 ? 1 : 0)

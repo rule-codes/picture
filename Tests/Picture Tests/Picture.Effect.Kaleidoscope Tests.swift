@@ -104,6 +104,12 @@ extension `Picture Tests`.`A kaleidoscope of n mirrors is symmetric under them, 
     }
 
     @Test
+    func `A wedge whose number no count can hold has none`() {
+        let countless = Kaleidoscope(center: Self.center, segments: Cardinal(UInt(Int.max)), rotation: Angle.Radian.Value(1e-17))
+        #expect(countless.wedge(of: Tests.at(Self.center[0] + 5, Self.center[1])) == nil)
+    }
+
+    @Test
     func `Without spokes and seam the pixel is the one read, and a point in the first wedge is held`() {
         let plain = Kaleidoscope(center: Self.center, segments: 5, rotation: Angle.Radian.Value(0.2))
         let read = Tests.pixel(0.1, 0.2, 0.3, 0.9)
@@ -163,5 +169,21 @@ extension `Picture Tests`.`Values of a picture that hold at their edges` {
         let under = Picture.Glass.Pane.Passage(pane: body, entry: .init(point: Vector([20, -20, 8]), normal: Vector([.nan, .nan, .nan]), distance: 0))
         #expect(under.strongest(for: 1.5) == nil)
         #expect(under.offset(for: 1.5) == .zero && under.length == 0)
+    }
+
+    @Test
+    func `Without mirrors there is no wedge, no spoke and no seam, and the picture is read where it stands`() {
+        let none = Picture.Effect.Kaleidoscope(center: `Picture Tests`.at(3, 4), segments: 0, seam: .init(.black, width: 5))
+        let point = `Picture Tests`.at(7, 9)
+        #expect(none.wedge(of: point) == nil)
+        #expect(none.distance(of: point) == .infinity)
+        #expect(none.spoke(at: point, footprint: 1) == 0)
+        #expect(none.seam(at: point, footprint: 1) == 0)
+        #expect(none.source(of: point) == point)
+        #expect(none.holds(point))
+        let one = Picture.Effect.Kaleidoscope(center: `Picture Tests`.at(3, 4), segments: 1, seam: .init(.black, width: 5))
+        #expect(one.distance(of: one.center) == 0)
+        #expect(one.distance(of: `Picture Tests`.at(.infinity, 0)) == .infinity)
+        #expect(one.seam(at: one.center, footprint: 1) == 1)
     }
 }

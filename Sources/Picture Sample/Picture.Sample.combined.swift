@@ -10,11 +10,13 @@ extension Picture.Sample {
             .init(start: start, segments: [.line(.init(start: start, end: turn)), .line(.init(start: turn, end: at(12, 20)))], isClosed: false)
         ])
         let grain = Picture.Effect.grain(.init(seed: .init(3, 4), amount: 0.1, size: 1.2))
+        let threshold: [Picture.Effect] = [.threshold(.init(level: 0.3, knee: 0.2))]
+        let blur: [Picture.Effect] = [.blur(.init(deviation: 1.5))]
         let effects: [[Picture.Effect]] = [
-            [.blur(.init(deviation: 1.5))], [.displacement(.init(seed: .init(1, 2), frequency: 0.2, amplitude: 2))], [.blur(.init(deviation: 12))],
-            [.threshold(.init(level: 0.3, knee: 0.2))], [grain, grain], [.blur(.init(deviation: 0.35)), grain],
+            blur, [.displacement(.init(seed: .init(1, 2), frequency: 0.2, amplitude: 2))], [.blur(.init(deviation: 12))],
+            threshold, [grain, grain], [.blur(.init(deviation: 0.35)), grain],
         ]
-        let layers = effects.map { Picture.Element.layer(Picture.Layer(content, effects: $0, opacity: 0.5)) }
+        let layers = effects.map { half($0) }
         let narrow = Picture.Transform(rows: [[5, 0, -20], [0, 1, 0]])
         return [
             ("a part drawn finer than it is shown", Picture(backdrop + [.image(content, in: rectangle, scale: 1, samples: 2), .image(inner, in: rectangle, scale: 1, samples: 3)])),
@@ -23,9 +25,10 @@ extension Picture.Sample {
             ("layers one after another", Picture(backdrop + layers + layers)),
             (
                 "layers blurred in one direction, one after another",
-                Picture([.group(.init(Picture([layer(content), layer(content), layers[3], layers[0]]), transform: narrow))])
+                Picture([.group(.init(Picture([layer(content), layer(content), half(threshold), half(blur)]), transform: narrow))])
             ),
         ]
+        func half(_ effects: [Picture.Effect]) -> Picture.Element { .layer(Picture.Layer(content, effects: effects, opacity: 0.5)) }
         func layer(_ content: Picture) -> Picture.Element { .layer(Picture.Layer(content, effects: [.blur(.init(deviation: 0.2))], opacity: 0.5)) }
     }
 }

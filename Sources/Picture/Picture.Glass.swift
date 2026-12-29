@@ -57,7 +57,7 @@ extension Picture.Glass {
 
 extension Picture.Glass {
     public static func frosting(facing normal: Vector<3, Double>) -> Double {
-        let z = Swift.min(Swift.max(abs(normal[2]), 0), 1)
+        let z = Swift.min(Swift.max(normal[2].magnitude, 0), 1)
         return z.squareRoot()
     }
 }

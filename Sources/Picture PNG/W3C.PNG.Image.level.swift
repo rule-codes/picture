@@ -28,7 +28,7 @@
         }
 
         static func level(_ value: Float) -> Byte {
-            Byte(UInt8(((value > 0 ? Swift.min(value, 1) : 0) * 255 + 0.5).rounded(.down)))
+            Byte(UInt8(exactly: (Swift.min(value, 1) * 255 + 0.5).rounded(.down)) ?? 0)
         }
     }
 #endif

@@ -254,4 +254,10 @@ extension `Picture Tests`.`A stroke is the outline swift-geometry gives` {
         let fine = Picture.Shape.Stroke(.solid(.black), pen: .init(width: 1, join: .round, cap: .butt))
         #expect(throws: Picture.Plane.Path.Error.tolerance) { try fine.outline(of: Tests.square(10), tolerance: 0) }
     }
+
+    @Test
+    func `A circle whose radius is negative is an empty path`() {
+        #expect(Picture.Plane.Path.circle(center: `Picture Tests`.at(1, 2), radius: -1) == Picture.Plane.Path(subpaths: []))
+        #expect(Picture.Plane.Path.circle(center: `Picture Tests`.at(1, 2), radius: 1).subpaths.count == 1)
+    }
 }

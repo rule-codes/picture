@@ -32,8 +32,7 @@ extension Picture.Ink {
         get throws(Typesetting.Error) {
             let metrics = try Typesetting.Metrics(font: font, size: size)
             if let pitch = metrics.pitch { return pitch }
-            guard let capital = try text("M").glyphs.first else { return metrics.figure }
-            return capital.advance
+            return try text("M").glyphs.reduce(0) { $0 + $1.advance }
         }
     }
 }

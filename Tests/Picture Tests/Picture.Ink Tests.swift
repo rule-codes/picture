@@ -43,4 +43,14 @@ extension `Picture Tests`.`An ink sets text in its font at its size and tracking
         let red = Picture.Ink(Self.font, 14, Picture.Color(hex: 0xFF0000))
         #expect(red.size == 14 && red.color == Picture.Color(hex: 0xFF0000) && red.tracking == 0)
     }
+
+    @Test
+    func `A cell of fixed-pitch type is as wide as its space`() throws {
+        let font = ISO.`14496`.`22`.FontFile(
+            sketches: [.init(advance: 500), .init(advance: 600)],
+            mapping: [0x4D: 0, 0x20: 1],
+            os2: .init(version: 4, panose: [2, 0, 0, 9, 0, 0, 0, 0, 0, 0])
+        )
+        #expect(try Picture.Ink(font: font, size: 20, color: .white).cell == 12)
+    }
 }

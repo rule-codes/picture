@@ -49,21 +49,19 @@ extension Picture.Scene {
         let map = camera.map(of: model)
         let flat = try path.flattened(tolerance: tolerance)
         var subpaths: [Picture.Plane.Path.Subpath] = []
+        func place(_ vertex: Picture.Plane.Point<2>) -> Picture.Plane.Point<2>? {
+            position(of: Point::Point<3, Double>([vertex[0], vertex[1], 0]), through: map)?.point
+        }
         for subpath in flat.subpaths {
-            var vertices = [subpath.start]
+            guard let start = place(subpath.start) else { return nil }
+            var last = start
+            var lines: [Picture.Plane.Path.Segment] = []
+            lines.reserveCapacity(subpath.segments.count)
             for segment in subpath.segments {
-                guard case .line(let line) = segment else { continue }
-                vertices.append(line.end)
+                guard let end = segment.end.flatMap(place) else { return nil }
+                lines.append(.line(.init(start: last, end: end)))
+                last = end
             }
-            var points: [Picture.Plane.Point<2>] = []
-            for vertex in vertices {
-                guard let position = position(of: Point::Point<3, Double>([vertex[0], vertex[1], 0]), through: map) else { return nil }
-                points.append(position.point)
-            }
-            let lines = zip(points, points.dropFirst()).map { from, to in
-                Picture.Plane.Path.Segment.line(.init(start: from, end: to))
-            }
-            guard let start = points.first else { continue }
             subpaths.append(Picture.Plane.Path.Subpath(start: start, segments: lines, isClosed: subpath.isClosed))
         }
         return Picture.Plane.Path(subpaths: subpaths)
@@ -84,12 +82,13 @@ extension Picture.Scene {
 
         case .bands(let bands):
             guard bands > .zero else { return [.scene(self)] }
+            let places = self.places(among: Int(clamping: bands))
             return Picture(
-                self.members(Int(clamping: bands)).map { members in
+                Set(places).sorted().map { place in
                     var band = self
-                    band.models = members.map { models[$0] }
+                    band.models = Self.members(of: models, in: place, places)
                     var then = opened
-                    then.models = members.map { opened.models[$0] }
+                    then.models = Self.members(of: opened.models, in: place, places)
                     guard let zoom = band.smear(since: then) else { return .scene(band) }
                     return .layer(Picture.Layer([.scene(then)], effects: [.zoom(zoom)]))
                 }
@@ -100,8 +99,12 @@ extension Picture.Scene {
     func interpolated(since earlier: Picture.Scene, at share: Double) -> Self {
         var scene = self
         scene.camera = earlier.camera.interpolated(to: camera, at: share)
-        for index in models.indices where index < earlier.models.count {
-            scene.models[index].transform = Self.interpolated(earlier.models[index].transform, models[index].transform, at: share)
+        var placed = earlier.models[...]
+        scene.models = models.map { model in
+            guard let then = placed.popFirst() else { return model }
+            var model = model
+            model.transform = Self.interpolated(then.transform, model.transform, at: share)
+            return model
         }
         return scene
     }
@@ -115,7 +118,11 @@ extension Picture.Scene {
         return start.interpolated(to: end, at: share).matrix
     }
 
-    func members(_ count: Int) -> [[Int]] {
+    static func members(of models: [Model], in place: Int, _ places: [Int]) -> [Model] {
+        zip(models, places).compactMap { $1 == place ? $0 : nil }
+    }
+
+    func places(among count: Int) -> [Int] {
         let nearness: [Double?] = models.map { model in
             let vertices = model.mesh.vertices
             guard !vertices.isEmpty else { return nil }
@@ -123,20 +130,16 @@ extension Picture.Scene {
             let size = Double(vertices.count)
             let mean = Point::Point<3, Double>([total.x / size, total.y / size, total.z / size])
             let distance = camera.distance(of: mean, in: model.transform)
-            guard distance > 0, distance.isFinite else { return nil }
+            guard distance > 0, distance.isFinite, (1 / distance).isFinite else { return nil }
             return 1 / distance
         }
         let known = nearness.compactMap { $0 }
         let low = known.min() ?? 0
         let high = known.max() ?? 0
-        let bands = nearness.map { inverse -> Int in
+        return nearness.map { inverse in
             guard let inverse else { return count - 1 }
             guard high > low else { return 0 }
-            return Swift.min(count - 1, Int(((inverse - low) / (high - low) * Double(count)).rounded(.down)))
-        }
-        return (0..<count).compactMap { band in
-            let members = zip(models.indices, bands).filter { $0.1 == band }.map(\.0)
-            return members.isEmpty ? nil : members
+            return Swift.min(count - 1, Int(exactly: ((inverse - low) / (high - low) * Double(count)).rounded(.down)) ?? count - 1)
         }
     }
 
@@ -173,8 +176,8 @@ extension Picture.Scene {
             let y = scale * pair.now[1] + shift.y - pair.now[1]
             return (x * x + y * y).squareRoot()
         }
-        guard let largest = travel.max(), largest >= 1e-6, largest.isFinite else { return nil }
-        let amount = abs(1 - scale) >= 1e-6 ? 1 - scale : 1e-6
+        guard let largest = travel.max(), largest >= 0x1p-20, largest.isFinite else { return nil }
+        let amount = (1 - scale).magnitude >= 1e-6 ? 1 - scale : 1e-6
         let target = (x: scale * mean.x + shift.x, y: scale * mean.y + shift.y)
         return Picture.Effect.Zoom(
             center: Picture.Plane.Point<2>([mean.x + (target.x - mean.x) / amount, mean.y + (target.y - mean.y) / amount]),

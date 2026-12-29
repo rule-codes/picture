@@ -78,5 +78,14 @@ import Testing
             let hex = try Self.key(store, picture).hex
             #expect(hex == "1579e05af4f5549d39e9082b325e18a92646c716597d8596a38afd7725b90fbb")
         }
+
+        struct Unwritten: Picture.Image.Drawing {
+            func raster(through renderer: Picture.Renderer) throws(Picture.Renderer.Error) -> Raster<Picture.Pixel> { throw .unsupported }
+        }
+
+        @Test func `a picture that has no byte form has no key`() {
+            let picture: Picture = [.fill(Picture.Plane.Path(subpaths: []), .image(Picture.Image(Unwritten(), placement: Matrix<3, 3, Double>.identity)))]
+            #expect(Picture.Store(Self.cache, edition: "one").key(picture, width: 1, height: 1, over: .transparent, form: "raw") == nil)
+        }
     }
 #endif

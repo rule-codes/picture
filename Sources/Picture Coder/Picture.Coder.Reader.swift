@@ -28,7 +28,7 @@
         }
 
         public mutating func number() throws(Picture.Coder.Error) -> UInt64 {
-            guard let value = UInt64(bytes: bytes.prefix(8), endianness: .little) else { throw .ended }
+            guard bytes.count >= 8, let value = UInt64(bytes: bytes.prefix(8), endianness: .little) else { throw .ended }
             bytes.removeFirst(8)
             return value
         }
@@ -44,14 +44,16 @@
             }
         }
 
+        @inline(__always)
         public mutating func double() throws(Picture.Coder.Error) -> Double {
-            guard let value = Double(bytes: bytes.prefix(8), endianness: .little) else { throw .ended }
+            guard bytes.count >= 8, let value = Double(bytes: bytes.prefix(8), endianness: .little) else { throw .ended }
             bytes.removeFirst(8)
             return value
         }
 
+        @inline(__always)
         public mutating func float() throws(Picture.Coder.Error) -> Float {
-            guard let value = Float(bytes: bytes.prefix(4), endianness: .little) else { throw .ended }
+            guard bytes.count >= 4, let value = Float(bytes: bytes.prefix(4), endianness: .little) else { throw .ended }
             bytes.removeFirst(4)
             return value
         }
@@ -79,7 +81,7 @@
         }
 
         public mutating func array<Value: Picture.Coder.Coded>(_ type: Value.Type = Value.self) throws(Picture.Coder.Error) -> [Value] {
-            let count = Int(bitPattern: try count())
+            let count = Int(clamping: try count())
             var values: [Value] = []
             values.reserveCapacity(count)
             for _ in 0..<count { values.append(try Value(from: &self)) }
@@ -98,8 +100,8 @@
             }
         }
 
-        mutating func many<Value>(least: Int = 1, _ read: (inout Self) throws(Picture.Coder.Error) -> Value) throws(Picture.Coder.Error) -> [Value] {
-            let count = Int(bitPattern: try count(least: Cardinal(UInt(least))))
+        mutating func many<Value>(least: Cardinal = 1, _ read: (inout Self) throws(Picture.Coder.Error) -> Value) throws(Picture.Coder.Error) -> [Value] {
+            let count = Int(clamping: try count(least: least))
             var values: [Value] = []
             values.reserveCapacity(count)
             for _ in 0..<count { values.append(try read(&self)) }
@@ -116,14 +118,14 @@
         }
 
         mutating func tagged<Tag>(_ type: Tagged<Tag, Double>.Type = Tagged<Tag, Double>.self) throws(Picture.Coder.Error) -> Tagged<Tag, Double> {
-            guard let value = Tagged<Tag, Double>(bytes: bytes.prefix(8), endianness: .little) else { throw .ended }
+            guard bytes.count >= 8, let value = Tagged<Tag, Double>(bytes: bytes.prefix(8), endianness: .little) else { throw .ended }
             bytes.removeFirst(8)
             return value
         }
 
         public mutating func vector<let N: Int>(_ type: Vector<N, Double>.Type = Vector<N, Double>.self) throws(Picture.Coder.Error) -> Vector<N, Double> {
             var components = InlineArray<N, Double>(repeating: 0)
-            for index in 0..<N { components[index] = try double() }
+            for index in components.indices { components[index] = try double() }
             return Vector(components)
         }
 
@@ -131,8 +133,10 @@
             _ type: Matrix<Rows, Columns, Double>.Type = Matrix<Rows, Columns, Double>.self
         ) throws(Picture.Coder.Error) -> Matrix<Rows, Columns, Double> {
             var matrix = Matrix<Rows, Columns, Double>(rows: InlineArray(repeating: InlineArray(repeating: 0)))
-            for row in 0..<Rows {
-                for column in 0..<Columns { matrix.rows[row][column] = try double() }
+            for row in matrix.rows.indices {
+                var entries = InlineArray<Columns, Double>(repeating: 0)
+                for column in entries.indices { entries[column] = try double() }
+                matrix.rows[row] = entries
             }
             return matrix
         }
@@ -152,6 +156,7 @@
             return Picture.Color(red: red, green: green, blue: blue, alpha: alpha)
         }
 
+        @inline(__always)
         public mutating func pixel() throws(Picture.Coder.Error) -> Picture.Pixel {
             let (red, green, blue, alpha) = (try float(), try float(), try float(), try float())
             return Picture.Pixel(color: .init(red: red, green: green, blue: blue), alpha: alpha)
@@ -309,11 +314,12 @@
         public mutating func raster() throws(Picture.Coder.Error) -> Raster<Picture.Pixel> {
             let width = try cardinal()
             let height = try cardinal()
-            let (count, overflow) = Int(clamping: width).multipliedReportingOverflow(by: Int(clamping: height))
+            let (count, overflow) = Int(clamping: width).magnitude.multipliedReportingOverflow(by: Int(clamping: height).magnitude)
             guard !overflow, count <= bytes.count / 16 else { throw .invalid("Raster size") }
             var pixels: [Picture.Pixel] = []
-            pixels.reserveCapacity(count)
-            for _ in 0..<count { pixels.append(try pixel()) }
+            let whole = Int(clamping: count)
+            pixels.reserveCapacity(whole)
+            for _ in 0..<whole { pixels.append(try pixel()) }
             do throws(Raster<Picture.Pixel>.Error) {
                 return try Raster(width: width, height: height, pixels: pixels)
             } catch {
@@ -354,9 +360,7 @@
             let vertices = try many(least: 24) { (reader: inout Self) throws(Picture.Coder.Error) in try reader.point3() }
             let faces = try many(least: 8) { (reader: inout Self) throws(Picture.Coder.Error) -> Polygon<Index<Point::Point<3, Double>>> in
                 let indices = try reader.many(least: 8) { (reader: inout Self) throws(Picture.Coder.Error) in
-                    let index = try reader.number()
-                    guard let whole = UInt(exactly: index) else { throw .invalid("Mesh index") }
-                    return Index<Point::Point<3, Double>>(_unchecked: Ordinal(whole))
+                    Index<Point::Point<3, Double>>(_unchecked: Ordinal(try reader.cardinal()))
                 }
                 do throws(Polygon<Index<Point::Point<3, Double>>>.Error) {
                     return try Polygon(vertices: indices)

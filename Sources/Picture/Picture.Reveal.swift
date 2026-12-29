@@ -6,10 +6,10 @@ extension Picture {
         public var seeds: [Seed]
         public var key: Threefry.Key
         public var time: Double
-        public var harmonics: Int
+        public var harmonics: Cardinal
         public var roughness: Double
         public var drift: Double
-        public var points: Int
+        public var points: Cardinal
         public var softness: Double
         public var displacement: (amplitude: Double, frequency: Double)
 
@@ -27,10 +27,10 @@ extension Picture {
             self.seeds = seeds
             self.key = key
             self.time = time
-            self.harmonics = Int(bitPattern: harmonics)
+            self.harmonics = harmonics
             self.roughness = roughness
             self.drift = drift
-            self.points = Int(bitPattern: points)
+            self.points = points
             self.softness = softness
             self.displacement = displacement
         }
@@ -60,9 +60,13 @@ extension Picture.Reveal {
 
 extension Picture.Reveal {
     public func outline(_ index: Ordinal, inset: Double = 0) -> [Picture.Plane.Point<2>] {
-        let index = Int(bitPattern: index)
-        let seed = seeds[index]
-        let place = UInt64(bitPattern: Int64(index))
+        guard let place = Int(exactly: index), place < seeds.count else { return [] }
+        return outline(of: seeds[place], at: UInt64(clamping: place), inset: inset)
+    }
+
+    func outline(of seed: Seed, at place: UInt64, inset: Double) -> [Picture.Plane.Point<2>] {
+        let points = Int(clamping: points)
+        let harmonics = Int(clamping: harmonics)
         return (0..<points).map { step in
             let angle = 2 * Double.pi * Double(step) / Double(points)
             var rough = 0.0
@@ -79,21 +83,21 @@ extension Picture.Reveal {
     }
 
     public func mask(_ covering: W3C.Compositing.Operator = .destinationIn) -> Picture.Element {
-        let shapes: [Picture.Element] = seeds.indices.compactMap { index in
-            guard seeds[index].size > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(Ordinal(UInt(index)))) else { return nil }
+        let shapes: [Picture.Element] = seeds.enumerated().compactMap { index, seed in
+            guard seed.size > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(of: seed, at: UInt64(clamping: index), inset: 0)) else { return nil }
             return .fill(shape, .solid(.white))
         }
         return .layer(Picture.Layer(Picture(shapes), effects: edges(softness), operator: covering))
     }
 
     public func front(_ strengths: [Double], width: Double = 22, softness: Double = 6) -> Picture.Element {
-        let fills: [(index: Int, element: Picture.Element)] = seeds.indices.compactMap { index in
-            guard seeds[index].size > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(Ordinal(UInt(index)), inset: 0.03)) else { return nil }
+        let fills: [(index: Int, element: Picture.Element)] = seeds.enumerated().compactMap { index, seed in
+            guard seed.size > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(of: seed, at: UInt64(clamping: index), inset: 0.03)) else { return nil }
             return (index, .fill(shape, .solid(.white)))
         }
-        let rings: [Picture.Element] = seeds.indices.compactMap { index in
-            let strength = index < strengths.count ? strengths[index] : 0
-            guard strength > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(Ordinal(UInt(index)), inset: 0.012)) else { return nil }
+        let rings: [Picture.Element] = zip(seeds, strengths).enumerated().compactMap { index, pair in
+            let (seed, strength) = pair
+            guard strength > 0, let shape = Picture.Plane.Path.polygon(vertices: outline(of: seed, at: UInt64(clamping: index), inset: 0.012)) else { return nil }
             let stroke = Picture.Element.stroke(shape, .solid(Picture.Color.white.with(alpha: Float(strength))), width: width, join: .round, cap: .round)
             let others = fills.compactMap { $0.index == index ? nil : $0.element }
             let ring: [Picture.Element] = others.isEmpty ? [stroke] : [stroke, .layer(Picture.Layer(Picture(others), operator: .destinationOut))]

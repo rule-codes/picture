@@ -55,7 +55,14 @@ extension Picture.Scene.Camera.Pose {
             from: Vector([place[0], place[1], place[2]]),
             up: up
         )
-        self.init(rotation: Matrix<3, 3, Double>(rows: InlineArray { row in InlineArray { column in view.rows[row][column] } }), place: place)
+        self.init(
+            rotation: Matrix<3, 3, Double>(rows: [
+                [view[0, 0], view[0, 1], view[0, 2]],
+                [view[1, 0], view[1, 1], view[1, 2]],
+                [view[2, 0], view[2, 1], view[2, 2]],
+            ]),
+            place: place
+        )
     }
 }
 

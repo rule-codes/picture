@@ -68,4 +68,21 @@ extension `Picture Tests`.`A reveal is a mask that grows from its seeds` {
         #expect(ring.content.elements.count == 1)
         #expect(try Self.layer(Self.reveal.front([])).content.elements.isEmpty)
     }
+
+    @Test
+    func `A seed that is not there has no outline, and no points make none`() {
+        #expect(Self.reveal.outline(2).count == 96)
+        #expect(Self.reveal.outline(3).isEmpty)
+        #expect(Self.reveal.outline(Ordinal(UInt.max)).isEmpty)
+        var none = Self.reveal
+        none.points = 0
+        #expect(none.outline(0).isEmpty)
+    }
+
+    @Test
+    func `A seed without strength has no ring, and strengths past the seeds are nothing`() throws {
+        let rings = try Self.layer(Self.reveal.front([0, 0, 1, 1])).content.elements
+        #expect(rings == (try Self.layer(Self.reveal.front([0, 0, 1])).content.elements))
+        #expect(rings.count == 1)
+    }
 }

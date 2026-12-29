@@ -32,7 +32,7 @@ extension Picture.Glass.Adaptation {
             let found = Bottosson.Oklab.coordinates(red: held(pixel.color.red), green: held(pixel.color.green), blue: held(pixel.color.blue))
             place = (found.l, found.a, found.b)
         }
-        let share = Float(Swift.min(Swift.max(strength, 0), 1)) * abs(target - place.l)
+        let share = Float(Swift.min(Swift.max(strength, 0), 1)) * (target - place.l).magnitude
         guard share > 0 else { return pixel }
         let linear = Bottosson.Oklab.linear(l: place.l.interpolated(to: target, at: share), a: place.a, b: place.b)
         func held(_ value: Float) -> Float { Swift.min(Swift.max(value, 0), 1) }

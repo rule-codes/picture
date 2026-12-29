@@ -32,15 +32,9 @@
                     elements.append(.fill(Picture.Plane.Path(box, radius: .quantized(block.radius * module)), .solid(ink)))
                 }
             }
-            var marked: Set<Int> = []
-            for mark in marks {
-                for row in mark.row..<(mark.row + 7) {
-                    for column in mark.column..<(mark.column + 7) { marked.insert(row * size + column) }
-                }
-            }
-            for row in 0..<size {
-                for column in 0..<size where modules[row][column] && !bare(column, row) {
-                    guard !marked.contains(row * size + column) else { continue }
+            for (row, modules) in modules.enumerated() {
+                for (column, dark) in modules.enumerated() where dark && !bare(column, row) {
+                    guard !marks.contains(where: { 0..<7 ~= column &- $0.column && 0..<7 ~= row &- $0.row }) else { continue }
                     let centre = Picture.Plane.Point<2>([left + (Double(column) + 0.5) * module, top + (Double(row) + 0.5) * module])
                     elements.append(.fill(Picture.Plane.Path.circle(center: centre, radius: 0.47 * module), .solid(ink)))
                 }

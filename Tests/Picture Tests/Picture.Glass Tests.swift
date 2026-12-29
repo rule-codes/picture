@@ -48,4 +48,28 @@ extension `Picture Tests`.`A glass brightens, saturates, frosts and casts shadow
             }
         }
     }
+
+    @Test
+    func `A shadow far outside its edge is nothing, and a hard one ends at the edge`() {
+        let soft = Picture.Glass.Shadow(softness: 1.7)
+        #expect(soft.share(at: 699) > 0)
+        #expect(soft.share(at: 700) == 0)
+        let hard = Picture.Glass.Shadow(softness: 0)
+        #expect(hard.share(at: 0) == 1 && hard.share(at: 1e-9) == 0)
+    }
+
+    @Test
+    func `A skin bends the picture by its normal, and a body has no such offset`() {
+        let normal = Vector<3, Double>([0.6, 0.3, 0.7])
+        #expect(Picture.Glass(.skin(bend: 10)).offset(for: normal) == Vector([6, -3]))
+        #expect(Picture.Glass(.body(.init(index: 1.5))).offset(for: normal) == .zero)
+    }
+
+    @Test
+    func `Glass that adapts toward a clear colour goes to black`() {
+        let grey = Tests.pixel(0.5, 0.5, 0.5, 1)
+        let clear = Picture.Glass.Adaptation(toward: .clear, strength: 1).pixel(grey)
+        #expect(clear == Picture.Glass.Adaptation(toward: .black, strength: 1).pixel(grey))
+        #expect(clear.color.red < 0.5)
+    }
 }

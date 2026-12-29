@@ -19,7 +19,7 @@ extension Picture.Glass.Trace {
         next: (_ origin: Vector<3, Double>, _ direction: Vector<3, Double>, _ side: Side) -> Interface?,
         leaving: (Leaf) -> Void
     ) {
-        Refraction.Trace<Double>(interfaces: Int32(interfaces), least: least, branch: branch)
+        Refraction.Trace<Double>(interfaces: Int32(clamping: interfaces), least: least, branch: branch)
             .run(entering: .init(origin: surface.point, direction: sight), normal: surface.normal, index: index) { ray in
                 next(ray.origin, ray.direction, ray.inside ? .inside : .outside).map { .init(distance: $0.distance, normal: $0.normal) }
             } leaving: { ray in

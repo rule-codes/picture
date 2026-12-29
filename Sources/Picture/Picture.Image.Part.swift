@@ -35,25 +35,26 @@ extension Picture.Image.Part: Picture.Image.Drawing {
         let top = rectangle.lly.underlying
         let across = (rectangle.urx.underlying - left) * scale
         let down = (rectangle.ury.underlying - top) * scale
-        let fine = Swift.max(Int(clamping: samples), 1)
-        guard scale > 0, scale.isFinite, across > 0, down > 0, across.isFinite, down.isFinite,
-            across < Double(Int32.max / Int32(clamping: fine)), down < Double(Int32.max / Int32(clamping: fine))
+        let fine = Swift.max(Int(clamping: samples), 1).magnitude
+        let limit = UInt(Int32.max)
+        guard scale > 0, scale.isFinite, across > 0, down > 0,
+            let width = UInt(exactly: across.rounded(.up)), let height = UInt(exactly: down.rounded(.up)),
+            case (let wide, false) = width.multipliedReportingOverflow(by: fine), wide < limit,
+            case (let tall, false) = height.multipliedReportingOverflow(by: fine), tall < limit
         else { throw .unsupported }
-        let width = Int(across.rounded(.up))
-        let height = Int(down.rounded(.up))
         let zoom = scale * Double(fine)
         let moved = Picture.Transform(rows: [[zoom, 0, -left * zoom], [0, zoom, -top * zoom]])
         var raster = try Raster<Picture.Pixel>(
-            width: Cardinal(UInt(width * fine)),
-            height: Cardinal(UInt(height * fine)),
+            width: Cardinal(wide),
+            height: Cardinal(tall),
             over: .transparent
         )
         try renderer.render([.group(Picture.Group(picture, transform: moved))], into: &raster)
         if fine > 1 {
             guard
                 let reduced = raster.resampled(
-                    width: Cardinal(UInt(width)),
-                    height: Cardinal(UInt(height)),
+                    width: Cardinal(width),
+                    height: Cardinal(height),
                     .box,
                     mixing: { (from: Picture.Pixel, to: Picture.Pixel, parameter: Float) in
                         from.interpolated(to: to, at: parameter)

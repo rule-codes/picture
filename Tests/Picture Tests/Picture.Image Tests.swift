@@ -63,6 +63,19 @@ extension `Picture Tests`.`A picture kept as an image is drawn once, at a scale,
     }
 
     @Test
+    func `A side of as many pixels as a signed 32-bit number counts, samples included, is unsupported`() {
+        let most = Double(Int32.max)
+        for (rectangle, samples) in [
+            (Self.rectangle(0, 0, most, 1), Cardinal.one), (Self.rectangle(0, 0, 1, most), 1),
+            (Self.rectangle(0, 0, 1, 1), Cardinal(UInt(Int32.max))), (Self.rectangle(0, 0, 4, 1), Cardinal(UInt(Int.max))), (Self.rectangle(0, 0, 1, 4), Cardinal(UInt(Int.max))),
+        ] {
+            #expect(throws: Picture.Renderer.Error.unsupported) {
+                try Picture.Image(.empty, in: rectangle, scale: 1, samples: samples, through: Self.stub)
+            }
+        }
+    }
+
+    @Test
     func `An image made without a renderer names its picture, stands where the drawn one will, and paints nothing yet`() throws {
         let picture: Picture = [Tests.shape(4, .white)]
         let named = Picture.Image(picture, in: Self.rectangle(3, -2, 2.5, 1), scale: 4, samples: 2, sampling: .nearest, edge: .extend)
@@ -127,4 +140,71 @@ extension `Picture Tests`.`A source is hashed once, when it is made` {
         once.combine(parts.finalize())
         #expect(source.hashValue == once.finalize())
     }
+
+    @Test
+    func `A part whose renderer leaves no pixels to reduce is unsupported`() {
+        let emptying = Picture.Renderer(render: { (_: borrowing Picture, raster: inout Raster<Picture.Pixel>) throws(Picture.Renderer.Error) in raster = .empty })
+        #expect(throws: Picture.Renderer.Error.unsupported) {
+            try Picture.Image(.empty, in: .init(llx: 0, lly: 0, urx: 4, ury: 4), scale: 1, samples: 2, through: emptying)
+        }
+    }
+
+    @Test
+    func `An image is equal to one of the same content, and never pixels to a drawing`() throws {
+        let raster = try Raster<Picture.Pixel>(width: 1, height: 1, pixels: [.transparent])
+        let pixels = Picture.Image(raster, placement: Matrix<3, 3, Double>.identity)
+        var drawing = pixels
+        drawing.content = .drawing(.init(.empty, in: .init(llx: 0, lly: 0, urx: 1, ury: 1), scale: 1))
+        #expect(pixels != drawing && drawing != pixels)
+        for change: (inout Picture.Image) -> Void in [
+            { $0.placement = Matrix<3, 3, Double>(rows: [[2, 0, 0], [0, 1, 0], [0, 0, 1]]) }, { $0.sampling = .nearest }, { $0.edge = .wrap },
+        ] {
+            var other = pixels
+            change(&other)
+            #expect(other != pixels)
+        }
+        let black = Picture.Image(try Raster<Picture.Pixel>(width: 1, height: 1, pixels: [Picture.Color.black.pixel]), placement: Matrix<3, 3, Double>.identity)
+        #expect(black != pixels && black.hashValue != pixels.hashValue)
+        #expect(drawing == drawing && pixels == Picture.Image(raster, placement: Matrix<3, 3, Double>.identity))
+    }
+
+    @Test
+    func `A placement that cannot be undone shows nothing, and so does a point with no place in the picture`() throws {
+        let white = try Raster<Picture.Pixel>(width: 1, height: 1, pixels: [Picture.Color.white.pixel])
+        let flat = Picture.Image(white, placement: Matrix<3, 3, Double>(rows: [[1, 0, 0], [0, 1, 0], [1, 0, 0]]), edge: .extend)
+        #expect(Picture.Image.Sampler(flat).inverse == nil)
+        #expect(flat.pixel(at: `Picture Tests`.at(0, 0)) == .transparent)
+        let extended = Picture.Image(white, placement: Matrix<3, 3, Double>.identity, edge: .extend)
+        #expect(extended.pixel(at: `Picture Tests`.at(1e300, 0)) == Picture.Color.white.pixel)
+        #expect(extended.pixel(at: `Picture Tests`.at(.infinity, 0)) == .transparent)
+        #expect(extended.pixel(at: `Picture Tests`.at(0, .nan)) == .transparent)
+    }
+
+    @Test
+    func `A part drafted at a half is drawn at half its scale and shown as large, with the parts inside it drafted too`() throws {
+        let box = Picture.Plane.Rectangle(llx: 2, lly: 3, urx: 10, ury: 9)
+        let inner: Picture = [.image([`Picture Tests`.shape(1, .white)], in: box, scale: 4)]
+        let image = Picture.Image(inner, in: box, scale: 2, samples: 3)
+        guard case .drawing(let source) = image.content else { throw Missing() }
+        #expect(source.pictures == [inner])
+        #expect(inner.drafted(at: 0.5) != inner)
+        let half = try #require(source.drawing(at: 0.5)?.drawing(as: Picture.Image.Part.self))
+        #expect(half == Picture.Image.Part(inner.drafted(at: 0.5), in: box, scale: 1, samples: 3))
+        let drafted = image.drafted(at: 0.5)
+        #expect(drafted.content == .drawing(.init(half)))
+        #expect(drafted.placement == Matrix<3, 3, Double>(half.placement))
+        for fraction in [1, 0, -1, Double.infinity] { #expect(source.drawing(at: fraction) == nil && image.drafted(at: fraction) == image) }
+    }
+
+    @Test
+    func `An image placed in perspective is read where the perspective puts it`() throws {
+        let (black, white) = (Picture.Color.black.pixel, Picture.Color.white.pixel)
+        let raster = try Raster<Picture.Pixel>(width: 2, height: 1, pixels: [black, white])
+        let image = Picture.Image(raster, placement: Matrix<3, 3, Double>(rows: [[1, 0, 0], [0, 1, 0], [0.5, 0, 1]]), sampling: .nearest)
+        #expect(image.pixel(at: `Picture Tests`.at(1.5 / 1.75, 0.5 / 1.75)) == white)
+        #expect(image.pixel(at: `Picture Tests`.at(0.5 / 1.25, 0.5 / 1.25)) == black)
+        #expect(image.pixel(at: `Picture Tests`.at(1.5, 0.5)) == .transparent)
+    }
+
+    struct Missing: Swift.Error {}
 }

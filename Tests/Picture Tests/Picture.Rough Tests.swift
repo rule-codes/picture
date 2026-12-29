@@ -48,4 +48,9 @@ extension `Picture Tests`.`Rough outlines and reveals are the same for the same 
         #expect(points[0] == Picture.Plane.Point<2>([9, 1]))
         #expect(Picture.Plane.Ellipse.points(center: .init([5, 1]), rx: 4, ry: 2, count: 0).isEmpty)
     }
+
+    @Test
+    func `A blob without points is empty`() {
+        #expect(Picture.Rough.blob(center: .init([1, 1]), rx: 4, ry: 2, rough: 0.1, seed: .init(seed: 3), count: 0).isEmpty)
+    }
 }

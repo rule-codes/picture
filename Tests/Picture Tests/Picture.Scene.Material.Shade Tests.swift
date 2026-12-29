@@ -29,4 +29,26 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
         #expect(rimmed.pixel(facing: toward) == Self.ramp.pixel(at: Float(rimmed.light(facing: toward))))
         #expect(Picture.Scene.Material.Shade(ramp: Self.ramp, direction: .zero).light(facing: Vector([0, 0, 1])) == 0)
     }
+
+    @Test
+    func `A shade's cosine and sheen are the two parts of its light, and nothing where there is no normal`() {
+        let shade = Picture.Scene.Material.Shade(ramp: Self.ramp, direction: Vector([0, 0, 2]), sheen: 0.5, sharpness: 1)
+        let slanted = Vector<3, Double>([0.6, 0, 0.8])
+        #expect(abs(shade.cosine(facing: slanted) - 0.8) < 1e-12)
+        #expect(abs(shade.sheen(facing: slanted) - 0.1) < 1e-12)
+        #expect(abs(shade.light(facing: slanted) - 0.9) < 1e-12)
+        #expect(shade.cosine(facing: .zero) == 0 && shade.sheen(facing: .zero) == 0)
+        #expect(Picture.Scene.Material.Shade(ramp: Self.ramp, direction: .zero).cosine(facing: slanted) == 0)
+        #expect(Picture.Scene.Material.Shade(ramp: Self.ramp, direction: Vector([.infinity, 0, 0])).cosine(facing: slanted) == 0)
+    }
+
+    @Test
+    func `A sheen without sharpness is the same everywhere, and one with it is nothing face on`() {
+        let facing = Vector<3, Double>([0, 0, 1])
+        for (sharpness, sheen) in [(0.0, 0.5), (-3, 0.5), (2, 0)] {
+            let shade = Picture.Scene.Material.Shade(ramp: Self.ramp, direction: Vector([1, 0, 0]), sheen: 0.5, sharpness: sharpness)
+            #expect(shade.sheen(facing: facing) == sheen)
+            #expect(shade.light(facing: facing) == sheen)
+        }
+    }
 }

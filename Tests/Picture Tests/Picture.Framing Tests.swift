@@ -101,6 +101,26 @@ extension `Picture Tests`.`A flat camera sees a picture from a focus at a scale`
         #expect(Self.close.exposure(picture, since: Self.wide, shutter: 0, .bands(1)) == [Self.close(picture)])
         #expect(Self.close.exposure(picture, since: Self.wide, shutter: -1, .samples(2)) == [Self.close(picture)])
     }
+
+    @Test
+    func `A move that no sample, no band or no change of scale can show is the view itself`() {
+        let picture: Picture = [Tests.shape(2, .white)]
+        let slid = Picture.Framing(focus: Self.close.focus, center: Tests.at(Self.close.center[0] + 5, Self.close.center[1]), scale: Self.close.scale)
+        #expect(Self.close.exposure(picture, since: Self.wide, .samples(0)) == [Self.close(picture)])
+        #expect(Self.close.exposure(picture, since: Self.wide, .bands(0)) == [Self.close(picture)])
+        #expect(Self.close.exposure(picture, since: slid, .bands(3)) == [Self.close(picture)])
+        #expect(Self.close.exposure(picture, since: slid, .samples(3)) != [Self.close(picture)])
+    }
+
+    @Test
+    func `A framing without a scale is not mixed but changed at the end`() {
+        let flat = Picture.Framing(focus: Tests.at(1, 1), center: Tests.at(2, 2), scale: 0)
+        for (first, second) in [(flat, Self.wide), (Self.wide, flat)] {
+            #expect(first.interpolated(to: second, at: 0.5) == first)
+            #expect(first.interpolated(to: second, at: 1) == second)
+            #expect(first.smear(since: second) == nil)
+        }
+    }
 }
 
 extension Picture.Transform {

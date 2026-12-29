@@ -69,5 +69,8 @@ extension `Picture Tests`.`A mean of pictures and an exposure are compositions` 
             }
         }
         #expect(asked == 2)
+        #expect(throws: Failure()) {
+            try Picture.exposure(samples: Cardinal(UInt(Int.max))) { (_: Double) throws(Failure) -> Picture in throw Failure() }
+        }
     }
 }

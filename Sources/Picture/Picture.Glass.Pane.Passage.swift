@@ -48,7 +48,6 @@ extension Picture.Glass.Pane.Passage {
             let sample = pane.region.sample(at: .init([place[0], -place[1]]))
             return .init(point: place, normal: pane.normal(for: sample), distance: crossed)
         }
-        guard bottom.isFinite else { return nil }
         return .init(point: along(origin, direction, bottom), normal: Vector([0, 0, -1]), distance: bottom)
     }
 

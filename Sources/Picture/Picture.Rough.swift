@@ -18,9 +18,9 @@ extension Picture.Rough {
         let normals = Picture.Plane.Polyline.normals(of: points)
         let lengths = Picture.Plane.Polyline.lengths(of: points)
         var noise = Noise<1, Double>.Wave(Noise<1, Double>(seed: seed))
-        return points.indices.map { index in
-            let offset = normals[index].scaled(by: amplitude * noise.value(at: lengths[index] / wave))
-            return Picture.Plane.Point<2>([points[index][0] + offset.x, points[index][1] + offset.y])
+        return zip(points, zip(normals, lengths)).map { point, walked in
+            let offset = walked.0.scaled(by: amplitude * noise.value(at: walked.1 / wave))
+            return Picture.Plane.Point<2>([point[0] + offset.x, point[1] + offset.y])
         }
     }
 

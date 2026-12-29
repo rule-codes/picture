@@ -29,26 +29,28 @@ extension Picture.Smear {
             return
         }
         var travel = 0.0
-        for index in now.indices {
+        for index in 0..<6 {
             let (across, down) = (now[index][0] - then[index][0], now[index][1] - then[index][1])
             travel = max(travel, (across * across + down * down).squareRoot())
         }
-        let samples = length > 0 && travel.isFinite ? (travel / length).rounded(.down) + 1 : 1
-        self.init(transform: fitted, samples: max(min(Cardinal(UInt(min(samples, 1e6))), most), 1))
+        var samples: Cardinal = 1
+        if length > 0, travel.isFinite, let steps = UInt(exactly: min((travel / length).rounded(.down) + 1, 1e6)) {
+            samples = Cardinal(steps)
+        }
+        self.init(transform: fitted, samples: max(min(samples, most), 1))
     }
 
     public func callAsFunction(_ image: Picture.Image, in box: Picture.Plane.Rectangle) -> Picture {
         let (left, top, right, bottom) = (box.llx.underlying, box.lly.underlying, box.urx.underlying, box.ury.underlying)
-        let corners = [(left, top), (right, top), (right, bottom), (left, bottom)]
         return Picture.exposure(samples: samples) { fraction in
             let back = Picture.Transform.identity.mixed(to: transform, at: 1 - fraction)
             var moved = image
             moved.placement = Matrix<3, 3, Double>(back).multiplied(by: image.placement)
-            let outline = corners.map { corner in
-                let place = back.applied(to: Vector([corner.0, corner.1]))
+            func corner(_ x: Double, _ y: Double) -> Picture.Plane.Point<2> {
+                let place = back.applied(to: Vector([x, y]))
                 return Picture.Plane.Point<2>([place[0], place[1]])
             }
-            guard let path = Picture.Plane.Path.polygon(vertices: outline) else { return [] }
+            let path = Picture.Plane.Path(through: [corner(left, top), corner(right, top), corner(right, bottom), corner(left, bottom)])
             return [.fill(path, .image(moved))]
         }
     }

@@ -65,4 +65,21 @@ extension `Picture Tests`.`A plate is a surface inside corners, with a coat and 
         let edged = Picture.Plate(surface: .fill(.clear), corners: corners, edge: .init(color: .white, pen: 2))
         #expect(edged.elements(frame) == [.stroke(corners.path(frame), .solid(.white), width: 2, join: .round, cap: .round)])
     }
+
+    @Test
+    func `A plate with only a coat or only an edge draws that, and with neither its surface alone`() {
+        let frame = Picture.Plane.Rectangle(llx: 10, lly: 20, urx: 210, ury: 80)
+        let outline = Picture.Plane.Path(frame)
+        let coat = Picture.Gradient([.init(offset: 0, color: .white), .init(offset: 1, color: .black)])
+        let bare = Picture.Plate(surface: .fill(.white), corners: .circular(4))
+        let surface = Picture.Surface.fill(.white).elements(frame, corners: .circular(4))
+        #expect(bare.elements(frame, outline: outline) == surface)
+        for plate in [Picture.Plate(surface: .fill(.white), corners: .circular(4), coat: coat), .init(surface: .fill(.white), corners: .circular(4), edge: .init(color: .black, pen: 1))] {
+            for elements in [plate.elements(frame), plate.elements(frame, outline: outline)] {
+                #expect(elements.count == surface.count + 1)
+                guard case .shape(let shape) = elements.last else { continue }
+                #expect((shape.fill != nil) == (plate.coat != nil) && (shape.stroke != nil) == (plate.edge != nil))
+            }
+        }
+    }
 }

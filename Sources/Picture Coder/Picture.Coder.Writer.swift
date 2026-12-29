@@ -12,7 +12,7 @@
 
             @usableFromInline var hasher: NIST.FIPS.`180`.SHA256.Hasher?
 
-            @usableFromInline var sources: [Picture.Image.Source: Int] = [:]
+            @usableFromInline var sources: [Picture.Image.Source: UInt64] = [:]
 
             public init(_ bytes: [Byte] = []) {
                 self.bytes = bytes
@@ -26,7 +26,7 @@
         public static func digesting() -> Self {
             var writer = Self()
             writer.hasher = NIST.FIPS.`180`.SHA256.Hasher()
-            writer.bytes.reserveCapacity(block + 1024)
+            writer.bytes.reserveCapacity(block &+ 1024)
             return writer
         }
 
@@ -59,11 +59,13 @@
             take()
         }
 
+        @inline(__always)
         public mutating func double(_ value: Double) {
             value.bytes(into: &bytes, endianness: .little)
             take()
         }
 
+        @inline(__always)
         public mutating func float(_ value: Float) {
             value.bytes(into: &bytes, endianness: .little)
             take()
@@ -112,12 +114,13 @@
         }
 
         public mutating func vector<let N: Int>(_ value: Vector<N, Double>) {
-            for index in (0..<N) { double(value.components[index]) }
+            for index in value.components.indices { double(value.components[index]) }
         }
 
         public mutating func matrix<let Rows: Int, let Columns: Int>(_ value: Matrix<Rows, Columns, Double>) {
-            for row in (0..<Rows) {
-                for column in (0..<Columns) { double(value.rows[row][column]) }
+            for row in value.rows.indices {
+                let entries = value.rows[row]
+                for column in entries.indices { double(entries[column]) }
             }
         }
 
@@ -137,6 +140,7 @@
             float(value.alpha)
         }
 
+        @inline(__always)
         public mutating func pixel(_ value: Picture.Pixel) {
             float(value.color.red)
             float(value.color.green)
@@ -309,7 +313,7 @@
             count(Cardinal(UInt(value.faces.count)))
             for face in value.faces {
                 count(Cardinal(UInt(face.vertices.count)))
-                for index in face.vertices { count(Cardinal(UInt(Int(bitPattern: index)))) }
+                for index in face.vertices { number(UInt64(truncatingIfNeeded: Int(bitPattern: index))) }
             }
         }
 

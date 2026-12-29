@@ -26,8 +26,8 @@ extension Picture.Corners {
             return Picture.Plane.Path(Picture.Plane.Superellipse(rectangle, radius: radius, exponent: exponent), tolerance: .quantized(Self.tolerance))
 
         case .capsule:
-            let tall = Swift.abs(rectangle.ury.underlying - rectangle.lly.underlying)
-            let wide = Swift.abs(rectangle.urx.underlying - rectangle.llx.underlying)
+            let tall = (rectangle.ury.underlying - rectangle.lly.underlying).magnitude
+            let wide = (rectangle.urx.underlying - rectangle.llx.underlying).magnitude
             return Picture.Plane.Path(rectangle, radius: .quantized(Swift.min(tall, wide) / 2))
         }
     }

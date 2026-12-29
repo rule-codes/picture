@@ -27,9 +27,7 @@ extension Picture.Effect.Kaleidoscope {
         let sector = (place.turned / place.sector).rounded(.down)
         let count = Double(Int(clamping: segments))
         let whole = sector - (sector / count).rounded(.down) * count
-        let wedge = 2 * whole + (place.within >= place.sector / 2 ? 1 : 0)
-        guard wedge >= 0, wedge.isFinite else { return nil }
-        return Ordinal(UInt(wedge))
+        return UInt(exactly: 2 * whole + (place.within >= place.sector / 2 ? 1 : 0)).map { Ordinal($0) }
     }
 
     public func holds(_ point: Picture.Plane.Point<2>) -> Bool {

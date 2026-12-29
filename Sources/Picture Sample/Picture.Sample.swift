@@ -14,7 +14,7 @@ extension Picture.Sample {
         let sides = zip(corners, corners.dropFirst() + corners.prefix(1)).map { start, end in
             Picture.Plane.Path.Segment.line(.init(start: start, end: end))
         }
-        return Picture.Plane.Path(subpaths: [.init(start: corners[0], segments: sides, isClosed: true)])
+        return Picture.Plane.Path(subpaths: corners.prefix(1).map { .init(start: $0, segments: sides, isClosed: true) })
     }
 
     public static func rectangle(_ x: Double, _ y: Double, _ width: Double, _ height: Double) -> Picture.Plane.Path {
@@ -47,10 +47,10 @@ extension Picture.Sample {
             let (p, q) = pair
             return Swift.max(
                 largest,
-                abs(p.color.red - q.color.red),
-                abs(p.color.green - q.color.green),
-                abs(p.color.blue - q.color.blue),
-                abs(p.alpha - q.alpha)
+                (p.color.red - q.color.red).magnitude,
+                (p.color.green - q.color.green).magnitude,
+                (p.color.blue - q.color.blue).magnitude,
+                (p.alpha - q.alpha).magnitude
             )
         }
     }
@@ -70,7 +70,7 @@ extension Picture.Sample {
             worst = Swift.max(worst, apart)
             if apart > 1 { beyond += 1 }
         }
-        return (worst <= 2 && beyond * 1000 <= a.pixels.count, worst, beyond)
+        return (worst <= 2 && beyond <= a.pixels.count / 1000, worst, beyond)
     }
 
     public static var ported: [(name: String, picture: Picture, tolerance: Float)] {
@@ -181,17 +181,20 @@ extension Picture.Sample {
         return pictures
     }
 
-    public static func kept(scale: Double, under transform: Picture.Transform) -> Picture.Element {
+    static func sheet(scale: Double) -> Picture {
         let rectangle = Picture.Plane.Rectangle(llx: .quantized(0), lly: .quantized(0), urx: .quantized(40), ury: .quantized(40))
-        return .group(Picture.Group([.image(content, in: rectangle, scale: scale)], transform: transform))
+        return [.image(content, in: rectangle, scale: scale)]
+    }
+
+    public static func kept(scale: Double, under transform: Picture.Transform) -> Picture.Element {
+        .group(Picture.Group(sheet(scale: scale), transform: transform))
     }
 
     public static var shown: [(name: String, picture: Picture)] {
         let moved = Picture.Transform(rows: [[1, 0, 3.3], [0, 1, -2.6]])
         let smaller = Picture.Transform(rows: [[0.8, 0, 4.2], [0, 0.8, 5.1]])
         func layer(_ blend: W3C.Compositing.BlendMode, _ operator: W3C.Compositing.Operator, opacity: Float = 1) -> Picture.Element {
-            guard case .group(let group) = kept(scale: 1.25, under: smaller) else { return kept(scale: 1.25, under: smaller) }
-            return .group(Picture.Group([.layer(Picture.Layer(group.content, opacity: opacity, blend: blend, operator: `operator`))], transform: smaller))
+            .group(Picture.Group([.layer(Picture.Layer(sheet(scale: 1.25), opacity: opacity, blend: blend, operator: `operator`))], transform: smaller))
         }
         return [
             ("as it stands", Picture(backdrop + [kept(scale: 1, under: .identity)])),

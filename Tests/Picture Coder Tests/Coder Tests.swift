@@ -318,6 +318,21 @@ import Testing
             #expect(writer.digest() == hasher.finalize())
         }
 
+        @Test func `a digesting writer hands its bytes on when it holds 64 KiB, whatever was written last`() {
+            let block = 1 << 16
+            let kinds: [(size: Int, write: (inout Picture.Coder.Writer) -> Void)] = [
+                (1, { $0.tag(1) }), (1, { $0.bool(true) }), (4, { $0.float(1) }), (8, { $0.number(1) }), (8, { $0.count(1) }), (8, { $0.double(1) }), (8, { $0.text("") }),
+                (8, { $0.tagged(Picture.Plane.Length(_unchecked: 1)) }),
+            ]
+            for (index, kind) in kinds.enumerated() {
+                var writer = Picture.Coder.Writer.digesting()
+                for _ in 1..<(block / kind.size) { kind.write(&writer) }
+                #expect(writer.bytes.count == block - kind.size, "\(index)")
+                kind.write(&writer)
+                #expect(writer.bytes.isEmpty, "\(index)")
+            }
+        }
+
         @Test func `a writer that keeps every byte digests them as one that takes them as it goes`() throws {
             let picture: Picture = [.fill(Self.square, .solid(.white))]
             var plain = Picture.Coder.Writer()

@@ -39,8 +39,8 @@ extension Picture.Gradient {
 
     public func color(at parameter: Float) -> Picture.Color {
         guard let place = ramp.place(of: parameter) else { return .clear }
-        guard place.from != place.to, place.fraction != 0 else { return stops[place.from].color }
-        return Picture.Color(ramp.pixels[place.from].interpolated(to: ramp.pixels[place.to], at: place.fraction))
+        guard place.from != place.to, place.fraction != 0 else { return Ramp.entry(of: place.from, in: stops).color }
+        return Picture.Color(Ramp.entry(of: place.from, in: ramp.pixels).interpolated(to: Ramp.entry(of: place.to, in: ramp.pixels), at: place.fraction))
     }
 }
 

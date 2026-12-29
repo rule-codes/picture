@@ -76,7 +76,7 @@ extension Picture {
     ) -> Self {
         let count = length == 0 ? 0 : Int(clamping: streaks)
         return lit(passes: count, in: rectangle, strength: strength, scale: scale, resolution: resolution) { streak in
-            [Effect.threshold(threshold), .zoom(Effect.Zoom(center: center, amount: length * Double(streak + 1) / Double(count)))]
+            [Effect.threshold(threshold), .zoom(Effect.Zoom(center: center, amount: length * (Double(streak) + 1) / Double(count)))]
         }
     }
 
@@ -116,7 +116,7 @@ extension Picture {
         let count = Int(clamping: samples)
         if count == 1 { return try picture(0.5) }
         var pictures: [Self] = []
-        pictures.reserveCapacity(count)
+        pictures.reserveCapacity(Swift.min(count, 1024))
         for sample in 0..<count {
             pictures.append(try picture((Double(sample) + 0.5) / Double(count)))
         }

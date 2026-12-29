@@ -11,7 +11,7 @@
             case .drawing(let source):
                 if let place = writer.sources[source] {
                     writer.tag(2)
-                    writer.count(Cardinal(UInt(place)))
+                    writer.number(place)
                     break
                 }
                 guard let drawing = source.drawing as? any Picture.Coder.Drawing else {
@@ -20,7 +20,7 @@
                 writer.tag(1)
                 writer.text(type(of: drawing).kind)
                 try drawing.write(into: &writer)
-                writer.sources[source] = writer.sources.count
+                writer.sources[source] = UInt64(writer.sources.count)
             }
             writer.matrix(placement)
             writer.sampling(sampling)

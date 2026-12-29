@@ -50,28 +50,6 @@ extension `Picture Tests`.`A pose and a model move between two placements, and a
         #expect(Tests.close(Tests.at(level[0], level[1]), Tests.at(4, 22), within: 1e-12))
     }
 
-    @Test
-    func `The trapping forms of a camera are the throwing ones`() throws {
-        let viewport = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 200, ury: 100)
-        #expect(
-            Picture.Scene.Camera.perspective(fieldOfView: Angle.Radian.Value(0.6), aspect: 2, near: 1, far: 60, depth: .unit)
-                == (try Picture.Scene.Camera(fieldOfView: Angle.Radian.Value(0.6), aspect: 2, near: 1, far: 60, depth: .unit))
-        )
-        #expect(
-            Picture.Scene.Camera.perspective(focal: 80, viewport: viewport, near: 0.1, far: 100, depth: .unit)
-                == (try Picture.Scene.Camera(focal: 80, viewport: viewport, near: 0.1, far: 100, depth: .unit))
-        )
-        #expect(
-            Picture.Scene.Camera.perspective(distance: 10, scale: 20, viewport: viewport, near: 0.1, far: 100, depth: .unit)
-                == (try Picture.Scene.Camera(distance: 10, scale: 20, viewport: viewport, near: 0.1, far: 100, depth: .unit))
-        )
-        let lens = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(0.6), aspect: 2, near: 1, far: 60, depth: .unit)
-        #expect(
-            Picture.Scene.Camera.looking(at: Point([0, 0, -5]), from: Point([1, 2, 3]), projection: lens)
-                == (try Picture.Scene.Camera(projection: lens, at: Point([1, 2, 3]), looking: Point([0, 0, -5])))
-        )
-    }
-
     static func scene(_ transform: Matrix<4, 4, Double>) throws -> Picture.Scene {
         let vertices: [Point::Point<3, Double>] = [Point([-2, -1, 0]), Point([3, 1, 0]), Point([1, 2, 0]), Point([-1, -2, 0])]
         let mesh = try Mesh(vertices: vertices, faces: [])
@@ -139,5 +117,96 @@ extension `Picture Tests`.`A scene moves where no turn joins its placements, and
         let before = try Self.scene(.translation(Vector([1, 0, 5])))
         let picture = behind.exposure(since: before, .bands(3))
         #expect(picture.elements.count == 1)
+    }
+
+    static func scene(at distances: [Double]) throws -> Picture.Scene {
+        var scene = try Self.scene(.identity)
+        let mesh = scene.models[0].mesh
+        scene.models = distances.map {
+            .init(mesh, transform: .init(rows: [[1, 0, 0, -1.0 / 3], [0, 1, 0, -1.0 / 3], [0, 0, 1, -$0], [0, 0, 0, 1]]), material: .flat(.white))
+        }
+        return scene
+    }
+
+    @Test
+    func `As many bands as can be asked for are no more than the scene has models`() throws {
+        let now = try Self.scene(at: [2, 4, 8])
+        let picture = now.exposure(since: try Self.scene(at: [3, 5, 9]), .bands(Cardinal(UInt(Int.max))))
+        #expect(picture.elements.count == 3)
+    }
+
+    @Test
+    func `A model too near to have a share of the depth goes with the nearest`() throws {
+        let now = try Self.scene(at: [0x1p-1030, 1, 10])
+        let picture = now.exposure(since: try Self.scene(at: [0x1p-1030, 2, 11]), .bands(2))
+        #expect(picture.elements.count == 2)
+    }
+
+    @Test
+    func `A path that starts before the camera and ends behind it has no projection`() throws {
+        let scene = try `Picture Tests`.`A scene places points of a model in the picture`.deep()
+        let turned = Matrix<4, 4, Double>(rows: [[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, -3], [0, 0, 0, 1]])
+        for (reach, seen) in [(2.0, true), (4, false)] {
+            let path = try #require(Picture.Plane.Path.polygon(vertices: [Tests.at(0, 0), Tests.at(1, 1), Tests.at(reach, 0)]))
+            #expect((try scene.projected(path, in: turned, tolerance: 0.01) != nil) == seen)
+        }
+    }
+
+    @Test
+    func `A smear leaves out the points behind the camera, and a model without an earlier place moved only with the camera`() throws {
+        let deep = try `Picture Tests`.`A scene places points of a model in the picture`.deep()
+        func scene(_ points: [Point::Point<3, Double>], at x: Double) throws -> Picture.Scene {
+            var scene = deep
+            scene.models = [.init(try Mesh(vertices: points, faces: []), transform: .translation(Vector([x, 0, 0])), material: .flat(.white))]
+            return scene
+        }
+        let ahead: [Point::Point<3, Double>] = [Point([0, 0, -4]), Point([1, 0, -4]), Point([0, 1, -4])]
+        let smear = try #require(try scene(ahead, at: 0.5).smear(since: scene(ahead, at: 0)))
+        #expect(try scene(ahead + [Point([0, 0, 4])], at: 0.5).smear(since: scene(ahead + [Point([0, 0, 4])], at: 0)) == smear)
+        #expect(try scene(ahead, at: 0.5).smear(since: deep) == nil)
+    }
+
+    @Test
+    func `Models at one distance are one band`() throws {
+        let picture = try Self.scene(at: [4, 4, 4]).exposure(since: try Self.scene(at: [5, 5, 5]), .bands(3))
+        #expect(picture.elements.count == 1)
+    }
+
+    @Test
+    func `A model that the earlier scene did not have stays where it is`() throws {
+        let now = try Self.scene(at: [2, 4])
+        let picture = now.exposure(since: try Self.scene(at: [3]), .samples(1))
+        guard case .scene(let scene) = try #require(picture.elements.first) else { throw Missing() }
+        #expect(scene.models[0] != now.models[0])
+        #expect(scene.models[1] == now.models[1])
+    }
+
+    struct Missing: Swift.Error {}
+
+    @Test
+    func `A move that no sample or band shows is the scene itself`() throws {
+        let now = try Self.scene(at: [2, 4])
+        let then = try Self.scene(at: [3, 6])
+        #expect(now.exposure(since: then, .samples(0)) == [.scene(now)])
+        #expect(now.exposure(since: then, .bands(0)) == [.scene(now)])
+        #expect(now.exposure(since: then, shutter: 1e-20, .samples(3)) == [.scene(now)])
+    }
+
+    @Test
+    func `Two points are enough to say how a scene moved, if they moved by a millionth`() throws {
+        let lens = try Projection<Double>(.orthographic, left: -4, right: 4, bottom: -4, top: 4, near: 1, far: 9, depth: .unit)
+        func scene(_ points: Int, at x: Double) throws -> Picture.Scene {
+            let mesh = try Mesh<Point::Point<3, Double>>(vertices: [Point([0, 0, -2]), Point([2, 0, -2])].prefix(points).map { $0 }, faces: [])
+            let moved = Matrix<4, 4, Double>.translation(Vector([x, 0, 0]))
+            return Picture.Scene(
+                camera: .init(projection: lens),
+                viewport: .init(llx: 0, lly: 0, urx: 8, ury: 8),
+                models: [.init(mesh, transform: moved, material: .flat(.white))]
+            )
+        }
+        #expect(try scene(2, at: 1).smear(since: scene(2, at: 0)) != nil)
+        #expect(try scene(1, at: 1).smear(since: scene(1, at: 0)) == nil)
+        #expect(try scene(2, at: 0x1p-20).smear(since: scene(2, at: 0)) != nil)
+        #expect(try scene(2, at: 0x1p-21).smear(since: scene(2, at: 0)) == nil)
     }
 }

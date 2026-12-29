@@ -10,10 +10,11 @@
             guard Self.sRGB(image) else { throw .encoding }
             let depth = image.bitDepth
             let channels = image.colorType.channels
-            let row = image.scanlineByteCount
+            let row = (image.width &* channels &* depth &+ 7) / 8
             let bytes = image.rawPixels
-            let maximum = (1 << depth) - 1
-            let linear = (0...maximum).map { Float(IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(Double($0) / Double(maximum))) }
+            let levels = UInt(1) << depth
+            let maximum = levels &- 1
+            let linear = (0..<levels).map { Float(IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(Double($0) / Double(maximum))) }
             let palette = (image.palette ?? []).map { (entry: W3C.PNG.PaletteEntry) -> W3C.Compositing.Color<Float> in
                 W3C.Compositing.Color(
                     red: IEC.`61966`.`2`.`1`.SRGB.Level.linear(entry.r.underlying),
@@ -21,40 +22,41 @@
                     blue: IEC.`61966`.`2`.`1`.SRGB.Level.linear(entry.b.underlying)
                 )
             }
-            let raster = try Self(
-                width: Cardinal(UInt(image.width)),
-                height: Cardinal(UInt(image.height))
-            ) { (x: Ordinal, y: Ordinal) throws(Picture.PNG.Error) -> Picture.Pixel in
-                let line = Int(bitPattern: y)
-                let column = Int(bitPattern: x)
-                let start = line * row
-                let first = column * channels
+            let (size, overflow) = row.multipliedReportingOverflow(by: image.height)
+            let pixel = { (x: Ordinal, y: Ordinal) throws(Picture.PNG.Error) -> Picture.Pixel in
+                let start = Int(bitPattern: y) &* row
+                let first = Int(bitPattern: x) &* channels
                 let sample = { (channel: Int) -> Int in
-                    Self.sample(bytes, start: start, index: first + channel, depth: depth)
+                    Self.sample(bytes, start: start, index: first &+ channel, depth: depth)
                 }
+                let light = { (channel: Int) -> Float in linear[sample(channel)] }
                 let alpha = { (channel: Int) -> Float in
                     Float(Double(sample(channel)) / Double(maximum))
                 }
                 switch image.colorType {
                 case .grayscale:
-                    return Self.pixel(W3C.Compositing.Color(red: linear[sample(0)], green: linear[sample(0)], blue: linear[sample(0)]), 1)
+                    let gray = light(0)
+                    return Self.pixel(W3C.Compositing.Color(red: gray, green: gray, blue: gray), 1)
 
                 case .grayscaleAlpha:
-                    return Self.pixel(W3C.Compositing.Color(red: linear[sample(0)], green: linear[sample(0)], blue: linear[sample(0)]), alpha(1))
+                    let gray = light(0)
+                    return Self.pixel(W3C.Compositing.Color(red: gray, green: gray, blue: gray), alpha(1))
 
                 case .rgb:
-                    return Self.pixel(W3C.Compositing.Color(red: linear[sample(0)], green: linear[sample(1)], blue: linear[sample(2)]), 1)
+                    return Self.pixel(W3C.Compositing.Color(red: light(0), green: light(1), blue: light(2)), 1)
 
                 case .rgba:
-                    return Self.pixel(W3C.Compositing.Color(red: linear[sample(0)], green: linear[sample(1)], blue: linear[sample(2)]), alpha(3))
+                    return Self.pixel(W3C.Compositing.Color(red: light(0), green: light(1), blue: light(2)), alpha(3))
 
                 case .indexed:
                     let index = sample(0)
-                    guard index < palette.count else { throw .index }
+                    guard index >= 0, index < palette.count else { throw .index }
                     return Self.pixel(palette[index], 1)
                 }
             }
-            guard let raster else { throw .size }
+            guard !overflow, size <= bytes.count,
+                let raster = try Self(width: Cardinal(UInt(image.width)), height: Cardinal(UInt(image.height)), pixel)
+            else { throw .size }
             self = raster
         }
 
@@ -66,17 +68,18 @@
         }
 
         static func sample(_ bytes: [Byte], start: Int, index: Int, depth: Int) -> Int {
+            func byte(_ place: Int) -> Int { Int(bytes[place].underlying) }
             switch depth {
             case 16:
-                return Int(bytes[start + index * 2].underlying) << 8 | Int(bytes[start + index * 2 + 1].underlying)
+                let place = start &+ index &* 2
+                return byte(place) << 8 | byte(place &+ 1)
 
             case 8:
-                return Int(bytes[start + index].underlying)
+                return byte(start &+ index)
 
             default:
-                let bit = index * depth
-                let shift = 8 - depth - bit % 8
-                return Int(bytes[start + bit / 8].underlying) >> shift & ((1 << depth) - 1)
+                let bit = index &* depth
+                return byte(start &+ bit / 8) >> (8 &- depth &- bit % 8) & ((1 << depth) &- 1)
             }
         }
 

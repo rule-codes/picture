@@ -76,7 +76,6 @@ extension Picture.Image.Sampler {
             let w = 0 + entries[6] * x + entries[7] * y + entries[8] * 1
             source = ((0 + entries[0] * x + entries[1] * y + entries[2] * 1) / w, (0 + entries[3] * x + entries[4] * y + entries[5] * 1) / w)
         }
-        guard source.x.isFinite, source.y.isFinite else { return .transparent }
         return raster.sample(at: Point::Point<2, Double>([source.x, source.y]), image.sampling, edge: image.edge) { from, to, parameter in
             from.interpolated(to: to, at: Float(parameter))
         } ?? .transparent

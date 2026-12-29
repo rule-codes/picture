@@ -95,38 +95,30 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
 
 extension `Picture Tests` {
     @Suite
-    struct `A camera that no view volume answers ends the process` {}
+    struct `A camera that no view volume answers is refused` {}
 }
 
-extension `Picture Tests`.`A camera that no view volume answers ends the process` {
-    @Test(.timeLimit(.minutes(1)))
-    func `A perspective without a field, or in a viewport without a height, has no camera`() async {
-        await #expect(processExitsWith: .failure) {
-            _ = Picture.Scene.Camera.perspective(fieldOfView: Angle.Radian.Value(0), aspect: 2, near: 1, far: 60, depth: .unit)
+extension `Picture Tests`.`A camera that no view volume answers is refused` {
+    static let flat = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 2, ury: 0)
+
+    @Test
+    func `A lens without a field, or in a viewport without a height, is an error`() {
+        #expect(throws: Projection<Double>.Error.self) {
+            try Picture.Scene.Camera(fieldOfView: Angle.Radian.Value(0), aspect: 2, near: 1, far: 60, depth: .unit)
         }
-        await #expect(processExitsWith: .failure) {
-            _ = Picture.Scene.Camera.perspective(focal: 2, viewport: .init(llx: 0, lly: 0, urx: 2, ury: 0), near: 1, far: 60, depth: .unit)
+        #expect(throws: Projection<Double>.Error.self) {
+            try Picture.Scene.Camera(focal: 2, viewport: Self.flat, near: 1, far: 60, depth: .unit)
         }
-        await #expect(processExitsWith: .failure) {
-            _ = Picture.Scene.Camera.perspective(distance: 1, scale: 2, viewport: .init(llx: 0, lly: 0, urx: 2, ury: 0), near: 1, far: 60, depth: .unit)
-        }
-        await #expect(processExitsWith: .failure) {
-            _ = Picture.Scene.Camera.perspective(
-                distance: 1,
-                fieldOfView: Angle.Radian.Value(0),
-                viewport: .init(llx: 0, lly: 0, urx: 2, ury: 2),
-                near: 1,
-                far: 60,
-                depth: .unit
-            )
+        #expect(throws: Projection<Double>.Error.self) {
+            try Picture.Scene.Camera(distance: 1, scale: 2, viewport: Self.flat, near: 1, far: 60, depth: .unit)
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
-    func `A camera that looks at its own place has no direction`() async {
-        await #expect(processExitsWith: .failure) {
-            let lens = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(0.6), aspect: 2, near: 1, far: 60, depth: .unit)
-            _ = Picture.Scene.Camera.looking(at: Point([1, 2, 3]), from: Point([1, 2, 3]), projection: lens)
+    @Test
+    func `A camera that looks at its own place has no direction`() throws {
+        let lens = try Projection<Double>.perspective(fieldOfView: Angle.Radian.Value(0.6), aspect: 2, near: 1, far: 60, depth: .unit)
+        #expect(throws: Matrix<4, 4, Double>.Error.self) {
+            try Picture.Scene.Camera(projection: lens, at: Point([1, 2, 3]), looking: Point([1, 2, 3]))
         }
     }
 }

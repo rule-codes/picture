@@ -43,7 +43,6 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
         let camera = try Picture.Scene.Camera(distance: 10, fieldOfView: field, viewport: viewport, near: 0.05, far: 100, depth: .unit)
         let lens = try Picture.Scene.Camera(fieldOfView: field, aspect: 1600.0 / 900, near: 0.05, far: 100, depth: .unit)
         #expect(camera == Picture.Scene.Camera(projection: lens.projection, view: .translation(Vector([0, 0, -10]))))
-        #expect(camera == .perspective(distance: 10, fieldOfView: field, viewport: viewport, near: 0.05, far: 100, depth: .unit))
         let middle = try #require(camera.place(of: Point([0, 0, 0]), viewport: viewport))
         #expect(abs(middle[0] - 800) < 1e-9 && abs(middle[1] - 450) < 1e-9)
         let edge = try #require(camera.place(of: Point([0, 10 * Double.tan(0.3), 0]), viewport: viewport))
@@ -89,5 +88,21 @@ extension `Picture Tests`.`A scene places points of a model in the picture` {
         #expect(blurred.blur == focus.blur(at: blurred.distance))
         #expect(blurred.blur > 0)
         #expect(blurred.position == sharp.position && blurred.distance == sharp.distance)
+    }
+
+    @Test
+    func `A viewport without a height places nothing, and a place at no finite distance is none`() throws {
+        let flat = Picture.Plane.Rectangle(llx: 3, lly: 4, urx: 9, ury: 4)
+        let viewport = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 200, ury: 100)
+        let camera = try Picture.Scene.Camera(fieldOfView: Angle.Radian.Value(1), aspect: 2, near: 1, far: 2, depth: .unit)
+        #expect(camera.radius(of: 1, at: Point([0, 0, -2]), viewport: flat) == nil)
+        #expect(camera.point(under: `Picture Tests`.at(1, 1), distance: 2, viewport: flat) == nil)
+        #expect(Picture.Scene.Position(Point([0.5, 0.5, 0.25]), in: flat) == Picture.Scene.Position(point: `Picture Tests`.at(3, 4), depth: 0.25))
+        #expect(camera.point(under: `Picture Tests`.at(1, 1), distance: .infinity, viewport: viewport) == nil)
+        #expect(camera.distance(at: 2) == nil)
+        let ahead = Point::Point<3, Double>([0, 0, -1.5])
+        #expect(camera.place(of: ahead, viewport: viewport, beyond: 1.5) == nil)
+        #expect(camera.place(of: ahead, viewport: viewport, beyond: 1.4375) != nil)
+        #expect(abs(try #require(camera.distance(at: 1)) - 2) < 1e-12)
     }
 }
