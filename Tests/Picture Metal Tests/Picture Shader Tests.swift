@@ -17,25 +17,47 @@ extension `Shader Tests` {
         ("composite over", 4_175_046_868_638_379_618), ("composite saturation", 11_200_314_428_638_770_715), ("composite softLight", 7_969_996_380_120_075_837),
         ("copy", 3_473_799_012_210_659_258), ("displaced", 2_272_884_121_617_282_934), ("displacement", 2_258_498_946_255_868_254),
         ("encode", 8_633_060_932_392_186_519), ("flood", 7_456_642_041_127_847_569), ("folding", 13_588_406_409_665_456_445), ("frosted", 10_685_140_692_795_549_166),
-        ("glazed bent", 147_923_794_285_319_854), ("glazed body", 662_331_699_514_459_116), ("gradients", 4_622_996_764_570_382_534),
+        ("gradients", 4_622_996_764_570_382_534),
         ("grain", 16_389_174_555_721_028_586), ("grow", 5_645_151_789_313_102_199), ("lit", 14_927_490_054_436_505_880), ("paint linear", 3_523_526_797_027_089_478),
-        ("paint radial", 4_683_665_835_533_343_354), ("paint solid", 17_944_236_179_578_567_671), ("paneGlazed bent", 5_767_829_054_835_324_015),
-        ("paneGlazed body", 16_348_262_045_388_704_536), ("paneShadowed", 13_126_274_674_874_114_290), ("pictured", 13_166_041_322_507_508_191),
+        ("paint radial", 4_683_665_835_533_343_354), ("paint solid", 17_944_236_179_578_567_671),
+        ("pictured", 13_166_041_322_507_508_191),
         ("placed", 16_510_107_228_848_117_171), ("projected 0", 4_359_127_697_827_838_201), ("projected 1", 18_249_343_965_404_790_822),
         ("projected 2", 17_577_756_710_855_310_463), ("projected 3", 15_514_038_974_831_676_416), ("resolve", 11_314_775_057_245_962_723),
-        ("rows", 1_839_699_200_565_902_361), ("shadowed", 6_382_032_210_776_533_624), ("shrink", 17_662_887_305_849_510_210), ("silhouette", 8_321_853_646_009_812_270),
+        ("rows", 1_839_699_200_565_902_361), ("shrink", 17_662_887_305_849_510_210), ("silhouette", 8_321_853_646_009_812_270),
         ("staged", 3_768_337_907_361_145_028), ("stamp", 6_556_951_237_886_534_662), ("threshold", 3_153_031_692_725_055_713),
-        ("warped folded", 18_001_397_599_125_569_567), ("warped parted", 17_388_183_382_299_267_306), ("warped scaled", 15_736_026_704_132_432_543),
-        ("warped seamed", 1_547_527_811_328_441_515), ("warped swirled", 18_212_563_229_667_645_267), ("warped zoomed", 12_905_462_300_629_368_180),
+        ("warped parted", 17_388_183_382_299_267_306), ("warped scaled", 15_736_026_704_132_432_543),
+        ("warped zoomed", 12_905_462_300_629_368_180),
     ]
 
-    @Test(arguments: `Metal Tests`.Cases.names)
-    func `A kernel gives in Swift, bit for bit, what was recorded`(name: String) {
+    static let weighed: [(name: String, sum: Double)] = [
+        ("glazed bent", 6.5387), ("glazed body", 5.8819), ("paneGlazed bent", -9.4953),
+        ("paneGlazed body", -6.2326), ("paneShadowed", -11.0803), ("shadowed", -2.9309),
+        ("warped folded", 3.4728), ("warped seamed", -0.8453), ("warped swirled", -19.0264),
+    ]
+
+    static func made(_ name: String) -> (test: `Metal Tests`.Case, buffers: [[UInt8]]) {
         let wide = name.hasPrefix("glazed") || name == "warped folded"
-        let made = `Metal Tests`.Cases.named(name, columns: wide ? 170 : 100, rows: wide ? 90 : 60).swift()
+        let test = `Metal Tests`.Cases.named(name, columns: wide ? 170 : 100, rows: wide ? 90 : 60)
+        return (test, test.swift())
+    }
+
+    @Test
+    func `Every kernel has one record`() {
+        #expect((Self.recorded.map(\.name) + Self.weighed.map(\.name)).sorted() == `Metal Tests`.Cases.names.sorted())
+    }
+
+    @Test(arguments: recorded)
+    func `A kernel of plain arithmetic gives in Swift, bit for bit, what was recorded`(name: String, wanted: UInt64) {
         var digest: UInt64 = 0xCBF2_9CE4_8422_2325
-        for byte in made.joined() { digest = (digest ^ UInt64(byte)) &* 0x100_0000_01B3 }
-        #expect(Self.recorded.first { $0.name == name }?.digest == digest, "\(name) \(digest)")
+        for byte in Self.made(name).buffers.joined() { digest = (digest ^ UInt64(byte)) &* 0x100_0000_01B3 }
+        #expect(digest == wanted, "\(name) \(digest)")
+    }
+
+    @Test(arguments: weighed)
+    func `A kernel that calls the maths library gives in Swift what was recorded, whichever library it is`(name: String, wanted: Double) {
+        let (test, buffers) = Self.made(name)
+        let sum = test.weighed(buffers)
+        #expect((sum - wanted).magnitude < 0x1p-6, "\(name) \(sum)")
     }
 
     @Test(arguments: [(Float(3), Int32(3)), (-7, -7), (0x1p24, 1 << 24), (.infinity, 1 << 30), (-.infinity, -(1 << 30)), (3e9, 1 << 30), (.nan, -(1 << 30))])

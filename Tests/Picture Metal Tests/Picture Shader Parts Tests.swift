@@ -610,12 +610,34 @@ extension `Shader Tests`.`Each part of a kernel holds at its limits` {
         #expect(((met[1]?.distance ?? 0) - 1.5).magnitude < 1e-3)
     }
 
-    static let varied: [(name: String, digest: UInt64)] = [
-        ("sight", 2_540_899_101_506_523_090), ("infinite", 361_331_365_399_369_729), ("level", 6_094_193_305_909_523_510),
-    ]
+    @Test
+    func `A ray that rises under a pane's rim meets the rim's round, before its top and its edge`() {
+        var buffers = Buffers([SIMD4<Float>.zero, SIMD4<Float>(0, 0, 2, 0)])
+        let met = buffers.run { arguments in
+            Painter.Pane(region: Painter.Region(values: arguments[0], steps: 1), profile: Painter.Profile(values: SIMD4(0.5, 0.5, 2, 1)))
+                .next(least: 1e-4, .init(origin: Vector([1.5, 0, 0]), direction: Vector([0.6, 0, 0.8]), inside: true))
+        }
+        #expect(((met?.distance ?? 0) - 0.5).magnitude < 1e-3)
+        #expect(((met?.normal[0] ?? 0) - 0.6).magnitude < 1e-2 && ((met?.normal[2] ?? 0) - 0.8).magnitude < 1e-2)
+    }
 
-    @Test(arguments: ["sight", "infinite", "level"])
-    func `Glass seen along its rays, without shares and without a normal is what was recorded`(name: String) {
+    @Test
+    func `A light's bars hide its middle only where the light has bars`() {
+        func seen(barred: Float) -> Painter.Pixel {
+            var stage = [SIMD4<Float>](repeating: .zero, count: 11)
+            stage[9].w = 1
+            let light = [SIMD4<Float>(0.75, 0.5, 0.25, 0), SIMD4(0, 0, 1, 1), SIMD4(1, 0, 0, 1), SIMD4(0, 1, 0, barred), SIMD4(2, 2, 0.5, 0)]
+            var buffers = Buffers(stage, light)
+            return buffers.run { Painter.Lights(stage: Painter.Stage($0, 0), lights: $0[1]).mirrored(Vector([0, 0, 1])) }
+        }
+        #expect(seen(barred: 0) == Painter.Pixel(color: .init(red: 0.75, green: 0.5, blue: 0.25), alpha: 1))
+        #expect(seen(barred: 1) == Painter.Pixel(color: .init(red: 0, green: 0, blue: 0), alpha: 1))
+    }
+
+    static let varied: [(name: String, sum: Double)] = [("sight", 4.5383), ("infinite", 6.2252), ("level", 5.0943)]
+
+    @Test(arguments: varied)
+    func `Glass seen along its rays, without shares and without a normal is what was recorded`(name: String, wanted: Double) {
         var test = Cases.named("glazed body", columns: 170, rows: 90)
         var model = Cases.model(body: true)
         model[7].y = 1
@@ -624,11 +646,11 @@ extension `Shader Tests`.`Each part of a kernel holds at its limits` {
         for row in rows.indices where row % 6 < 3 && name == "infinite" { rows[row].w = 0 }
         for row in rows.indices where row % 6 > 2 && name == "level" { rows[row] = SIMD4(0, 0, 0, rows[row].w) }
         test.bind(2, rows)
-        let made = test.swift()[0]
+        let buffers = test.swift()
+        let made = buffers[0]
         #expect(made != test.arguments[0])
         #expect(made != Cases.named("glazed body", columns: 170, rows: 90).swift()[0])
-        var digest: UInt64 = 0xCBF2_9CE4_8422_2325
-        for byte in made { digest = (digest ^ UInt64(byte)) &* 0x100_0000_01B3 }
-        #expect(Self.varied.first { $0.name == name }?.digest == digest, "\(name) \(digest)")
+        let sum = test.weighed(buffers)
+        #expect((sum - wanted).magnitude < 0x1p-6, "\(name) \(sum)")
     }
 }
