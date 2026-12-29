@@ -610,6 +610,30 @@ extension `Shader Tests`.`Each part of a kernel holds at its limits` {
         #expect(((met[1]?.distance ?? 0) - 1.5).magnitude < 1e-3)
     }
 
+    @Test
+    func `A ray that rises under a pane's rim meets the rim's round, before its top and its edge`() {
+        var buffers = Buffers([SIMD4<Float>.zero, SIMD4<Float>(0, 0, 2, 0)])
+        let met = buffers.run { arguments in
+            Painter.Pane(region: Painter.Region(values: arguments[0], steps: 1), profile: Painter.Profile(values: SIMD4(0.5, 0.5, 2, 1)))
+                .next(least: 1e-4, .init(origin: Vector([1.5, 0, 0]), direction: Vector([0.6, 0, 0.8]), inside: true))
+        }
+        #expect(((met?.distance ?? 0) - 0.5).magnitude < 1e-3)
+        #expect(((met?.normal[0] ?? 0) - 0.6).magnitude < 1e-2 && ((met?.normal[2] ?? 0) - 0.8).magnitude < 1e-2)
+    }
+
+    @Test
+    func `A light's bars hide its middle only where the light has bars`() {
+        func seen(barred: Float) -> Painter.Pixel {
+            var stage = [SIMD4<Float>](repeating: .zero, count: 11)
+            stage[9].w = 1
+            let light = [SIMD4<Float>(0.75, 0.5, 0.25, 0), SIMD4(0, 0, 1, 1), SIMD4(1, 0, 0, 1), SIMD4(0, 1, 0, barred), SIMD4(2, 2, 0.5, 0)]
+            var buffers = Buffers(stage, light)
+            return buffers.run { Painter.Lights(stage: Painter.Stage($0, 0), lights: $0[1]).mirrored(Vector([0, 0, 1])) }
+        }
+        #expect(seen(barred: 0) == Painter.Pixel(color: .init(red: 0.75, green: 0.5, blue: 0.25), alpha: 1))
+        #expect(seen(barred: 1) == Painter.Pixel(color: .init(red: 0, green: 0, blue: 0), alpha: 1))
+    }
+
     static let varied: [(name: String, sum: Double)] = [("sight", 4.5383), ("infinite", 6.2252), ("level", 5.0943)]
 
     @Test(arguments: varied)
