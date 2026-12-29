@@ -214,14 +214,18 @@
                 var canvas = CPU.Canvas(Box(left: 0, top: 0, right: 1, bottom: 1), repeating: .transparent)
                 var read: [[Int]] = []
                 unsafe canvas.tiles([canvas.box]) { pixels, box, tile in
-                    unsafe CPU.Canvas.visit(pixels, box, tile, smooth: { _, _ in true }) { row, column -> Bool? in
-                        row == gap?.row && column == gap?.column ? nil : true
-                    } value: { _, _, _, row, column, _, _ in
-                        read.append([row, column])
-                        return Self.white
-                    } finish: { _, _, _, mean in
-                        mean
-                    }
+                    unsafe CPU.Canvas.visit(
+                        pixels,
+                        box,
+                        tile,
+                        smooth: { _, _ in true },
+                        taken: { row, column -> Bool? in row == gap?.row && column == gap?.column ? nil : true },
+                        value: { _, _, _, row, column, _, _ in
+                            read.append([row, column])
+                            return Self.white
+                        },
+                        finish: { _, _, _, mean in mean }
+                    )
                 }
                 return read
             }

@@ -71,7 +71,7 @@
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Owner.swift frame unseen",
-    "digest": "49087976202e3b23-66b5baa8f25fdead",
+    "digest": "8645355cd9c38ef0-537bcd8e0df67ea1",
     "claim": "safe",
     "reason": "A checked continuation traps when it is resumed twice. Only frame(_:width:height:over:as:) stores one, under its own turn, and turns.next gives each turn once. This line, the only one that resumes, takes it out of waiting before it resumes it.",
     "writer": 9778
