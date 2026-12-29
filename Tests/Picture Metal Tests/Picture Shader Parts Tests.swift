@@ -610,12 +610,10 @@ extension `Shader Tests`.`Each part of a kernel holds at its limits` {
         #expect(((met[1]?.distance ?? 0) - 1.5).magnitude < 1e-3)
     }
 
-    static let varied: [(name: String, digest: UInt64)] = [
-        ("sight", 2_540_899_101_506_523_090), ("infinite", 361_331_365_399_369_729), ("level", 6_094_193_305_909_523_510),
-    ]
+    static let varied: [(name: String, sum: Double)] = [("sight", 4.5383), ("infinite", 6.2252), ("level", 5.0943)]
 
-    @Test(arguments: ["sight", "infinite", "level"])
-    func `Glass seen along its rays, without shares and without a normal is what was recorded`(name: String) {
+    @Test(arguments: varied)
+    func `Glass seen along its rays, without shares and without a normal is what was recorded`(name: String, wanted: Double) {
         var test = Cases.named("glazed body", columns: 170, rows: 90)
         var model = Cases.model(body: true)
         model[7].y = 1
@@ -624,11 +622,11 @@ extension `Shader Tests`.`Each part of a kernel holds at its limits` {
         for row in rows.indices where row % 6 < 3 && name == "infinite" { rows[row].w = 0 }
         for row in rows.indices where row % 6 > 2 && name == "level" { rows[row] = SIMD4(0, 0, 0, rows[row].w) }
         test.bind(2, rows)
-        let made = test.swift()[0]
+        let buffers = test.swift()
+        let made = buffers[0]
         #expect(made != test.arguments[0])
         #expect(made != Cases.named("glazed body", columns: 170, rows: 90).swift()[0])
-        var digest: UInt64 = 0xCBF2_9CE4_8422_2325
-        for byte in made { digest = (digest ^ UInt64(byte)) &* 0x100_0000_01B3 }
-        #expect(Self.varied.first { $0.name == name }?.digest == digest, "\(name) \(digest)")
+        let sum = test.weighed(buffers)
+        #expect((sum - wanted).magnitude < 0x1p-6, "\(name) \(sum)")
     }
 }

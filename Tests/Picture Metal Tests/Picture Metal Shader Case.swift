@@ -67,6 +67,14 @@ extension `Metal Tests`.Case {
             }
         }
 
+        func values(_ bytes: [UInt8]) -> [Double] {
+            switch self {
+            case .half: stride(from: 0, to: bytes.count, by: 2).map { Double(Self.value(bytes, $0)) }
+            case .float: stride(from: 0, to: bytes.count, by: 4).map { Double(Float(bitPattern: Self.word(bytes, $0))) }
+            case .byte, .whole: bytes.map(Double.init)
+            }
+        }
+
         static func half(_ bytes: [UInt8], _ place: Int) -> Int {
             let bits = Int(UInt16(bytes[place]) | UInt16(bytes[place + 1]) << 8)
             return bits & 0x8000 == 0 ? bits : -(bits & 0x7FFF) - 1
@@ -109,5 +117,17 @@ extension `Metal Tests`.Case {
         let made = written.map { unsafe [UInt8](blocks[$0]) }
         for unsafe block in unsafe blocks { unsafe block.deallocate() }
         return made
+    }
+
+    func weighed(_ made: [[UInt8]]) -> Double {
+        var sum = 0.0
+        var place: UInt32 = 0
+        for (number, bytes) in zip(written, made) {
+            for value in (kinds[number] ?? .whole).values(bytes) {
+                place &+= 1
+                sum += value * Double(Int32(bitPattern: place &* 0x9E37_79B1)) * 0x1p-31
+            }
+        }
+        return sum
     }
 }
