@@ -105,6 +105,20 @@ extension `Picture Tests`.`An effect reads the sheet at a point it names` {
     }
 
     @Test
+    func `At its radius a swirl turns nothing, whatever its angle`() {
+        for angle in [3, -3, Double.infinity] {
+            #expect(Picture.Effect.Swirl(center: .zero, radius: 8, angle: Angle.Radian.Value(angle)).turn(at: 8) == .zero)
+        }
+    }
+
+    @Test
+    func `Where the knee of a threshold ends, half of it is kept, for a small knee and a large one`() {
+        for knee: Float in [0x1p-100, 0.5, 0x1p100] {
+            #expect(Picture.Effect.Threshold(level: 0, knee: knee).kept(knee) == knee / 2)
+        }
+    }
+
+    @Test
     func `A swirl keeps every point's distance from its centre`() {
         let swirl = Picture.Effect.Swirl(center: Tests.at(3, -2), radius: 12, angle: Angle.Radian.Value(-2.5))
         for (x, y) in [(10.0, 1.0), (-4.0, 7.5), (3.0, -9.0), (3.5, -2.25), (20.0, 20.0)] {

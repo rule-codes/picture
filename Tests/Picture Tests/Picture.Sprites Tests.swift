@@ -55,12 +55,14 @@ extension `Picture Tests`.`Sprites add their light` {
     }
 
     @Test
-    func `No sprites, and a sprite with no radius, give no light`() {
+    func `No sprites, and a sprite with no radius or one too small to have an area, give no light`() {
         #expect(Picture.Sprites([]).light(at: Tests.at(0, 0)) == .transparent)
         let point = Picture.Sprites([.init(center: Tests.at(0, 0), radius: 0, color: Self.blue)], profile: .hard)
         #expect(point.light(at: Tests.at(0, 0)) == .transparent)
         let negative = Picture.Sprites([.init(center: Tests.at(0, 0), radius: -3, color: Self.blue)], profile: .hard)
         #expect(negative.light(at: Tests.at(0, 0)) == .transparent)
+        let speck = Picture.Sprites([.init(center: Tests.at(0, 0), radius: 0x1p-600, color: Self.blue)], profile: .hard)
+        #expect(speck.light(at: Tests.at(0, 0)) == .transparent)
     }
 
     @Test

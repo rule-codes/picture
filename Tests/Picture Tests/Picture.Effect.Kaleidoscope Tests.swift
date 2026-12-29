@@ -104,6 +104,19 @@ extension `Picture Tests`.`A kaleidoscope of n mirrors is symmetric under them, 
     }
 
     @Test
+    func `A pixel wholly on a spoke or a seam has its colour, and one on neither is the one read`() {
+        let (dark, light) = (Picture.Color(red: 0.25, green: 0, blue: 0), Picture.Color(red: 1, green: 1, blue: 0.5))
+        let kaleidoscope = Kaleidoscope(center: Self.center, segments: 6, seam: .init(light, width: 2), spokes: dark)
+        let read = Tests.pixel(0.2, 0.4, 0.6, 1)
+        func pixel(at wedges: Double) -> Picture.Pixel {
+            kaleidoscope.pixel(read, at: Self.turned(Tests.at(Self.center[0] + 40, Self.center[1]), by: wedges * Double.pi / 6), footprint: 1)
+        }
+        #expect(pixel(at: 0.5) == read)
+        #expect(Tests.close(pixel(at: 1.5), dark.pixel))
+        #expect(Tests.close(pixel(at: 1), light.pixel))
+    }
+
+    @Test
     func `A wedge whose number no count can hold has none`() {
         let countless = Kaleidoscope(center: Self.center, segments: Cardinal(UInt(Int.max)), rotation: Angle.Radian.Value(1e-17))
         #expect(countless.wedge(of: Tests.at(Self.center[0] + 5, Self.center[1])) == nil)

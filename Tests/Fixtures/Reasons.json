@@ -292,5 +292,26 @@
     "claim": "unreachable",
     "reason": "W3C.PNG.Image.init(width:height:colorType:bitDepth:rawPixels:) throws unless both sides fit PNG's 31 bits and rawPixels has exactly the bytes of its rows, and no other public initializer leaves that out. So the bytes are always there and Raster always takes the size. The compiler asks for the branch, for Raster.init gives an optional, and the reason for the index in sample rests on the guard.",
     "writer": 9935
+  },
+  {
+    "place": "Sources/Picture/Picture.Gradient.swift Picture.Gradient.falloff comparison",
+    "digest": "bb543ab431b0f24c",
+    "claim": "unnoticeable",
+    "reason": "At equality square is 1, so window is 0, and both returns below give 0: window itself, or 0 divided by a number of at least 1. That is what the guard returns.",
+    "writer": 9935
+  },
+  {
+    "place": "Sources/Picture/Picture.Gradient.swift Picture.Gradient.oklab comparison",
+    "digest": "e7f7a98f60245ccb",
+    "claim": "unnoticeable",
+    "reason": "At equality count is 1, and 1..<count is empty, so no stop is added between two stops: result holds the stops as they are, and Self(result) makes the same ramp from them by Gradient.init(_:). That is self, which the guard returns.",
+    "writer": 9935
+  },
+  {
+    "place": "Sources/Picture/Picture.Sprites.swift Picture.Sprites.composited comparison",
+    "digest": "9305ec7da3005db4",
+    "claim": "unnoticeable",
+    "reason": "At equality the alpha of pixel is 1, and the last line makes a pixel of the same colour and the alpha 1. That is pixel, which the guard returns.",
+    "writer": 9935
   }
 ]

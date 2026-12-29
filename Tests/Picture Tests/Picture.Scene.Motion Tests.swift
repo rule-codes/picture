@@ -173,6 +173,33 @@ extension `Picture Tests`.`A scene moves where no turn joins its placements, and
     }
 
     @Test
+    func `A model behind the camera has a band of its own beside models at one distance`() throws {
+        let picture = try Self.scene(at: [4, 4, -4]).exposure(since: try Self.scene(at: [5, 5, -5]), .bands(3))
+        #expect(picture.elements.count == 2)
+    }
+
+    @Test
+    func `A band draws its own models where they were, and smears them to where they are`() throws {
+        let deep = try `Picture Tests`.`A scene places points of a model in the picture`.deep()
+        func scene(at distances: [Double]) throws -> Picture.Scene {
+            var scene = deep
+            scene.models = try Self.scene(at: distances).models
+            return scene
+        }
+        let (now, then) = (try scene(at: [2, 8]), try scene(at: [3, 9]))
+        let bands = [1, 0].map { index in
+            var (after, before) = (now, then)
+            after.models = [now.models[index]]
+            before.models = [then.models[index]]
+            return (after, before)
+        }
+        let expected = try bands.map { after, before in
+            Picture.Element.layer(Picture.Layer([.scene(before)], effects: [.zoom(try #require(after.smear(since: before)))]))
+        }
+        #expect(now.exposure(since: then, .bands(2)) == Picture(expected))
+    }
+
+    @Test
     func `A model that the earlier scene did not have stays where it is`() throws {
         let now = try Self.scene(at: [2, 4])
         let picture = now.exposure(since: try Self.scene(at: [3]), .samples(1))

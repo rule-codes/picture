@@ -123,6 +123,24 @@ extension `Picture Tests`.`A pane is a slab of glass with a rounded rim` {
     }
 
     @Test
+    func `Of two ways out that are equally strong, the first is read`() throws {
+        let index: Refraction.Index<Double> = 1.5
+        let surface = Refraction.Interface(from: .vacuum, into: index)
+        var (steep, level) = (0.0, 1.0)
+        var cosine = 0.5
+        while surface.reflectance(cosine: cosine) != 0.5, steep < cosine, cosine < level {
+            if surface.reflectance(cosine: cosine) > 0.5 { steep = cosine } else { level = cosine }
+            cosine = (steep + level) / 2
+        }
+        try #require(surface.reflectance(cosine: cosine) == 0.5)
+        let normal = Vector<3, Double>([(1 - cosine * cosine).squareRoot(), 0, cosine])
+        let passage = Pane.Passage(pane: Self.pane(), entry: .init(point: Vector([100, -50, 0]), normal: normal, distance: 0))
+        let leaf = try #require(passage.strongest(for: index))
+        #expect(leaf.weight == 0.5)
+        #expect(leaf.direction[0] > 0, "the ray mirrored at the surface, and not the one bent into the glass")
+    }
+
+    @Test
     func `The normal faces the eye where the top is level and leans out across the rim`() {
         let pane = Self.pane()
         #expect(pane.normal(at: Tests.at(100, 50)) == Vector([0, 0, 1]))
@@ -132,6 +150,16 @@ extension `Picture Tests`.`A pane is a slab of glass with a rounded rim` {
         #expect(top[1] > 0 && abs(top[0]) < 1e-12)
         let length = (left[0] * left[0] + left[1] * left[1] + left[2] * left[2]).squareRoot()
         #expect(Tests.close(length, 1, within: 1e-12))
+    }
+
+    @Test
+    func `A level ray inside leaves through the curved rim, at the height it goes, under the rim's own normal`() throws {
+        let pane = Self.pane()
+        let met = try #require(pane.passage(at: Tests.at(30, 50)).next(from: Vector([30, -50, 10]), along: Vector([-1, 0, 0]), on: .inside))
+        #expect(met.point[0] > 0 && met.point[0] < 25)
+        #expect(Tests.close(met.distance, 30 - met.point[0]))
+        #expect(Tests.close(pane.height(at: met.point[0]), 10, within: 1e-6))
+        #expect(met.normal == pane.normal(at: Tests.at(met.point[0], 50)))
     }
 
     @Test
