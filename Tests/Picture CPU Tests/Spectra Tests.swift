@@ -40,6 +40,14 @@ extension `Picture CPU Tests` {
             #expect(!Picture.Renderer.CPU.Spectra.agreeing(Self.gather(at: (20, 0)), short, long))
         }
 
+        @Test
+        func `Ends that read one place agree with a read within half a pixel of it, and light without a direction agrees with none`() {
+            func agree(_ x: Double, _ y: Double) -> Bool { Picture.Renderer.CPU.Spectra.agreeing(Self.gather(at: (x, y)), Self.gather(at: (4, 4)), Self.gather(at: (4, 4))) }
+            #expect(agree(4, 4) && agree(4.25, 4.25) && agree(4, 4.5) && !agree(4, 4.75) && !agree(4.4, 4.4))
+            #expect(!Picture.Renderer.CPU.Spectra.agreeing(Self.gather(at: (4, 4), leaving: .zero), Self.gather(at: (4, 4)), Self.gather(at: (4, 4))))
+            #expect(Picture.Renderer.CPU.Spectra.cosine(.zero, Vector([0, 0, 1])) == 0)
+        }
+
         @Test(arguments: [(0.0, 1), (0.25, 1), (0.26, 3), (1, 3), (1.5, 4), (29.5, 32), (30.5, 32), (1e19, 32), (.greatestFiniteMagnitude, 32), (.infinity, 32)])
         func `The wavelengths taken grow with the pixels the ends lie apart, up to the widest spectrum`(_ spread: Double, _ count: Int) {
             #expect(Picture.Renderer.CPU.Spectra.count(for: spread) == count)

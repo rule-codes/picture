@@ -27,6 +27,13 @@ extension `Picture CPU Tests` {
         }
 
         @Test
+        func `A zoom that ends without bound reads its middle once`() throws {
+            let sheet = CPU.Canvas(Self.box) { x, _ in Picture.Color(gray: Float(x) / 16).pixel }
+            let zoom = CPU.Step.zoom { x, y, share in (share == 1 ? .infinity : x, y) }
+            #expect(try zoom.applied(to: sheet, over: Self.box).pixels == sheet.pixels)
+        }
+
+        @Test
         func `A blur without an end is refused, on either side of the width from which boxes spread it`() {
             #expect(throws: Picture.Renderer.Error.unsupported) { try Self.step(.blur(.init(deviation: .infinity))) }
             for deviation in [-1, -Double.infinity, .nan, .infinity] { #expect(CPU.Spread(deviation: deviation) == nil) }

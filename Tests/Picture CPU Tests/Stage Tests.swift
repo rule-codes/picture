@@ -122,8 +122,9 @@ extension `Picture CPU Tests` {
         }
 
         @Test
-        func `A body without a corner has no measure, and one no lens shows has nothing behind it`() throws {
+        func `A body without a corner or without glass has no measure, and one no lens shows has nothing behind it`() throws {
             let scene = try `Picture CPU Tests`.`A renderer draws glass with a body by the way light takes through it`.flat([])
+            #expect(CPU.Body(.init(try Self.square(-5), material: .flat(Tests.red)), eye: .identity, lens: .init(scene, .identity), scale: 1) == nil)
             #expect(CPU.Body(.init(.empty, material: .glass(Self.glass)), eye: .identity, lens: .init(scene, .identity), scale: 1) == nil)
             var hidden = scene
             hidden.viewport = .init(llx: 0, lly: 0, urx: 0, ury: 0)
@@ -160,6 +161,13 @@ extension `Picture CPU Tests` {
             func met(_ height: Double) -> Double? { solid.next(from: Vector([0, 0, height]), along: Vector([0, 0, -1]), on: .outside)?.distance }
             #expect(met(solid.epsilon) == nil && met(solid.epsilon * 2) == solid.epsilon * 2)
         }
+
+        @Test
+        func `A face whose corners have no normal faces the eye`() {
+            let places: InlineArray<3, Vector<3, Double>> = [Vector([-1, -1, 0]), Vector([1, -1, 0]), Vector([0, 1, 0])]
+            let solid = CPU.Solid([.init(model: 0, glass: Self.glass, normals: [.zero, .zero, .zero], divisors: [1, 1, 1], places: places)], eye: .identity)
+            #expect(solid.next(from: Vector([0, 0, 2]), along: Vector([0, 0, -1]), on: .outside)?.normal == Vector([0, 0, 1]))
+        }
     }
 
     extension `Picture CPU Tests`.`A scene is cut into triangles, and light through its glass is followed, whatever the numbers` {
@@ -174,6 +182,23 @@ extension `Picture CPU Tests` {
             gather.total = 1
             let shading = Picture.Glass.Shading(Self.glass, studio: Tests.studio)
             #expect(gather.moved(to: (9, 9), shading: shading) { _, _ in .transparent } == gather.pixel)
+        }
+
+        @Test
+        func `Light that would read no place is wholly mirrored, and glass without a thickness coats it once`() {
+            let shading = Picture.Glass.Shading(.init(.body(.init(index: 1.5, abbe: 30)), tint: Picture.Color(red: 1, green: 0, blue: 0, alpha: 0.5)), studio: Tests.studio)
+            let leaf = Picture.Glass.Trace.Leaf(origin: .zero, direction: Vector([0, 0, -1]), weight: 1, length: 3, depth: 2)
+            func gathered(_ read: (x: Double, y: Double)?, thickness: Double) -> Gather {
+                var gather = Gather()
+                Gather.leaf(leaf, read: read, thickness: thickness, shading: shading, sample: { _, _ in Tests.pixel(0.7, 0.7, 0.7, 1) }, into: &gather)
+                return gather
+            }
+            for place in [(x: Double.nan, y: 0), (x: 0, y: .infinity)] {
+                let lost = gathered(place, thickness: 3)
+                #expect(lost.place == nil && lost.main == nil && lost.leaves == 1 && lost.sum == gathered(nil, thickness: 3).sum)
+            }
+            #expect(gathered((0, 0), thickness: 0).sum == gathered((0, 0), thickness: 3).sum)
+            #expect(gathered((0, 0), thickness: 0).sum != gathered((0, 0), thickness: 1).sum)
         }
 
         @Test

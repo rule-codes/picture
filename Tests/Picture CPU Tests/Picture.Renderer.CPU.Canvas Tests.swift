@@ -285,6 +285,18 @@
         }
 
         @Test
+        func `A surface at the far end of an endless view is the haze's colour`() throws {
+            let projection = try Projection<Double>(.perspective, left: -1, right: 1, bottom: -1, top: 1, near: 1, far: 1e300, depth: .unit)
+            let camera = Picture.Scene.Camera(projection: projection)
+            #expect(camera.distance(at: 1) == nil)
+            let plate = Picture.Scene.Model(try Self.plate(0, 0, side: 4e20, depth: -1e20), material: .flat(Tests.red))
+            let scene = Picture.Scene(camera: camera, viewport: .init(llx: 0, lly: 0, urx: 40, ury: 40), models: [plate], haze: .init(.black, density: 1))
+            var canvas = Self.field()
+            try canvas.draw(scene, Self.still)
+            #expect(canvas[20, 20] == Picture.Color.black.pixel)
+        }
+
+        @Test
         func `Two far plates of glass throw their own hard shadows, and between them the picture stays`() throws {
             let glass = Picture.Scene.Material.glass(.init(.skin(bend: 0), tint: Picture.Color(red: 1, green: 0, blue: 0, alpha: 0.5)))
             let shadow = Picture.Glass.Shadow(color: .black, softness: 0, offset: Vector([4, 0]))

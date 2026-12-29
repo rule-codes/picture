@@ -82,17 +82,16 @@ extension Picture.Scene {
 
         case .bands(let bands):
             guard bands > .zero else { return [.scene(self)] }
-            var members: [Int: (now: [Model], then: [Model])] = [:]
+            var members: [Int: [(now: Model, then: Model)]] = [:]
             for ((now, then), place) in zip(zip(models, opened.models), places(among: Int(clamping: bands))) {
-                members[place, default: ([], [])].now.append(now)
-                members[place, default: ([], [])].then.append(then)
+                members[place, default: []].append((now, then))
             }
             return Picture(
                 members.sorted { $0.key < $1.key }.map { _, members in
                     var band = self
-                    band.models = members.now
+                    band.models = members.map(\.now)
                     var then = opened
-                    then.models = members.then
+                    then.models = members.map(\.then)
                     guard let zoom = band.smear(since: then) else { return .scene(band) }
                     return .layer(Picture.Layer([.scene(then)], effects: [.zoom(zoom)]))
                 }
