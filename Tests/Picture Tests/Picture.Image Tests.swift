@@ -193,7 +193,10 @@ extension `Picture Tests`.`A source is hashed once, when it is made` {
         let drafted = image.drafted(at: 0.5)
         #expect(drafted.content == .drawing(.init(half)))
         #expect(drafted.placement == Matrix<3, 3, Double>(half.placement))
-        for fraction in [1, 0, -1, Double.infinity] { #expect(source.drawing(at: fraction) == nil && image.drafted(at: fraction) == image) }
+        for fraction in [1, 0, -1, Double.infinity] {
+            #expect(source.drawing(at: fraction) == nil && image.drafted(at: fraction) == image)
+            #expect(inner.drafted(at: fraction) == inner)
+        }
     }
 
     @Test

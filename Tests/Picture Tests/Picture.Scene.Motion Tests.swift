@@ -209,4 +209,24 @@ extension `Picture Tests`.`A scene moves where no turn joins its placements, and
         #expect(try scene(2, at: 0x1p-20).smear(since: scene(2, at: 0)) != nil)
         #expect(try scene(2, at: 0x1p-21).smear(since: scene(2, at: 0)) == nil)
     }
+
+    @Test
+    func `Points at one place on the screen move without a change of size`() throws {
+        let lens = try Projection<Double>(.orthographic, left: -4, right: 4, bottom: -4, top: 4, near: 1, far: 9, depth: .unit)
+        func scene(at x: Double) throws -> Picture.Scene {
+            let mesh = try Mesh<Point::Point<3, Double>>(vertices: [Point([0, 0, -2]), Point([0, 0, -3])], faces: [])
+            return Picture.Scene(
+                camera: .init(projection: lens),
+                viewport: .init(llx: 0, lly: 0, urx: 8, ury: 8),
+                models: [.init(mesh, transform: .translation(Vector([x, 0, 0])), material: .flat(.white))]
+            )
+        }
+        let (after, before) = (try scene(at: 1), try scene(at: 0))
+        let now = try #require(after.position(of: Point([0, 0, -2]), in: after.models[0])?.point)
+        let then = try #require(before.position(of: Point([0, 0, -2]), in: before.models[0])?.point)
+        let zoom = try #require(after.smear(since: before))
+        #expect(zoom.amount == 1e-6)
+        #expect(abs(now[0] + (zoom.center[0] - now[0]) * zoom.amount - then[0]) < 1e-9)
+        #expect(abs(now[1] + (zoom.center[1] - now[1]) * zoom.amount - then[1]) < 1e-9)
+    }
 }
