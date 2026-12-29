@@ -82,13 +82,17 @@ extension Picture.Scene {
 
         case .bands(let bands):
             guard bands > .zero else { return [.scene(self)] }
-            let places = self.places(among: Int(clamping: bands))
+            var members: [Int: (now: [Model], then: [Model])] = [:]
+            for ((now, then), place) in zip(zip(models, opened.models), places(among: Int(clamping: bands))) {
+                members[place, default: ([], [])].now.append(now)
+                members[place, default: ([], [])].then.append(then)
+            }
             return Picture(
-                Set(places).sorted().map { place in
+                members.sorted { $0.key < $1.key }.map { _, members in
                     var band = self
-                    band.models = Self.members(of: models, in: place, places)
+                    band.models = members.now
                     var then = opened
-                    then.models = Self.members(of: opened.models, in: place, places)
+                    then.models = members.then
                     guard let zoom = band.smear(since: then) else { return .scene(band) }
                     return .layer(Picture.Layer([.scene(then)], effects: [.zoom(zoom)]))
                 }
@@ -99,12 +103,10 @@ extension Picture.Scene {
     func interpolated(since earlier: Picture.Scene, at share: Double) -> Self {
         var scene = self
         scene.camera = earlier.camera.interpolated(to: camera, at: share)
-        var placed = earlier.models[...]
-        scene.models = models.map { model in
-            guard let then = placed.popFirst() else { return model }
-            var model = model
-            model.transform = Self.interpolated(then.transform, model.transform, at: share)
-            return model
+        var placed = earlier.models.makeIterator()
+        for index in scene.models.indices {
+            guard let then = placed.next() else { break }
+            scene.models[index].transform = Self.interpolated(then.transform, scene.models[index].transform, at: share)
         }
         return scene
     }
@@ -116,10 +118,6 @@ extension Picture.Scene {
             return first.interpolated(to: second, at: share)
         }
         return start.interpolated(to: end, at: share).matrix
-    }
-
-    static func members(of models: [Model], in place: Int, _ places: [Int]) -> [Model] {
-        zip(models, places).compactMap { $1 == place ? $0 : nil }
     }
 
     func places(among count: Int) -> [Int] {
