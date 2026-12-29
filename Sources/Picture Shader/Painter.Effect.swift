@@ -14,7 +14,8 @@ extension Painter.Effect {
     ) -> (across: Scalar, down: Scalar)? {
         let distance = (across * across + down * down).squareRoot()
         guard radius > 0, distance < radius else { return nil }
-        let rest = 1 - distance / radius
+        let whole: Scalar = 1
+        let rest = whole - distance / radius
         let turn = angle * rest * rest
         guard turn != 0, turn.isFinite else { return nil }
         let cosine = Scalar.cos(-turn)
@@ -32,7 +33,8 @@ extension Painter.Effect {
         guard segments > 0 else { return nil }
         let radius = (across * across + down * down).squareRoot()
         guard radius > 0, radius.isFinite else { return nil }
-        let sector = 2 * Scalar.pi / Scalar(segments)
+        let halves: Scalar = 2
+        let sector = halves * Scalar.pi / Scalar(segments)
         let turned = Scalar.atan2(down, across) - rotation
         let within = turned - (turned / sector).rounded(.down) * sector
         return (radius, turned, within, sector)
@@ -80,11 +82,12 @@ extension Painter.Effect {
         value: (_ column: Int, _ row: Int) -> Value,
         mixing: (Value, Value, Scalar) -> Value
     ) -> Value? {
+        let whole: Scalar = 1
         let half: Scalar = 1 / 2
         let left = (x - half).rounded(.down)
         let top = (y - half).rounded(.down)
         let far: Scalar = 0x1p30
-        guard abs(left) < far, abs(top) < far else { return nil }
+        guard left.magnitude < far, top.magnitude < far else { return nil }
         let across = x - half - left
         let down = y - half - top
         var mean: Value?
@@ -96,7 +99,7 @@ extension Painter.Effect {
             let stepX: Scalar = tap & 1 == 0 ? 0 : 1
             let stepY: Scalar = tap >> 1 == 0 ? 0 : 1
             tap &+= 1
-            let weight = (stepX > 0 ? across : 1 - across) * (stepY > 0 ? down : 1 - down)
+            let weight = (stepX > 0 ? across : whole - across) * (stepY > 0 ? down : whole - down)
             guard weight > 0 else { continue }
             weighty &+= 1
             guard holds(left + stepX + half, top + stepY + half) else { continue }

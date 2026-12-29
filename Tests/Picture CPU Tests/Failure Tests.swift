@@ -8,6 +8,7 @@ extension `Picture CPU Tests` {
 #if CPU
     import Picture
     import Picture_CPU
+    import Picture_Drawing
     import Synchronization
 
     extension `Picture CPU Tests`.`A drawing's own failure reaches whoever drew it unchanged, and nothing is kept for it` {
@@ -75,6 +76,23 @@ extension `Picture CPU Tests` {
             _ = try Tests.drawn([kept(0.5), kept(0.25)], on: Tests.canvas(12, 10))
             #expect(supply.count == 1)
         }
+
+        #if Drawing
+            @Test(.timeLimit(.minutes(1)), arguments: [Cardinal.zero, 1_048_576])
+            func `A frame whose drawing fails throws that failure, and the next is drawn`(keeping: Cardinal) async throws {
+                let supply = Supply()
+                for (name, picture) in Self.pictures(supply) {
+                    let drawing = Picture.Drawing.cpu(keeping: keeping)
+                    supply.state.withLock { $0.failing = true }
+                    await #expect(throws: Self.failure, "\(name)") {
+                        try await drawing.draw(picture, width: 12, height: 10, over: .transparent, as: .working)
+                    }
+                    supply.state.withLock { $0.failing = false }
+                    let frame = try await drawing.draw(picture, width: 12, height: 10, over: .transparent, as: .working)
+                    #expect(frame.pixels == .working(try Tests.drawn(picture, on: Tests.canvas(12, 10))), "\(name)")
+                }
+            }
+        #endif
 
         @Test
         func `A failure is its error with its type: equal exactly when the errors are, hashed and described as they are`() {

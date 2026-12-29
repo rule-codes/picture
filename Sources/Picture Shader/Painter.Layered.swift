@@ -25,8 +25,8 @@ extension Painter {
 extension Painter.Layered {
     @inline(always)
     package func run(at point: SIMD2<Float>, _ handed: Shader.Handed) -> SIMD4<Float> {
-        let x = canvas.sheet.box.left &+ Int32(point.x.rounded(.down))
-        let y = canvas.sheet.box.top &+ Int32(point.y.rounded(.down))
+        let x = canvas.sheet.box.left &+ Painter.whole(point.x.rounded(.down))
+        let y = canvas.sheet.box.top &+ Painter.whole(point.y.rounded(.down))
         var pixel = SIMD4<Float>.zero
         if box.contains(x, y) {
             pixel = layer.read(at: Shader.Place(column: UInt32(bitPattern: x &- box.left), row: UInt32(bitPattern: y &- box.top))) * opacity

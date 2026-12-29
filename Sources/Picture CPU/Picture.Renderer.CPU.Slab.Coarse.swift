@@ -6,6 +6,7 @@
             let box: Picture.Renderer.CPU.Box
             let columns: Int
             let distances: [Double]
+            let slack: Double
         }
     }
 
@@ -26,7 +27,14 @@
                     distances.append(region.distance(to: Picture.Renderer.CPU.point(inverse, x, y)) * scale)
                 }
             }
-            self.init(box: box, columns: columns, distances: distances)
+            self.init(box: box, columns: columns, distances: distances, slack: Double(Self.step) * 0.7072 * Swift.max(Self.stretch(inverse) * scale, 1))
+        }
+
+        static func stretch(_ transform: Picture.Transform) -> Double {
+            let (a, b, c, d) = (transform[0, 0], transform[0, 1], transform[1, 0], transform[1, 1])
+            let sum = a * a + b * b + c * c + d * d
+            let turned = (a * a + b * b - c * c - d * d, 2 * (a * c + b * d))
+            return ((sum + (turned.0 * turned.0 + turned.1 * turned.1).squareRoot()) / 2).squareRoot()
         }
 
         func bound(_ x: Int, _ y: Int) -> (lower: Double, upper: Double) {
@@ -35,7 +43,6 @@
             let index = row &* columns &+ column
             guard column >= 0, row >= 0, column < columns, index >= 0, index < distances.count else { return (-.infinity, .infinity) }
             let d = distances[index]
-            let slack = Double(Self.step) * 0.7072
             return (d - slack, d + slack)
         }
     }

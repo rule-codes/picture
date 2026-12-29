@@ -14,8 +14,8 @@ extension Painter {
 extension Painter.Brush {
     @inline(always)
     package func run(at point: SIMD2<Float>, _ handed: Shader.Handed) -> SIMD4<Float> {
-        let x = paint.canvas.sheet.box.left &+ Int32(point.x.rounded(.down))
-        let y = paint.canvas.sheet.box.top &+ Int32(point.y.rounded(.down))
+        let x = paint.canvas.sheet.box.left &+ Painter.whole(point.x.rounded(.down))
+        let y = paint.canvas.sheet.box.top &+ Painter.whole(point.y.rounded(.down))
         let place = Shader.Place(column: UInt32(bitPattern: x &- paint.area.left), row: UInt32(bitPattern: y &- paint.area.top))
         let covered = winding.share(at: place) * paint.canvas.share(x, y)
         guard covered > 0 else { return .zero }

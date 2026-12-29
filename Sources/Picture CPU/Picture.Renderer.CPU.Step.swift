@@ -31,7 +31,7 @@
                 guard let fold = try Self(effect, transform, inverse) else { return [] }
                 guard kaleidoscope.spokes != nil || kaleidoscope.seam != nil else { return [fold] }
                 let determinant = transform.linear.determinant
-                let footprint = 1 / abs(determinant).squareRoot()
+                let footprint = 1 / determinant.magnitude.squareRoot()
                 let spokes = kaleidoscope.spokes?.pixel
                 let seam = kaleidoscope.seam?.color.pixel
                 let tone = Self.tone { _ in
@@ -97,7 +97,7 @@
                 let c = transform[1, 0]
                 let d = transform[1, 1]
                 let skew = a * c + b * d
-                guard abs(skew) <= 1e-12 * (a * a + b * b + c * c + d * d) else { throw .unsupported }
+                guard skew.magnitude <= 1e-12 * (a * a + b * b + c * c + d * d) else { throw .unsupported }
                 let across = blur.deviation * (a * a + b * b).squareRoot()
                 let down = blur.deviation * (c * c + d * d).squareRoot()
                 guard let horizontal = Picture.Renderer.CPU.Spread(deviation: across), let vertical = Picture.Renderer.CPU.Spread(deviation: down) else {
@@ -127,7 +127,7 @@
                 }
 
             case .displacement(let displacement):
-                let reach = 2.0.squareRoot() * abs(displacement.amplitude) * Picture.Renderer.CPU.stretch(transform)
+                let reach = 2.0.squareRoot() * displacement.amplitude.magnitude * Picture.Renderer.CPU.stretch(transform)
                 self = .field(
                     {
                         var caches = Picture.Effect.Displacement.Caches()
@@ -144,21 +144,18 @@
             case .grain(let grain):
                 guard grain.amount != 0, grain.size > 0 else { return nil }
                 self = .tone { columns in
-                    var cells = [Picture.Effect.Grain.Cell?](repeating: nil, count: columns.count)
-                    var shares = [Double](repeating: 0, count: columns.count)
+                    var kept = [(cell: Picture.Effect.Grain.Cell, share: Double)?](repeating: nil, count: columns.count)
                     return { x, y, pixel in
-                        let cell = grain.cell(at: Picture.Renderer.CPU.point(inverse, Double(x) + 0.5, Double(y) + 0.5))
-                        let place = x - columns.lowerBound
-                        guard let cell else { return grain.pixel(pixel, share: 0) }
-                        if cells[place] != cell {
-                            if place > 0, cells[place - 1] == cell {
-                                shares[place] = shares[place - 1]
-                            } else {
-                                shares[place] = grain.share(of: cell)
-                            }
-                            cells[place] = cell
+                        guard let cell = grain.cell(at: Picture.Renderer.CPU.point(inverse, Double(x) + 0.5, Double(y) + 0.5)) else {
+                            return grain.pixel(pixel, share: 0)
                         }
-                        return grain.pixel(pixel, share: shares[place])
+                        let place = x &- columns.lowerBound
+                        guard place >= 0, place < kept.count else { return grain.pixel(pixel, share: grain.share(of: cell)) }
+                        if let above = kept[place], above.cell == cell { return grain.pixel(pixel, share: above.share) }
+                        let share: Double
+                        if place > 0, let before = kept[place - 1], before.cell == cell { share = before.share } else { share = grain.share(of: cell) }
+                        kept[place] = (cell, share)
+                        return grain.pixel(pixel, share: share)
                     }
                 }
 
@@ -231,14 +228,13 @@
         }
 
         static func corners(_ box: Picture.Renderer.CPU.Box, _ source: (Double, Double) -> (x: Double, y: Double)) -> Picture.Renderer.CPU.Box {
-            guard box.area > 0 else { return .empty }
-            let corners = Picture.Renderer.CPU.Box(left: box.left, top: box.top, right: box.left + 1, bottom: box.top + 1)
-            let far = (x: box.right - 1, y: box.bottom - 1)
-            let points = [(box.left, box.top), (far.x, box.top), (box.left, far.y), (far.x, far.y)]
+            let across = [(box.left, box.left + 1), (box.right - 1, box.right)]
+            let down = [(box.top, box.top + 1), (box.bottom - 1, box.bottom)]
             var total = Picture.Renderer.CPU.Box.empty
-            for (x, y) in points {
-                let moved = corners.moved(x - box.left, y - box.top)
-                total = total.union(around(moved, source))
+            for (top, bottom) in down {
+                for (left, right) in across {
+                    total = total.union(around(Picture.Renderer.CPU.Box(left: left, top: top, right: right, bottom: bottom), source))
+                }
             }
             return total
         }
@@ -281,7 +277,7 @@
                     let across = end.x - x
                     let down = end.y - y
                     let length = (across * across + down * down).squareRoot()
-                    let count = length.isFinite ? Int(Swift.min(Swift.max(length.rounded(.up), 1), 4096)) : 1
+                    let count = length.isFinite ? Swift.max(Int(exactly: Swift.min(length, 4096).rounded(.up)) ?? 1, 1) : 1
                     var sum = SIMD4<Double>.zero
                     var first = Picture.Pixel.transparent
                     var uniform = true
@@ -295,7 +291,7 @@
                     }
                     guard !uniform else { return first }
                     let mean = sum / Double(count)
-                    return Picture.Pixel(color: .init(red: Float(mean[0]), green: Float(mean[1]), blue: Float(mean[2])), alpha: Float(mean[3]))
+                    return Picture.Pixel(color: .init(red: Float(mean.x), green: Float(mean.y), blue: Float(mean.z)), alpha: Float(mean.w))
                 }
 
             case .chromatic(let chromatic, let red, let green, let blue):
@@ -361,7 +357,9 @@
 
         package func toned(_ sheet: inout Picture.Renderer.CPU.Canvas) {
             guard case .tone(let make) = self else { return }
-            let columns = sheet.box.left..<sheet.box.right
+            let (left, right) = (sheet.box.left, sheet.box.right)
+            guard left < right else { return }
+            let columns = left..<right
             sheet.update(sheet.box, making: { make(columns) })
         }
     }

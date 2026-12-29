@@ -21,10 +21,11 @@ extension Painter.Lattice {
     @inline(always)
     package func run(at place: Shader.Place) {
         let index = Int32(bitPattern: place.column)
-        guard index < size.x &* size.y &* size.z else { return }
+        guard size.x > 0, size.y > 0, index >= 0, index < size.x &* size.y &* size.z else { return }
+        let rest = index / size.x
         let x = UInt32(bitPattern: index % size.x)
-        let y = UInt32(bitPattern: (index / size.x) % size.y)
-        let z = UInt32(bitPattern: index / (size.x &* size.y))
+        let y = UInt32(bitPattern: rest % size.y)
+        let z = UInt32(bitPattern: rest / size.y)
         let gradient = Noise<3, Float>(seed: Threefry.Key(seed.x, seed.y))
             .gradient(at: Vector([origin.x &+ x, origin.y &+ y, origin.z &+ z]))
         table[index] = SIMD4(gradient[0], gradient[1], gradient[2], 0)

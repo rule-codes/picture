@@ -45,7 +45,7 @@ extension Painter.Spectra {
                 let spread = Painter.length(brief.place[0] - here.place[0], brief.place[1] - here.place[1])
                 let count: Int32 =
                     !spread.isFinite
-                    ? 32 : !(spread > 0.25) ? 1 : Swift.min(Swift.max(Int32(Swift.min(spread, 64).rounded(.up)) &+ 2, 3), 32)
+                    ? 32 : !(spread > 0.25) ? 1 : Swift.min(Swift.max(Painter.whole(Swift.min(spread, 64).rounded(.up)) &+ 2, 3), 32)
                 guard count > 1 else { return first.pixel }
                 let chosen = counts[count]
                 start = chosen.x

@@ -197,6 +197,39 @@
         }
 
         @Test
+        func `A pane stretched one way and pressed the other is drawn whole, and nothing a pixel and a half away`() throws {
+            let glass = Picture.Glass(.skin(bend: 0), tint: Tests.red)
+            let region = Picture.Plane.Region.rectangle(.init(llx: 0, lly: 5.5, urx: 10, ury: 300), radius: 0)
+            var canvas = Self.field()
+            let state = CPU.State(transform: Picture.Transform(rows: [[8, 0, 0], [0, 0.125, 0]]), mask: nil)
+            try canvas.draw(Picture.Glass.Pane(region, glass: glass, thickness: 4, boundary: 2), state)
+
+            #expect((0..<40).allSatisfy { canvas[$0, 0] == Self.white })
+            for y in 2..<37 { #expect(Tests.close(canvas[20, y], Tests.red.pixel), "row \(y)") }
+        }
+
+        @Test
+        func `A pixel whose samples are all smooth takes one, at its middle, and one with a gap takes each`() {
+            func taken(leaving gap: (row: Int, column: Int)?) -> [[Int]] {
+                var canvas = CPU.Canvas(Box(left: 0, top: 0, right: 1, bottom: 1), repeating: .transparent)
+                var read: [[Int]] = []
+                unsafe canvas.tiles([canvas.box]) { pixels, box, tile in
+                    unsafe CPU.Canvas.visit(pixels, box, tile, smooth: { _, _ in true }) { row, column -> Bool? in
+                        row == gap?.row && column == gap?.column ? nil : true
+                    } value: { _, _, _, row, column, _, _ in
+                        read.append([row, column])
+                        return Self.white
+                    } finish: { _, _, _, mean in
+                        mean
+                    }
+                }
+                return read
+            }
+            #expect(taken(leaving: nil) == [[2, 2]])
+            #expect(taken(leaving: (1, 2)).count == 15)
+        }
+
+        @Test
         func `Normals are alike up to a stated turn`() {
             let across = Vector<3, Double>([1, 0, 0])
             #expect(CPU.Canvas.alike(across, Vector([0.9995, 0, 0.031])))

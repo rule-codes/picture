@@ -38,7 +38,7 @@ extension Painter.Region {
             let head = values[2 &* step]
             let body = values[2 &* step &+ 1]
             step &+= 1
-            let kind = Int32(head.x)
+            let kind = Painter.whole(head.x)
             if kind == 4 {
                 if depth >= 2 {
                     put(joined(held(depth &- 2), held(depth &- 1), head.y), depth &- 2)
@@ -49,7 +49,7 @@ extension Painter.Region {
             let found: Sample
             switch kind {
             case 0: found = ball(body, x, y)
-            case 3: found = polygon(values, 2 &* steps &+ Int32(head.y), Int32(head.z), x, y)
+            case 3: found = polygon(values, 2 &* steps &+ Painter.whole(head.y), Painter.whole(head.z), x, y)
             default: found = box(kind, head, body, x, y)
             }
             if depth < 8 {

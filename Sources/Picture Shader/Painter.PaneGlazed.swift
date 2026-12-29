@@ -70,7 +70,7 @@ extension Painter.PaneGlazed {
     private func pixel(_ sample: Painter.Region.Sample, _ at: Point<2, Float>, _ point: Point<2, Float>) -> Painter.Pixel {
         let pane = laid.pane
         let normal = pane.profile.normal(sample)
-        let frosting = Swift.min(Swift.max(abs(normal[2]), 0), 1).squareRoot()
+        let frosting = Swift.min(normal[2].magnitude, 1).squareRoot()
         guard model.body.y != 0 else {
             return Painter.bent(model, stage, behind, level: 0, frosting: frosting, normal: normal, point)
         }

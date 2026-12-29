@@ -23,19 +23,19 @@
             as form: Picture.Drawing.Form
         ) async throws(Picture.Renderer.Error) -> Picture.Drawing.Frame {
             let turn = turns.next
-            turns.next += 1
+            turns.next &+= 1
             if turns.serving != turn {
                 await withCheckedContinuation { waiting[turn] = $0 }
             }
-            let kept: Result<Void, Picture.Renderer.Error>
+            var failure: Picture.Renderer.Error?
             do throws(Picture.Renderer.Error) {
-                kept = .success(try await keep(picture))
+                try await keep(picture)
             } catch {
-                kept = .failure(error)
+                failure = error
             }
-            turns.serving += 1
+            turns.serving &+= 1
             waiting.removeValue(forKey: turns.serving)?.resume()
-            try kept.get()
+            if let failure { throw failure }
             return try await Self.drawn(picture, width: width, height: height, over: background, as: form, from: cache)
         }
 
@@ -50,7 +50,10 @@
                     return
                 }
                 for (key, drawn) in await Self.drawn(Array(ready), from: cache) {
-                    cache.keep(try drawn.get(), for: key)
+                    switch drawn {
+                    case .success(let raster): cache.keep(raster, for: key)
+                    case .failure(let error): throw error
+                    }
                 }
                 pending.subtract(ready)
             }

@@ -81,6 +81,17 @@ extension `Picture CPU Tests` {
         }
 
         @Test
+        func `A named image is drawn beside elements that hold none`() throws {
+            let image = Picture.Image(Self.small, in: Self.part(0, 0, 9, 7), scale: 1)
+            let sprite = Picture.Element.sprites(.init([.init(center: Tests.at(3, 3), radius: 2, color: Tests.red)]))
+            let shape = Picture.Element.shape(.init(Tests.rectangle(0, 0, 9, 7), fill: .init(.image(image))))
+            var beneath = Tests.canvas(9, 7)
+            try Picture.Renderer.cpu.render([shape], into: &beneath)
+            try Picture.Renderer.cpu.render([sprite], into: &beneath)
+            #expect(try Tests.drawn([shape, sprite], on: Tests.canvas(9, 7)) == beneath)
+        }
+
+        @Test
         func `A named image that cannot be drawn fails the frame and leaves the raster as it was`() {
             let empty = Picture.Image(Self.small, in: Self.part(0, 0, 0, 7), scale: 1)
             let picture: Picture = [

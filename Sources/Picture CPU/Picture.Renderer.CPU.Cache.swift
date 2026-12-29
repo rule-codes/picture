@@ -91,11 +91,10 @@
                     found.append(keep(try draw(key), for: key))
                 }
             }
-            var next = 0
+            var places = order.makeIterator()
             return Picture.Renderer.CPU.mapped(picture) { image in
-                guard case .drawing = image.content, !leaving(image) else { return image }
-                let made = found[order[next]]
-                next += 1
+                guard case .drawing = image.content, !leaving(image), let place = places.next(), place >= 0, place < found.count else { return image }
+                let made = found[place]
                 return image.holding(made.raster, hash: made.hash)
             }
         }

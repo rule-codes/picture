@@ -21,8 +21,8 @@ extension Painter.Grow {
         guard let (x, y) = target.box.pixel(place) else { return }
         let u = Self.held((Float(x &- grid.x) + 0.5) / Float(factor.x) - 0.5, Float(grid.z &- 1))
         let v = Self.held((Float(y &- grid.y) + 0.5) / Float(factor.y) - 0.5, Float(grid.w &- 1))
-        let left = Int32(u.rounded(.down))
-        let top = Int32(v.rounded(.down))
+        let left = Painter.whole(u.rounded(.down))
+        let top = Painter.whole(v.rounded(.down))
         let right = Swift.min(left &+ 1, grid.z &- 1)
         let below = Swift.min(top &+ 1, grid.w &- 1)
         let across = u - Float(left)

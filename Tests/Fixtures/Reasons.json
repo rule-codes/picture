@@ -1,14 +1,14 @@
 [
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift init index",
-    "digest": "b155f680fd5578fd-0e5304d972716c6d",
+    "digest": "b155f680fd5578fd-681e0ca35bb70417",
     "claim": "safe",
     "reason": "found is written only by the first two strides of Silhouette.init, which append one entry for each row below rows and column below columns, in this order. row runs in the stride around this line, inside the stride over columns, so columns is above 0, and this line holds the asked column within 0 and columns - 1.",
     "writer": 9619
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift distance index",
-    "digest": "63c9d583963958c9-bdd02bd65b5e9db3",
+    "digest": "63c9d583963958c9-ba4e5302f94a6285",
     "claim": "safe",
     "reason": "distances is written only by Silhouette.init, which appends one entry for each row below rows and column below columns. The guard at the top of distance(_:_:) leaves when either is 0, and this line holds the row within 0 and rows - 1 and the column within 0 and columns - 1.",
     "writer": 9619
@@ -70,10 +70,192 @@
     "writer": 9779
   },
   {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Owner.swift frame unseen",
+    "digest": "49087976202e3b23-66b5baa8f25fdead",
+    "claim": "safe",
+    "reason": "A checked continuation traps when it is resumed twice. Only frame(_:width:height:over:as:) stores one, under its own turn, and turns.next gives each turn once. This line, the only one that resumes, takes it out of waiting before it resumes it.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Effect.swift folded conversion",
+    "digest": "7316b251702d6240-e8662072f979abf7",
+    "claim": "safe",
+    "reason": "The guard above leaves unless the magnitude of left, a number rounded down, is below two to the thirtieth, and the step is 0 or 1. The sum lies within two to the thirtieth, which an Int holds on every platform, 32 bits wide too.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Effect.swift folded conversion",
+    "digest": "8a40dee132e025f9-e8662072f979abf7",
+    "claim": "safe",
+    "reason": "The guard above leaves unless the magnitude of top, a number rounded down, is below two to the thirtieth, and the step is 0 or 1. The sum lies within two to the thirtieth, which an Int holds on every platform, 32 bits wide too.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.swift whole conversion",
+    "digest": "801945dc8a5ce250-8b8df45f27fbdcfc",
+    "claim": "safe",
+    "reason": "The guard above leaves unless value lies between minus and plus two to the thirtieth, which no number that is not a number does. Int32 holds every whole part in between.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Cover.swift Painter.Cover.run call",
+    "digest": "1eb9211b0598e943",
+    "claim": "unnoticeable",
+    "reason": "A test runs the kernel in Swift, where Shader.Lane.count is 1 and Shader.Lane.wait() does nothing: one lane does all the work in order. The barrier orders the lanes of a graphics card, where no test of this package on this platform runs.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Cover.swift Painter.Cover.run call",
+    "digest": "d19e492a9e86a702",
+    "claim": "unnoticeable",
+    "reason": "A test runs the kernel in Swift, where Shader.Lane.count is 1 and Shader.Lane.wait() does nothing: one lane does all the work in order. The barrier orders the lanes of a graphics card, where no test of this package on this platform runs.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Cover.swift Painter.Cover.run unrun",
+    "digest": "2f1158426135754f",
+    "claim": "unreachable",
+    "reason": "In Swift Shader.Lane.index is 0 and Shader.Lane.count is 1, so x is block, and the loop runs only while block is below width. The other side holds for the later lanes of a graphics card.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Cover.swift Painter.Cover.add comparison",
+    "digest": "e0c69183c65db1a8",
+    "claim": "unnoticeable",
+    "reason": "At equality the edge ends on the top of the row: first and last are both top, so its height in the row is 0 and it adds 0 to each sum. The guard only saves that work.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Swept.swift Painter.Swept.share comparison",
+    "digest": "13962f1e1382a2a5",
+    "claim": "unnoticeable",
+    "reason": "At equality the edge ends on the top of the row: first and last are both top, so its height in the row is 0 and it its share is 0, which the guard returns too. The guard only saves that work.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Effect.swift Painter.Effect.swirled comparison",
+    "digest": "515f34a7fc9479aa",
+    "claim": "unnoticeable",
+    "reason": "At equality distance / radius is 1, so rest and turn are 0, and the guard on turn below returns the same nil.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Facets.swift Painter.Facets.visit comparison",
+    "digest": "5ec7c5fd087fe19d",
+    "claim": "unnoticeable",
+    "reason": "A facet that only touches the side of the square covers no point of it: the points lie half a step inside the square, and Raster.Facet.sample(x:y:) finds none of them in the facet. The guard only saves that search.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Facets.swift Painter.Facets.visit comparison",
+    "digest": "1c79b16e02d320cc",
+    "claim": "unnoticeable",
+    "reason": "A facet that only touches the side of the square covers no point of it: the points lie half a step inside the square, and Raster.Facet.sample(x:y:) finds none of them in the facet. The guard only saves that search.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.PaneGlazed.swift Painter.PaneGlazed.run comparison",
+    "digest": "d1eda07da25fafe4",
+    "claim": "unnoticeable",
+    "reason": "At equality the middle of the pixel lies one and a half pixels outside the region. The nine samples lie less than half a pixel from it, so each is outside and adds the old pixel, and their mean is the old pixel.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Ramp.swift Painter.Ramp.value comparison",
+    "digest": "55ec3b0db31926e2",
+    "claim": "unnoticeable",
+    "reason": "At equality the loop mixes the first two values with a portion of (parameter - bound(0)) * reciprocal, which is 0, and so gives value(0), as the guard does; with one stop the last value is value(0).",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.swift Painter.whole comparison",
+    "digest": "5ff366fe6ea0abbe",
+    "claim": "unnoticeable",
+    "reason": "At equality the number is minus two to the thirtieth, and Int32(value) gives the same whole number as the guard returns.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture Shader/Painter.Glazed.swift Painter.Glazed.pixel unrun",
+    "digest": "43f90eae8404aab8",
+    "claim": "unreachable",
+    "reason": "glass.weights is nil only for a place outside the triangle or a triangle without a surface. run(at:) takes a triangle only for the points of hits that Raster.Facet.sample found in it, and calls pixel with the same point.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Cache.swift Picture.Renderer.CPU.Cache.resolved comparison",
+    "digest": "93bc6278c63e7209",
+    "claim": "unnoticeable",
+    "reason": "found holds one raster for each of keys, and each place of order is a place in keys, by keys(of:under:leaving:), so place is always below found.count and never equal to it. The guard is there so that the index below it cannot trap.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Step.swift Picture.Renderer.CPU.Step.toned comparison",
+    "digest": "e735a2c6a1246baf",
+    "claim": "unnoticeable",
+    "reason": "At equality the sheet has no column: update(_:making:) goes over no pixel of an empty box, so the sheet stays as it is, as the guard leaves it.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Spread.swift Picture.Renderer.CPU.Spread.taps unrun",
+    "digest": "9661594821a1a56c",
+    "claim": "unreachable",
+    "reason": "The initializer throws only for an end that is no share or for a radius or count that is too large. count, radius and end are those of a Cascade<Float>, which its own initializer held to the same limits.",
+    "writer": 9778
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Step.swift Picture.Renderer.CPU.Step.applied unrun",
+    "digest": "a1533ce8aee1fed7",
+    "claim": "unreachable",
+    "reason": "length is a square root and finite here, so the smaller of it and 4096, rounded up, is a whole number from 0 to 4096, which Int(exactly:) always gives.",
+    "writer": 9778
+  },
+  {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Canvas.swift raster precondition",
-    "digest": "05545ec1b4b98707-8c7832c027ad8f92",
+    "digest": "05545ec1b4b98707-553927659f2d7c7b",
     "claim": "safe",
     "reason": "Canvas.init(box:pixels:) throws unless there are box.area pixels, and init(_:repeating:) makes box.area of them. box is a let, and pixels can be set only in this file, which writes single pixels through shared(_:) and never their number. Box.area is Box.width times Box.height, each below 2 to the power 31, so the product is exact and Raster is given width times height pixels.",
+    "writer": 9775
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Canvas.swift Picture.Renderer.CPU.Canvas.raster unrun",
+    "digest": "2c3d9a0aa6568a06",
+    "claim": "unreachable",
+    "reason": "The catch is asked for by the typed throw of Raster.init. Canvas.init(box:pixels:) throws unless there are box.area pixels and init(_:repeating:) makes that many, pixels can be set only in this file, which never changes their number, and the edges of Box keep width times height below 2 to the power 62. So the raster always gets as many pixels as it needs.",
+    "writer": 9775
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Canvas.swift Picture.Renderer.CPU.Canvas.raster unrun",
+    "digest": "f19a4e2e1f4bd1cb",
+    "claim": "unreachable",
+    "reason": "What stands after the do and catch of raster, where the do returns and the catch ends the program, so nothing goes on from either.",
+    "writer": 9775
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Canvas.swift Picture.Renderer.CPU.Canvas.coverage unrun",
+    "digest": "c607a2dd66b6bcd0",
+    "claim": "unreachable",
+    "reason": "The catch is asked for by the typed throw of Raster.coverage, whose flattening throws only for a tolerance that is not finite and above 0. The tolerance handed over is the constant Picture.Renderer.CPU.tolerance, 0.1.",
+    "writer": 9775
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Canvas.swift Picture.Renderer.CPU.Canvas.coverage unrun",
+    "digest": "01aa94866d4ea8fc",
+    "claim": "unreachable",
+    "reason": "Raster.coverage gives nil only for a region whose width times height is no Int. The region is Box.region, whose sides are the width and height of a Box, each at most twice Box.reach and so below 2 to the power 31.",
+    "writer": 9775
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Canvas.swift Picture.Renderer.CPU.Canvas.draw comparison",
+    "digest": "4716dadb99d9e2ef",
+    "claim": "unnoticeable",
+    "reason": "bound.lower is never above the distance of the region at the pixel, so at 1.5 the pixel lies at least 1.5 away: bound.upper is above 0, which passes over the next branch, and the guard on depth then gives the old pixel, as this guard does. It only saves the work.",
+    "writer": 9775
+  },
+  {
+    "place": "Sources/Picture CPU/Picture.Renderer.CPU.Canvas.swift Picture.Renderer.CPU.Canvas.draw comparison",
+    "digest": "b0e18bc44a8e7fce",
+    "claim": "unnoticeable",
+    "reason": "With one sample the loop below reads the pixel at its centre, the place that glass(...) is given here, and depth is then at least 1.5, so the sample lies inside the region and is the glass itself; one value alone is uniform and is the pixel. The guard only saves the loop.",
     "writer": 9775
   }
 ]

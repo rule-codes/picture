@@ -14,7 +14,7 @@ extension Painter {
 extension Painter.Presented {
     @inline(always)
     package func run(at point: SIMD2<Float>, _ handed: Shader.Handed) -> SIMD4<Float> {
-        let place = Shader.Place(column: UInt32(point.x.rounded(.down)), row: UInt32(point.y.rounded(.down)))
+        let place = Shader.Place(column: UInt32(bitPattern: Painter.whole(point.x.rounded(.down))), row: UInt32(bitPattern: Painter.whole(point.y.rounded(.down))))
         let bgra = levels.encoded(Painter.Pixel(source.read(at: place)))
         return SIMD4(Float(bgra.z), Float(bgra.y), Float(bgra.x), Float(bgra.w)) / 255
     }

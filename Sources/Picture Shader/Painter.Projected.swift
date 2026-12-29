@@ -51,7 +51,7 @@ extension Painter.Projected {
             let top = down.rounded(.down)
             @inline(always)
             func line(_ step: Int32) -> Painter.Pixel {
-                pixel(Int32(left), Int32(top) &+ step).interpolated(to: pixel(Int32(left) &+ 1, Int32(top) &+ step), at: across - left)
+                pixel(Painter.whole(left), Painter.whole(top) &+ step).interpolated(to: pixel(Painter.whole(left) &+ 1, Painter.whole(top) &+ step), at: across - left)
             }
             source = line(0).interpolated(to: line(1), at: down - top)
         }
@@ -62,6 +62,7 @@ extension Painter.Projected {
     func pixel(_ column: Int32, _ row: Int32) -> Painter.Pixel {
         let columns = sheet.box.columns
         let rows = sheet.box.rows
+        guard columns > 0, rows > 0 else { return Painter.Pixel(map[3]) }
         if edge == 0, column < 0 || row < 0 || column >= columns || row >= rows { return Painter.Pixel(map[3]) }
         return Painter.Pixel(sheet.pixels[Self.held(row, rows, edge) &* columns &+ Self.held(column, columns, edge)])
     }
@@ -72,7 +73,7 @@ extension Painter.Projected {
         case 2: return (place % count &+ count) % count
 
         case 3:
-            let period = 2 &* count
+            let period = Swift.max(2 &* count, 1)
             let within = (place % period &+ period) % period
             return within < count ? within : period &- 1 &- within
 

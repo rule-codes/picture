@@ -51,8 +51,8 @@ extension Painter.Warp {
         let centre = values[0]
         let across = at[0] - centre.x
         let down = at[1] - centre.y
-        let far = (across * across + down * down).squareRoot() * abs(centre.z)
-        let count = far.isFinite ? Int32(Swift.min(Swift.max(far.rounded(.up), 1), 4096)) : 1
+        let far = (across * across + down * down).squareRoot() * centre.z.magnitude
+        let count = far.isFinite ? Painter.whole(Swift.min(Swift.max(far.rounded(.up), 1), 4096)) : 1
         var sum = SIMD4<Float>.zero
         var step: Int32 = 0
         while step < count {
@@ -101,7 +101,7 @@ extension Painter.Warp {
 
     @inline(always)
     func folded(_ at: Point<2, Float>) -> Painter.Pixel {
-        let segments = Int(values[4].y)
+        let segments = Int(Painter.whole(values[4].y))
         var read = at
         if let place = place(at) {
             let mirrored = Painter.Effect.folded(radius: place.radius, within: place.within, sector: place.sector, rotation: rotation)
@@ -124,7 +124,7 @@ extension Painter.Warp {
     @inline(always)
     func place(_ at: Point<2, Float>) -> (radius: Float, turned: Float, within: Float, sector: Float)? {
         let point = back(at[0], at[1])
-        return Painter.Effect.place(point[0], point[1], segments: Int(values[4].y), rotation: rotation)
+        return Painter.Effect.place(point[0], point[1], segments: Int(Painter.whole(values[4].y)), rotation: rotation)
     }
 
     @inline(always)

@@ -14,7 +14,7 @@ extension Painter.Lights {
         let horizon = stage.horizon
         var seen = Studio<3, Float>.Backdrop(floor: triple(floor), horizon: triple(horizon), ceiling: triple(stage.ceiling), band: floor.w)
             .radiance(toward: direction)
-        let count = Int32(horizon.w)
+        let count = Painter.whole(horizon.w)
         var number: Int32 = 0
         while number < count {
             let radiance = lights[5 &* number]

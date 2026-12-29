@@ -4,7 +4,7 @@
 
     extension Picture.Drawing {
         public static var cpu: Self {
-            cpu(keeping: Cardinal(UInt(Picture.Renderer.CPU.keeping)))
+            cpu(keeping: Cardinal(Picture.Renderer.CPU.keeping.magnitude))
         }
 
         public static func cpu(keeping pixels: Cardinal) -> Self {

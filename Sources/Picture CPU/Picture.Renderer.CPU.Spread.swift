@@ -41,7 +41,7 @@
         }
 
         static func pixel(_ lanes: SIMD4<Float>) -> Picture.Pixel {
-            Picture.Pixel(color: .init(red: lanes[0], green: lanes[1], blue: lanes[2]), alpha: lanes[3])
+            Picture.Pixel(color: .init(red: lanes.x, green: lanes.y, blue: lanes.z), alpha: lanes.w)
         }
 
         static func applied(
@@ -75,17 +75,17 @@
         package var taps: (offsets: [Int32], parameters: [Float])? {
             switch self {
             case .exact(let kernel):
-                let first = -(kernel.weights.count / 2)
+                let middle = kernel.weights.count / 2
                 let heaviest = Double(kernel.weights.reduce(0, Swift.max))
                 return Self.chained(
                     kernel.weights.enumerated().map { tap in
-                        (Int32(first + tap.offset), Double(tap.element) >= heaviest * Self.faintest ? Double(tap.element) : 0)
+                        (Int32(clamping: tap.offset &- middle), Double(tap.element) >= heaviest * Self.faintest ? Double(tap.element) : 0)
                     }
                 )
 
             case .boxes(let cascade):
-                guard Int(bitPattern: cascade.count) > 0 else { return nil }
-                return Self.chained(Self.taps(cascade))
+                guard cascade.count > .zero, let taps = Self.taps(cascade) else { return nil }
+                return Self.chained(taps)
             }
         }
 
@@ -105,29 +105,20 @@
                 offsets.append(offset)
                 parameters.append(Float(weight / total))
             }
-            if offsets.isEmpty, !taps.isEmpty {
-                return ([taps[taps.count / 2].offset], [1])
+            if offsets.isEmpty, let middle = taps.dropFirst(taps.count / 2).first {
+                return ([middle.offset], [1])
             }
             return (offsets, parameters)
         }
 
-        package static func taps(_ cascade: Raster<SIMD4<Float>>.Cascade<Float>) -> [(offset: Int32, weight: Double)] {
-            let radius = Int(bitPattern: cascade.radius)
-            let end = Double(cascade.end)
-            let scale = 1 / (Double(2 * radius + 1) + 2 * end)
-            var box = [Double](repeating: scale, count: 2 * radius + 3)
-            box[0] = end * scale
-            box[box.index(before: box.endIndex)] = end * scale
-            var kernel: [Double] = [1]
-            for _ in 0..<Int(bitPattern: cascade.count) {
-                var next = [Double](repeating: 0, count: kernel.count + box.count - 1)
-                for (i, a) in kernel.enumerated() {
-                    for (j, b) in box.enumerated() { next[i + j] += a * b }
-                }
-                kernel = next
+        static func taps(_ cascade: Raster<SIMD4<Float>>.Cascade<Float>) -> [(offset: Int32, weight: Double)]? {
+            do throws(Raster<SIMD4<Float>>.Kernel<Double>.Error) {
+                let weights = try Raster<SIMD4<Float>>.Cascade<Double>(count: cascade.count, radius: cascade.radius, end: Double(cascade.end)).kernel.weights
+                let middle = weights.count / 2
+                return weights.enumerated().map { (Int32(clamping: $0.offset &- middle), $0.element) }
+            } catch {
+                return nil
             }
-            let reach = Int(bitPattern: cascade.reach)
-            return kernel.enumerated().map { (Int32($0.offset - reach), $0.element) }
         }
     }
 #endif

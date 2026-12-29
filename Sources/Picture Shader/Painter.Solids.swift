@@ -30,7 +30,7 @@ extension Painter.Solids {
             box: { Bounding.Box(lower: Self.triple(nodes[2 &* Int32(truncatingIfNeeded: $0)]), upper: Self.triple(nodes[2 &* Int32(truncatingIfNeeded: $0) &+ 1])) },
             node: { index in
                 let place = Int32(truncatingIfNeeded: index)
-                return (Int(nodes[2 &* place].w), Int(nodes[2 &* place &+ 1].w))
+                return (Int(Painter.whole(nodes[2 &* place].w)), Int(Painter.whole(nodes[2 &* place &+ 1].w)))
             },
             hit: { position, reach in
                 let number = Int32(truncatingIfNeeded: position)

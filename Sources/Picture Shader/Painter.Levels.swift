@@ -13,13 +13,13 @@ extension Painter.Levels {
             let middle = (low &+ high) / 2
             if linear >= bounds[middle] { low = middle } else { high = middle }
         }
-        return UInt32(bitPattern: linear >= bounds[low] ? low &+ 1 : low)
+        return UInt32(bitPattern: low &+ 1)
     }
 
     @inline(always)
     func encoded(_ pixel: Painter.Pixel) -> SIMD4<UInt32> {
         let alpha = pixel.alpha > 0 ? Swift.min(pixel.alpha, 1) : 0
-        let cover = UInt32((alpha * 255 + 0.5).rounded(.down))
+        let cover = UInt32(bitPattern: Painter.whole((alpha * 255 + 0.5).rounded(.down)))
         @inline(always)
         func scaled(_ component: Float) -> UInt32 {
             alpha > 0 ? (level(component / alpha) &* cover &* 2 &+ 255) / 510 : 255 / 510
