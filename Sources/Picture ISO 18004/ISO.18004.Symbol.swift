@@ -32,9 +32,11 @@
                     elements.append(.fill(Picture.Plane.Path(box, radius: .quantized(block.radius * module)), .solid(ink)))
                 }
             }
+            let (near, far) = (0..<7, (size - 7)..<size)
             for (row, modules) in modules.enumerated() {
                 for (column, dark) in modules.enumerated() where dark && !bare(column, row) {
-                    guard !marks.contains(where: { 0..<7 ~= column &- $0.column && 0..<7 ~= row &- $0.row }) else { continue }
+                    let marked = near.contains(column) && (near.contains(row) || far.contains(row)) || far.contains(column) && near.contains(row)
+                    guard !marked else { continue }
                     let centre = Picture.Plane.Point<2>([left + (Double(column) + 0.5) * module, top + (Double(row) + 0.5) * module])
                     elements.append(.fill(Picture.Plane.Path.circle(center: centre, radius: 0.47 * module), .solid(ink)))
                 }
