@@ -71,7 +71,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/threefry", branch: "main"),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
         .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iec", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iec-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9923", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966-2-1", branch: "main", traits: ["Pixel"]),
         .package(url: "https://github.com/rule-codes/iso-14496-22", branch: "main"),
@@ -122,7 +122,7 @@ let package = Package(
                 .product(name: "Color", package: "color"),
                 .product(name: "Direction", package: "direction"),
                 .product(name: "Geometry", package: "geometry"),
-                .product(name: "IEC", package: "iec"),
+                .product(name: "IEC", package: "iec-publications"),
                 .product(name: "IEC 61966-2-1", package: "iec-61966-2-1"),
                 .product(name: "IEC 61966-2-1 Pixel", package: "iec-61966-2-1"),
                 .product(name: "Matrix", package: "matrix"),
@@ -215,7 +215,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Picture"),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["PNG"])),
-                .product(name: "IEC", package: "iec", condition: .when(traits: ["PNG"])),
+                .product(name: "IEC", package: "iec-publications", condition: .when(traits: ["PNG"])),
                 .product(name: "IEC 61966-2-1", package: "iec-61966-2-1", condition: .when(traits: ["PNG"])),
                 .product(name: "W3C PNG", package: "w3c-png", condition: .when(traits: ["PNG"])),
             ]
@@ -343,7 +343,7 @@ let package = Package(
             name: "Picture PNG Tests",
             dependencies: [
                 .target(name: "Picture PNG"),
-                .product(name: "IEC", package: "iec"),
+                .product(name: "IEC", package: "iec-publications"),
                 .product(name: "IEC 61966-2-1", package: "iec-61966-2-1"),
             ]
         ),
