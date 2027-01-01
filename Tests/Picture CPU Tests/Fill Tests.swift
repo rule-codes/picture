@@ -97,6 +97,21 @@ extension `Picture CPU Tests` {
             }
         }
 
+        @Test(
+            arguments: [(1, 1), (1, 97), (97, 1), (15, 17), (16, 16), (17, 33), (64, 64), (65, 129), (257, 131), (640, 360)] as [(UInt, UInt)]
+        )
+        func `A fill over the whole raster reaches every pixel, whatever its size`(width: UInt, height: UInt) throws {
+            let paths = [
+                Tests.rectangle(0, 0, Double(width), Double(height)),
+                Tests.rectangle(-3, -2, Double(width) + 7, Double(height) + 5),
+            ]
+            for path in paths {
+                let raster = try Tests.drawn([Tests.fill(path, Tests.red)], on: Tests.canvas(width, height, Tests.blue.pixel))
+                #expect(raster.pixels.count == Int(width * height))
+                #expect(raster.pixels.count { $0 != Tests.red.pixel } == 0)
+            }
+        }
+
         @Test
         func `What lies off the raster is not drawn, and a larger raster shows the same pixels`() throws {
             let picture: Picture = [
