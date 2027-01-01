@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 extension `Picture CPU Tests` {
@@ -15,7 +16,7 @@ extension `Picture CPU Tests` {
     extension `Picture CPU Tests`.`Drawing answered in pure Swift gives the frames the renderer draws, and keeps the images it drew` {
         typealias Tests = `Picture CPU Tests`
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A frame asked for as working pixels holds what the renderer draws, and as encoded pixels its encoding`() async throws {
             let drawing = Picture.Drawing.cpu
             for (name, picture) in `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it`.recipes(
@@ -31,7 +32,7 @@ extension `Picture CPU Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `Frames drawn through one answer, one after another and all at once, draw each distinct source once`() async throws {
             for recipe in `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it`.recipes(
                 `Picture CPU Tests`.`Building a picture draws nothing: a renderer draws each distinct source once, when it first needs it`.Count()
@@ -68,7 +69,7 @@ extension `Picture CPU Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `Every answer makes pictures, and keeps what its makings kept, but the one that is absent`() async throws {
             let expected: Picture = [Tests.fill(Tests.rectangle(0, 0, 4, 4), .white)]
             for (drawing, times) in [(Picture.Drawing.cpu, 1), (Picture.Drawing(Picture.Renderer.cpu), 1), (.absent, 2)] {
@@ -79,7 +80,7 @@ extension `Picture CPU Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `The drawing that is absent refuses a frame in either form`() async {
             for form in [Picture.Drawing.Form.working, .encoded] {
                 await #expect(throws: Picture.Renderer.Error.absent) {
@@ -88,7 +89,7 @@ extension `Picture CPU Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `Drawing through a renderer gives its frames in either form`() async throws {
             let picture: Picture = [Tests.fill(Tests.rectangle(0, 0, 3, 3), Tests.translucent)]
             var plain = Tests.canvas(6, 6)
@@ -113,7 +114,7 @@ extension `Picture CPU Tests` {
     }
 
     extension `Picture CPU Tests`.`Drawing answered in pure Swift gives the frames the renderer draws, and keeps the images it drew` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A frame asked for during another's turn waits for that turn to end`() async throws {
             let owner = Picture.Renderer.CPU.Owner(bound: 1 << 16)
             let answer = try await owner.queued([Tests.fill(Tests.rectangle(0, 0, 4, 4), Tests.red)])

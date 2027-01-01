@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 extension `Picture CPU Tests` {
@@ -78,7 +79,7 @@ extension `Picture CPU Tests` {
         }
 
         #if Drawing
-            @Test(.timeLimit(.minutes(1)), arguments: [Cardinal.zero, 1_048_576])
+            @Test(.hang, arguments: [Cardinal.zero, 1_048_576])
             func `A frame whose drawing fails throws that failure, and the next is drawn`(keeping: Cardinal) async throws {
                 let supply = Supply()
                 for (name, picture) in Self.pictures(supply) {

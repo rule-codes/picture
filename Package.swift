@@ -290,6 +290,7 @@ let package = Package(
                 .product(name: "ISO 14496-22 Test Support", package: "iso-14496-22"),
                 .product(name: "Numeric", package: "numeric"),
                 .product(name: "Vector", package: "vector"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -313,6 +314,7 @@ let package = Package(
                 .product(name: "Shader", package: "shader"),
                 .product(name: "Threefry", package: "threefry"),
                 .product(name: "Numeric", package: "numeric"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(

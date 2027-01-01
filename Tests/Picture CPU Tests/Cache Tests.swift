@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 extension `Picture CPU Tests` {
@@ -60,7 +61,7 @@ extension `Picture CPU Tests` {
         }
 
         #if Drawing
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `A picture that fits is kept though one it holds does not`() async throws {
                 let supply = Failure.Supply()
                 supply.state.withLock { $0.failing = false }
@@ -74,7 +75,7 @@ extension `Picture CPU Tests` {
                 #expect(counts == [4, 5, 6])
             }
 
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `Each frame that waits is let on by the one before it`() async throws {
                 let owner = Picture.Renderer.CPU.Owner(bound: 1 << 16)
                 let frames = try await owner.lined([Tests.fill(Tests.rectangle(0, 0, 4, 4), Tests.red)])

@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 extension `Metal Tests` {
@@ -14,7 +15,7 @@ extension `Metal Tests` {
     extension `Metal Tests`.`What does not fit the device is refused, and what does not fit one command is split` {
         typealias Tests = `Metal Tests`
 
-        @Test(.timeLimit(.minutes(1)), arguments: [0x10_0000, 0x8000_0000, 0x100_0000_0000] as [Cardinal])
+        @Test(.hang, arguments: [0x10_0000, 0x8000_0000, 0x100_0000_0000] as [Cardinal])
         func `A frame too large for the device is refused`(side: Cardinal) async {
             guard let drawing = Picture.Drawing.metal() else { return }
             await #expect(throws: Picture.Renderer.Error.self) {

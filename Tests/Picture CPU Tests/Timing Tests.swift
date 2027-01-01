@@ -1,8 +1,26 @@
 import Testing
 
 extension `Picture CPU Tests` {
-    @Suite
-    struct `Timing` {}
+    @Suite(.bug("https://github.com/rule-codes/Issues/issues/446"))
+    struct `Timing` {
+        #if CPU
+            static func time(_ picture: Picture, runs: Int = 3, scale: Double = 0.25) throws -> String {
+                let small: Picture = [.group(.init(picture, transform: .init(rows: [[scale, 0, 0], [0, scale, 0]])))]
+                func best(_ renderer: Picture.Renderer) throws -> Duration {
+                    var best = Duration.seconds(1000)
+                    for _ in 0..<runs {
+                        var raster = `Picture CPU Tests`.canvas(UInt(1920 * scale), UInt(1080 * scale), .transparent)
+                        let clock = ContinuousClock()
+                        let start = clock.now
+                        try renderer.render(small, into: &raster)
+                        best = min(best, clock.now - start)
+                    }
+                    return best
+                }
+                return "\(try best(.cpu))"
+            }
+        #endif
+    }
 }
 
 #if CPU
@@ -78,22 +96,6 @@ extension `Picture CPU Tests` {
                 models: [.init(mesh, transform: turn, material: material)],
                 shadows: shadows
             )
-        }
-
-        static func time(_ picture: Picture, runs: Int = 3, scale: Double = 0.25) throws -> String {
-            let small: Picture = [.group(.init(picture, transform: .init(rows: [[scale, 0, 0], [0, scale, 0]])))]
-            func best(_ renderer: Picture.Renderer) throws -> Duration {
-                var best = Duration.seconds(1000)
-                for _ in 0..<runs {
-                    var raster = Tests.canvas(UInt(1920 * scale), UInt(1080 * scale), .transparent)
-                    let clock = ContinuousClock()
-                    let start = clock.now
-                    try renderer.render(small, into: &raster)
-                    best = min(best, clock.now - start)
-                }
-                return best
-            }
-            return "\(try best(.cpu))"
         }
 
         #if !DEBUG
