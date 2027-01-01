@@ -32,9 +32,7 @@
             var pool: [SIMD2<Int32>: [Shader.WebGPU.Texture]] = [:]
             var peak = 0
             var last: (place: UInt32, stage: Shader.WebGPU.Stage)?
-            #if DEBUG
-                var work: [Picture.Renderer.WebGPU.Work]?
-            #endif
+            var work: [Picture.Renderer.WebGPU.Work]?
 
             public init?(words: Cardinal = Cardinal(UInt(1) << 24)) {
                 var heap = Shader.WebGPU.Heap(words: words)

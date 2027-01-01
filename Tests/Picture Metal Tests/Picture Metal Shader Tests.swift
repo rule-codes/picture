@@ -77,7 +77,7 @@ import Testing
     }
 
     extension `Metal Tests` {
-        @Suite(.serialized)
+        @Suite
         struct `Generated kernels` {
             static let text: String = "#include <metal_stdlib>\nusing namespace metal;\n" + Picture.Renderer.Metal.kernels
 

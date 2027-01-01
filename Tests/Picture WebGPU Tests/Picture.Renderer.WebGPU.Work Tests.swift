@@ -1,4 +1,4 @@
-#if WebGPU && DEBUG
+#if WebGPU
     import Picture
     import Picture_CPU
     import Picture_Sample

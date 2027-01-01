@@ -38,9 +38,7 @@
 
     extension Picture.Renderer.WebGPU.Context {
         mutating func note(_ one: @autoclosure () -> Picture.Renderer.WebGPU.Work) {
-            #if DEBUG
-                work?.append(one())
-            #endif
+            work?.append(one())
         }
 
         mutating func reset(to place: Int) {
