@@ -1,17 +1,17 @@
 [
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift init index",
-    "digest": "9b27ed766d5d4e2c-a0c63b8e1f49a164",
+    "digest": "9b27ed766d5d4e2c-3180cb050aa694e8",
     "claim": "safe",
     "reason": "found is written only by the first two strides of Silhouette.init, which append one entry for each row below rows and column below columns, in this order. row runs in the stride around this line, inside the stride over columns, so columns is above 0, and this line holds the asked column within 0 and columns - 1.",
-    "writer": 9619
+    "writer": 11725
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Silhouette.swift distance index",
-    "digest": "d534b395fb886457-74995ff78f6cf40e",
+    "digest": "d534b395fb886457-d5eca50f473d7212",
     "claim": "safe",
     "reason": "distances is written only by Silhouette.init, which appends one entry for each row below rows and column below columns. The guard at the top of distance(_:_:) leaves when either is 0, and this line holds the row within 0 and rows - 1 and the column within 0 and columns - 1.",
-    "writer": 9619
+    "writer": 11725
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Tiles.swift Picture.Renderer.CPU.Tiles.light comparison",
@@ -71,31 +71,24 @@
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Owner.swift frame unseen",
-    "digest": "ee5e7a416a22c697-4c1f58e6e50832b8",
+    "digest": "ee5e7a416a22c697-f6edd2163b00bbbc",
     "claim": "safe",
     "reason": "A checked continuation traps when it is resumed twice. Only frame(_:width:height:over:as:) stores one, under its own turn, and turns.next gives each turn once. This line, the only one that resumes, takes it out of waiting before it resumes it.",
-    "writer": 9778
+    "writer": 11725
   },
   {
     "place": "Sources/Picture Shader/Painter.Effect.swift folded conversion",
-    "digest": "7316b251702d6240-1316e8d7938d549c",
+    "digest": "7316b251702d6240-868a9109ff950eb2",
     "claim": "safe",
     "reason": "The guard above leaves unless the magnitude of left, a number rounded down, is below two to the thirtieth, and the step is 0 or 1. The sum lies within two to the thirtieth, which an Int holds on every platform, 32 bits wide too.",
-    "writer": 9778
+    "writer": 11725
   },
   {
     "place": "Sources/Picture Shader/Painter.Effect.swift folded conversion",
-    "digest": "8a40dee132e025f9-1316e8d7938d549c",
+    "digest": "8a40dee132e025f9-868a9109ff950eb2",
     "claim": "safe",
     "reason": "The guard above leaves unless the magnitude of top, a number rounded down, is below two to the thirtieth, and the step is 0 or 1. The sum lies within two to the thirtieth, which an Int holds on every platform, 32 bits wide too.",
-    "writer": 9778
-  },
-  {
-    "place": "Sources/Picture Shader/Painter.swift whole conversion",
-    "digest": "801945dc8a5ce250-03d8ad1890192045",
-    "claim": "safe",
-    "reason": "The guard above leaves unless value lies between minus and plus two to the thirtieth, which no number that is not a number does. Int32 holds every whole part in between.",
-    "writer": 9778
+    "writer": 11725
   },
   {
     "place": "Sources/Picture Shader/Painter.Cover.swift Painter.Cover.run call",
@@ -211,10 +204,10 @@
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Canvas.swift raster precondition",
-    "digest": "327f492b9e8b7a8c-1bec828c2e747414",
+    "digest": "327f492b9e8b7a8c-4d7e14e76b33601a",
     "claim": "safe",
     "reason": "Canvas.init(box:pixels:) throws unless there are box.area pixels, and init(_:repeating:) makes box.area of them. box is a let, and pixels can be set only in this file, which writes single pixels through shared(_:) and never their number. Box.area is Box.width times Box.height, each below 2 to the power 31, so the product is exact and Raster is given width times height pixels.",
-    "writer": 9775
+    "writer": 11725
   },
   {
     "place": "Sources/Picture CPU/Picture.Renderer.CPU.Canvas.swift Picture.Renderer.CPU.Canvas.raster unrun",
@@ -260,17 +253,17 @@
   },
   {
     "place": "Sources/Picture PNG/Raster where Pixel == Picture.Pixel.swift init index",
-    "digest": "e0fd6627e9c8a6a0-77324e6f28db0eee",
+    "digest": "e0fd6627e9c8a6a0-33ad4861dcc559f2",
     "claim": "safe",
     "reason": "linear holds one entry for each of the 1 << depth levels. sample(_:start:index:depth:) gives two bytes for a depth of 16, one byte for a depth of 8, and masks every other depth to its own bits, so its result is at least 0 and below 1 << depth, for the same depth, a let of this initializer.",
-    "writer": 9935
+    "writer": 11725
   },
   {
     "place": "Sources/Picture PNG/Raster where Pixel == Picture.Pixel.swift sample index",
-    "digest": "c1ba6f7678abd033-21e157b103f5f3d8",
+    "digest": "c1ba6f7678abd033-17cf0c38d71896a4",
     "claim": "safe",
     "reason": "Only Raster.init(_:) calls sample, from the closure it hands to Raster behind the guard that bytes holds row times image.height bytes. That closure gets y below the height and x below the width, so start is the first byte of a whole row, and x times channels plus a channel names a sample inside the row: row is the width times channels times depth in bits, rounded up to bytes. A sample of 16 bits takes the two bytes of its own place in the row.",
-    "writer": 9935
+    "writer": 11725
   },
   {
     "place": "Sources/Picture/Picture.Gradient.Ramp.swift entry index",
