@@ -152,8 +152,8 @@
                         let place = x &- columns.lowerBound
                         guard place >= 0, place < kept.count else { return grain.pixel(pixel, share: grain.share(of: cell)) }
                         if let above = kept[place], above.cell == cell { return grain.pixel(pixel, share: above.share) }
-                        let share: Double
-                        if place > 0, let before = kept[place - 1], before.cell == cell { share = before.share } else { share = grain.share(of: cell) }
+                        let share =
+                            if place > 0, let before = kept[place - 1], before.cell == cell { before.share } else { grain.share(of: cell) }
                         kept[place] = (cell, share)
                         return grain.pixel(pixel, share: share)
                     }
