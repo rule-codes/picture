@@ -576,7 +576,7 @@
                             let t122 = sqrt(t121);
                             let t123 = i32(l5 == 1i);
                             let t124 = select(t122, l37, t123 != 0i);
-                            shader_58(l4, dispatch.bases[2u].y, dispatch.bases[2u].z, dispatch.bases[2u].w, 0i, l7, t124, l4, l4);
+                            shader_58(l4, dispatch.bases[2u].y, dispatch.bases[2u].z, dispatch.bases[2u].w, 0i, l7, t124, 0i, 0i);
                             let t125 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                             l37 = t125;
                             let t126 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -764,7 +764,7 @@
                 fn shader_162_1_2_5_6_7_8_12_13(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_163_1_2_5_6_7_8_12_13(l0, l1, l1, l1);
+                    shader_163_1_2_5_6_7_8_12_13(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -1156,7 +1156,7 @@
                 fn shader_102_2_5_6(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_103_2_5_6(l0, l1, l1, l1);
+                    shader_103_2_5_6(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -1376,7 +1376,7 @@
                 fn shader_127_2(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_128_2(l0, l1, l1, l1);
+                    shader_128_2(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -2296,7 +2296,7 @@
                                             let t12 = i32(l6 < l5);
                                             let t13 = select(l5, l6, t12 != 0i);
                                             let t14 = t9 - t13;
-                                            shader_51(t5, t14, l1, l2, l3, l10, l10);
+                                            shader_51(t5, t14, l1, l2, l3, 0i, 0i);
                                             let t15 = bitcast<i32>(bitcast<u32>(l10) + 32u);
                                             let t16 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 48u));
                                             l6 = t16;
@@ -2319,7 +2319,7 @@
                                             let t30 = l6 + l3;
                                             let t31 = l1 + l3;
                                             let t32 = l2 + l3;
-                                            shader_52(t15, t30, t31, t32, l10, l10);
+                                            shader_52(t15, t30, t31, t32, 0i, 0i);
                                             let t33 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 40u));
                                             l3 = t33;
                                             let t34 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 36u));
@@ -2352,7 +2352,7 @@
                                         let t48 = l4 + l3;
                                         let t49 = l5 + l3;
                                         let t50 = l6 + l3;
-                                        shader_52(t36, t48, t49, t50, l10, l10);
+                                        shader_52(t36, t48, t49, t50, 0i, 0i);
                                         let t51 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 72u));
                                         l3 = t51;
                                         let t52 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 68u));
@@ -2385,7 +2385,7 @@
                                     let t66 = l1 + l6;
                                     let t67 = l2 + l6;
                                     let t68 = l3 + l6;
-                                    shader_52(t54, t66, t67, t68, l10, l10);
+                                    shader_52(t54, t66, t67, t68, 0i, 0i);
                                     let t69 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 88u));
                                     l3 = t69;
                                     let t70 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 84u));
@@ -2402,11 +2402,11 @@
                                 if (shader_target != 0u) {
                                     break;
                                 }
-                                let t72 = shader_53(l1, l4, l7, l10, l10);
+                                let t72 = shader_53(l1, l4, l7, 0i, 0i);
                                 l1 = t72;
-                                let t73 = shader_53(l2, l5, l7, l10, l10);
+                                let t73 = shader_53(l2, l5, l7, 0i, 0i);
                                 l2 = t73;
-                                let t74 = shader_53(l3, l6, l7, l10, l10);
+                                let t74 = shader_53(l3, l6, l7, 0i, 0i);
                                 l3 = t74;
                                 shader_target = 1u;
                                 break;
@@ -2430,7 +2430,7 @@
                             let t82 = i32(l3 < l11);
                             let t83 = select(l11, l3, t82 != 0i);
                             let t84 = t79 - t83;
-                            shader_51(t75, t84, l4, l5, l6, l10, l10);
+                            shader_51(t75, t84, l4, l5, l6, 0i, 0i);
                             let t85 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 16u));
                             l6 = t85;
                             let t86 = l1 * 0x1.333334p-2f;
@@ -2452,7 +2452,7 @@
                             let t99 = l6 + l3;
                             let t100 = l1 + l3;
                             let t101 = l2 + l3;
-                            shader_52(l10, t99, t100, t101, l10, l10);
+                            shader_52(l10, t99, t100, t101, 0i, 0i);
                             let t102 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 8u));
                             l3 = t102;
                             let t103 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 4u));
@@ -2520,7 +2520,7 @@
                         if (t4 != 0i) {
                             break;
                         }
-                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, l11, l11);
+                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, 0i, 0i);
                         let t5 = shader_keep_f32(0x1.0p0f) - l4;
                         l3 = t5;
                         let t6 = l3 * l7;
@@ -2579,7 +2579,7 @@
                     let t3 = bitcast<i32>(bitcast<u32>(l13) + 24u);
                     let t4 = l4 * l10;
                     l14 = t4;
-                    shader_46(t3, l14, l8, l9, l13, l13);
+                    shader_46(t3, l14, l8, l9, 0i, 0i);
                     let t5 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 28u));
                     l15 = t5;
                     let t6 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 24u));
@@ -2646,7 +2646,7 @@
                             break;
                         }
                         let t21 = bitcast<i32>(bitcast<u32>(l13) + 8u);
-                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, l13, l13);
+                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, 0i, 0i);
                         let t22 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 16u));
                         let t23 = l14 * t22;
                         l4 = t23;
@@ -2926,7 +2926,7 @@
                         l35 = t74;
                         let t75 = bitcast<i32>(bitcast<u32>(l5) << (8u & 31u));
                         let t76 = bitcast<i32>(bitcast<u32>(t75) | bitcast<u32>(l6));
-                        shader_48(l4, l27, l28, l29, l30, l32, l33, l34, l35, t76, l26, l4, l4);
+                        shader_48(l4, l27, l28, l29, l30, l32, l33, l34, l35, t76, l26, 0i, 0i);
                         let t77 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                         l27 = t77;
                         let t78 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -3060,7 +3060,7 @@
                 fn shader_84_1_2_4_6_7_8(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_85_1_2_4_6_7_8(l0, l1, l1, l1);
+                    shader_85_1_2_4_6_7_8(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -3170,7 +3170,7 @@
                 fn shader_90_1_3(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_91_1_3(l0, l1, l1, l1);
+                    shader_91_1_3(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -3416,7 +3416,7 @@
                         l4 = t86;
                         let t87 = bitcast<i32>(bitcast<u32>(l14) - bitcast<u32>(l9));
                         let t88 = bitcast<i32>(bitcast<u32>(t87) + 4294967293u);
-                        let t89 = shader_184(t88, l4, l4);
+                        let t89 = shader_184(t88, 0i, 0i);
                         let t90 = shader_f32_convert_i64_s(t89);
                         let t91 = l8 * t90;
                         let t92 = l13 + t91;
@@ -3687,7 +3687,7 @@
                                                 shader_target = 7u;
                                                 break;
                                             }
-                                            shader_40(dispatch.bases[0u].z, l19, l19, l20, l7, l4, l4);
+                                            shader_40(dispatch.bases[0u].z, l19, l19, l20, l7, 0i, 0i);
                                             shader_target = 7u;
                                             break;
                                             break;
@@ -3749,7 +3749,7 @@
                                     let t108 = l23 - l22;
                                     let t109 = bitcast<f32>(bitcast<u32>(t108) & 2147483647u);
                                     let t110 = l21 * t109;
-                                    shader_40(dispatch.bases[0u].z, l19, l20, t110, l7, l4, l4);
+                                    shader_40(dispatch.bases[0u].z, l19, l20, t110, l7, 0i, 0i);
                                     break;
                                 }
                                 if (shader_target == 7u) {
@@ -3853,7 +3853,7 @@
                 fn shader_114_1(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_115_1(l1, l1, l1);
+                    shader_115_1(l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -4859,7 +4859,7 @@
                                             let t12 = i32(l6 < l5);
                                             let t13 = select(l5, l6, t12 != 0i);
                                             let t14 = t9 - t13;
-                                            shader_51(t5, t14, l1, l2, l3, l10, l10);
+                                            shader_51(t5, t14, l1, l2, l3, 0i, 0i);
                                             let t15 = bitcast<i32>(bitcast<u32>(l10) + 32u);
                                             let t16 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 48u));
                                             l6 = t16;
@@ -4882,7 +4882,7 @@
                                             let t30 = l6 + l3;
                                             let t31 = l1 + l3;
                                             let t32 = l2 + l3;
-                                            shader_52(t15, t30, t31, t32, l10, l10);
+                                            shader_52(t15, t30, t31, t32, 0i, 0i);
                                             let t33 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 40u));
                                             l3 = t33;
                                             let t34 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 36u));
@@ -4915,7 +4915,7 @@
                                         let t48 = l4 + l3;
                                         let t49 = l5 + l3;
                                         let t50 = l6 + l3;
-                                        shader_52(t36, t48, t49, t50, l10, l10);
+                                        shader_52(t36, t48, t49, t50, 0i, 0i);
                                         let t51 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 72u));
                                         l3 = t51;
                                         let t52 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 68u));
@@ -4948,7 +4948,7 @@
                                     let t66 = l1 + l6;
                                     let t67 = l2 + l6;
                                     let t68 = l3 + l6;
-                                    shader_52(t54, t66, t67, t68, l10, l10);
+                                    shader_52(t54, t66, t67, t68, 0i, 0i);
                                     let t69 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 88u));
                                     l3 = t69;
                                     let t70 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 84u));
@@ -4965,11 +4965,11 @@
                                 if (shader_target != 0u) {
                                     break;
                                 }
-                                let t72 = shader_53(l1, l4, l7, l10, l10);
+                                let t72 = shader_53(l1, l4, l7, 0i, 0i);
                                 l1 = t72;
-                                let t73 = shader_53(l2, l5, l7, l10, l10);
+                                let t73 = shader_53(l2, l5, l7, 0i, 0i);
                                 l2 = t73;
-                                let t74 = shader_53(l3, l6, l7, l10, l10);
+                                let t74 = shader_53(l3, l6, l7, 0i, 0i);
                                 l3 = t74;
                                 shader_target = 1u;
                                 break;
@@ -4993,7 +4993,7 @@
                             let t82 = i32(l3 < l11);
                             let t83 = select(l11, l3, t82 != 0i);
                             let t84 = t79 - t83;
-                            shader_51(t75, t84, l4, l5, l6, l10, l10);
+                            shader_51(t75, t84, l4, l5, l6, 0i, 0i);
                             let t85 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 16u));
                             l6 = t85;
                             let t86 = l1 * 0x1.333334p-2f;
@@ -5015,7 +5015,7 @@
                             let t99 = l6 + l3;
                             let t100 = l1 + l3;
                             let t101 = l2 + l3;
-                            shader_52(l10, t99, t100, t101, l10, l10);
+                            shader_52(l10, t99, t100, t101, 0i, 0i);
                             let t102 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 8u));
                             l3 = t102;
                             let t103 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 4u));
@@ -5083,7 +5083,7 @@
                         if (t4 != 0i) {
                             break;
                         }
-                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, l11, l11);
+                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, 0i, 0i);
                         let t5 = shader_keep_f32(0x1.0p0f) - l4;
                         l3 = t5;
                         let t6 = l3 * l7;
@@ -5142,7 +5142,7 @@
                     let t3 = bitcast<i32>(bitcast<u32>(l13) + 24u);
                     let t4 = l4 * l10;
                     l14 = t4;
-                    shader_46(t3, l14, l8, l9, l13, l13);
+                    shader_46(t3, l14, l8, l9, 0i, 0i);
                     let t5 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 28u));
                     l15 = t5;
                     let t6 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 24u));
@@ -5209,7 +5209,7 @@
                             break;
                         }
                         let t21 = bitcast<i32>(bitcast<u32>(l13) + 8u);
-                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, l13, l13);
+                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, 0i, 0i);
                         let t22 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 16u));
                         let t23 = l14 * t22;
                         l4 = t23;
@@ -5426,14 +5426,14 @@
                     let t6 = vec2<u32>(bitcast<u32>(l1), 0u);
                     let t7 = vec2<u32>(t5.x | t6.x, t5.y | t6.y);
                     let t8 = vec2<u32>(bitcast<u32>(l3), 0u);
-                    shader_68(t3, l4, l5, t7, t8, l8, l8);
+                    shader_68(t3, l4, l5, t7, t8, 0i, 0i);
                     let t9 = vec2<u32>(shader_load_stack(bitcast<u32>(l8) + 24u), shader_load_stack(bitcast<u32>(l8) + 28u));
                     l9 = t9;
                     let t10 = vec2<u32>(shader_load_stack(bitcast<u32>(l8) + 16u), shader_load_stack(bitcast<u32>(l8) + 20u));
                     l10 = t10;
                     l5 = vec2<u32>(0u, 0u);
                     loop {
-                        shader_68(l8, l10, l9, l5, vec2<u32>(0u, 0u), l8, l8);
+                        shader_68(l8, l10, l9, l5, vec2<u32>(0u, 0u), 0i, 0i);
                         let t11 = shader_i64_add(l5, vec2<u32>(1u, 0u));
                         l5 = t11;
                         let t12 = vec2<u32>(shader_load_stack(bitcast<u32>(l8)), shader_load_stack(bitcast<u32>(l8) + 4u));
@@ -5829,7 +5829,7 @@
                             if (shader_target != 0u) {
                                 break;
                             }
-                            shader_67(l14, l22, l24, l23, l0, l1, l22, l22);
+                            shader_67(l14, l22, l24, l23, l0, l1, 0i, 0i);
                             let t113 = vec2<u32>(shader_load_stack(bitcast<u32>(l14)), shader_load_stack(bitcast<u32>(l14) + 4u));
                             shader_store_stack(bitcast<u32>(l14) + 12u, t113.x);
                             shader_store_stack(bitcast<u32>(l14) + 16u, t113.y);
@@ -6132,7 +6132,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -6673,9 +6673,9 @@
                                 if (t8 != 0i) {
                                     break;
                                 }
-                                let t9 = shader_184(l2, l10, l10);
+                                let t9 = shader_184(l2, 0i, 0i);
                                 l15 = t9;
-                                let t10 = shader_184(l3, l10, l10);
+                                let t10 = shader_184(l3, 0i, 0i);
                                 l16 = t10;
                                 let t11 = bitcast<i32>(bitcast<u32>(l10) + 8u);
                                 let t12 = shader_f32_convert_i64_s(l15);
@@ -6689,7 +6689,7 @@
                                 l11 = t17;
                                 let t18 = i32(l11 >= -0x1.0p30f);
                                 let t19 = select(-0x1.0p30f, l11, t18 != 0i);
-                                let t20 = shader_118(t11, t19, l10, l10);
+                                let t20 = shader_118(t11, t19, 0i, 0i);
                                 let t21 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 12u));
                                 let t22 = i32(t21 == 1i);
                                 if (t22 != 0i) {
@@ -6709,7 +6709,7 @@
                                 l11 = t29;
                                 let t30 = i32(l11 >= -0x1.0p30f);
                                 let t31 = select(-0x1.0p30f, l11, t30 != 0i);
-                                let t32 = shader_118(l10, t31, l10, l10);
+                                let t32 = shader_118(l10, t31, 0i, 0i);
                                 let t33 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 4u));
                                 let t34 = i32(t33 == 1i);
                                 if (t34 != 0i) {
@@ -7450,7 +7450,7 @@
                             l63 = t118;
                             let t119 = bitcast<f32>(l43);
                             l64 = t119;
-                            let t120 = shader_43(l44, l45, dispatch.bases[4u].x, l48, l49, l50, l51, l52, l53, l65, l63, l64, l4, l4);
+                            let t120 = shader_43(l44, l45, dispatch.bases[4u].x, l48, l49, l50, l51, l52, l53, l65, l63, l64, 0i, 0i);
                             let t121 = bitcast<f32>(l42);
                             l66 = t121;
                             let t122 = t120 * l66;
@@ -7459,7 +7459,7 @@
                             let t124 = bitcast<f32>(l35);
                             let t125 = l61 * t124;
                             let t126 = t125 + 0.0f;
-                            let t127 = shader_43(l46, l47, dispatch.bases[4u].y, l54, l55, l56, l57, l58, l59, l65, l63, l64, l4, l4);
+                            let t127 = shader_43(l46, l47, dispatch.bases[4u].y, l54, l55, l56, l57, l58, l59, l65, l63, l64, 0i, 0i);
                             let t128 = t127 * l66;
                             let t129 = l62 + t128;
                             l62 = t129;
@@ -7476,7 +7476,7 @@
                             let t140 = t137 + t139;
                             let t141 = bitcast<f32>(l40);
                             let t142 = t140 + t141;
-                            shader_57(t107, dispatch.bases[0u].w, l20, l21, l22, l23, t134, t142, l4, l4);
+                            shader_57(t107, dispatch.bases[0u].w, l20, l21, l22, l23, t134, t142, 0i, 0i);
                             let t143 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 28u));
                             l64 = t143;
                             let t144 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 24u));
@@ -7516,7 +7516,7 @@
                         l68 = t163;
                         let t164 = bitcast<i32>(bitcast<u32>(l5) << (8u & 31u));
                         let t165 = bitcast<i32>(bitcast<u32>(t164) | bitcast<u32>(l6));
-                        shader_48(l4, l61, l62, l63, l64, l65, l66, l67, l68, t165, l60, l4, l4);
+                        shader_48(l4, l61, l62, l63, l64, l65, l66, l67, l68, t165, l60, 0i, 0i);
                         let t166 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                         l61 = t166;
                         let t167 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -7650,7 +7650,7 @@
                 fn shader_82_1_2_4_6_7_8_9_10_11_12_13_14_15_18_19(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_83_1_2_4_6_7_8_9_10_11_12_13_14_15_18_19(l0, l1, l1, l1);
+                    shader_83_1_2_4_6_7_8_9_10_11_12_13_14_15_18_19(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -7972,14 +7972,14 @@
                     let t6 = vec2<u32>(bitcast<u32>(l1), 0u);
                     let t7 = vec2<u32>(t5.x | t6.x, t5.y | t6.y);
                     let t8 = vec2<u32>(bitcast<u32>(l3), 0u);
-                    shader_68(t3, l4, l5, t7, t8, l8, l8);
+                    shader_68(t3, l4, l5, t7, t8, 0i, 0i);
                     let t9 = vec2<u32>(shader_load_stack(bitcast<u32>(l8) + 24u), shader_load_stack(bitcast<u32>(l8) + 28u));
                     l9 = t9;
                     let t10 = vec2<u32>(shader_load_stack(bitcast<u32>(l8) + 16u), shader_load_stack(bitcast<u32>(l8) + 20u));
                     l10 = t10;
                     l5 = vec2<u32>(0u, 0u);
                     loop {
-                        shader_68(l8, l10, l9, l5, vec2<u32>(0u, 0u), l8, l8);
+                        shader_68(l8, l10, l9, l5, vec2<u32>(0u, 0u), 0i, 0i);
                         let t11 = shader_i64_add(l5, vec2<u32>(1u, 0u));
                         l5 = t11;
                         let t12 = vec2<u32>(shader_load_stack(bitcast<u32>(l8)), shader_load_stack(bitcast<u32>(l8) + 4u));
@@ -8375,7 +8375,7 @@
                             if (shader_target != 0u) {
                                 break;
                             }
-                            shader_67(l14, l22, l24, l23, l0, l1, l22, l22);
+                            shader_67(l14, l22, l24, l23, l0, l1, 0i, 0i);
                             let t113 = vec2<u32>(shader_load_stack(bitcast<u32>(l14)), shader_load_stack(bitcast<u32>(l14) + 4u));
                             shader_store_stack(bitcast<u32>(l14) + 12u, t113.x);
                             shader_store_stack(bitcast<u32>(l14) + 16u, t113.y);
@@ -8678,7 +8678,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -9219,9 +9219,9 @@
                                 if (t8 != 0i) {
                                     break;
                                 }
-                                let t9 = shader_184(l2, l10, l10);
+                                let t9 = shader_184(l2, 0i, 0i);
                                 l15 = t9;
-                                let t10 = shader_184(l3, l10, l10);
+                                let t10 = shader_184(l3, 0i, 0i);
                                 l16 = t10;
                                 let t11 = bitcast<i32>(bitcast<u32>(l10) + 8u);
                                 let t12 = shader_f32_convert_i64_s(l15);
@@ -9235,7 +9235,7 @@
                                 l11 = t17;
                                 let t18 = i32(l11 >= -0x1.0p30f);
                                 let t19 = select(-0x1.0p30f, l11, t18 != 0i);
-                                let t20 = shader_118(t11, t19, l10, l10);
+                                let t20 = shader_118(t11, t19, 0i, 0i);
                                 let t21 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 12u));
                                 let t22 = i32(t21 == 1i);
                                 if (t22 != 0i) {
@@ -9255,7 +9255,7 @@
                                 l11 = t29;
                                 let t30 = i32(l11 >= -0x1.0p30f);
                                 let t31 = select(-0x1.0p30f, l11, t30 != 0i);
-                                let t32 = shader_118(l10, t31, l10, l10);
+                                let t32 = shader_118(l10, t31, 0i, 0i);
                                 let t33 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 4u));
                                 let t34 = i32(t33 == 1i);
                                 if (t34 != 0i) {
@@ -9854,7 +9854,7 @@
                         l46 = t87;
                         let t88 = bitcast<f32>(l27);
                         l48 = t88;
-                        let t89 = shader_43(l28, l29, dispatch.bases[2u].z, l32, l33, l34, l35, l36, l37, l49, l46, l48, l4, l4);
+                        let t89 = shader_43(l28, l29, dispatch.bases[2u].z, l32, l33, l34, l35, l36, l37, l49, l46, l48, 0i, 0i);
                         let t90 = bitcast<f32>(l26);
                         l50 = t90;
                         let t91 = t89 * l50;
@@ -9863,7 +9863,7 @@
                         let t93 = bitcast<f32>(l19);
                         let t94 = l47 * t93;
                         let t95 = t94 + 0.0f;
-                        let t96 = shader_43(l30, l31, dispatch.bases[2u].w, l38, l39, l40, l41, l42, l43, l49, l46, l48, l4, l4);
+                        let t96 = shader_43(l30, l31, dispatch.bases[2u].w, l38, l39, l40, l41, l42, l43, l49, l46, l48, 0i, 0i);
                         let t97 = t96 * l50;
                         let t98 = l45 + t97;
                         l45 = t98;
@@ -9880,7 +9880,7 @@
                         let t109 = t106 + t108;
                         let t110 = bitcast<f32>(l24);
                         let t111 = t109 + t110;
-                        shader_57(l4, dispatch.bases[0u].x, l5, l6, l7, l8, t103, t111, l4, l4);
+                        shader_57(l4, dispatch.bases[0u].x, l5, l6, l7, l8, t103, t111, 0i, 0i);
                         let t112 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4)));
                         let t113 = bitcast<i32>(pack2x16float(vec2<f32>(t112, 0.0f)) & 65535u);
                         l44 = t113;
@@ -9919,7 +9919,7 @@
                 fn shader_80_1_3_4_5_6_7_8_9_12_13(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_81_1_3_4_5_6_7_8_9_12_13(l0, l1, l1, l1);
+                    shader_81_1_3_4_5_6_7_8_9_12_13(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -10251,7 +10251,7 @@
                 fn shader_110_3(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_111_3(l0, l0, l0);
+                    shader_111_3(l0, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -10578,7 +10578,7 @@
                 fn shader_178_2(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_179_2(l0, l1, l1, l1);
+                    shader_179_2(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -10669,7 +10669,7 @@
                 fn shader_92_1_2(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_93_1_2(l0, l0, l0);
+                    shader_93_1_2(l0, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -11668,7 +11668,7 @@
                                             let t12 = i32(l6 < l5);
                                             let t13 = select(l5, l6, t12 != 0i);
                                             let t14 = t9 - t13;
-                                            shader_51(t5, t14, l1, l2, l3, l10, l10);
+                                            shader_51(t5, t14, l1, l2, l3, 0i, 0i);
                                             let t15 = bitcast<i32>(bitcast<u32>(l10) + 32u);
                                             let t16 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 48u));
                                             l6 = t16;
@@ -11691,7 +11691,7 @@
                                             let t30 = l6 + l3;
                                             let t31 = l1 + l3;
                                             let t32 = l2 + l3;
-                                            shader_52(t15, t30, t31, t32, l10, l10);
+                                            shader_52(t15, t30, t31, t32, 0i, 0i);
                                             let t33 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 40u));
                                             l3 = t33;
                                             let t34 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 36u));
@@ -11724,7 +11724,7 @@
                                         let t48 = l4 + l3;
                                         let t49 = l5 + l3;
                                         let t50 = l6 + l3;
-                                        shader_52(t36, t48, t49, t50, l10, l10);
+                                        shader_52(t36, t48, t49, t50, 0i, 0i);
                                         let t51 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 72u));
                                         l3 = t51;
                                         let t52 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 68u));
@@ -11757,7 +11757,7 @@
                                     let t66 = l1 + l6;
                                     let t67 = l2 + l6;
                                     let t68 = l3 + l6;
-                                    shader_52(t54, t66, t67, t68, l10, l10);
+                                    shader_52(t54, t66, t67, t68, 0i, 0i);
                                     let t69 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 88u));
                                     l3 = t69;
                                     let t70 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 84u));
@@ -11774,11 +11774,11 @@
                                 if (shader_target != 0u) {
                                     break;
                                 }
-                                let t72 = shader_53(l1, l4, l7, l10, l10);
+                                let t72 = shader_53(l1, l4, l7, 0i, 0i);
                                 l1 = t72;
-                                let t73 = shader_53(l2, l5, l7, l10, l10);
+                                let t73 = shader_53(l2, l5, l7, 0i, 0i);
                                 l2 = t73;
-                                let t74 = shader_53(l3, l6, l7, l10, l10);
+                                let t74 = shader_53(l3, l6, l7, 0i, 0i);
                                 l3 = t74;
                                 shader_target = 1u;
                                 break;
@@ -11802,7 +11802,7 @@
                             let t82 = i32(l3 < l11);
                             let t83 = select(l11, l3, t82 != 0i);
                             let t84 = t79 - t83;
-                            shader_51(t75, t84, l4, l5, l6, l10, l10);
+                            shader_51(t75, t84, l4, l5, l6, 0i, 0i);
                             let t85 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 16u));
                             l6 = t85;
                             let t86 = l1 * 0x1.333334p-2f;
@@ -11824,7 +11824,7 @@
                             let t99 = l6 + l3;
                             let t100 = l1 + l3;
                             let t101 = l2 + l3;
-                            shader_52(l10, t99, t100, t101, l10, l10);
+                            shader_52(l10, t99, t100, t101, 0i, 0i);
                             let t102 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 8u));
                             l3 = t102;
                             let t103 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 4u));
@@ -11892,7 +11892,7 @@
                         if (t4 != 0i) {
                             break;
                         }
-                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, l11, l11);
+                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, 0i, 0i);
                         let t5 = shader_keep_f32(0x1.0p0f) - l4;
                         l3 = t5;
                         let t6 = l3 * l7;
@@ -11951,7 +11951,7 @@
                     let t3 = bitcast<i32>(bitcast<u32>(l13) + 24u);
                     let t4 = l4 * l10;
                     l14 = t4;
-                    shader_46(t3, l14, l8, l9, l13, l13);
+                    shader_46(t3, l14, l8, l9, 0i, 0i);
                     let t5 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 28u));
                     l15 = t5;
                     let t6 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 24u));
@@ -12018,7 +12018,7 @@
                             break;
                         }
                         let t21 = bitcast<i32>(bitcast<u32>(l13) + 8u);
-                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, l13, l13);
+                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, 0i, 0i);
                         let t22 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 16u));
                         let t23 = l14 * t22;
                         l4 = t23;
@@ -12359,7 +12359,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -12900,9 +12900,9 @@
                                 if (t8 != 0i) {
                                     break;
                                 }
-                                let t9 = shader_184(l2, l10, l10);
+                                let t9 = shader_184(l2, 0i, 0i);
                                 l15 = t9;
-                                let t10 = shader_184(l3, l10, l10);
+                                let t10 = shader_184(l3, 0i, 0i);
                                 l16 = t10;
                                 let t11 = bitcast<i32>(bitcast<u32>(l10) + 8u);
                                 let t12 = shader_f32_convert_i64_s(l15);
@@ -12916,7 +12916,7 @@
                                 l11 = t17;
                                 let t18 = i32(l11 >= -0x1.0p30f);
                                 let t19 = select(-0x1.0p30f, l11, t18 != 0i);
-                                let t20 = shader_118(t11, t19, l10, l10);
+                                let t20 = shader_118(t11, t19, 0i, 0i);
                                 let t21 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 12u));
                                 let t22 = i32(t21 == 1i);
                                 if (t22 != 0i) {
@@ -12936,7 +12936,7 @@
                                 l11 = t29;
                                 let t30 = i32(l11 >= -0x1.0p30f);
                                 let t31 = select(-0x1.0p30f, l11, t30 != 0i);
-                                let t32 = shader_118(l10, t31, l10, l10);
+                                let t32 = shader_118(l10, t31, 0i, 0i);
                                 let t33 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 4u));
                                 let t34 = i32(t33 == 1i);
                                 if (t34 != 0i) {
@@ -13832,7 +13832,7 @@
                                     let t122 = vec2<u32>(t120.x ^ t121.x, t120.y ^ t121.y);
                                     let t123 = shader_f32_convert_i64_s(t122);
                                     let t124 = t117 + t123;
-                                    shader_57(t80, dispatch.bases[1u].x, l22, l23, l24, l25, t109, t124, l4, l4);
+                                    shader_57(t80, dispatch.bases[1u].x, l22, l23, l24, l25, t109, t124, 0i, 0i);
                                     let t125 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 152u));
                                     let t126 = t125 * l36;
                                     let t127 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 156u));
@@ -13970,7 +13970,7 @@
                             let t218 = t216 + t217;
                             l33 = t218;
                             let t219 = l33 / l34;
-                            shader_70(t186, t210, t219, l4, l4);
+                            shader_70(t186, t210, t219, 0i, 0i);
                             let t220 = bitcast<f32>(l26);
                             l32 = t220;
                             loop {
@@ -13982,7 +13982,7 @@
                                 let t223 = bitcast<i32>(bitcast<u32>(l4) + 128u);
                                 let t224 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 160u), shader_load_stack(bitcast<u32>(l4) + 164u));
                                 let t225 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 168u), shader_load_stack(bitcast<u32>(l4) + 172u));
-                                shader_68(t223, l21, l38, t224, t225, l4, l4);
+                                shader_68(t223, l21, l38, t224, t225, 0i, 0i);
                                 let t226 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 128u), shader_load_stack(bitcast<u32>(l4) + 132u));
                                 let t227 = shader_i64_shr_u(t226, vec2<u32>(40u, 0u).x);
                                 let t228 = shader_f32_convert_i64_u(t227);
@@ -14001,7 +14001,7 @@
                             }
                             let t236 = bitcast<i32>(bitcast<u32>(l4) + 112u);
                             let t237 = l35 * l32;
-                            shader_59(t236, l17, l18, l19, l20, t237, l4, l4);
+                            shader_59(t236, l17, l18, l19, l20, t237, 0i, 0i);
                             let t238 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 124u));
                             l17 = t238;
                             let t239 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 120u));
@@ -14030,7 +14030,7 @@
                                 l19 = t250;
                                 let t251 = l36 / l19;
                                 let t252 = l33 / l19;
-                                shader_70(t249, t251, t252, l4, l4);
+                                shader_70(t249, t251, t252, 0i, 0i);
                                 let t253 = bitcast<f32>(l14);
                                 l20 = t253;
                                 l19 = 0.0f;
@@ -14043,7 +14043,7 @@
                                     let t256 = bitcast<i32>(bitcast<u32>(l4) + 96u);
                                     let t257 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 184u), shader_load_stack(bitcast<u32>(l4) + 188u));
                                     let t258 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 192u), shader_load_stack(bitcast<u32>(l4) + 196u));
-                                    shader_68(t256, l21, l38, t257, t258, l4, l4);
+                                    shader_68(t256, l21, l38, t257, t258, 0i, 0i);
                                     let t259 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 96u), shader_load_stack(bitcast<u32>(l4) + 100u));
                                     let t260 = shader_i64_shr_u(t259, vec2<u32>(40u, 0u).x);
                                     let t261 = shader_f32_convert_i64_u(t260);
@@ -14062,7 +14062,7 @@
                                 }
                                 let t269 = bitcast<i32>(bitcast<u32>(l4) + 80u);
                                 let t270 = l19 * l20;
-                                shader_59(t269, l32, l35, l18, l17, t270, l4, l4);
+                                shader_59(t269, l32, l35, l18, l17, t270, 0i, 0i);
                                 let t271 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 92u));
                                 l17 = t271;
                                 let t272 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 88u));
@@ -14090,7 +14090,7 @@
                                 l19 = t283;
                                 let t284 = l36 / l19;
                                 let t285 = l33 / l19;
-                                shader_70(t282, t284, t285, l4, l4);
+                                shader_70(t282, t284, t285, 0i, 0i);
                                 let t286 = bitcast<f32>(l14);
                                 l20 = t286;
                                 l19 = 0.0f;
@@ -14103,7 +14103,7 @@
                                     let t289 = bitcast<i32>(bitcast<u32>(l4) + 64u);
                                     let t290 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 208u), shader_load_stack(bitcast<u32>(l4) + 212u));
                                     let t291 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 216u), shader_load_stack(bitcast<u32>(l4) + 220u));
-                                    shader_68(t289, l21, l38, t290, t291, l4, l4);
+                                    shader_68(t289, l21, l38, t290, t291, 0i, 0i);
                                     let t292 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 64u), shader_load_stack(bitcast<u32>(l4) + 68u));
                                     let t293 = shader_i64_shr_u(t292, vec2<u32>(40u, 0u).x);
                                     let t294 = shader_f32_convert_i64_u(t293);
@@ -14122,7 +14122,7 @@
                                 }
                                 let t302 = bitcast<i32>(bitcast<u32>(l4) + 48u);
                                 let t303 = l19 * l20;
-                                shader_59(t302, l32, l35, l18, l17, t303, l4, l4);
+                                shader_59(t302, l32, l35, l18, l17, t303, 0i, 0i);
                                 let t304 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 60u));
                                 l17 = t304;
                                 let t305 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 56u));
@@ -14150,7 +14150,7 @@
                                 l19 = t316;
                                 let t317 = l36 / l19;
                                 let t318 = l33 / l19;
-                                shader_70(t315, t317, t318, l4, l4);
+                                shader_70(t315, t317, t318, 0i, 0i);
                                 let t319 = bitcast<f32>(l1);
                                 l20 = t319;
                                 l19 = 0.0f;
@@ -14163,7 +14163,7 @@
                                     let t322 = bitcast<i32>(bitcast<u32>(l4) + 32u);
                                     let t323 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 232u), shader_load_stack(bitcast<u32>(l4) + 236u));
                                     let t324 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 240u), shader_load_stack(bitcast<u32>(l4) + 244u));
-                                    shader_68(t322, l21, l38, t323, t324, l4, l4);
+                                    shader_68(t322, l21, l38, t323, t324, 0i, 0i);
                                     let t325 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 32u), shader_load_stack(bitcast<u32>(l4) + 36u));
                                     let t326 = shader_i64_shr_u(t325, vec2<u32>(40u, 0u).x);
                                     let t327 = shader_f32_convert_i64_u(t326);
@@ -14182,7 +14182,7 @@
                                 }
                                 let t335 = bitcast<i32>(bitcast<u32>(l4) + 16u);
                                 let t336 = l19 * l20;
-                                shader_59(t335, l32, l35, l18, l17, t336, l4, l4);
+                                shader_59(t335, l32, l35, l18, l17, t336, 0i, 0i);
                                 let t337 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 28u));
                                 l17 = t337;
                                 let t338 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 24u));
@@ -14290,7 +14290,7 @@
                         l36 = t386;
                         let t387 = bitcast<i32>(bitcast<u32>(l15) << (8u & 31u));
                         let t388 = bitcast<i32>(bitcast<u32>(t387) | bitcast<u32>(l16));
-                        shader_48(l4, l17, l18, l19, l20, l32, l33, l34, l36, t388, l35, l4, l4);
+                        shader_48(l4, l17, l18, l19, l20, l32, l33, l34, l36, t388, l35, 0i, 0i);
                         let t389 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                         l17 = t389;
                         let t390 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -14424,7 +14424,7 @@
                 fn shader_98_1_2_7_8_9(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_99_1_2_7_8_9(l0, l1, l1, l1);
+                    shader_99_1_2_7_8_9(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -15173,7 +15173,7 @@
                             let t169 = sqrt(t168);
                             let t170 = i32(l5 == 1i);
                             let t171 = select(t169, l1, t170 != 0i);
-                            shader_58(l4, dispatch.bases[2u].y, dispatch.bases[2u].z, dispatch.bases[2u].w, 0i, l7, t171, l4, l4);
+                            shader_58(l4, dispatch.bases[2u].y, dispatch.bases[2u].z, dispatch.bases[2u].w, 0i, l7, t171, 0i, 0i);
                             let t172 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                             l34 = t172;
                             let t173 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -15224,7 +15224,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_169(l0, l1, l2, l2);
+                    shader_169(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -15526,14 +15526,14 @@
                     let t6 = vec2<u32>(bitcast<u32>(l1), 0u);
                     let t7 = vec2<u32>(t5.x | t6.x, t5.y | t6.y);
                     let t8 = vec2<u32>(bitcast<u32>(l3), 0u);
-                    shader_68(t3, l4, l5, t7, t8, l8, l8);
+                    shader_68(t3, l4, l5, t7, t8, 0i, 0i);
                     let t9 = vec2<u32>(shader_load_stack(bitcast<u32>(l8) + 24u), shader_load_stack(bitcast<u32>(l8) + 28u));
                     l9 = t9;
                     let t10 = vec2<u32>(shader_load_stack(bitcast<u32>(l8) + 16u), shader_load_stack(bitcast<u32>(l8) + 20u));
                     l10 = t10;
                     l5 = vec2<u32>(0u, 0u);
                     loop {
-                        shader_68(l8, l10, l9, l5, vec2<u32>(0u, 0u), l8, l8);
+                        shader_68(l8, l10, l9, l5, vec2<u32>(0u, 0u), 0i, 0i);
                         let t11 = shader_i64_add(l5, vec2<u32>(1u, 0u));
                         l5 = t11;
                         let t12 = vec2<u32>(shader_load_stack(bitcast<u32>(l8)), shader_load_stack(bitcast<u32>(l8) + 4u));
@@ -15929,7 +15929,7 @@
                             if (shader_target != 0u) {
                                 break;
                             }
-                            shader_67(l14, l22, l24, l23, l0, l1, l22, l22);
+                            shader_67(l14, l22, l24, l23, l0, l1, 0i, 0i);
                             let t113 = vec2<u32>(shader_load_stack(bitcast<u32>(l14)), shader_load_stack(bitcast<u32>(l14) + 4u));
                             shader_store_stack(bitcast<u32>(l14) + 12u, t113.x);
                             shader_store_stack(bitcast<u32>(l14) + 16u, t113.y);
@@ -16279,7 +16279,7 @@
                     l39 = t105;
                     let t106 = bitcast<f32>(l20);
                     l42 = t106;
-                    let t107 = shader_43(l21, l22, dispatch.bases[1u].w, l25, l26, l27, l28, l29, l30, l40, l39, l42, l4, l4);
+                    let t107 = shader_43(l21, l22, dispatch.bases[1u].w, l25, l26, l27, l28, l29, l30, l40, l39, l42, 0i, 0i);
                     let t108 = bitcast<f32>(l19);
                     l43 = t108;
                     let t109 = t107 * l43;
@@ -16288,7 +16288,7 @@
                     let t111 = bitcast<f32>(l12);
                     let t112 = l38 * t111;
                     let t113 = t112 + 0.0f;
-                    let t114 = shader_43(l23, l24, dispatch.bases[2u].x, l31, l32, l33, l34, l35, l36, l40, l39, l42, l4, l4);
+                    let t114 = shader_43(l23, l24, dispatch.bases[2u].x, l31, l32, l33, l34, l35, l36, l40, l39, l42, 0i, 0i);
                     let t115 = t114 * l43;
                     let t116 = l41 + t115;
                     l39 = t116;
@@ -16317,7 +16317,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_183(l0, l1, l2, l2);
+                    shader_183(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -16578,7 +16578,7 @@
                             break;
                         }
                         let t55 = bitcast<i32>(bitcast<u32>(l4) + 48u);
-                        shader_59(t55, l12, l1, l0, l15, l16, l4, l4);
+                        shader_59(t55, l12, l1, l0, l15, l16, 0i, 0i);
                         let t56 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 60u));
                         l15 = t56;
                         let t57 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 56u));
@@ -16592,7 +16592,7 @@
                             break;
                         }
                         let t61 = bitcast<i32>(bitcast<u32>(l4) + 32u);
-                        shader_59(t61, l12, l1, l0, l15, l17, l4, l4);
+                        shader_59(t61, l12, l1, l0, l15, l17, 0i, 0i);
                         let t62 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 44u));
                         l15 = t62;
                         let t63 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 40u));
@@ -16606,7 +16606,7 @@
                             break;
                         }
                         let t67 = bitcast<i32>(bitcast<u32>(l4) + 16u);
-                        shader_59(t67, l12, l1, l0, l15, l18, l4, l4);
+                        shader_59(t67, l12, l1, l0, l15, l18, 0i, 0i);
                         let t68 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 28u));
                         l15 = t68;
                         let t69 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 24u));
@@ -16619,7 +16619,7 @@
                         if (t72 != 0i) {
                             break;
                         }
-                        shader_59(l4, l12, l1, l0, l15, l19, l4, l4);
+                        shader_59(l4, l12, l1, l0, l15, l19, 0i, 0i);
                         let t73 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                         l15 = t73;
                         let t74 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -16642,7 +16642,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_175(l0, l1, l2, l2);
+                    shader_175(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -17215,7 +17215,7 @@
                         let t83 = t81 + t82;
                         l22 = t83;
                         let t84 = l22 / l1;
-                        shader_70(t35, t75, t84, l4, l4);
+                        shader_70(t35, t75, t84, 0i, 0i);
                         let t85 = bitcast<f32>(l17);
                         l0 = t85;
                         l14 = 0.0f;
@@ -17229,7 +17229,7 @@
                             let t88 = bitcast<i32>(bitcast<u32>(l4) + 48u);
                             let t89 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 64u), shader_load_stack(bitcast<u32>(l4) + 68u));
                             let t90 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 72u), shader_load_stack(bitcast<u32>(l4) + 76u));
-                            shader_68(t88, l18, l19, t89, t90, l4, l4);
+                            shader_68(t88, l18, l19, t89, t90, 0i, 0i);
                             let t91 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 48u), shader_load_stack(bitcast<u32>(l4) + 52u));
                             let t92 = shader_i64_shr_u(t91, vec2<u32>(40u, 0u).x);
                             let t93 = shader_f32_convert_i64_u(t92);
@@ -17277,7 +17277,7 @@
                         l14 = t110;
                         let t111 = l21 / l14;
                         let t112 = l22 / l14;
-                        shader_70(t109, t111, t112, l4, l4);
+                        shader_70(t109, t111, t112, 0i, 0i);
                         let t113 = bitcast<f32>(l6);
                         l0 = t113;
                         l14 = 0.0f;
@@ -17291,7 +17291,7 @@
                             let t116 = bitcast<i32>(bitcast<u32>(l4) + 32u);
                             let t117 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 88u), shader_load_stack(bitcast<u32>(l4) + 92u));
                             let t118 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 96u), shader_load_stack(bitcast<u32>(l4) + 100u));
-                            shader_68(t116, l18, l19, t117, t118, l4, l4);
+                            shader_68(t116, l18, l19, t117, t118, 0i, 0i);
                             let t119 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 32u), shader_load_stack(bitcast<u32>(l4) + 36u));
                             let t120 = shader_i64_shr_u(t119, vec2<u32>(40u, 0u).x);
                             let t121 = shader_f32_convert_i64_u(t120);
@@ -17338,7 +17338,7 @@
                         l14 = t138;
                         let t139 = l21 / l14;
                         let t140 = l22 / l14;
-                        shader_70(t137, t139, t140, l4, l4);
+                        shader_70(t137, t139, t140, 0i, 0i);
                         let t141 = bitcast<f32>(l6);
                         l23 = t141;
                         l14 = 0.0f;
@@ -17352,7 +17352,7 @@
                             let t144 = bitcast<i32>(bitcast<u32>(l4) + 16u);
                             let t145 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 112u), shader_load_stack(bitcast<u32>(l4) + 116u));
                             let t146 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 120u), shader_load_stack(bitcast<u32>(l4) + 124u));
-                            shader_68(t144, l18, l19, t145, t146, l4, l4);
+                            shader_68(t144, l18, l19, t145, t146, 0i, 0i);
                             let t147 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 16u), shader_load_stack(bitcast<u32>(l4) + 20u));
                             let t148 = shader_i64_shr_u(t147, vec2<u32>(40u, 0u).x);
                             let t149 = shader_f32_convert_i64_u(t148);
@@ -17390,7 +17390,7 @@
                         l14 = t166;
                         let t167 = l21 / l14;
                         let t168 = l22 / l14;
-                        shader_70(t165, t167, t168, l4, l4);
+                        shader_70(t165, t167, t168, 0i, 0i);
                         let t169 = bitcast<f32>(l5);
                         l21 = t169;
                         l14 = 0.0f;
@@ -17402,7 +17402,7 @@
                             }
                             let t172 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 136u), shader_load_stack(bitcast<u32>(l4) + 140u));
                             let t173 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 144u), shader_load_stack(bitcast<u32>(l4) + 148u));
-                            shader_68(l4, l18, l19, t172, t173, l4, l4);
+                            shader_68(l4, l18, l19, t172, t173, 0i, 0i);
                             let t174 = vec2<u32>(shader_load_stack(bitcast<u32>(l4)), shader_load_stack(bitcast<u32>(l4) + 4u));
                             let t175 = shader_i64_shr_u(t174, vec2<u32>(40u, 0u).x);
                             let t176 = shader_f32_convert_i64_u(t175);
@@ -17438,7 +17438,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_181(l0, l1, l2, l2);
+                    shader_181(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -17779,7 +17779,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_167(l0, l1, l2, l2);
+                    shader_167(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -17868,7 +17868,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_161(l0, l1, l2, l2);
+                    shader_161(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -18218,7 +18218,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_153(l0, l1, l2, l2);
+                    shader_153(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -18459,7 +18459,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -19459,7 +19459,7 @@
                                 l32 = t179;
                                 let t180 = i32(l32 >= -0x1.0p30f);
                                 let t181 = select(-0x1.0p30f, l32, t180 != 0i);
-                                let t182 = shader_118(t175, t181, l6, l6);
+                                let t182 = shader_118(t175, t181, 0i, 0i);
                                 let t183 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 12u));
                                 let t184 = i32(t183 == 1i);
                                 if (t184 != 0i) {
@@ -19477,7 +19477,7 @@
                                 l32 = t189;
                                 let t190 = i32(l32 >= -0x1.0p30f);
                                 let t191 = select(-0x1.0p30f, l32, t190 != 0i);
-                                let t192 = shader_118(l4, t191, l6, l6);
+                                let t192 = shader_118(l4, t191, 0i, 0i);
                                 let t193 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 4u));
                                 let t194 = i32(t193 == 1i);
                                 if (t194 != 0i) {
@@ -19854,7 +19854,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_171(l0, l1, l2, l2);
+                    shader_171(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -20091,7 +20091,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -20760,7 +20760,7 @@
                                 l0 = t80;
                                 let t81 = i32(l0 >= -0x1.0p30f);
                                 let t82 = select(-0x1.0p30f, l0, t81 != 0i);
-                                let t83 = shader_118(t69, t82, l4, l4);
+                                let t83 = shader_118(t69, t82, 0i, 0i);
                                 let t84 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 12u));
                                 let t85 = i32(t84 == 1i);
                                 if (t85 != 0i) {
@@ -20786,7 +20786,7 @@
                                 l0 = t97;
                                 let t98 = i32(l0 >= -0x1.0p30f);
                                 let t99 = select(-0x1.0p30f, l0, t98 != 0i);
-                                let t100 = shader_118(l4, t99, l4, l4);
+                                let t100 = shader_118(l4, t99, 0i, 0i);
                                 let t101 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 4u));
                                 let t102 = i32(t101 == 1i);
                                 if (t102 != 0i) {
@@ -21068,7 +21068,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_177(l0, l1, l2, l2);
+                    shader_177(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -21158,7 +21158,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_151(l0, l1, l2, l2);
+                    shader_151(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -21505,7 +21505,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_173(l0, l1, l2, l2);
+                    shader_173(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -21749,7 +21749,7 @@
                     var l0: f32 = p0;
                     var l1: f32 = p1;
                     var l2: i32 = 0i;
-                    shader_159(l0, l1, l2, l2);
+                    shader_159(l0, l1, 0i, 0i);
                 }
 
                 @fragment
@@ -22021,7 +22021,7 @@
                 fn shader_133_1_3(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_134_1_3(l0, l1, l1, l1);
+                    shader_134_1_3(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -22991,7 +22991,7 @@
                                             let t12 = i32(l6 < l5);
                                             let t13 = select(l5, l6, t12 != 0i);
                                             let t14 = t9 - t13;
-                                            shader_51(t5, t14, l1, l2, l3, l10, l10);
+                                            shader_51(t5, t14, l1, l2, l3, 0i, 0i);
                                             let t15 = bitcast<i32>(bitcast<u32>(l10) + 32u);
                                             let t16 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 48u));
                                             l6 = t16;
@@ -23014,7 +23014,7 @@
                                             let t30 = l6 + l3;
                                             let t31 = l1 + l3;
                                             let t32 = l2 + l3;
-                                            shader_52(t15, t30, t31, t32, l10, l10);
+                                            shader_52(t15, t30, t31, t32, 0i, 0i);
                                             let t33 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 40u));
                                             l3 = t33;
                                             let t34 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 36u));
@@ -23047,7 +23047,7 @@
                                         let t48 = l4 + l3;
                                         let t49 = l5 + l3;
                                         let t50 = l6 + l3;
-                                        shader_52(t36, t48, t49, t50, l10, l10);
+                                        shader_52(t36, t48, t49, t50, 0i, 0i);
                                         let t51 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 72u));
                                         l3 = t51;
                                         let t52 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 68u));
@@ -23080,7 +23080,7 @@
                                     let t66 = l1 + l6;
                                     let t67 = l2 + l6;
                                     let t68 = l3 + l6;
-                                    shader_52(t54, t66, t67, t68, l10, l10);
+                                    shader_52(t54, t66, t67, t68, 0i, 0i);
                                     let t69 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 88u));
                                     l3 = t69;
                                     let t70 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 84u));
@@ -23097,11 +23097,11 @@
                                 if (shader_target != 0u) {
                                     break;
                                 }
-                                let t72 = shader_53(l1, l4, l7, l10, l10);
+                                let t72 = shader_53(l1, l4, l7, 0i, 0i);
                                 l1 = t72;
-                                let t73 = shader_53(l2, l5, l7, l10, l10);
+                                let t73 = shader_53(l2, l5, l7, 0i, 0i);
                                 l2 = t73;
-                                let t74 = shader_53(l3, l6, l7, l10, l10);
+                                let t74 = shader_53(l3, l6, l7, 0i, 0i);
                                 l3 = t74;
                                 shader_target = 1u;
                                 break;
@@ -23125,7 +23125,7 @@
                             let t82 = i32(l3 < l11);
                             let t83 = select(l11, l3, t82 != 0i);
                             let t84 = t79 - t83;
-                            shader_51(t75, t84, l4, l5, l6, l10, l10);
+                            shader_51(t75, t84, l4, l5, l6, 0i, 0i);
                             let t85 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 16u));
                             l6 = t85;
                             let t86 = l1 * 0x1.333334p-2f;
@@ -23147,7 +23147,7 @@
                             let t99 = l6 + l3;
                             let t100 = l1 + l3;
                             let t101 = l2 + l3;
-                            shader_52(l10, t99, t100, t101, l10, l10);
+                            shader_52(l10, t99, t100, t101, 0i, 0i);
                             let t102 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 8u));
                             l3 = t102;
                             let t103 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 4u));
@@ -23215,7 +23215,7 @@
                         if (t4 != 0i) {
                             break;
                         }
-                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, l11, l11);
+                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, 0i, 0i);
                         let t5 = shader_keep_f32(0x1.0p0f) - l4;
                         l3 = t5;
                         let t6 = l3 * l7;
@@ -23393,7 +23393,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -24364,7 +24364,7 @@
                     let t3 = bitcast<i32>(bitcast<u32>(l14) + 24u);
                     let t4 = l7 * l11;
                     l15 = t4;
-                    shader_46(t3, l15, l4, l5, l14, l14);
+                    shader_46(t3, l15, l4, l5, 0i, 0i);
                     let t5 = bitcast<f32>(shader_load_stack(bitcast<u32>(l14) + 28u));
                     l16 = t5;
                     let t6 = bitcast<f32>(shader_load_stack(bitcast<u32>(l14) + 24u));
@@ -24427,7 +24427,7 @@
                             break;
                         }
                         let t19 = bitcast<i32>(bitcast<u32>(l14) + 8u);
-                        shader_47(t19, l18, l19, l20, l4, l7, l21, l22, l6, l14, l14);
+                        shader_47(t19, l18, l19, l20, l4, l7, l21, l22, l6, 0i, 0i);
                         let t20 = bitcast<f32>(shader_load_stack(bitcast<u32>(l14) + 16u));
                         let t21 = l15 * t20;
                         l11 = t21;
@@ -25279,7 +25279,7 @@
                             let t119 = t118 * -0x1.0p-19f;
                             let t120 = t114 + t119;
                             shader_store_stack(bitcast<u32>(l4) + 76u, bitcast<u32>(t120));
-                            shader_63(l4);
+                            shader_63(0i);
                             let t121 = i32(shader_keep(96i) == 0i);
                             if (t121 != 0i) {
                                 shader_target = 1u;
@@ -26371,7 +26371,7 @@
                         l17 = t28;
                         let t29 = bitcast<i32>(heap[dispatch.bases[0u].y + 18u]);
                         let t30 = bitcast<i32>(heap[dispatch.bases[0u].y + 19u]);
-                        let t31 = shader_35(l17, 1i, l4, l4);
+                        let t31 = shader_35(l17, 1i, 0i, 0i);
                         l17 = t31;
                         let t32 = bitcast<i32>(heap[dispatch.bases[0u].y + 4u]);
                         let t33 = bitcast<i32>(heap[dispatch.bases[0u].y + 5u]);
@@ -26536,15 +26536,15 @@
                                     l37 = t96;
                                     let t97 = bitcast<f32>(l18);
                                     l38 = t97;
-                                    let t98 = shader_37(l37, l38, l4, l4);
-                                    let t99 = shader_37(l36, t98, l4, l4);
+                                    let t98 = shader_37(l37, l38, 0i, 0i);
+                                    let t99 = shader_37(l36, t98, 0i, 0i);
                                     let t100 = i32(t99 <= l27);
                                     let t101 = i32(t100 == 0i);
                                     if (t101 != 0i) {
                                         break;
                                     }
-                                    let t102 = shader_34(l37, l38, l4, l4);
-                                    let t103 = shader_34(l36, t102, l4, l4);
+                                    let t102 = shader_34(l37, l38, 0i, 0i);
+                                    let t103 = shader_34(l36, t102, 0i, 0i);
                                     let t104 = i32(t103 >= l26);
                                     let t105 = i32(t104 == 0i);
                                     if (t105 != 0i) {
@@ -26556,15 +26556,15 @@
                                     l37 = t107;
                                     let t108 = bitcast<f32>(l34);
                                     l38 = t108;
-                                    let t109 = shader_37(l37, l38, l4, l4);
-                                    let t110 = shader_37(l36, t109, l4, l4);
+                                    let t109 = shader_37(l37, l38, 0i, 0i);
+                                    let t110 = shader_37(l36, t109, 0i, 0i);
                                     let t111 = i32(t110 <= l25);
                                     let t112 = i32(t111 == 0i);
                                     if (t112 != 0i) {
                                         break;
                                     }
-                                    let t113 = shader_34(l37, l38, l4, l4);
-                                    let t114 = shader_34(l36, t113, l4, l4);
+                                    let t113 = shader_34(l37, l38, 0i, 0i);
+                                    let t114 = shader_34(l36, t113, 0i, 0i);
                                     let t115 = i32(t114 >= l24);
                                     let t116 = i32(t115 == 0i);
                                     if (t116 != 0i) {
@@ -26581,7 +26581,7 @@
                                     shader_store_stack(bitcast<u32>(l4) + 3164u, bitcast<u32>(l17));
                                     let t117 = bitcast<i32>(bitcast<u32>(l4) + 2936u);
                                     let t118 = bitcast<i32>(bitcast<u32>(l4) + 3164u);
-                                    shader_62(t117, t118, l4, l4);
+                                    shader_62(t117, t118, 0i, 0i);
                                     loop {
                                         let t119 = i32(shader_keep(96i) == 0i);
                                         l0 = t119;
@@ -26775,7 +26775,7 @@
                                         let t213 = t212 * 0x1.0p-2f;
                                         let t214 = t213 + l24;
                                         let t215 = bitcast<i32>(bitcast<u32>(l4) + 3068u);
-                                        shader_65(t204, t209, t214, t215, l4);
+                                        shader_65(t204, t209, t214, t215, 0i);
                                         loop {
                                             let t216 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2016u));
                                             let t217 = i32(t216 == 1i);
@@ -26949,15 +26949,15 @@
                                     l37 = t260;
                                     let t261 = bitcast<f32>(l18);
                                     l38 = t261;
-                                    let t262 = shader_37(l37, l38, l4, l4);
-                                    let t263 = shader_37(l36, t262, l4, l4);
+                                    let t262 = shader_37(l37, l38, 0i, 0i);
+                                    let t263 = shader_37(l36, t262, 0i, 0i);
                                     let t264 = i32(t263 <= l27);
                                     let t265 = i32(t264 == 0i);
                                     if (t265 != 0i) {
                                         break;
                                     }
-                                    let t266 = shader_34(l37, l38, l4, l4);
-                                    let t267 = shader_34(l36, t266, l4, l4);
+                                    let t266 = shader_34(l37, l38, 0i, 0i);
+                                    let t267 = shader_34(l36, t266, 0i, 0i);
                                     let t268 = i32(t267 >= l26);
                                     let t269 = i32(t268 == 0i);
                                     if (t269 != 0i) {
@@ -26969,15 +26969,15 @@
                                     l37 = t271;
                                     let t272 = bitcast<f32>(l34);
                                     l38 = t272;
-                                    let t273 = shader_37(l37, l38, l4, l4);
-                                    let t274 = shader_37(l36, t273, l4, l4);
+                                    let t273 = shader_37(l37, l38, 0i, 0i);
+                                    let t274 = shader_37(l36, t273, 0i, 0i);
                                     let t275 = i32(t274 <= l25);
                                     let t276 = i32(t275 == 0i);
                                     if (t276 != 0i) {
                                         break;
                                     }
-                                    let t277 = shader_34(l37, l38, l4, l4);
-                                    let t278 = shader_34(l36, t277, l4, l4);
+                                    let t277 = shader_34(l37, l38, 0i, 0i);
+                                    let t278 = shader_34(l36, t277, 0i, 0i);
                                     let t279 = i32(t278 >= l24);
                                     let t280 = i32(t279 == 0i);
                                     if (t280 != 0i) {
@@ -26994,7 +26994,7 @@
                                     shader_store_stack(bitcast<u32>(l4) + 3032u, bitcast<u32>(l17));
                                     let t281 = bitcast<i32>(bitcast<u32>(l4) + 2804u);
                                     let t282 = bitcast<i32>(bitcast<u32>(l4) + 3032u);
-                                    shader_62(t281, t282, l4, l4);
+                                    shader_62(t281, t282, 0i, 0i);
                                     loop {
                                         let t283 = i32(shader_keep(96i) == 0i);
                                         l0 = t283;
@@ -27188,7 +27188,7 @@
                                         let t377 = t376 * 0x1.0p-2f;
                                         let t378 = t377 + l24;
                                         let t379 = bitcast<i32>(bitcast<u32>(l4) + 2936u);
-                                        shader_65(t368, t373, t378, t379, l4);
+                                        shader_65(t368, t373, t378, t379, 0i);
                                         loop {
                                             let t380 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2036u));
                                             let t381 = i32(t380 == 1i);
@@ -27365,7 +27365,7 @@
                                 shader_store_stack(bitcast<u32>(l4) + 2900u, bitcast<u32>(l17));
                                 let t451 = bitcast<i32>(bitcast<u32>(l4) + 2672u);
                                 let t452 = bitcast<i32>(bitcast<u32>(l4) + 2900u);
-                                shader_62(t451, t452, l4, l4);
+                                shader_62(t451, t452, 0i, 0i);
                                 loop {
                                     let t453 = i32(shader_keep(96i) == 0i);
                                     l17 = t453;
@@ -27561,7 +27561,7 @@
                                                     let t546 = t545 * 0x1.0p-2f;
                                                     let t547 = t546 + l24;
                                                     let t548 = bitcast<i32>(bitcast<u32>(l4) + 2804u);
-                                                    shader_65(t538, t542, t547, t548, l4);
+                                                    shader_65(t538, t542, t547, t548, 0i);
                                                     loop {
                                                         let t549 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2056u));
                                                         let t550 = i32(t549 == 1i);
@@ -27888,7 +27888,7 @@
                         let t676 = shader_i64_shr_u(l55, vec2<u32>(32u, 0u).x);
                         let t677 = bitcast<i32>(t676.x);
                         let t678 = unpack2x16float(bitcast<u32>(t677)).x;
-                        shader_49(t664, t673, t675, t678, l4, l4);
+                        shader_49(t664, t673, t675, t678, 0i, 0i);
                         let t679 = bitcast<i32>(bitcast<u32>(l4) + 1216u);
                         let t680 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1232u));
                         let t681 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1236u));
@@ -27896,7 +27896,7 @@
                         let t683 = shader_i64_shr_u(l55, vec2<u32>(48u, 0u).x);
                         let t684 = bitcast<i32>(t683.x);
                         let t685 = unpack2x16float(bitcast<u32>(t684)).x;
-                        shader_44(t679, t680, t681, t682, t685, l4, l4);
+                        shader_44(t679, t680, t681, t682, t685, 0i, 0i);
                         let t686 = select(0i, 10i, l40 != 0i);
                         l56 = t686;
                         let t687 = select(16i, 11i, l40 != 0i);
@@ -28035,7 +28035,7 @@
                                 shader_store_stack(bitcast<u32>(l4) + 2768u, bitcast<u32>(l1));
                                 let t750 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                 let t751 = bitcast<i32>(bitcast<u32>(l4) + 2768u);
-                                shader_62(t750, t751, l4, l4);
+                                shader_62(t750, t751, 0i, 0i);
                                 loop {
                                     let t752 = i32(shader_keep(96i) == 0i);
                                     l1 = t752;
@@ -28250,7 +28250,7 @@
                                     }
                                     let t847 = bitcast<i32>(bitcast<u32>(l4) + 2060u);
                                     let t848 = bitcast<i32>(bitcast<u32>(l4) + 2672u);
-                                    shader_65(t847, l25, l38, t848, l4);
+                                    shader_65(t847, l25, l38, t848, 0i);
                                     loop {
                                         let t849 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2076u));
                                         let t850 = i32(t849 != 1i);
@@ -28463,7 +28463,7 @@
                                     break;
                                 }
                                 let t947 = bitcast<f32>(bitcast<u32>(l81) & 2147483647u);
-                                let t948 = shader_37(t947, 0x1.0p0f, l4, l4);
+                                let t948 = shader_37(t947, 0x1.0p0f, 0i, 0i);
                                 l25 = t948;
                                 let t949 = bitcast<i32>(heap[dispatch.bases[0u].z + (bitcast<u32>(l1) >> 2u)]);
                                 let t950 = bitcast<i32>(heap[dispatch.bases[0u].z + (bitcast<u32>(l19) >> 2u)]);
@@ -28812,7 +28812,7 @@
                                                     let t1152 = vec2<u32>(t1150.x ^ t1151.x, t1150.y ^ t1151.y);
                                                     let t1153 = shader_f32_convert_i64_s(t1152);
                                                     let t1154 = t1153 + 0x1.0p-1f;
-                                                    let t1155 = shader_34(l43, t1154, l4, l4);
+                                                    let t1155 = shader_34(l43, t1154, 0i, 0i);
                                                     let t1156 = l18 >> (31u & 31u);
                                                     l0 = t1156;
                                                     let t1157 = bitcast<i32>(bitcast<u32>(l18) ^ bitcast<u32>(l0));
@@ -28821,7 +28821,7 @@
                                                     let t1160 = vec2<u32>(t1158.x ^ t1159.x, t1158.y ^ t1159.y);
                                                     let t1161 = shader_f32_convert_i64_s(t1160);
                                                     let t1162 = t1161 + -0x1.0p-1f;
-                                                    let t1163 = shader_37(t1155, t1162, l4, l4);
+                                                    let t1163 = shader_37(t1155, t1162, 0i, 0i);
                                                     l42 = t1163;
                                                     let t1164 = l19 >> (31u & 31u);
                                                     l0 = t1164;
@@ -28831,7 +28831,7 @@
                                                     let t1168 = vec2<u32>(t1166.x ^ t1167.x, t1166.y ^ t1167.y);
                                                     let t1169 = shader_f32_convert_i64_s(t1168);
                                                     let t1170 = t1169 + 0x1.0p-1f;
-                                                    let t1171 = shader_34(l25, t1170, l4, l4);
+                                                    let t1171 = shader_34(l25, t1170, 0i, 0i);
                                                     let t1172 = l20 >> (31u & 31u);
                                                     l0 = t1172;
                                                     let t1173 = bitcast<i32>(bitcast<u32>(l20) ^ bitcast<u32>(l0));
@@ -28840,7 +28840,7 @@
                                                     let t1176 = vec2<u32>(t1174.x ^ t1175.x, t1174.y ^ t1175.y);
                                                     let t1177 = shader_f32_convert_i64_s(t1176);
                                                     let t1178 = t1177 + -0x1.0p-1f;
-                                                    let t1179 = shader_37(t1171, t1178, l4, l4);
+                                                    let t1179 = shader_37(t1171, t1178, 0i, 0i);
                                                     l44 = t1179;
                                                     loop {
                                                         loop {
@@ -28883,9 +28883,9 @@
                                                         l36 = t1194;
                                                         let t1195 = t1188 / l36;
                                                         let t1196 = t1195 + -0x1.0p-1f;
-                                                        let t1197 = shader_34(t1196, -0x1.0p0f, l4, l4);
+                                                        let t1197 = shader_34(t1196, -0x1.0p0f, 0i, 0i);
                                                         let t1198 = f32(bitcast<u32>(l1));
-                                                        let t1199 = shader_37(t1197, t1198, l4, l4);
+                                                        let t1199 = shader_37(t1197, t1198, 0i, 0i);
                                                         l27 = t1199;
                                                         let t1200 = l34 >> (31u & 31u);
                                                         l0 = t1200;
@@ -28897,9 +28897,9 @@
                                                         let t1206 = l44 - t1205;
                                                         let t1207 = t1206 / l36;
                                                         let t1208 = t1207 + -0x1.0p-1f;
-                                                        let t1209 = shader_34(t1208, -0x1.0p0f, l4, l4);
+                                                        let t1209 = shader_34(t1208, -0x1.0p0f, 0i, 0i);
                                                         let t1210 = f32(bitcast<u32>(l23));
-                                                        let t1211 = shader_37(t1209, t1210, l4, l4);
+                                                        let t1211 = shader_37(t1209, t1210, 0i, 0i);
                                                         l37 = t1211;
                                                         let t1212 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                         let t1213 = floor(l27);
@@ -28909,7 +28909,7 @@
                                                         l38 = t1215;
                                                         let t1216 = i32(l38 >= -0x1.0p30f);
                                                         let t1217 = select(-0x1.0p30f, l38, t1216 != 0i);
-                                                        let t1218 = shader_118(t1212, t1217, l4, l4);
+                                                        let t1218 = shader_118(t1212, t1217, 0i, 0i);
                                                         loop {
                                                             loop {
                                                                 loop {
@@ -28933,7 +28933,7 @@
                                                                                         l42 = t1225;
                                                                                         let t1226 = i32(l42 >= -0x1.0p30f);
                                                                                         let t1227 = select(-0x1.0p30f, l42, t1226 != 0i);
-                                                                                        let t1228 = shader_118(t1222, t1227, l4, l4);
+                                                                                        let t1228 = shader_118(t1222, t1227, 0i, 0i);
                                                                                         loop {
                                                                                             let t1229 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                             let t1230 = i32(t1229 == 1i);
@@ -29954,13 +29954,13 @@
                                                         }
                                                         let t1422 = l43 - l60;
                                                         let t1423 = t1422 + -0x1.0p-1f;
-                                                        let t1424 = shader_34(t1423, -0x1.0p0f, l4, l4);
-                                                        let t1425 = shader_37(t1424, l67, l4, l4);
+                                                        let t1424 = shader_34(t1423, -0x1.0p0f, 0i, 0i);
+                                                        let t1425 = shader_37(t1424, l67, 0i, 0i);
                                                         l42 = t1425;
                                                         let t1426 = l25 - l61;
                                                         let t1427 = t1426 + -0x1.0p-1f;
-                                                        let t1428 = shader_34(t1427, -0x1.0p0f, l4, l4);
-                                                        let t1429 = shader_37(t1428, l66, l4, l4);
+                                                        let t1428 = shader_34(t1427, -0x1.0p0f, 0i, 0i);
+                                                        let t1429 = shader_37(t1428, l66, 0i, 0i);
                                                         l43 = t1429;
                                                         let t1430 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                         let t1431 = floor(l42);
@@ -29970,7 +29970,7 @@
                                                         l44 = t1433;
                                                         let t1434 = i32(l44 >= -0x1.0p30f);
                                                         let t1435 = select(-0x1.0p30f, l44, t1434 != 0i);
-                                                        let t1436 = shader_118(t1430, t1435, l4, l4);
+                                                        let t1436 = shader_118(t1430, t1435, 0i, 0i);
                                                         let t1437 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                         let t1438 = i32(t1437 == 1i);
                                                         if (t1438 != 0i) {
@@ -29987,7 +29987,7 @@
                                                         l78 = t1443;
                                                         let t1444 = i32(l78 >= -0x1.0p30f);
                                                         let t1445 = select(-0x1.0p30f, l78, t1444 != 0i);
-                                                        let t1446 = shader_118(t1440, t1445, l4, l4);
+                                                        let t1446 = shader_118(t1440, t1445, 0i, 0i);
                                                         let t1447 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                         let t1448 = i32(t1447 == 1i);
                                                         if (t1448 != 0i) {
@@ -30299,7 +30299,7 @@
                                                     if (shader_target != 0u) {
                                                         break;
                                                     }
-                                                    let t1587 = shader_34(l85, 0.0f, l4, l4);
+                                                    let t1587 = shader_34(l85, 0.0f, 0i, 0i);
                                                     l25 = t1587;
                                                     let t1588 = l27 - l97;
                                                     let t1589 = l25 * t1588;
@@ -30340,13 +30340,13 @@
                                                 let t1608 = bitcast<f32>(l0);
                                                 let t1609 = bitcast<f32>(l1);
                                                 let t1610 = bitcast<f32>(l17);
-                                                shader_49(t1607, t1608, t1609, t1610, l4, l4);
+                                                shader_49(t1607, t1608, t1609, t1610, 0i, 0i);
                                                 let t1611 = bitcast<i32>(bitcast<u32>(l4) + 1184u);
                                                 let t1612 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1200u));
                                                 let t1613 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1204u));
                                                 let t1614 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1208u));
                                                 let t1615 = bitcast<f32>(l19);
-                                                shader_44(t1611, t1612, t1613, t1614, t1615, l4, l4);
+                                                shader_44(t1611, t1612, t1613, t1614, t1615, 0i, 0i);
                                                 let t1616 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1196u));
                                                 l43 = t1616;
                                                 let t1617 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1192u));
@@ -30401,9 +30401,9 @@
                                                     let t1637 = t1635 + t1636;
                                                     let t1638 = l38 * 0x1.27bb3p-4f;
                                                     let t1639 = t1637 + t1638;
-                                                    let t1640 = shader_34(l27, 0.0f, l4, l4);
+                                                    let t1640 = shader_34(l27, 0.0f, 0i, 0i);
                                                     let t1641 = bitcast<i32>(bitcast<u32>(l4) + 1804u);
-                                                    shader_61(t1634, l36, l37, l38, l99, l42, l25, l98, t1639, t1640, l4, t1641);
+                                                    shader_61(t1634, l36, l37, l38, l99, l42, 0.0f, 0.0f, t1639, t1640, 0i, 0i);
                                                     let t1642 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1176u));
                                                     l38 = t1642;
                                                     shader_store_stack(bitcast<u32>(l4) + 1508u, bitcast<u32>(l38));
@@ -30472,7 +30472,7 @@
                                                         l100 = t1665;
                                                         let t1666 = l100 * 0x1.a57212p-5f;
                                                         let t1667 = t1660 + t1666;
-                                                        let t1668 = shader_34(t1667, 0.0f, l4, l4);
+                                                        let t1668 = shader_34(t1667, 0.0f, 0i, 0i);
                                                         let t1669 = pow(t1668, shader_keep_f32(0x1.555556p-2f));
                                                         l101 = t1669;
                                                         let t1670 = l101 * 0x1.a86968p-6f;
@@ -30481,7 +30481,7 @@
                                                         let t1673 = t1671 + t1672;
                                                         let t1674 = l100 * 0x1.b7e5ep-4f;
                                                         let t1675 = t1673 + t1674;
-                                                        let t1676 = shader_34(t1675, 0.0f, l4, l4);
+                                                        let t1676 = shader_34(t1675, 0.0f, 0i, 0i);
                                                         let t1677 = pow(t1676, shader_keep_f32(0x1.555556p-2f));
                                                         l102 = t1677;
                                                         let t1678 = l102 * 0x1.90c776p-1f;
@@ -30491,7 +30491,7 @@
                                                         let t1682 = t1680 + t1681;
                                                         let t1683 = l100 * 0x1.428c92p-1f;
                                                         let t1684 = t1682 + t1683;
-                                                        let t1685 = shader_34(t1684, 0.0f, l4, l4);
+                                                        let t1685 = shader_34(t1684, 0.0f, 0i, 0i);
                                                         let t1686 = pow(t1685, shader_keep_f32(0x1.555556p-2f));
                                                         l42 = t1686;
                                                         let t1687 = l42 * -0x1.9e0acp-1f;
@@ -30532,22 +30532,22 @@
                                                     let t1706 = bitcast<i32>(bitcast<u32>(l4) + 1800u);
                                                     let t1707 = l98 * l25;
                                                     let t1708 = l42 + t1707;
-                                                    let t1709 = shader_75(t1705, t1706, t1708, l99, l100, l4, l4);
+                                                    let t1709 = shader_75(t1705, t1706, t1708, l99, l100, 0i, 0i);
                                                     let t1710 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1244u));
                                                     let t1711 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1800u));
-                                                    shader_49(t1704, t1709, t1710, t1711, l4, l4);
+                                                    shader_49(t1704, t1709, t1710, t1711, 0i, 0i);
                                                     let t1712 = bitcast<i32>(bitcast<u32>(l4) + 1136u);
                                                     let t1713 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1152u));
                                                     let t1714 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1156u));
                                                     let t1715 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1160u));
                                                     let t1716 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                     let t1717 = bitcast<i32>(bitcast<u32>(l4) + 1804u);
-                                                    shader_60(t1712, t1713, t1714, t1715, t1716, l4, t1717);
+                                                    shader_60(t1712, t1713, t1714, t1715, t1716, 0i, 0i);
                                                     let t1718 = bitcast<i32>(bitcast<u32>(l4) + 1120u);
                                                     let t1719 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1136u));
                                                     let t1720 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1140u));
                                                     let t1721 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1144u));
-                                                    shader_44(t1718, t1719, t1720, t1721, l27, l4, l4);
+                                                    shader_44(t1718, t1719, t1720, t1721, l27, 0i, 0i);
                                                     let t1722 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1132u));
                                                     l27 = t1722;
                                                     let t1723 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1128u));
@@ -30562,7 +30562,7 @@
                                                     break;
                                                 }
                                                 let t1726 = bitcast<i32>(bitcast<u32>(l4) + 1104u);
-                                                shader_45(t1726, l36, l37, l38, l27, 3i, 0i, 0x1.0p0f, l97, l78, l44, l43, l4, l4);
+                                                shader_45(t1726, l36, l37, l38, l27, 3i, 0i, 0x1.0p0f, l97, l78, l44, l43, 0i, 0i);
                                                 let t1727 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1116u));
                                                 l27 = t1727;
                                                 let t1728 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1112u));
@@ -30732,7 +30732,7 @@
                                     let t1805 = bitcast<i32>(heap[dispatch.bases[2u].x + (bitcast<u32>(l123) >> 2u)]);
                                     l19 = t1805;
                                     let t1806 = bitcast<i32>(bitcast<u32>(l4) + 2080u);
-                                    shader_41(t1806, l4, l4);
+                                    shader_41(t1806, 0i, 0i);
                                     let t1807 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2108u));
                                     l124 = t1807;
                                     let t1808 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2104u));
@@ -30776,7 +30776,7 @@
                                     let t1827 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2160u));
                                     l18 = t1827;
                                     let t1828 = bitcast<i32>(bitcast<u32>(l4) + 2176u);
-                                    shader_41(t1828, l4, l4);
+                                    shader_41(t1828, 0i, 0i);
                                     shader_store_byte(bitcast<u32>(l4) + 1792u, bitcast<u32>(l18));
                                     let t1829 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2256u));
                                     shader_store_byte(bitcast<u32>(l4) + 1776u, bitcast<u32>(t1829));
@@ -30956,7 +30956,7 @@
                                             break;
                                         }
                                         let t1900 = bitcast<i32>(bitcast<u32>(l4) + 2272u);
-                                        shader_41(t1900, l4, l4);
+                                        shader_41(t1900, 0i, 0i);
                                         let t1901 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2352u));
                                         shader_store_byte(bitcast<u32>(l4) + 1760u, bitcast<u32>(t1901));
                                         let t1902 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2300u));
@@ -31000,7 +31000,7 @@
                                         let t1921 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2304u));
                                         l213 = t1921;
                                         l44 = 0x1.0p0f;
-                                        let t1922 = shader_36(l27, 0x1.0p0f, l4, l4);
+                                        let t1922 = shader_36(l27, 0x1.0p0f, 0i, 0i);
                                         l214 = t1922;
                                         shader_local6[0u] = 0u;
                                         shader_local6[1u] = 0u;
@@ -31237,15 +31237,15 @@
                                                                                                 break;
                                                                                             }
                                                                                             let t1937 = bitcast<f32>(bitcast<u32>(l43) ^ 2147483648u);
-                                                                                            let t1938 = shader_34(t1937, 0.0f, l4, l4);
-                                                                                            let t1939 = shader_37(t1938, 0x1.0p0f, l4, l4);
+                                                                                            let t1938 = shader_34(t1937, 0.0f, 0i, 0i);
+                                                                                            let t1939 = shader_37(t1938, 0x1.0p0f, 0i, 0i);
                                                                                             let t1940 = bitcast<i32>(bitcast<u32>(l0) & 1u);
                                                                                             l1 = t1940;
                                                                                             let t1941 = select(0x1.0p0f, l214, l1 != 0i);
                                                                                             l99 = t1941;
                                                                                             let t1942 = select(l214, 0x1.0p0f, l1 != 0i);
                                                                                             l100 = t1942;
-                                                                                            let t1943 = shader_137(t1939, l99, l100, l4, l4);
+                                                                                            let t1943 = shader_137(t1939, l99, l100, 0i, 0i);
                                                                                             l78 = t1943;
                                                                                             shader_store_byte(bitcast<u32>(l4) + 1756u, bitcast<u32>(l0));
                                                                                             let t1944 = bitcast<i32>(bitcast<u32>(l51) + 1u);
@@ -31263,7 +31263,7 @@
                                                                                                     break;
                                                                                                 }
                                                                                                 let t1951 = bitcast<i32>(bitcast<u32>(l4) + 1088u);
-                                                                                                shader_138(t1951, l37, l36, l27, l25, l42, l38, l99, l100, l4, l4);
+                                                                                                shader_138(t1951, l37, l36, l27, l25, l42, l38, l99, l100, 0i, 0i);
                                                                                                 let t1952 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1100u));
                                                                                                 let t1953 = i32(t1952 == 1i);
                                                                                                 if (t1953 != 0i) {
@@ -32766,7 +32766,7 @@
                                                                                                             let t3163 = bitcast<f32>(t3162);
                                                                                                             let t3164 = t3163 - l98;
                                                                                                             let t3165 = t3164 / l38;
-                                                                                                            let t3166 = shader_34(t3165, 0.0f, l4, l4);
+                                                                                                            let t3166 = shader_34(t3165, 0.0f, 0i, 0i);
                                                                                                             l27 = t3166;
                                                                                                             let t3167 = l27 * l37;
                                                                                                             let t3168 = t3167 + l101;
@@ -32882,8 +32882,8 @@
                                                                                                         l99 = 0.0f;
                                                                                                         l101 = 0.0f;
                                                                                                         let t3228 = l38 / -0x1.333334p-3f;
-                                                                                                        let t3229 = shader_34(t3228, 0.0f, l4, l4);
-                                                                                                        let t3230 = shader_37(t3229, 0x1.0p0f, l4, l4);
+                                                                                                        let t3229 = shader_34(t3228, 0.0f, 0i, 0i);
+                                                                                                        let t3230 = shader_37(t3229, 0x1.0p0f, 0i, 0i);
                                                                                                         l27 = t3230;
                                                                                                         let t3231 = l27 * l27;
                                                                                                         let t3232 = l27 + l27;
@@ -32939,7 +32939,7 @@
                                                                                                     shader_store_stack(bitcast<u32>(l4) + 2632u, bitcast<u32>(l0));
                                                                                                     let t3249 = bitcast<i32>(bitcast<u32>(l4) + 1072u);
                                                                                                     let t3250 = bitcast<i32>(bitcast<u32>(l4) + 2632u);
-                                                                                                    shader_71(t3249, l37, l36, l38, 0.0f, t3250, l4);
+                                                                                                    shader_71(t3249, l37, l36, l38, 0.0f, t3250, 0i);
                                                                                                     let t3251 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1080u));
                                                                                                     l43 = t3251;
                                                                                                     let t3252 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1076u));
@@ -33067,7 +33067,7 @@
                                                                                                             shader_store_byte(bitcast<u32>(l4) + 2628u, 1u);
                                                                                                             let t3301 = bitcast<i32>(bitcast<u32>(l4) + 1056u);
                                                                                                             let t3302 = bitcast<i32>(bitcast<u32>(l4) + 2556u);
-                                                                                                            shader_72(t3301, l37, l36, l38, t3302, l4);
+                                                                                                            shader_72(t3301, l37, l36, l38, t3302, 0i);
                                                                                                             loop {
                                                                                                                 let t3303 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1064u));
                                                                                                                 let t3304 = i32(t3303 == 1i);
@@ -33081,7 +33081,7 @@
                                                                                                                 let t3308 = bitcast<f32>(t3307);
                                                                                                                 l42 = t3308;
                                                                                                                 let t3309 = bitcast<i32>(bitcast<u32>(l4) + 2556u);
-                                                                                                                let t3310 = shader_73(l25, l42, 0.0f, t3309, l4);
+                                                                                                                let t3310 = shader_73(l25, l42, 0.0f, t3309, 0i);
                                                                                                                 l27 = t3310;
                                                                                                                 let t3311 = i32(l27 > 0.0f);
                                                                                                                 let t3312 = i32(t3311 == 0i);
@@ -33100,10 +33100,10 @@
                                                                                                                     l98 = t3317;
                                                                                                                     let t3318 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2612u));
                                                                                                                     l99 = t3318;
-                                                                                                                    let t3319 = shader_74(l25, t3315, t3316, l98, l99, l4, l4);
+                                                                                                                    let t3319 = shader_74(l25, t3315, t3316, l98, l99, 0i, 0i);
                                                                                                                     let t3320 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2608u));
                                                                                                                     let t3321 = bitcast<f32>(l49);
-                                                                                                                    let t3322 = shader_74(l42, t3320, t3321, l98, l99, l4, l4);
+                                                                                                                    let t3322 = shader_74(l42, t3320, t3321, l98, l99, 0i, 0i);
                                                                                                                     let t3323 = t3319 * t3322;
                                                                                                                     let t3324 = l27 * t3323;
                                                                                                                     l27 = t3324;
@@ -33160,12 +33160,12 @@
                                                                                                         break;
                                                                                                     }
                                                                                                     let t3342 = bitcast<i32>(bitcast<u32>(l4) + 1040u);
-                                                                                                    shader_49(t3342, l97, l78, l43, l4, l4);
+                                                                                                    shader_49(t3342, l97, l78, l43, 0i, 0i);
                                                                                                     let t3343 = bitcast<i32>(bitcast<u32>(l4) + 1024u);
                                                                                                     let t3344 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1040u));
                                                                                                     let t3345 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1044u));
                                                                                                     let t3346 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1048u));
-                                                                                                    shader_44(t3343, t3344, t3345, t3346, 0x1.0p0f, l4, l4);
+                                                                                                    shader_44(t3343, t3344, t3345, t3346, 0x1.0p0f, 0i, 0i);
                                                                                                     l0 = 1i;
                                                                                                     let t3347 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1036u));
                                                                                                     l101 = t3347;
@@ -33303,7 +33303,7 @@
                                                                                                                 let t3391 = vec2<u32>(t3389.x ^ t3390.x, t3389.y ^ t3390.y);
                                                                                                                 let t3392 = shader_f32_convert_i64_s(t3391);
                                                                                                                 let t3393 = t3392 + 0x1.0p-1f;
-                                                                                                                let t3394 = shader_34(l102, t3393, l4, l4);
+                                                                                                                let t3394 = shader_34(l102, t3393, 0i, 0i);
                                                                                                                 let t3395 = l18 >> (31u & 31u);
                                                                                                                 l17 = t3395;
                                                                                                                 let t3396 = bitcast<i32>(bitcast<u32>(l18) ^ bitcast<u32>(l17));
@@ -33312,7 +33312,7 @@
                                                                                                                 let t3399 = vec2<u32>(t3397.x ^ t3398.x, t3397.y ^ t3398.y);
                                                                                                                 let t3400 = shader_f32_convert_i64_s(t3399);
                                                                                                                 let t3401 = t3400 + -0x1.0p-1f;
-                                                                                                                let t3402 = shader_37(t3394, t3401, l4, l4);
+                                                                                                                let t3402 = shader_37(t3394, t3401, 0i, 0i);
                                                                                                                 l216 = t3402;
                                                                                                                 let t3403 = l19 >> (31u & 31u);
                                                                                                                 l17 = t3403;
@@ -33322,7 +33322,7 @@
                                                                                                                 let t3407 = vec2<u32>(t3405.x ^ t3406.x, t3405.y ^ t3406.y);
                                                                                                                 let t3408 = shader_f32_convert_i64_s(t3407);
                                                                                                                 let t3409 = t3408 + 0x1.0p-1f;
-                                                                                                                let t3410 = shader_34(l217, t3409, l4, l4);
+                                                                                                                let t3410 = shader_34(l217, t3409, 0i, 0i);
                                                                                                                 let t3411 = l20 >> (31u & 31u);
                                                                                                                 l17 = t3411;
                                                                                                                 let t3412 = bitcast<i32>(bitcast<u32>(l20) ^ bitcast<u32>(l17));
@@ -33331,7 +33331,7 @@
                                                                                                                 let t3415 = vec2<u32>(t3413.x ^ t3414.x, t3413.y ^ t3414.y);
                                                                                                                 let t3416 = shader_f32_convert_i64_s(t3415);
                                                                                                                 let t3417 = t3416 + -0x1.0p-1f;
-                                                                                                                let t3418 = shader_37(t3410, t3417, l4, l4);
+                                                                                                                let t3418 = shader_37(t3410, t3417, 0i, 0i);
                                                                                                                 l218 = t3418;
                                                                                                                 loop {
                                                                                                                     loop {
@@ -33374,9 +33374,9 @@
                                                                                                                     l25 = t3433;
                                                                                                                     let t3434 = t3427 / l25;
                                                                                                                     let t3435 = t3434 + -0x1.0p-1f;
-                                                                                                                    let t3436 = shader_34(t3435, -0x1.0p0f, l4, l4);
+                                                                                                                    let t3436 = shader_34(t3435, -0x1.0p0f, 0i, 0i);
                                                                                                                     let t3437 = f32(bitcast<u32>(l1));
-                                                                                                                    let t3438 = shader_37(t3436, t3437, l4, l4);
+                                                                                                                    let t3438 = shader_37(t3436, t3437, 0i, 0i);
                                                                                                                     l27 = t3438;
                                                                                                                     let t3439 = l34 >> (31u & 31u);
                                                                                                                     l17 = t3439;
@@ -33388,9 +33388,9 @@
                                                                                                                     let t3445 = l218 - t3444;
                                                                                                                     let t3446 = t3445 / l25;
                                                                                                                     let t3447 = t3446 + -0x1.0p-1f;
-                                                                                                                    let t3448 = shader_34(t3447, -0x1.0p0f, l4, l4);
+                                                                                                                    let t3448 = shader_34(t3447, -0x1.0p0f, 0i, 0i);
                                                                                                                     let t3449 = f32(bitcast<u32>(l23));
-                                                                                                                    let t3450 = shader_37(t3448, t3449, l4, l4);
+                                                                                                                    let t3450 = shader_37(t3448, t3449, 0i, 0i);
                                                                                                                     l42 = t3450;
                                                                                                                     let t3451 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                                                                     let t3452 = floor(l27);
@@ -33400,7 +33400,7 @@
                                                                                                                     l43 = t3454;
                                                                                                                     let t3455 = i32(l43 >= -0x1.0p30f);
                                                                                                                     let t3456 = select(-0x1.0p30f, l43, t3455 != 0i);
-                                                                                                                    let t3457 = shader_118(t3451, t3456, l4, l4);
+                                                                                                                    let t3457 = shader_118(t3451, t3456, 0i, 0i);
                                                                                                                     loop {
                                                                                                                         loop {
                                                                                                                             loop {
@@ -33424,7 +33424,7 @@
                                                                                                                                                     l216 = t3464;
                                                                                                                                                     let t3465 = i32(l216 >= -0x1.0p30f);
                                                                                                                                                     let t3466 = select(-0x1.0p30f, l216, t3465 != 0i);
-                                                                                                                                                    let t3467 = shader_118(t3461, t3466, l4, l4);
+                                                                                                                                                    let t3467 = shader_118(t3461, t3466, 0i, 0i);
                                                                                                                                                     loop {
                                                                                                                                                         let t3468 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                                                                                         let t3469 = i32(t3468 == 1i);
@@ -34445,13 +34445,13 @@
                                                                                                                     }
                                                                                                                     let t3661 = l102 - l60;
                                                                                                                     let t3662 = t3661 + -0x1.0p-1f;
-                                                                                                                    let t3663 = shader_34(t3662, -0x1.0p0f, l4, l4);
-                                                                                                                    let t3664 = shader_37(t3663, l67, l4, l4);
+                                                                                                                    let t3663 = shader_34(t3662, -0x1.0p0f, 0i, 0i);
+                                                                                                                    let t3664 = shader_37(t3663, l67, 0i, 0i);
                                                                                                                     l216 = t3664;
                                                                                                                     let t3665 = l217 - l61;
                                                                                                                     let t3666 = t3665 + -0x1.0p-1f;
-                                                                                                                    let t3667 = shader_34(t3666, -0x1.0p0f, l4, l4);
-                                                                                                                    let t3668 = shader_37(t3667, l66, l4, l4);
+                                                                                                                    let t3667 = shader_34(t3666, -0x1.0p0f, 0i, 0i);
+                                                                                                                    let t3668 = shader_37(t3667, l66, 0i, 0i);
                                                                                                                     l219 = t3668;
                                                                                                                     let t3669 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                                                                     let t3670 = floor(l216);
@@ -34461,7 +34461,7 @@
                                                                                                                     l220 = t3672;
                                                                                                                     let t3673 = i32(l220 >= -0x1.0p30f);
                                                                                                                     let t3674 = select(-0x1.0p30f, l220, t3673 != 0i);
-                                                                                                                    let t3675 = shader_118(t3669, t3674, l4, l4);
+                                                                                                                    let t3675 = shader_118(t3669, t3674, 0i, 0i);
                                                                                                                     let t3676 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                                                     let t3677 = i32(t3676 == 1i);
                                                                                                                     if (t3677 != 0i) {
@@ -34478,7 +34478,7 @@
                                                                                                                     l221 = t3682;
                                                                                                                     let t3683 = i32(l221 >= -0x1.0p30f);
                                                                                                                     let t3684 = select(-0x1.0p30f, l221, t3683 != 0i);
-                                                                                                                    let t3685 = shader_118(t3679, t3684, l4, l4);
+                                                                                                                    let t3685 = shader_118(t3679, t3684, 0i, 0i);
                                                                                                                     let t3686 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                                                     let t3687 = i32(t3686 == 1i);
                                                                                                                     if (t3687 != 0i) {
@@ -34790,7 +34790,7 @@
                                                                                                                 if (shader_target != 0u) {
                                                                                                                     break;
                                                                                                                 }
-                                                                                                                let t3826 = shader_34(l85, 0.0f, l4, l4);
+                                                                                                                let t3826 = shader_34(l85, 0.0f, 0i, 0i);
                                                                                                                 l221 = t3826;
                                                                                                                 let t3827 = l27 - l220;
                                                                                                                 let t3828 = l221 * t3827;
@@ -34858,9 +34858,9 @@
                                                                                                                 let t3852 = t3850 + t3851;
                                                                                                                 let t3853 = l43 * 0x1.27bb3p-4f;
                                                                                                                 let t3854 = t3852 + t3853;
-                                                                                                                let t3855 = shader_34(l27, 0.0f, l4, l4);
+                                                                                                                let t3855 = shader_34(l27, 0.0f, 0i, 0i);
                                                                                                                 let t3856 = bitcast<i32>(bitcast<u32>(l4) + 1804u);
-                                                                                                                shader_61(t3849, l25, l42, l43, l220, l218, l216, l219, t3854, t3855, l4, t3856);
+                                                                                                                shader_61(t3849, l25, l42, l43, l220, l218, 0.0f, 0.0f, t3854, t3855, 0i, 0i);
                                                                                                                 let t3857 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1016u));
                                                                                                                 l43 = t3857;
                                                                                                                 let t3858 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1012u));
@@ -34926,7 +34926,7 @@
                                                                                                                     l221 = t3880;
                                                                                                                     let t3881 = l221 * 0x1.a57212p-5f;
                                                                                                                     let t3882 = t3875 + t3881;
-                                                                                                                    let t3883 = shader_34(t3882, 0.0f, l4, l4);
+                                                                                                                    let t3883 = shader_34(t3882, 0.0f, 0i, 0i);
                                                                                                                     let t3884 = pow(t3883, shader_keep_f32(0x1.555556p-2f));
                                                                                                                     l222 = t3884;
                                                                                                                     let t3885 = l222 * 0x1.a86968p-6f;
@@ -34935,7 +34935,7 @@
                                                                                                                     let t3888 = t3886 + t3887;
                                                                                                                     let t3889 = l221 * 0x1.b7e5ep-4f;
                                                                                                                     let t3890 = t3888 + t3889;
-                                                                                                                    let t3891 = shader_34(t3890, 0.0f, l4, l4);
+                                                                                                                    let t3891 = shader_34(t3890, 0.0f, 0i, 0i);
                                                                                                                     let t3892 = pow(t3891, shader_keep_f32(0x1.555556p-2f));
                                                                                                                     l223 = t3892;
                                                                                                                     let t3893 = l223 * 0x1.90c776p-1f;
@@ -34945,7 +34945,7 @@
                                                                                                                     let t3897 = t3895 + t3896;
                                                                                                                     let t3898 = l221 * 0x1.428c92p-1f;
                                                                                                                     let t3899 = t3897 + t3898;
-                                                                                                                    let t3900 = shader_34(t3899, 0.0f, l4, l4);
+                                                                                                                    let t3900 = shader_34(t3899, 0.0f, 0i, 0i);
                                                                                                                     let t3901 = pow(t3900, shader_keep_f32(0x1.555556p-2f));
                                                                                                                     l218 = t3901;
                                                                                                                     let t3902 = l218 * -0x1.9e0acp-1f;
@@ -34986,22 +34986,22 @@
                                                                                                                 let t3921 = bitcast<i32>(bitcast<u32>(l4) + 1800u);
                                                                                                                 let t3922 = l219 * l216;
                                                                                                                 let t3923 = l218 + t3922;
-                                                                                                                let t3924 = shader_75(t3920, t3921, t3923, l220, l221, l4, l4);
+                                                                                                                let t3924 = shader_75(t3920, t3921, t3923, l220, l221, 0i, 0i);
                                                                                                                 let t3925 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1244u));
                                                                                                                 let t3926 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1800u));
-                                                                                                                shader_49(t3919, t3924, t3925, t3926, l4, l4);
+                                                                                                                shader_49(t3919, t3924, t3925, t3926, 0i, 0i);
                                                                                                                 let t3927 = bitcast<i32>(bitcast<u32>(l4) + 976u);
                                                                                                                 let t3928 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 992u));
                                                                                                                 let t3929 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 996u));
                                                                                                                 let t3930 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1000u));
                                                                                                                 let t3931 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                                                                 let t3932 = bitcast<i32>(bitcast<u32>(l4) + 1804u);
-                                                                                                                shader_60(t3927, t3928, t3929, t3930, t3931, l4, t3932);
+                                                                                                                shader_60(t3927, t3928, t3929, t3930, t3931, 0i, 0i);
                                                                                                                 let t3933 = bitcast<i32>(bitcast<u32>(l4) + 960u);
                                                                                                                 let t3934 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 976u));
                                                                                                                 let t3935 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 980u));
                                                                                                                 let t3936 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 984u));
-                                                                                                                shader_44(t3933, t3934, t3935, t3936, l27, l4, l4);
+                                                                                                                shader_44(t3933, t3934, t3935, t3936, l27, 0i, 0i);
                                                                                                                 let t3937 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 972u));
                                                                                                                 l27 = t3937;
                                                                                                                 let t3938 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 968u));
@@ -35122,20 +35122,20 @@
                                                                                                             let t3981 = bitcast<f32>(l0);
                                                                                                             let t3982 = bitcast<f32>(l1);
                                                                                                             let t3983 = bitcast<f32>(l17);
-                                                                                                            shader_49(t3980, t3981, t3982, t3983, l4, l4);
+                                                                                                            shader_49(t3980, t3981, t3982, t3983, 0i, 0i);
                                                                                                             let t3984 = bitcast<i32>(bitcast<u32>(l4) + 928u);
                                                                                                             let t3985 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 944u));
                                                                                                             let t3986 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 948u));
                                                                                                             let t3987 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 952u));
                                                                                                             let t3988 = bitcast<f32>(l19);
-                                                                                                            shader_44(t3984, t3985, t3986, t3987, t3988, l4, l4);
+                                                                                                            shader_44(t3984, t3985, t3986, t3987, t3988, 0i, 0i);
                                                                                                             let t3989 = bitcast<i32>(bitcast<u32>(l4) + 912u);
                                                                                                             let t3990 = l37 / l36;
                                                                                                             let t3991 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 928u));
                                                                                                             let t3992 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 932u));
                                                                                                             let t3993 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 936u));
                                                                                                             let t3994 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 940u));
-                                                                                                            shader_45(t3989, l25, l42, l43, l27, 3i, 0i, t3990, t3991, t3992, t3993, t3994, l4, l4);
+                                                                                                            shader_45(t3989, l25, l42, l43, l27, 3i, 0i, t3990, t3991, t3992, t3993, t3994, 0i, 0i);
                                                                                                             let t3995 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 924u));
                                                                                                             l27 = t3995;
                                                                                                             let t3996 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 920u));
@@ -35285,7 +35285,7 @@
                                                                                                                         let t4051 = shader_keep_f32(0x1.0p0f) / l27;
                                                                                                                         l224 = t4051;
                                                                                                                         let t4052 = bitcast<i32>(bitcast<u32>(l4) + 2532u);
-                                                                                                                        shader_139(t4048, l220, l221, l219, l222, l223, l224, t4052, l4);
+                                                                                                                        shader_139(t4048, l220, l221, l219, l222, l223, l224, t4052, 0i);
                                                                                                                         let t4053 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 908u));
                                                                                                                         let t4054 = i32(t4053 == 1i);
                                                                                                                         if (t4054 != 0i) {
@@ -35792,7 +35792,7 @@
                                                                                                                                 shader_store_stack(bitcast<u32>(l4) + 2508u, bitcast<u32>(l32));
                                                                                                                                 let t4226 = bitcast<i32>(bitcast<u32>(l4) + 896u);
                                                                                                                                 let t4227 = bitcast<i32>(bitcast<u32>(l4) + 2508u);
-                                                                                                                                shader_139(t4226, l220, l221, l219, l222, l223, l224, t4227, l4);
+                                                                                                                                shader_139(t4226, l220, l221, l219, l222, l223, l224, t4227, 0i);
                                                                                                                                 let t4228 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 896u));
                                                                                                                                 l38 = t4228;
                                                                                                                                 let t4229 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 900u));
@@ -35828,7 +35828,7 @@
                                                                                                                                 shader_store_stack(bitcast<u32>(l4) + 2484u, bitcast<u32>(l34));
                                                                                                                                 let t4246 = bitcast<i32>(bitcast<u32>(l4) + 888u);
                                                                                                                                 let t4247 = bitcast<i32>(bitcast<u32>(l4) + 2484u);
-                                                                                                                                shader_139(t4246, l220, l221, l219, l222, l223, l224, t4247, l4);
+                                                                                                                                shader_139(t4246, l220, l221, l219, l222, l223, l224, t4247, 0i);
                                                                                                                                 let t4248 = i32(l32 == 1i);
                                                                                                                                 let t4249 = select(l38, shader_f32(2139095040u), t4248 != 0i);
                                                                                                                                 l38 = t4249;
@@ -36143,7 +36143,7 @@
                                                                                                                 let t4350 = bitcast<f32>(t4349);
                                                                                                                 let t4351 = t4350 - l219;
                                                                                                                 let t4352 = t4351 / l27;
-                                                                                                                let t4353 = shader_34(t4352, 0.0f, l4, l4);
+                                                                                                                let t4353 = shader_34(t4352, 0.0f, 0i, 0i);
                                                                                                                 l38 = t4353;
                                                                                                                 let t4354 = l38 * l37;
                                                                                                                 let t4355 = t4354 + l220;
@@ -36259,8 +36259,8 @@
                                                                                                             l101 = 0.0f;
                                                                                                             l102 = 0.0f;
                                                                                                             let t4415 = l27 / -0x1.333334p-3f;
-                                                                                                            let t4416 = shader_34(t4415, 0.0f, l4, l4);
-                                                                                                            let t4417 = shader_37(t4416, 0x1.0p0f, l4, l4);
+                                                                                                            let t4416 = shader_34(t4415, 0.0f, 0i, 0i);
+                                                                                                            let t4417 = shader_37(t4416, 0x1.0p0f, 0i, 0i);
                                                                                                             l38 = t4417;
                                                                                                             let t4418 = l38 * l38;
                                                                                                             let t4419 = l38 + l38;
@@ -36316,7 +36316,7 @@
                                                                                                         shader_store_stack(bitcast<u32>(l4) + 2444u, bitcast<u32>(l0));
                                                                                                         let t4436 = bitcast<i32>(bitcast<u32>(l4) + 872u);
                                                                                                         let t4437 = bitcast<i32>(bitcast<u32>(l4) + 2444u);
-                                                                                                        shader_71(t4436, l37, l36, l27, 0.0f, t4437, l4);
+                                                                                                        shader_71(t4436, l37, l36, l27, 0.0f, t4437, 0i);
                                                                                                         let t4438 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 880u));
                                                                                                         l43 = t4438;
                                                                                                         let t4439 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 876u));
@@ -36444,7 +36444,7 @@
                                                                                                                 shader_store_byte(bitcast<u32>(l4) + 2440u, 1u);
                                                                                                                 let t4488 = bitcast<i32>(bitcast<u32>(l4) + 856u);
                                                                                                                 let t4489 = bitcast<i32>(bitcast<u32>(l4) + 2368u);
-                                                                                                                shader_72(t4488, l37, l36, l27, t4489, l4);
+                                                                                                                shader_72(t4488, l37, l36, l27, t4489, 0i);
                                                                                                                 loop {
                                                                                                                     let t4490 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 864u));
                                                                                                                     let t4491 = i32(t4490 == 1i);
@@ -36458,7 +36458,7 @@
                                                                                                                     let t4495 = bitcast<f32>(t4494);
                                                                                                                     l42 = t4495;
                                                                                                                     let t4496 = bitcast<i32>(bitcast<u32>(l4) + 2368u);
-                                                                                                                    let t4497 = shader_73(l25, l42, 0.0f, t4496, l4);
+                                                                                                                    let t4497 = shader_73(l25, l42, 0.0f, t4496, 0i);
                                                                                                                     l38 = t4497;
                                                                                                                     let t4498 = i32(l38 > 0.0f);
                                                                                                                     let t4499 = i32(t4498 == 0i);
@@ -36477,10 +36477,10 @@
                                                                                                                         l97 = t4504;
                                                                                                                         let t4505 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2424u));
                                                                                                                         l98 = t4505;
-                                                                                                                        let t4506 = shader_74(l25, t4502, t4503, l97, l98, l4, l4);
+                                                                                                                        let t4506 = shader_74(l25, t4502, t4503, l97, l98, 0i, 0i);
                                                                                                                         let t4507 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2420u));
                                                                                                                         let t4508 = bitcast<f32>(l49);
-                                                                                                                        let t4509 = shader_74(l42, t4507, t4508, l97, l98, l4, l4);
+                                                                                                                        let t4509 = shader_74(l42, t4507, t4508, l97, l98, 0i, 0i);
                                                                                                                         let t4510 = t4506 * t4509;
                                                                                                                         let t4511 = l38 * t4510;
                                                                                                                         l38 = t4511;
@@ -36537,12 +36537,12 @@
                                                                                                             break;
                                                                                                         }
                                                                                                         let t4529 = bitcast<i32>(bitcast<u32>(l4) + 840u);
-                                                                                                        shader_49(t4529, l78, l44, l43, l4, l4);
+                                                                                                        shader_49(t4529, l78, l44, l43, 0i, 0i);
                                                                                                         let t4530 = bitcast<i32>(bitcast<u32>(l4) + 824u);
                                                                                                         let t4531 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 840u));
                                                                                                         let t4532 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 844u));
                                                                                                         let t4533 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 848u));
-                                                                                                        shader_44(t4530, t4531, t4532, t4533, 0x1.0p0f, l4, l4);
+                                                                                                        shader_44(t4530, t4531, t4532, t4533, 0x1.0p0f, 0i, 0i);
                                                                                                         l0 = 1i;
                                                                                                         let t4534 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 836u));
                                                                                                         l102 = t4534;
@@ -36681,7 +36681,7 @@
                                                                                                             let t4580 = vec2<u32>(t4578.x ^ t4579.x, t4578.y ^ t4579.y);
                                                                                                             let t4581 = shader_f32_convert_i64_s(t4580);
                                                                                                             let t4582 = t4581 + 0x1.0p-1f;
-                                                                                                            let t4583 = shader_34(l216, t4582, l4, l4);
+                                                                                                            let t4583 = shader_34(l216, t4582, 0i, 0i);
                                                                                                             let t4584 = l18 >> (31u & 31u);
                                                                                                             l17 = t4584;
                                                                                                             let t4585 = bitcast<i32>(bitcast<u32>(l18) ^ bitcast<u32>(l17));
@@ -36690,7 +36690,7 @@
                                                                                                             let t4588 = vec2<u32>(t4586.x ^ t4587.x, t4586.y ^ t4587.y);
                                                                                                             let t4589 = shader_f32_convert_i64_s(t4588);
                                                                                                             let t4590 = t4589 + -0x1.0p-1f;
-                                                                                                            let t4591 = shader_37(t4583, t4590, l4, l4);
+                                                                                                            let t4591 = shader_37(t4583, t4590, 0i, 0i);
                                                                                                             l217 = t4591;
                                                                                                             let t4592 = l19 >> (31u & 31u);
                                                                                                             l17 = t4592;
@@ -36700,7 +36700,7 @@
                                                                                                             let t4596 = vec2<u32>(t4594.x ^ t4595.x, t4594.y ^ t4595.y);
                                                                                                             let t4597 = shader_f32_convert_i64_s(t4596);
                                                                                                             let t4598 = t4597 + 0x1.0p-1f;
-                                                                                                            let t4599 = shader_34(l100, t4598, l4, l4);
+                                                                                                            let t4599 = shader_34(l100, t4598, 0i, 0i);
                                                                                                             let t4600 = l20 >> (31u & 31u);
                                                                                                             l17 = t4600;
                                                                                                             let t4601 = bitcast<i32>(bitcast<u32>(l20) ^ bitcast<u32>(l17));
@@ -36709,7 +36709,7 @@
                                                                                                             let t4604 = vec2<u32>(t4602.x ^ t4603.x, t4602.y ^ t4603.y);
                                                                                                             let t4605 = shader_f32_convert_i64_s(t4604);
                                                                                                             let t4606 = t4605 + -0x1.0p-1f;
-                                                                                                            let t4607 = shader_37(t4599, t4606, l4, l4);
+                                                                                                            let t4607 = shader_37(t4599, t4606, 0i, 0i);
                                                                                                             l218 = t4607;
                                                                                                             loop {
                                                                                                                 loop {
@@ -36752,9 +36752,9 @@
                                                                                                                 l42 = t4622;
                                                                                                                 let t4623 = t4616 / l42;
                                                                                                                 let t4624 = t4623 + -0x1.0p-1f;
-                                                                                                                let t4625 = shader_34(t4624, -0x1.0p0f, l4, l4);
+                                                                                                                let t4625 = shader_34(t4624, -0x1.0p0f, 0i, 0i);
                                                                                                                 let t4626 = f32(bitcast<u32>(l1));
-                                                                                                                let t4627 = shader_37(t4625, t4626, l4, l4);
+                                                                                                                let t4627 = shader_37(t4625, t4626, 0i, 0i);
                                                                                                                 l25 = t4627;
                                                                                                                 let t4628 = l34 >> (31u & 31u);
                                                                                                                 l17 = t4628;
@@ -36766,9 +36766,9 @@
                                                                                                                 let t4634 = l218 - t4633;
                                                                                                                 let t4635 = t4634 / l42;
                                                                                                                 let t4636 = t4635 + -0x1.0p-1f;
-                                                                                                                let t4637 = shader_34(t4636, -0x1.0p0f, l4, l4);
+                                                                                                                let t4637 = shader_34(t4636, -0x1.0p0f, 0i, 0i);
                                                                                                                 let t4638 = f32(bitcast<u32>(l23));
-                                                                                                                let t4639 = shader_37(t4637, t4638, l4, l4);
+                                                                                                                let t4639 = shader_37(t4637, t4638, 0i, 0i);
                                                                                                                 l43 = t4639;
                                                                                                                 let t4640 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                                                                 let t4641 = floor(l25);
@@ -36778,7 +36778,7 @@
                                                                                                                 l44 = t4643;
                                                                                                                 let t4644 = i32(l44 >= -0x1.0p30f);
                                                                                                                 let t4645 = select(-0x1.0p30f, l44, t4644 != 0i);
-                                                                                                                let t4646 = shader_118(t4640, t4645, l4, l4);
+                                                                                                                let t4646 = shader_118(t4640, t4645, 0i, 0i);
                                                                                                                 loop {
                                                                                                                     loop {
                                                                                                                         loop {
@@ -36802,7 +36802,7 @@
                                                                                                                                                 l217 = t4653;
                                                                                                                                                 let t4654 = i32(l217 >= -0x1.0p30f);
                                                                                                                                                 let t4655 = select(-0x1.0p30f, l217, t4654 != 0i);
-                                                                                                                                                let t4656 = shader_118(t4650, t4655, l4, l4);
+                                                                                                                                                let t4656 = shader_118(t4650, t4655, 0i, 0i);
                                                                                                                                                 loop {
                                                                                                                                                     let t4657 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                                                                                     let t4658 = i32(t4657 == 1i);
@@ -37823,13 +37823,13 @@
                                                                                                                 }
                                                                                                                 let t4850 = l216 - l60;
                                                                                                                 let t4851 = t4850 + -0x1.0p-1f;
-                                                                                                                let t4852 = shader_34(t4851, -0x1.0p0f, l4, l4);
-                                                                                                                let t4853 = shader_37(t4852, l67, l4, l4);
+                                                                                                                let t4852 = shader_34(t4851, -0x1.0p0f, 0i, 0i);
+                                                                                                                let t4853 = shader_37(t4852, l67, 0i, 0i);
                                                                                                                 l217 = t4853;
                                                                                                                 let t4854 = l100 - l61;
                                                                                                                 let t4855 = t4854 + -0x1.0p-1f;
-                                                                                                                let t4856 = shader_34(t4855, -0x1.0p0f, l4, l4);
-                                                                                                                let t4857 = shader_37(t4856, l66, l4, l4);
+                                                                                                                let t4856 = shader_34(t4855, -0x1.0p0f, 0i, 0i);
+                                                                                                                let t4857 = shader_37(t4856, l66, 0i, 0i);
                                                                                                                 l219 = t4857;
                                                                                                                 let t4858 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                                                                 let t4859 = floor(l217);
@@ -37839,7 +37839,7 @@
                                                                                                                 l220 = t4861;
                                                                                                                 let t4862 = i32(l220 >= -0x1.0p30f);
                                                                                                                 let t4863 = select(-0x1.0p30f, l220, t4862 != 0i);
-                                                                                                                let t4864 = shader_118(t4858, t4863, l4, l4);
+                                                                                                                let t4864 = shader_118(t4858, t4863, 0i, 0i);
                                                                                                                 let t4865 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                                                 let t4866 = i32(t4865 == 1i);
                                                                                                                 if (t4866 != 0i) {
@@ -37856,7 +37856,7 @@
                                                                                                                 l221 = t4871;
                                                                                                                 let t4872 = i32(l221 >= -0x1.0p30f);
                                                                                                                 let t4873 = select(-0x1.0p30f, l221, t4872 != 0i);
-                                                                                                                let t4874 = shader_118(t4868, t4873, l4, l4);
+                                                                                                                let t4874 = shader_118(t4868, t4873, 0i, 0i);
                                                                                                                 let t4875 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                                                 let t4876 = i32(t4875 == 1i);
                                                                                                                 if (t4876 != 0i) {
@@ -38168,7 +38168,7 @@
                                                                                                             if (shader_target != 0u) {
                                                                                                                 break;
                                                                                                             }
-                                                                                                            let t5015 = shader_34(l85, 0.0f, l4, l4);
+                                                                                                            let t5015 = shader_34(l85, 0.0f, 0i, 0i);
                                                                                                             l221 = t5015;
                                                                                                             let t5016 = l25 - l220;
                                                                                                             let t5017 = l221 * t5016;
@@ -38236,9 +38236,9 @@
                                                                                                             let t5041 = t5039 + t5040;
                                                                                                             let t5042 = l44 * 0x1.27bb3p-4f;
                                                                                                             let t5043 = t5041 + t5042;
-                                                                                                            let t5044 = shader_34(l25, 0.0f, l4, l4);
+                                                                                                            let t5044 = shader_34(l25, 0.0f, 0i, 0i);
                                                                                                             let t5045 = bitcast<i32>(bitcast<u32>(l4) + 1804u);
-                                                                                                            shader_61(t5038, l42, l43, l44, l220, l218, l217, l219, t5043, t5044, l4, t5045);
+                                                                                                            shader_61(t5038, l42, l43, l44, l220, l218, 0.0f, 0.0f, t5043, t5044, 0i, 0i);
                                                                                                             let t5046 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 816u));
                                                                                                             l44 = t5046;
                                                                                                             let t5047 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 812u));
@@ -38304,7 +38304,7 @@
                                                                                                                 l221 = t5069;
                                                                                                                 let t5070 = l221 * 0x1.a57212p-5f;
                                                                                                                 let t5071 = t5064 + t5070;
-                                                                                                                let t5072 = shader_34(t5071, 0.0f, l4, l4);
+                                                                                                                let t5072 = shader_34(t5071, 0.0f, 0i, 0i);
                                                                                                                 let t5073 = pow(t5072, shader_keep_f32(0x1.555556p-2f));
                                                                                                                 l222 = t5073;
                                                                                                                 let t5074 = l222 * 0x1.a86968p-6f;
@@ -38313,7 +38313,7 @@
                                                                                                                 let t5077 = t5075 + t5076;
                                                                                                                 let t5078 = l221 * 0x1.b7e5ep-4f;
                                                                                                                 let t5079 = t5077 + t5078;
-                                                                                                                let t5080 = shader_34(t5079, 0.0f, l4, l4);
+                                                                                                                let t5080 = shader_34(t5079, 0.0f, 0i, 0i);
                                                                                                                 let t5081 = pow(t5080, shader_keep_f32(0x1.555556p-2f));
                                                                                                                 l223 = t5081;
                                                                                                                 let t5082 = l223 * 0x1.90c776p-1f;
@@ -38323,7 +38323,7 @@
                                                                                                                 let t5086 = t5084 + t5085;
                                                                                                                 let t5087 = l221 * 0x1.428c92p-1f;
                                                                                                                 let t5088 = t5086 + t5087;
-                                                                                                                let t5089 = shader_34(t5088, 0.0f, l4, l4);
+                                                                                                                let t5089 = shader_34(t5088, 0.0f, 0i, 0i);
                                                                                                                 let t5090 = pow(t5089, shader_keep_f32(0x1.555556p-2f));
                                                                                                                 l218 = t5090;
                                                                                                                 let t5091 = l218 * -0x1.9e0acp-1f;
@@ -38364,22 +38364,22 @@
                                                                                                             let t5110 = bitcast<i32>(bitcast<u32>(l4) + 1800u);
                                                                                                             let t5111 = l219 * l217;
                                                                                                             let t5112 = l218 + t5111;
-                                                                                                            let t5113 = shader_75(t5109, t5110, t5112, l220, l221, l4, l4);
+                                                                                                            let t5113 = shader_75(t5109, t5110, t5112, l220, l221, 0i, 0i);
                                                                                                             let t5114 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1244u));
                                                                                                             let t5115 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1800u));
-                                                                                                            shader_49(t5108, t5113, t5114, t5115, l4, l4);
+                                                                                                            shader_49(t5108, t5113, t5114, t5115, 0i, 0i);
                                                                                                             let t5116 = bitcast<i32>(bitcast<u32>(l4) + 776u);
                                                                                                             let t5117 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 792u));
                                                                                                             let t5118 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 796u));
                                                                                                             let t5119 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 800u));
                                                                                                             let t5120 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                                                             let t5121 = bitcast<i32>(bitcast<u32>(l4) + 1804u);
-                                                                                                            shader_60(t5116, t5117, t5118, t5119, t5120, l4, t5121);
+                                                                                                            shader_60(t5116, t5117, t5118, t5119, t5120, 0i, 0i);
                                                                                                             let t5122 = bitcast<i32>(bitcast<u32>(l4) + 760u);
                                                                                                             let t5123 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 776u));
                                                                                                             let t5124 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 780u));
                                                                                                             let t5125 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 784u));
-                                                                                                            shader_44(t5122, t5123, t5124, t5125, l25, l4, l4);
+                                                                                                            shader_44(t5122, t5123, t5124, t5125, l25, 0i, 0i);
                                                                                                             let t5126 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 772u));
                                                                                                             l25 = t5126;
                                                                                                             let t5127 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 768u));
@@ -38500,20 +38500,20 @@
                                                                                                         let t5170 = bitcast<f32>(l0);
                                                                                                         let t5171 = bitcast<f32>(l1);
                                                                                                         let t5172 = bitcast<f32>(l17);
-                                                                                                        shader_49(t5169, t5170, t5171, t5172, l4, l4);
+                                                                                                        shader_49(t5169, t5170, t5171, t5172, 0i, 0i);
                                                                                                         let t5173 = bitcast<i32>(bitcast<u32>(l4) + 728u);
                                                                                                         let t5174 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 744u));
                                                                                                         let t5175 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 748u));
                                                                                                         let t5176 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 752u));
                                                                                                         let t5177 = bitcast<f32>(l19);
-                                                                                                        shader_44(t5173, t5174, t5175, t5176, t5177, l4, l4);
+                                                                                                        shader_44(t5173, t5174, t5175, t5176, t5177, 0i, 0i);
                                                                                                         let t5178 = bitcast<i32>(bitcast<u32>(l4) + 712u);
                                                                                                         let t5179 = l36 / l27;
                                                                                                         let t5180 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 728u));
                                                                                                         let t5181 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 732u));
                                                                                                         let t5182 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 736u));
                                                                                                         let t5183 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 740u));
-                                                                                                        shader_45(t5178, l42, l43, l44, l25, 3i, 0i, t5179, t5180, t5181, t5182, t5183, l4, l4);
+                                                                                                        shader_45(t5178, l42, l43, l44, l25, 3i, 0i, t5179, t5180, t5181, t5182, t5183, 0i, 0i);
                                                                                                         let t5184 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 724u));
                                                                                                         l25 = t5184;
                                                                                                         let t5185 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 720u));
@@ -38670,16 +38670,16 @@
                                                                                                         if (shader_target != 0u) {
                                                                                                             break;
                                                                                                         }
-                                                                                                        let t5223 = shader_34(l199, 0.0f, l4, l4);
-                                                                                                        let t5224 = shader_37(t5223, 0x1.0p0f, l4, l4);
+                                                                                                        let t5223 = shader_34(l199, 0.0f, 0i, 0i);
+                                                                                                        let t5224 = shader_37(t5223, 0x1.0p0f, 0i, 0i);
                                                                                                         l27 = t5224;
                                                                                                         let t5225 = bitcast<i32>(bitcast<u32>(l4) + 88u);
-                                                                                                        shader_49(t5225, l202, l201, l200, l4, l4);
+                                                                                                        shader_49(t5225, l202, l201, l200, 0i, 0i);
                                                                                                         let t5226 = bitcast<i32>(bitcast<u32>(l4) + 72u);
                                                                                                         let t5227 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 88u));
                                                                                                         let t5228 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 92u));
                                                                                                         let t5229 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 96u));
-                                                                                                        shader_44(t5226, t5227, t5228, t5229, l199, l4, l4);
+                                                                                                        shader_44(t5226, t5227, t5228, t5229, l199, 0i, 0i);
                                                                                                         let t5230 = bitcast<i32>(bitcast<u32>(l4) + 56u);
                                                                                                         let t5231 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 72u));
                                                                                                         l36 = t5231;
@@ -38702,7 +38702,7 @@
                                                                                                         l36 = t5243;
                                                                                                         let t5244 = i32(l27 < l36);
                                                                                                         let t5245 = select(l36, l27, t5244 != 0i);
-                                                                                                        shader_44(t5230, t5235, t5240, t5245, l27, l4, l4);
+                                                                                                        shader_44(t5230, t5235, t5240, t5245, l27, 0i, 0i);
                                                                                                         let t5246 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 68u));
                                                                                                         l27 = t5246;
                                                                                                         let t5247 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 64u));
@@ -38737,16 +38737,16 @@
                                                                                                     if (shader_target != 0u) {
                                                                                                         break;
                                                                                                     }
-                                                                                                    let t5256 = shader_34(l199, 0.0f, l4, l4);
-                                                                                                    let t5257 = shader_37(t5256, 0x1.0p0f, l4, l4);
+                                                                                                    let t5256 = shader_34(l199, 0.0f, 0i, 0i);
+                                                                                                    let t5257 = shader_37(t5256, 0x1.0p0f, 0i, 0i);
                                                                                                     l27 = t5257;
                                                                                                     let t5258 = bitcast<i32>(bitcast<u32>(l4) + 136u);
-                                                                                                    shader_49(t5258, l202, l201, l200, l4, l4);
+                                                                                                    shader_49(t5258, l202, l201, l200, 0i, 0i);
                                                                                                     let t5259 = bitcast<i32>(bitcast<u32>(l4) + 120u);
                                                                                                     let t5260 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 136u));
                                                                                                     let t5261 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 140u));
                                                                                                     let t5262 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 144u));
-                                                                                                    shader_44(t5259, t5260, t5261, t5262, l199, l4, l4);
+                                                                                                    shader_44(t5259, t5260, t5261, t5262, l199, 0i, 0i);
                                                                                                     let t5263 = bitcast<i32>(bitcast<u32>(l4) + 104u);
                                                                                                     let t5264 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 120u));
                                                                                                     l36 = t5264;
@@ -38769,7 +38769,7 @@
                                                                                                     l36 = t5276;
                                                                                                     let t5277 = i32(l27 < l36);
                                                                                                     let t5278 = select(l36, l27, t5277 != 0i);
-                                                                                                    shader_44(t5263, t5268, t5273, t5278, l27, l4, l4);
+                                                                                                    shader_44(t5263, t5268, t5273, t5278, l27, 0i, 0i);
                                                                                                     let t5279 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 116u));
                                                                                                     l27 = t5279;
                                                                                                     let t5280 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 112u));
@@ -38814,16 +38814,16 @@
                                                                                                 if (shader_target != 0u) {
                                                                                                     break;
                                                                                                 }
-                                                                                                let t5291 = shader_34(l128, 0.0f, l4, l4);
-                                                                                                let t5292 = shader_37(t5291, 0x1.0p0f, l4, l4);
+                                                                                                let t5291 = shader_34(l128, 0.0f, 0i, 0i);
+                                                                                                let t5292 = shader_37(t5291, 0x1.0p0f, 0i, 0i);
                                                                                                 l27 = t5292;
                                                                                                 let t5293 = bitcast<i32>(bitcast<u32>(l4) + 264u);
-                                                                                                shader_49(t5293, l131, l130, l129, l4, l4);
+                                                                                                shader_49(t5293, l131, l130, l129, 0i, 0i);
                                                                                                 let t5294 = bitcast<i32>(bitcast<u32>(l4) + 248u);
                                                                                                 let t5295 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 264u));
                                                                                                 let t5296 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 268u));
                                                                                                 let t5297 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 272u));
-                                                                                                shader_44(t5294, t5295, t5296, t5297, l128, l4, l4);
+                                                                                                shader_44(t5294, t5295, t5296, t5297, l128, 0i, 0i);
                                                                                                 let t5298 = bitcast<i32>(bitcast<u32>(l4) + 232u);
                                                                                                 let t5299 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 248u));
                                                                                                 l36 = t5299;
@@ -38846,7 +38846,7 @@
                                                                                                 l36 = t5311;
                                                                                                 let t5312 = i32(l27 < l36);
                                                                                                 let t5313 = select(l36, l27, t5312 != 0i);
-                                                                                                shader_44(t5298, t5303, t5308, t5313, l27, l4, l4);
+                                                                                                shader_44(t5298, t5303, t5308, t5313, l27, 0i, 0i);
                                                                                                 let t5314 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 244u));
                                                                                                 l27 = t5314;
                                                                                                 let t5315 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 240u));
@@ -38886,16 +38886,16 @@
                                                                                             if (shader_target != 0u) {
                                                                                                 break;
                                                                                             }
-                                                                                            let t5325 = shader_34(l199, 0.0f, l4, l4);
-                                                                                            let t5326 = shader_37(t5325, 0x1.0p0f, l4, l4);
+                                                                                            let t5325 = shader_34(l199, 0.0f, 0i, 0i);
+                                                                                            let t5326 = shader_37(t5325, 0x1.0p0f, 0i, 0i);
                                                                                             l27 = t5326;
                                                                                             let t5327 = bitcast<i32>(bitcast<u32>(l4) + 216u);
-                                                                                            shader_49(t5327, l202, l201, l200, l4, l4);
+                                                                                            shader_49(t5327, l202, l201, l200, 0i, 0i);
                                                                                             let t5328 = bitcast<i32>(bitcast<u32>(l4) + 200u);
                                                                                             let t5329 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 216u));
                                                                                             let t5330 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 220u));
                                                                                             let t5331 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 224u));
-                                                                                            shader_44(t5328, t5329, t5330, t5331, l199, l4, l4);
+                                                                                            shader_44(t5328, t5329, t5330, t5331, l199, 0i, 0i);
                                                                                             let t5332 = bitcast<i32>(bitcast<u32>(l4) + 184u);
                                                                                             let t5333 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 200u));
                                                                                             l36 = t5333;
@@ -38918,7 +38918,7 @@
                                                                                             l36 = t5345;
                                                                                             let t5346 = i32(l27 < l36);
                                                                                             let t5347 = select(l36, l27, t5346 != 0i);
-                                                                                            shader_44(t5332, t5337, t5342, t5347, l27, l4, l4);
+                                                                                            shader_44(t5332, t5337, t5342, t5347, l27, 0i, 0i);
                                                                                             let t5348 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 192u));
                                                                                             l27 = t5348;
                                                                                             let t5349 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 188u));
@@ -38998,16 +38998,16 @@
                                                                                             if (shader_target != 0u) {
                                                                                                 break;
                                                                                             }
-                                                                                            let t5382 = shader_34(l128, 0.0f, l4, l4);
-                                                                                            let t5383 = shader_37(t5382, 0x1.0p0f, l4, l4);
+                                                                                            let t5382 = shader_34(l128, 0.0f, 0i, 0i);
+                                                                                            let t5383 = shader_37(t5382, 0x1.0p0f, 0i, 0i);
                                                                                             l27 = t5383;
                                                                                             let t5384 = bitcast<i32>(bitcast<u32>(l4) + 696u);
-                                                                                            shader_49(t5384, l131, l130, l129, l4, l4);
+                                                                                            shader_49(t5384, l131, l130, l129, 0i, 0i);
                                                                                             let t5385 = bitcast<i32>(bitcast<u32>(l4) + 680u);
                                                                                             let t5386 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 696u));
                                                                                             let t5387 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 700u));
                                                                                             let t5388 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 704u));
-                                                                                            shader_44(t5385, t5386, t5387, t5388, l128, l4, l4);
+                                                                                            shader_44(t5385, t5386, t5387, t5388, l128, 0i, 0i);
                                                                                             let t5389 = bitcast<i32>(bitcast<u32>(l4) + 664u);
                                                                                             let t5390 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 680u));
                                                                                             l36 = t5390;
@@ -39030,7 +39030,7 @@
                                                                                             l36 = t5402;
                                                                                             let t5403 = i32(l27 < l36);
                                                                                             let t5404 = select(l36, l27, t5403 != 0i);
-                                                                                            shader_44(t5389, t5394, t5399, t5404, l27, l4, l4);
+                                                                                            shader_44(t5389, t5394, t5399, t5404, l27, 0i, 0i);
                                                                                             let t5405 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 676u));
                                                                                             l27 = t5405;
                                                                                             let t5406 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 672u));
@@ -39069,7 +39069,7 @@
                                                                                                 shader_target = 131u;
                                                                                                 break;
                                                                                             }
-                                                                                            let t5420 = shader_37(l27, 0x1.0p6f, l4, l4);
+                                                                                            let t5420 = shader_37(l27, 0x1.0p6f, 0i, 0i);
                                                                                             let t5421 = ceil(t5420);
                                                                                             l27 = t5421;
                                                                                             let t5422 = i32(l27);
@@ -39079,8 +39079,8 @@
                                                                                             let t5426 = i32(t5425 < 0x1.0p30f);
                                                                                             let t5427 = select(t5424, t5422, t5426 != 0i);
                                                                                             let t5428 = bitcast<i32>(bitcast<u32>(t5427) + 2u);
-                                                                                            let t5429 = shader_35(t5428, 3i, l4, l4);
-                                                                                            let t5430 = shader_38(t5429, 32i, l4, l4);
+                                                                                            let t5429 = shader_35(t5428, 3i, 0i, 0i);
+                                                                                            let t5430 = shader_38(t5429, 32i, 0i, 0i);
                                                                                             l0 = t5430;
                                                                                             let t5431 = i32(l0 <= 1i);
                                                                                             if (t5431 != 0i) {
@@ -39198,8 +39198,8 @@
                                                                                                     break;
                                                                                                 }
                                                                                                 loop {
-                                                                                                    let t5447 = shader_34(l185, l207, l4, l4);
-                                                                                                    let t5448 = shader_34(l137, t5447, l4, l4);
+                                                                                                    let t5447 = shader_34(l185, l207, 0i, 0i);
+                                                                                                    let t5448 = shader_34(l137, t5447, 0i, 0i);
                                                                                                     l27 = t5448;
                                                                                                     let t5449 = i32(l27 > 0.0f);
                                                                                                     let t5450 = i32(t5449 == 0i);
@@ -39602,7 +39602,7 @@
                                                                                                                     let t5578 = vec2<u32>(t5576.x ^ t5577.x, t5576.y ^ t5577.y);
                                                                                                                     let t5579 = shader_f32_convert_i64_s(t5578);
                                                                                                                     let t5580 = t5579 + 0x1.0p-1f;
-                                                                                                                    let t5581 = shader_34(l140, t5580, l4, l4);
+                                                                                                                    let t5581 = shader_34(l140, t5580, 0i, 0i);
                                                                                                                     let t5582 = l19 >> (31u & 31u);
                                                                                                                     l1 = t5582;
                                                                                                                     let t5583 = bitcast<i32>(bitcast<u32>(l19) ^ bitcast<u32>(l1));
@@ -39611,7 +39611,7 @@
                                                                                                                     let t5586 = vec2<u32>(t5584.x ^ t5585.x, t5584.y ^ t5585.y);
                                                                                                                     let t5587 = shader_f32_convert_i64_s(t5586);
                                                                                                                     let t5588 = t5587 + -0x1.0p-1f;
-                                                                                                                    let t5589 = shader_37(t5581, t5588, l4, l4);
+                                                                                                                    let t5589 = shader_37(t5581, t5588, 0i, 0i);
                                                                                                                     l25 = t5589;
                                                                                                                     let t5590 = l17 >> (31u & 31u);
                                                                                                                     l1 = t5590;
@@ -39621,7 +39621,7 @@
                                                                                                                     let t5594 = vec2<u32>(t5592.x ^ t5593.x, t5592.y ^ t5593.y);
                                                                                                                     let t5595 = shader_f32_convert_i64_s(t5594);
                                                                                                                     let t5596 = t5595 + 0x1.0p-1f;
-                                                                                                                    let t5597 = shader_34(l139, t5596, l4, l4);
+                                                                                                                    let t5597 = shader_34(l139, t5596, 0i, 0i);
                                                                                                                     let t5598 = l32 >> (31u & 31u);
                                                                                                                     l1 = t5598;
                                                                                                                     let t5599 = bitcast<i32>(bitcast<u32>(l32) ^ bitcast<u32>(l1));
@@ -39630,7 +39630,7 @@
                                                                                                                     let t5602 = vec2<u32>(t5600.x ^ t5601.x, t5600.y ^ t5601.y);
                                                                                                                     let t5603 = shader_f32_convert_i64_s(t5602);
                                                                                                                     let t5604 = t5603 + -0x1.0p-1f;
-                                                                                                                    let t5605 = shader_37(t5597, t5604, l4, l4);
+                                                                                                                    let t5605 = shader_37(t5597, t5604, 0i, 0i);
                                                                                                                     l42 = t5605;
                                                                                                                     loop {
                                                                                                                         let t5606 = i32(l0 >= 1i);
@@ -39673,9 +39673,9 @@
                                                                                                                     l36 = t5620;
                                                                                                                     let t5621 = t5614 / l36;
                                                                                                                     let t5622 = t5621 + -0x1.0p-1f;
-                                                                                                                    let t5623 = shader_34(t5622, -0x1.0p0f, l4, l4);
+                                                                                                                    let t5623 = shader_34(t5622, -0x1.0p0f, 0i, 0i);
                                                                                                                     let t5624 = f32(bitcast<u32>(l0));
-                                                                                                                    let t5625 = shader_37(t5623, t5624, l4, l4);
+                                                                                                                    let t5625 = shader_37(t5623, t5624, 0i, 0i);
                                                                                                                     l27 = t5625;
                                                                                                                     let t5626 = l33 >> (31u & 31u);
                                                                                                                     l1 = t5626;
@@ -39687,9 +39687,9 @@
                                                                                                                     let t5632 = l42 - t5631;
                                                                                                                     let t5633 = t5632 / l36;
                                                                                                                     let t5634 = t5633 + -0x1.0p-1f;
-                                                                                                                    let t5635 = shader_34(t5634, -0x1.0p0f, l4, l4);
+                                                                                                                    let t5635 = shader_34(t5634, -0x1.0p0f, 0i, 0i);
                                                                                                                     let t5636 = f32(bitcast<u32>(l30));
-                                                                                                                    let t5637 = shader_37(t5635, t5636, l4, l4);
+                                                                                                                    let t5637 = shader_37(t5635, t5636, 0i, 0i);
                                                                                                                     l37 = t5637;
                                                                                                                     let t5638 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                                                                     let t5639 = floor(l27);
@@ -39699,7 +39699,7 @@
                                                                                                                     l38 = t5641;
                                                                                                                     let t5642 = i32(l38 >= -0x1.0p30f);
                                                                                                                     let t5643 = select(-0x1.0p30f, l38, t5642 != 0i);
-                                                                                                                    let t5644 = shader_118(t5638, t5643, l4, l4);
+                                                                                                                    let t5644 = shader_118(t5638, t5643, 0i, 0i);
                                                                                                                     let t5645 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                                                     let t5646 = i32(t5645 == 1i);
                                                                                                                     if (t5646 != 0i) {
@@ -39716,7 +39716,7 @@
                                                                                                                     l25 = t5651;
                                                                                                                     let t5652 = i32(l25 >= -0x1.0p30f);
                                                                                                                     let t5653 = select(-0x1.0p30f, l25, t5652 != 0i);
-                                                                                                                    let t5654 = shader_118(t5648, t5653, l4, l4);
+                                                                                                                    let t5654 = shader_118(t5648, t5653, 0i, 0i);
                                                                                                                     loop {
                                                                                                                         let t5655 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                                                         let t5656 = i32(t5655 == 1i);
@@ -40756,13 +40756,13 @@
                                                                                 }
                                                                                 let t5850 = l140 - l60;
                                                                                 let t5851 = t5850 + -0x1.0p-1f;
-                                                                                let t5852 = shader_34(t5851, -0x1.0p0f, l4, l4);
-                                                                                let t5853 = shader_37(t5852, l67, l4, l4);
+                                                                                let t5852 = shader_34(t5851, -0x1.0p0f, 0i, 0i);
+                                                                                let t5853 = shader_37(t5852, l67, 0i, 0i);
                                                                                 l25 = t5853;
                                                                                 let t5854 = l139 - l61;
                                                                                 let t5855 = t5854 + -0x1.0p-1f;
-                                                                                let t5856 = shader_34(t5855, -0x1.0p0f, l4, l4);
-                                                                                let t5857 = shader_37(t5856, l66, l4, l4);
+                                                                                let t5856 = shader_34(t5855, -0x1.0p0f, 0i, 0i);
+                                                                                let t5857 = shader_37(t5856, l66, 0i, 0i);
                                                                                 l43 = t5857;
                                                                                 let t5858 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                                 let t5859 = floor(l25);
@@ -40772,7 +40772,7 @@
                                                                                 l44 = t5861;
                                                                                 let t5862 = i32(l44 >= -0x1.0p30f);
                                                                                 let t5863 = select(-0x1.0p30f, l44, t5862 != 0i);
-                                                                                let t5864 = shader_118(t5858, t5863, l4, l4);
+                                                                                let t5864 = shader_118(t5858, t5863, 0i, 0i);
                                                                                 let t5865 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                 let t5866 = i32(t5865 == 1i);
                                                                                 if (t5866 != 0i) {
@@ -40789,7 +40789,7 @@
                                                                                 l78 = t5871;
                                                                                 let t5872 = i32(l78 >= -0x1.0p30f);
                                                                                 let t5873 = select(-0x1.0p30f, l78, t5872 != 0i);
-                                                                                let t5874 = shader_118(t5868, t5873, l4, l4);
+                                                                                let t5874 = shader_118(t5868, t5873, 0i, 0i);
                                                                                 let t5875 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                 let t5876 = i32(t5875 == 1i);
                                                                                 if (t5876 != 0i) {
@@ -41101,7 +41101,7 @@
                                                                             if (shader_target != 0u) {
                                                                                 break;
                                                                             }
-                                                                            let t6015 = shader_34(l85, 0.0f, l4, l4);
+                                                                            let t6015 = shader_34(l85, 0.0f, 0i, 0i);
                                                                             l78 = t6015;
                                                                             let t6016 = l27 - l44;
                                                                             let t6017 = l78 * t6016;
@@ -41169,9 +41169,9 @@
                                                                             let t6041 = t6039 + t6040;
                                                                             let t6042 = l38 * 0x1.27bb3p-4f;
                                                                             let t6043 = t6041 + t6042;
-                                                                            let t6044 = shader_34(l27, 0.0f, l4, l4);
+                                                                            let t6044 = shader_34(l27, 0.0f, 0i, 0i);
                                                                             let t6045 = bitcast<i32>(bitcast<u32>(l4) + 1804u);
-                                                                            shader_61(t6038, l36, l37, l38, l44, l42, l25, l43, t6043, t6044, l4, t6045);
+                                                                            shader_61(t6038, l36, l37, l38, l44, l42, 0.0f, 0.0f, t6043, t6044, 0i, 0i);
                                                                             let t6046 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 608u));
                                                                             l38 = t6046;
                                                                             let t6047 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 604u));
@@ -41237,7 +41237,7 @@
                                                                                 l78 = t6069;
                                                                                 let t6070 = l78 * 0x1.a57212p-5f;
                                                                                 let t6071 = t6064 + t6070;
-                                                                                let t6072 = shader_34(t6071, 0.0f, l4, l4);
+                                                                                let t6072 = shader_34(t6071, 0.0f, 0i, 0i);
                                                                                 let t6073 = pow(t6072, shader_keep_f32(0x1.555556p-2f));
                                                                                 l97 = t6073;
                                                                                 let t6074 = l97 * 0x1.a86968p-6f;
@@ -41246,7 +41246,7 @@
                                                                                 let t6077 = t6075 + t6076;
                                                                                 let t6078 = l78 * 0x1.b7e5ep-4f;
                                                                                 let t6079 = t6077 + t6078;
-                                                                                let t6080 = shader_34(t6079, 0.0f, l4, l4);
+                                                                                let t6080 = shader_34(t6079, 0.0f, 0i, 0i);
                                                                                 let t6081 = pow(t6080, shader_keep_f32(0x1.555556p-2f));
                                                                                 l98 = t6081;
                                                                                 let t6082 = l98 * 0x1.90c776p-1f;
@@ -41256,7 +41256,7 @@
                                                                                 let t6086 = t6084 + t6085;
                                                                                 let t6087 = l78 * 0x1.428c92p-1f;
                                                                                 let t6088 = t6086 + t6087;
-                                                                                let t6089 = shader_34(t6088, 0.0f, l4, l4);
+                                                                                let t6089 = shader_34(t6088, 0.0f, 0i, 0i);
                                                                                 let t6090 = pow(t6089, shader_keep_f32(0x1.555556p-2f));
                                                                                 l42 = t6090;
                                                                                 let t6091 = l42 * -0x1.9e0acp-1f;
@@ -41297,22 +41297,22 @@
                                                                             let t6110 = bitcast<i32>(bitcast<u32>(l4) + 1800u);
                                                                             let t6111 = l43 * l25;
                                                                             let t6112 = l42 + t6111;
-                                                                            let t6113 = shader_75(t6109, t6110, t6112, l44, l78, l4, l4);
+                                                                            let t6113 = shader_75(t6109, t6110, t6112, l44, l78, 0i, 0i);
                                                                             let t6114 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1244u));
                                                                             let t6115 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1800u));
-                                                                            shader_49(t6108, t6113, t6114, t6115, l4, l4);
+                                                                            shader_49(t6108, t6113, t6114, t6115, 0i, 0i);
                                                                             let t6116 = bitcast<i32>(bitcast<u32>(l4) + 568u);
                                                                             let t6117 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 584u));
                                                                             let t6118 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 588u));
                                                                             let t6119 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 592u));
                                                                             let t6120 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                             let t6121 = bitcast<i32>(bitcast<u32>(l4) + 1804u);
-                                                                            shader_60(t6116, t6117, t6118, t6119, t6120, l4, t6121);
+                                                                            shader_60(t6116, t6117, t6118, t6119, t6120, 0i, 0i);
                                                                             let t6122 = bitcast<i32>(bitcast<u32>(l4) + 552u);
                                                                             let t6123 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 568u));
                                                                             let t6124 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 572u));
                                                                             let t6125 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 576u));
-                                                                            shader_44(t6122, t6123, t6124, t6125, l27, l4, l4);
+                                                                            shader_44(t6122, t6123, t6124, t6125, l27, 0i, 0i);
                                                                             let t6126 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 564u));
                                                                             l27 = t6126;
                                                                             let t6127 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 560u));
@@ -41334,12 +41334,12 @@
                                                                                 break;
                                                                             }
                                                                             let t6132 = bitcast<i32>(bitcast<u32>(l4) + 536u);
-                                                                            shader_49(t6132, l127, l126, l125, l4, l4);
+                                                                            shader_49(t6132, l127, l126, l125, 0i, 0i);
                                                                             let t6133 = bitcast<i32>(bitcast<u32>(l4) + 520u);
                                                                             let t6134 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 536u));
                                                                             let t6135 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 540u));
                                                                             let t6136 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 544u));
-                                                                            shader_44(t6133, t6134, t6135, t6136, l124, l4, l4);
+                                                                            shader_44(t6133, t6134, t6135, t6136, l124, 0i, 0i);
                                                                             let t6137 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 532u));
                                                                             l25 = t6137;
                                                                             let t6138 = l27 - l25;
@@ -41420,20 +41420,20 @@
                                                                             let t6177 = bitcast<f32>(l0);
                                                                             let t6178 = bitcast<f32>(l1);
                                                                             let t6179 = bitcast<f32>(l17);
-                                                                            shader_49(t6176, t6177, t6178, t6179, l4, l4);
+                                                                            shader_49(t6176, t6177, t6178, t6179, 0i, 0i);
                                                                             let t6180 = bitcast<i32>(bitcast<u32>(l4) + 488u);
                                                                             let t6181 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 504u));
                                                                             let t6182 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 508u));
                                                                             let t6183 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 512u));
                                                                             let t6184 = bitcast<f32>(l19);
-                                                                            shader_44(t6180, t6181, t6182, t6183, t6184, l4, l4);
+                                                                            shader_44(t6180, t6181, t6182, t6183, t6184, 0i, 0i);
                                                                             let t6185 = bitcast<i32>(bitcast<u32>(l4) + 472u);
                                                                             let t6186 = l42 / l25;
                                                                             let t6187 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 488u));
                                                                             let t6188 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 492u));
                                                                             let t6189 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 496u));
                                                                             let t6190 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 500u));
-                                                                            shader_45(t6185, l36, l37, l38, l27, 3i, 0i, t6186, t6187, t6188, t6189, t6190, l4, l4);
+                                                                            shader_45(t6185, l36, l37, l38, l27, 3i, 0i, t6186, t6187, t6188, t6189, t6190, 0i, 0i);
                                                                             let t6191 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 484u));
                                                                             l27 = t6191;
                                                                             let t6192 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 480u));
@@ -41605,7 +41605,7 @@
                                                                                 let t6272 = vec2<u32>(t6270.x ^ t6271.x, t6270.y ^ t6271.y);
                                                                                 let t6273 = shader_f32_convert_i64_s(t6272);
                                                                                 let t6274 = t6273 + 0x1.0p-1f;
-                                                                                let t6275 = shader_34(l42, t6274, l4, l4);
+                                                                                let t6275 = shader_34(l42, t6274, 0i, 0i);
                                                                                 let t6276 = l20 >> (31u & 31u);
                                                                                 l19 = t6276;
                                                                                 let t6277 = bitcast<i32>(bitcast<u32>(l20) ^ bitcast<u32>(l19));
@@ -41614,7 +41614,7 @@
                                                                                 let t6280 = vec2<u32>(t6278.x ^ t6279.x, t6278.y ^ t6279.y);
                                                                                 let t6281 = shader_f32_convert_i64_s(t6280);
                                                                                 let t6282 = t6281 + -0x1.0p-1f;
-                                                                                let t6283 = shader_37(t6275, t6282, l4, l4);
+                                                                                let t6283 = shader_37(t6275, t6282, 0i, 0i);
                                                                                 l43 = t6283;
                                                                                 let t6284 = l18 >> (31u & 31u);
                                                                                 l19 = t6284;
@@ -41624,7 +41624,7 @@
                                                                                 let t6288 = vec2<u32>(t6286.x ^ t6287.x, t6286.y ^ t6287.y);
                                                                                 let t6289 = shader_f32_convert_i64_s(t6288);
                                                                                 let t6290 = t6289 + 0x1.0p-1f;
-                                                                                let t6291 = shader_34(l25, t6290, l4, l4);
+                                                                                let t6291 = shader_34(l25, t6290, 0i, 0i);
                                                                                 let t6292 = l23 >> (31u & 31u);
                                                                                 l19 = t6292;
                                                                                 let t6293 = bitcast<i32>(bitcast<u32>(l23) ^ bitcast<u32>(l19));
@@ -41633,7 +41633,7 @@
                                                                                 let t6296 = vec2<u32>(t6294.x ^ t6295.x, t6294.y ^ t6295.y);
                                                                                 let t6297 = shader_f32_convert_i64_s(t6296);
                                                                                 let t6298 = t6297 + -0x1.0p-1f;
-                                                                                let t6299 = shader_37(t6291, t6298, l4, l4);
+                                                                                let t6299 = shader_37(t6291, t6298, 0i, 0i);
                                                                                 l44 = t6299;
                                                                                 loop {
                                                                                     loop {
@@ -41676,9 +41676,9 @@
                                                                                     l36 = t6314;
                                                                                     let t6315 = t6308 / l36;
                                                                                     let t6316 = t6315 + -0x1.0p-1f;
-                                                                                    let t6317 = shader_34(t6316, -0x1.0p0f, l4, l4);
+                                                                                    let t6317 = shader_34(t6316, -0x1.0p0f, 0i, 0i);
                                                                                     let t6318 = f32(bitcast<u32>(l17));
-                                                                                    let t6319 = shader_37(t6317, t6318, l4, l4);
+                                                                                    let t6319 = shader_37(t6317, t6318, 0i, 0i);
                                                                                     l27 = t6319;
                                                                                     let t6320 = l33 >> (31u & 31u);
                                                                                     l19 = t6320;
@@ -41690,9 +41690,9 @@
                                                                                     let t6326 = l44 - t6325;
                                                                                     let t6327 = t6326 / l36;
                                                                                     let t6328 = t6327 + -0x1.0p-1f;
-                                                                                    let t6329 = shader_34(t6328, -0x1.0p0f, l4, l4);
+                                                                                    let t6329 = shader_34(t6328, -0x1.0p0f, 0i, 0i);
                                                                                     let t6330 = f32(bitcast<u32>(l32));
-                                                                                    let t6331 = shader_37(t6329, t6330, l4, l4);
+                                                                                    let t6331 = shader_37(t6329, t6330, 0i, 0i);
                                                                                     l37 = t6331;
                                                                                     let t6332 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                                     let t6333 = floor(l27);
@@ -41702,7 +41702,7 @@
                                                                                     l38 = t6335;
                                                                                     let t6336 = i32(l38 >= -0x1.0p30f);
                                                                                     let t6337 = select(-0x1.0p30f, l38, t6336 != 0i);
-                                                                                    let t6338 = shader_118(t6332, t6337, l4, l4);
+                                                                                    let t6338 = shader_118(t6332, t6337, 0i, 0i);
                                                                                     loop {
                                                                                         loop {
                                                                                             loop {
@@ -41726,7 +41726,7 @@
                                                                                                                     l43 = t6345;
                                                                                                                     let t6346 = i32(l43 >= -0x1.0p30f);
                                                                                                                     let t6347 = select(-0x1.0p30f, l43, t6346 != 0i);
-                                                                                                                    let t6348 = shader_118(t6342, t6347, l4, l4);
+                                                                                                                    let t6348 = shader_118(t6342, t6347, 0i, 0i);
                                                                                                                     loop {
                                                                                                                         let t6349 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                                                         let t6350 = i32(t6349 == 1i);
@@ -42747,13 +42747,13 @@
                                                                                     }
                                                                                     let t6542 = l42 - l60;
                                                                                     let t6543 = t6542 + -0x1.0p-1f;
-                                                                                    let t6544 = shader_34(t6543, -0x1.0p0f, l4, l4);
-                                                                                    let t6545 = shader_37(t6544, l67, l4, l4);
+                                                                                    let t6544 = shader_34(t6543, -0x1.0p0f, 0i, 0i);
+                                                                                    let t6545 = shader_37(t6544, l67, 0i, 0i);
                                                                                     l42 = t6545;
                                                                                     let t6546 = l25 - l61;
                                                                                     let t6547 = t6546 + -0x1.0p-1f;
-                                                                                    let t6548 = shader_34(t6547, -0x1.0p0f, l4, l4);
-                                                                                    let t6549 = shader_37(t6548, l66, l4, l4);
+                                                                                    let t6548 = shader_34(t6547, -0x1.0p0f, 0i, 0i);
+                                                                                    let t6549 = shader_37(t6548, l66, 0i, 0i);
                                                                                     l43 = t6549;
                                                                                     let t6550 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                                     let t6551 = floor(l42);
@@ -42763,7 +42763,7 @@
                                                                                     l44 = t6553;
                                                                                     let t6554 = i32(l44 >= -0x1.0p30f);
                                                                                     let t6555 = select(-0x1.0p30f, l44, t6554 != 0i);
-                                                                                    let t6556 = shader_118(t6550, t6555, l4, l4);
+                                                                                    let t6556 = shader_118(t6550, t6555, 0i, 0i);
                                                                                     let t6557 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                     let t6558 = i32(t6557 == 1i);
                                                                                     if (t6558 != 0i) {
@@ -42780,7 +42780,7 @@
                                                                                     l78 = t6563;
                                                                                     let t6564 = i32(l78 >= -0x1.0p30f);
                                                                                     let t6565 = select(-0x1.0p30f, l78, t6564 != 0i);
-                                                                                    let t6566 = shader_118(t6560, t6565, l4, l4);
+                                                                                    let t6566 = shader_118(t6560, t6565, 0i, 0i);
                                                                                     let t6567 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1504u));
                                                                                     let t6568 = i32(t6567 == 1i);
                                                                                     if (t6568 != 0i) {
@@ -43092,7 +43092,7 @@
                                                                                 if (shader_target != 0u) {
                                                                                     break;
                                                                                 }
-                                                                                let t6707 = shader_34(l85, 0.0f, l4, l4);
+                                                                                let t6707 = shader_34(l85, 0.0f, 0i, 0i);
                                                                                 l25 = t6707;
                                                                                 let t6708 = l27 - l97;
                                                                                 let t6709 = l25 * t6708;
@@ -43157,9 +43157,9 @@
                                                                                 let t6733 = t6731 + t6732;
                                                                                 let t6734 = l38 * 0x1.27bb3p-4f;
                                                                                 let t6735 = t6733 + t6734;
-                                                                                let t6736 = shader_34(l27, 0.0f, l4, l4);
+                                                                                let t6736 = shader_34(l27, 0.0f, 0i, 0i);
                                                                                 let t6737 = bitcast<i32>(bitcast<u32>(l4) + 1804u);
-                                                                                shader_61(t6730, l36, l37, l38, l44, l42, l25, l43, t6735, t6736, l4, t6737);
+                                                                                shader_61(t6730, l36, l37, l38, l44, l42, 0.0f, 0.0f, t6735, t6736, 0i, 0i);
                                                                                 let t6738 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 464u));
                                                                                 l38 = t6738;
                                                                                 let t6739 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 460u));
@@ -43225,7 +43225,7 @@
                                                                                     l78 = t6761;
                                                                                     let t6762 = l78 * 0x1.a57212p-5f;
                                                                                     let t6763 = t6756 + t6762;
-                                                                                    let t6764 = shader_34(t6763, 0.0f, l4, l4);
+                                                                                    let t6764 = shader_34(t6763, 0.0f, 0i, 0i);
                                                                                     let t6765 = pow(t6764, shader_keep_f32(0x1.555556p-2f));
                                                                                     l97 = t6765;
                                                                                     let t6766 = l97 * 0x1.a86968p-6f;
@@ -43234,7 +43234,7 @@
                                                                                     let t6769 = t6767 + t6768;
                                                                                     let t6770 = l78 * 0x1.b7e5ep-4f;
                                                                                     let t6771 = t6769 + t6770;
-                                                                                    let t6772 = shader_34(t6771, 0.0f, l4, l4);
+                                                                                    let t6772 = shader_34(t6771, 0.0f, 0i, 0i);
                                                                                     let t6773 = pow(t6772, shader_keep_f32(0x1.555556p-2f));
                                                                                     l221 = t6773;
                                                                                     let t6774 = l221 * 0x1.90c776p-1f;
@@ -43244,7 +43244,7 @@
                                                                                     let t6778 = t6776 + t6777;
                                                                                     let t6779 = l78 * 0x1.428c92p-1f;
                                                                                     let t6780 = t6778 + t6779;
-                                                                                    let t6781 = shader_34(t6780, 0.0f, l4, l4);
+                                                                                    let t6781 = shader_34(t6780, 0.0f, 0i, 0i);
                                                                                     let t6782 = pow(t6781, shader_keep_f32(0x1.555556p-2f));
                                                                                     l42 = t6782;
                                                                                     let t6783 = l42 * -0x1.9e0acp-1f;
@@ -43285,22 +43285,22 @@
                                                                                 let t6802 = bitcast<i32>(bitcast<u32>(l4) + 1800u);
                                                                                 let t6803 = l43 * l25;
                                                                                 let t6804 = l42 + t6803;
-                                                                                let t6805 = shader_75(t6801, t6802, t6804, l44, l78, l4, l4);
+                                                                                let t6805 = shader_75(t6801, t6802, t6804, l44, l78, 0i, 0i);
                                                                                 let t6806 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1244u));
                                                                                 let t6807 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1800u));
-                                                                                shader_49(t6800, t6805, t6806, t6807, l4, l4);
+                                                                                shader_49(t6800, t6805, t6806, t6807, 0i, 0i);
                                                                                 let t6808 = bitcast<i32>(bitcast<u32>(l4) + 424u);
                                                                                 let t6809 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 440u));
                                                                                 let t6810 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 444u));
                                                                                 let t6811 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 448u));
                                                                                 let t6812 = bitcast<i32>(bitcast<u32>(l4) + 1500u);
                                                                                 let t6813 = bitcast<i32>(bitcast<u32>(l4) + 1804u);
-                                                                                shader_60(t6808, t6809, t6810, t6811, t6812, l4, t6813);
+                                                                                shader_60(t6808, t6809, t6810, t6811, t6812, 0i, 0i);
                                                                                 let t6814 = bitcast<i32>(bitcast<u32>(l4) + 408u);
                                                                                 let t6815 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 424u));
                                                                                 let t6816 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 428u));
                                                                                 let t6817 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 432u));
-                                                                                shader_44(t6814, t6815, t6816, t6817, l27, l4, l4);
+                                                                                shader_44(t6814, t6815, t6816, t6817, l27, 0i, 0i);
                                                                                 let t6818 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 420u));
                                                                                 l27 = t6818;
                                                                                 let t6819 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 416u));
@@ -43320,12 +43320,12 @@
                                                                                     break;
                                                                                 }
                                                                                 let t6823 = bitcast<i32>(bitcast<u32>(l4) + 392u);
-                                                                                shader_49(t6823, l127, l126, l125, l4, l4);
+                                                                                shader_49(t6823, l127, l126, l125, 0i, 0i);
                                                                                 let t6824 = bitcast<i32>(bitcast<u32>(l4) + 376u);
                                                                                 let t6825 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 392u));
                                                                                 let t6826 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 396u));
                                                                                 let t6827 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 400u));
-                                                                                shader_44(t6824, t6825, t6826, t6827, l124, l4, l4);
+                                                                                shader_44(t6824, t6825, t6826, t6827, l124, 0i, 0i);
                                                                                 let t6828 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 388u));
                                                                                 l25 = t6828;
                                                                                 let t6829 = l27 - l25;
@@ -43406,20 +43406,20 @@
                                                                                 let t6868 = bitcast<f32>(l17);
                                                                                 let t6869 = bitcast<f32>(l19);
                                                                                 let t6870 = bitcast<f32>(l18);
-                                                                                shader_49(t6867, t6868, t6869, t6870, l4, l4);
+                                                                                shader_49(t6867, t6868, t6869, t6870, 0i, 0i);
                                                                                 let t6871 = bitcast<i32>(bitcast<u32>(l4) + 344u);
                                                                                 let t6872 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 360u));
                                                                                 let t6873 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 364u));
                                                                                 let t6874 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 368u));
                                                                                 let t6875 = bitcast<f32>(l20);
-                                                                                shader_44(t6871, t6872, t6873, t6874, t6875, l4, l4);
+                                                                                shader_44(t6871, t6872, t6873, t6874, t6875, 0i, 0i);
                                                                                 let t6876 = bitcast<i32>(bitcast<u32>(l4) + 328u);
                                                                                 let t6877 = l42 / l25;
                                                                                 let t6878 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 344u));
                                                                                 let t6879 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 348u));
                                                                                 let t6880 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 352u));
                                                                                 let t6881 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 356u));
-                                                                                shader_45(t6876, l36, l37, l38, l27, 3i, 0i, t6877, t6878, t6879, t6880, t6881, l4, l4);
+                                                                                shader_45(t6876, l36, l37, l38, l27, 3i, 0i, t6877, t6878, t6879, t6880, t6881, 0i, 0i);
                                                                                 let t6882 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 340u));
                                                                                 l27 = t6882;
                                                                                 let t6883 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 336u));
@@ -43437,8 +43437,8 @@
                                                                             let t6887 = l101 + t6886;
                                                                             let t6888 = t6887 / l138;
                                                                             l25 = t6888;
-                                                                            let t6889 = shader_34(l25, 0.0f, l4, l4);
-                                                                            let t6890 = shader_37(t6889, 0x1.0p0f, l4, l4);
+                                                                            let t6889 = shader_34(l25, 0.0f, 0i, 0i);
+                                                                            let t6890 = shader_37(t6889, 0x1.0p0f, 0i, 0i);
                                                                             l27 = t6890;
                                                                             let t6891 = bitcast<i32>(bitcast<u32>(l4) + 312u);
                                                                             let t6892 = l136 * l36;
@@ -43450,12 +43450,12 @@
                                                                             let t6898 = l136 * l38;
                                                                             let t6899 = l100 + t6898;
                                                                             let t6900 = t6899 / l138;
-                                                                            shader_49(t6891, t6894, t6897, t6900, l4, l4);
+                                                                            shader_49(t6891, t6894, t6897, t6900, 0i, 0i);
                                                                             let t6901 = bitcast<i32>(bitcast<u32>(l4) + 296u);
                                                                             let t6902 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 312u));
                                                                             let t6903 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 316u));
                                                                             let t6904 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 320u));
-                                                                            shader_44(t6901, t6902, t6903, t6904, l25, l4, l4);
+                                                                            shader_44(t6901, t6902, t6903, t6904, l25, 0i, 0i);
                                                                             let t6905 = bitcast<i32>(bitcast<u32>(l4) + 280u);
                                                                             let t6906 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 296u));
                                                                             l36 = t6906;
@@ -43478,7 +43478,7 @@
                                                                             l36 = t6918;
                                                                             let t6919 = i32(l27 < l36);
                                                                             let t6920 = select(l36, l27, t6919 != 0i);
-                                                                            shader_44(t6905, t6910, t6915, t6920, l27, l4, l4);
+                                                                            shader_44(t6905, t6910, t6915, t6920, l27, 0i, 0i);
                                                                             let t6921 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 288u));
                                                                             l27 = t6921;
                                                                             let t6922 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 284u));
@@ -43533,7 +43533,7 @@
                                                                         break;
                                                                     }
                                                                     let t6945 = bitcast<i32>(bitcast<u32>(l4) + 168u);
-                                                                    shader_49(t6945, l144, l191, l192, l4, l4);
+                                                                    shader_49(t6945, l144, l191, l192, 0i, 0i);
                                                                     let t6946 = bitcast<i32>(bitcast<u32>(l4) + 152u);
                                                                     let t6947 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 168u));
                                                                     let t6948 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 172u));
@@ -43546,7 +43546,7 @@
                                                                     let t6954 = vec2<u32>(t6952.x ^ t6953.x, t6952.y ^ t6953.y);
                                                                     let t6955 = shader_f32_convert_i64_s(t6954);
                                                                     let t6956 = l193 / t6955;
-                                                                    shader_44(t6946, t6947, t6948, t6949, t6956, l4, l4);
+                                                                    shader_44(t6946, t6947, t6948, t6949, t6956, 0i, 0i);
                                                                     let t6957 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 164u));
                                                                     l27 = t6957;
                                                                     let t6958 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 160u));
@@ -43657,16 +43657,16 @@
                                     if (shader_target != 0u) {
                                         break;
                                     }
-                                    let t6970 = shader_34(l128, 0.0f, l4, l4);
-                                    let t6971 = shader_37(t6970, 0x1.0p0f, l4, l4);
+                                    let t6970 = shader_34(l128, 0.0f, 0i, 0i);
+                                    let t6971 = shader_37(t6970, 0x1.0p0f, 0i, 0i);
                                     l27 = t6971;
                                     let t6972 = bitcast<i32>(bitcast<u32>(l4) + 648u);
-                                    shader_49(t6972, l131, l130, l129, l4, l4);
+                                    shader_49(t6972, l131, l130, l129, 0i, 0i);
                                     let t6973 = bitcast<i32>(bitcast<u32>(l4) + 632u);
                                     let t6974 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 648u));
                                     let t6975 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 652u));
                                     let t6976 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 656u));
-                                    shader_44(t6973, t6974, t6975, t6976, l128, l4, l4);
+                                    shader_44(t6973, t6974, t6975, t6976, l128, 0i, 0i);
                                     let t6977 = bitcast<i32>(bitcast<u32>(l4) + 616u);
                                     let t6978 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 632u));
                                     l36 = t6978;
@@ -43689,7 +43689,7 @@
                                     l36 = t6990;
                                     let t6991 = i32(l27 < l36);
                                     let t6992 = select(l36, l27, t6991 != 0i);
-                                    shader_44(t6977, t6982, t6987, t6992, l27, l4, l4);
+                                    shader_44(t6977, t6982, t6987, t6992, l27, 0i, 0i);
                                     let t6993 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 628u));
                                     l27 = t6993;
                                     let t6994 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 624u));
@@ -43742,12 +43742,12 @@
                             break;
                         }
                         let t7007 = bitcast<i32>(bitcast<u32>(l4) + 40u);
-                        shader_49(t7007, l74, l75, l76, l4, l4);
+                        shader_49(t7007, l74, l75, l76, 0i, 0i);
                         let t7008 = bitcast<i32>(bitcast<u32>(l4) + 24u);
                         let t7009 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 40u));
                         let t7010 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 44u));
                         let t7011 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 48u));
-                        shader_44(t7008, t7009, t7010, t7011, l77, l4, l4);
+                        shader_44(t7008, t7009, t7010, t7011, l77, 0i, 0i);
                         let t7012 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 36u));
                         l27 = t7012;
                         let t7013 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 32u));
@@ -43821,7 +43821,7 @@
                                 shader_target = 0u;
                             }
                             let t7042 = bitcast<i32>(bitcast<u32>(l4) + 16u);
-                            shader_66(t7042, l38, l37, l36, l27, l4, l4);
+                            shader_66(t7042, l38, l37, l36, l27, 0i, 0i);
                             let t7043 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 16u), shader_load_stack(bitcast<u32>(l4) + 20u));
                             heap[dispatch.bases[0u].x + (bitcast<u32>(l54) >> 2u)] = t7043.x;
                             heap[dispatch.bases[0u].x + ((bitcast<u32>(l54) >> 2u) + 1u)] = t7043.y;
@@ -43833,7 +43833,7 @@
                             break;
                         }
                         let t7044 = bitcast<i32>(bitcast<u32>(l4) + 8u);
-                        shader_66(t7044, l38, l37, l36, l27, l4, l4);
+                        shader_66(t7044, l38, l37, l36, l27, 0i, 0i);
                         let t7045 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 8u), shader_load_stack(bitcast<u32>(l4) + 12u));
                         heap[dispatch.bases[0u].x + (bitcast<u32>(l54) >> 2u)] = t7045.x;
                         heap[dispatch.bases[0u].x + ((bitcast<u32>(l54) >> 2u) + 1u)] = t7045.y;
@@ -43849,7 +43849,7 @@
                 fn shader_135_1(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_136_1(l0, l1, l1, l1);
+                    shader_136_1(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -44105,14 +44105,14 @@
                     let t6 = vec2<u32>(bitcast<u32>(l1), 0u);
                     let t7 = vec2<u32>(t5.x | t6.x, t5.y | t6.y);
                     let t8 = vec2<u32>(bitcast<u32>(l3), 0u);
-                    shader_68(t3, l4, l5, t7, t8, l8, l8);
+                    shader_68(t3, l4, l5, t7, t8, 0i, 0i);
                     let t9 = vec2<u32>(shader_load_stack(bitcast<u32>(l8) + 24u), shader_load_stack(bitcast<u32>(l8) + 28u));
                     l9 = t9;
                     let t10 = vec2<u32>(shader_load_stack(bitcast<u32>(l8) + 16u), shader_load_stack(bitcast<u32>(l8) + 20u));
                     l10 = t10;
                     l5 = vec2<u32>(0u, 0u);
                     loop {
-                        shader_68(l8, l10, l9, l5, vec2<u32>(0u, 0u), l8, l8);
+                        shader_68(l8, l10, l9, l5, vec2<u32>(0u, 0u), 0i, 0i);
                         let t11 = shader_i64_add(l5, vec2<u32>(1u, 0u));
                         l5 = t11;
                         let t12 = vec2<u32>(shader_load_stack(bitcast<u32>(l8)), shader_load_stack(bitcast<u32>(l8) + 4u));
@@ -44243,7 +44243,7 @@
                         let t25 = bitcast<i32>(bitcast<u32>(l11) - bitcast<u32>(t24));
                         let t26 = bitcast<i32>(bitcast<u32>(t25) + bitcast<u32>(l7));
                         let t27 = bitcast<i32>(bitcast<u32>(l9) + bitcast<u32>(l8));
-                        shader_67(l3, t22, t26, t27, l4, l5, l3, l3);
+                        shader_67(l3, t22, t26, t27, l4, l5, 0i, 0i);
                         let t28 = bitcast<i32>(shader_load_stack(bitcast<u32>(l3) + 8u));
                         l10 = t28;
                         let t29 = bitcast<i32>(shader_load_stack(bitcast<u32>(l3) + 4u));
@@ -44267,7 +44267,7 @@
                 fn shader_78_1_2_3(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_79_1_2_3(l0, l0, l0);
+                    shader_79_1_2_3(l0, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -44876,7 +44876,7 @@
                             let t74 = t72 + t73;
                             l25 = t74;
                             let t75 = l25 / l27;
-                            shader_70(t42, t66, t75, l4, l4);
+                            shader_70(t42, t66, t75, 0i, 0i);
                             let t76 = bitcast<f32>(l7);
                             l24 = t76;
                             loop {
@@ -44888,7 +44888,7 @@
                                 let t79 = bitcast<i32>(bitcast<u32>(l4) + 112u);
                                 let t80 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 128u), shader_load_stack(bitcast<u32>(l4) + 132u));
                                 let t81 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 136u), shader_load_stack(bitcast<u32>(l4) + 140u));
-                                shader_68(t79, l17, l23, t80, t81, l4, l4);
+                                shader_68(t79, l17, l23, t80, t81, 0i, 0i);
                                 let t82 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 112u), shader_load_stack(bitcast<u32>(l4) + 116u));
                                 let t83 = shader_i64_shr_u(t82, vec2<u32>(40u, 0u).x);
                                 let t84 = shader_f32_convert_i64_u(t83);
@@ -44904,7 +44904,7 @@
                             }
                             let t92 = bitcast<i32>(bitcast<u32>(l4) + 96u);
                             let t93 = l22 * l24;
-                            shader_59(t92, l18, l21, l20, l19, t93, l4, l4);
+                            shader_59(t92, l18, l21, l20, l19, t93, 0i, 0i);
                             let t94 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 108u));
                             l19 = t94;
                             let t95 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 104u));
@@ -44932,7 +44932,7 @@
                             l22 = t106;
                             let t107 = l26 / l22;
                             let t108 = l25 / l22;
-                            shader_70(t105, t107, t108, l4, l4);
+                            shader_70(t105, t107, t108, 0i, 0i);
                             let t109 = bitcast<f32>(l7);
                             l24 = t109;
                             l22 = 0.0f;
@@ -44945,7 +44945,7 @@
                                 let t112 = bitcast<i32>(bitcast<u32>(l4) + 80u);
                                 let t113 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 152u), shader_load_stack(bitcast<u32>(l4) + 156u));
                                 let t114 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 160u), shader_load_stack(bitcast<u32>(l4) + 164u));
-                                shader_68(t112, l17, l23, t113, t114, l4, l4);
+                                shader_68(t112, l17, l23, t113, t114, 0i, 0i);
                                 let t115 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 80u), shader_load_stack(bitcast<u32>(l4) + 84u));
                                 let t116 = shader_i64_shr_u(t115, vec2<u32>(40u, 0u).x);
                                 let t117 = shader_f32_convert_i64_u(t116);
@@ -44961,7 +44961,7 @@
                             }
                             let t125 = bitcast<i32>(bitcast<u32>(l4) + 64u);
                             let t126 = l22 * l24;
-                            shader_59(t125, l18, l21, l20, l19, t126, l4, l4);
+                            shader_59(t125, l18, l21, l20, l19, t126, 0i, 0i);
                             let t127 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 76u));
                             l19 = t127;
                             let t128 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 72u));
@@ -44989,7 +44989,7 @@
                             l22 = t139;
                             let t140 = l26 / l22;
                             let t141 = l25 / l22;
-                            shader_70(t138, t140, t141, l4, l4);
+                            shader_70(t138, t140, t141, 0i, 0i);
                             let t142 = bitcast<f32>(l7);
                             l24 = t142;
                             l22 = 0.0f;
@@ -45002,7 +45002,7 @@
                                 let t145 = bitcast<i32>(bitcast<u32>(l4) + 48u);
                                 let t146 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 176u), shader_load_stack(bitcast<u32>(l4) + 180u));
                                 let t147 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 184u), shader_load_stack(bitcast<u32>(l4) + 188u));
-                                shader_68(t145, l17, l23, t146, t147, l4, l4);
+                                shader_68(t145, l17, l23, t146, t147, 0i, 0i);
                                 let t148 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 48u), shader_load_stack(bitcast<u32>(l4) + 52u));
                                 let t149 = shader_i64_shr_u(t148, vec2<u32>(40u, 0u).x);
                                 let t150 = shader_f32_convert_i64_u(t149);
@@ -45018,7 +45018,7 @@
                             }
                             let t158 = bitcast<i32>(bitcast<u32>(l4) + 32u);
                             let t159 = l22 * l24;
-                            shader_59(t158, l18, l21, l20, l19, t159, l4, l4);
+                            shader_59(t158, l18, l21, l20, l19, t159, 0i, 0i);
                             let t160 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 44u));
                             l19 = t160;
                             let t161 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 40u));
@@ -45046,7 +45046,7 @@
                             l22 = t172;
                             let t173 = l26 / l22;
                             let t174 = l25 / l22;
-                            shader_70(t171, t173, t174, l4, l4);
+                            shader_70(t171, t173, t174, 0i, 0i);
                             let t175 = bitcast<f32>(l7);
                             l24 = t175;
                             l22 = 0.0f;
@@ -45059,7 +45059,7 @@
                                 let t178 = bitcast<i32>(bitcast<u32>(l4) + 16u);
                                 let t179 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 200u), shader_load_stack(bitcast<u32>(l4) + 204u));
                                 let t180 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 208u), shader_load_stack(bitcast<u32>(l4) + 212u));
-                                shader_68(t178, l17, l23, t179, t180, l4, l4);
+                                shader_68(t178, l17, l23, t179, t180, 0i, 0i);
                                 let t181 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 16u), shader_load_stack(bitcast<u32>(l4) + 20u));
                                 let t182 = shader_i64_shr_u(t181, vec2<u32>(40u, 0u).x);
                                 let t183 = shader_f32_convert_i64_u(t182);
@@ -45074,7 +45074,7 @@
                                 break;
                             }
                             let t191 = l22 * l24;
-                            shader_59(l4, l18, l21, l20, l19, t191, l4, l4);
+                            shader_59(l4, l18, l21, l20, l19, t191, 0i, 0i);
                             let t192 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                             l19 = t192;
                             let t193 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -45115,7 +45115,7 @@
                 fn shader_76_1_2_3_4_5_6(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_77_1_2_3_4_5_6(l0, l1, l1, l1);
+                    shader_77_1_2_3_4_5_6(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -45671,7 +45671,7 @@
                 fn shader_108_1_2_4(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_109_1_2_4(l0, l1, l1, l1);
+                    shader_109_1_2_4(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -45937,7 +45937,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -46478,9 +46478,9 @@
                                 if (t8 != 0i) {
                                     break;
                                 }
-                                let t9 = shader_184(l2, l10, l10);
+                                let t9 = shader_184(l2, 0i, 0i);
                                 l15 = t9;
-                                let t10 = shader_184(l3, l10, l10);
+                                let t10 = shader_184(l3, 0i, 0i);
                                 l16 = t10;
                                 let t11 = bitcast<i32>(bitcast<u32>(l10) + 8u);
                                 let t12 = shader_f32_convert_i64_s(l15);
@@ -46494,7 +46494,7 @@
                                 l11 = t17;
                                 let t18 = i32(l11 >= -0x1.0p30f);
                                 let t19 = select(-0x1.0p30f, l11, t18 != 0i);
-                                let t20 = shader_118(t11, t19, l10, l10);
+                                let t20 = shader_118(t11, t19, 0i, 0i);
                                 let t21 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 12u));
                                 let t22 = i32(t21 == 1i);
                                 if (t22 != 0i) {
@@ -46514,7 +46514,7 @@
                                 l11 = t29;
                                 let t30 = i32(l11 >= -0x1.0p30f);
                                 let t31 = select(-0x1.0p30f, l11, t30 != 0i);
-                                let t32 = shader_118(l10, t31, l10, l10);
+                                let t32 = shader_118(l10, t31, 0i, 0i);
                                 let t33 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 4u));
                                 let t34 = i32(t33 == 1i);
                                 if (t34 != 0i) {
@@ -47202,7 +47202,7 @@
                         let t128 = vec2<u32>(t126.x ^ t127.x, t126.y ^ t127.y);
                         let t129 = shader_f32_convert_i64_s(t128);
                         let t130 = t123 + t129;
-                        shader_57(l4, dispatch.bases[1u].w, l17, l18, l19, l20, t115, t130, l4, l4);
+                        shader_57(l4, dispatch.bases[1u].w, l17, l18, l19, l20, t115, t130, 0i, 0i);
                         let t131 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 4u));
                         l39 = t131;
                         let t132 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -47379,7 +47379,7 @@
                 fn shader_164_1_2_5_6_8_9_10_11_12(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_165_1_2_5_6_8_9_10_11_12(l0, l1, l1, l1);
+                    shader_165_1_2_5_6_8_9_10_11_12(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -47906,7 +47906,7 @@
                 fn shader_123_1(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_124_1(l0, l1, l1, l1);
+                    shader_124_1(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -48013,7 +48013,7 @@
                 fn shader_146_1(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_147_1(l0, l1, l1, l1);
+                    shader_147_1(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -48471,7 +48471,7 @@
                             let t73 = sqrt(t72);
                             let t74 = i32(l5 == 1i);
                             let t75 = select(t73, l31, t74 != 0i);
-                            shader_58(l4, dispatch.bases[2u].y, dispatch.bases[2u].z, dispatch.bases[2u].w, 0i, l7, t75, l4, l4);
+                            shader_58(l4, dispatch.bases[2u].y, dispatch.bases[2u].z, dispatch.bases[2u].w, 0i, l7, t75, 0i, 0i);
                             let t76 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                             l31 = t76;
                             let t77 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -48653,7 +48653,7 @@
                 fn shader_94_1_2_5_6_7_8(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_95_1_2_5_6_7_8(l0, l1, l1, l1);
+                    shader_95_1_2_5_6_7_8(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -49617,7 +49617,7 @@
                                             let t12 = i32(l6 < l5);
                                             let t13 = select(l5, l6, t12 != 0i);
                                             let t14 = t9 - t13;
-                                            shader_51(t5, t14, l1, l2, l3, l10, l10);
+                                            shader_51(t5, t14, l1, l2, l3, 0i, 0i);
                                             let t15 = bitcast<i32>(bitcast<u32>(l10) + 32u);
                                             let t16 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 48u));
                                             l6 = t16;
@@ -49640,7 +49640,7 @@
                                             let t30 = l6 + l3;
                                             let t31 = l1 + l3;
                                             let t32 = l2 + l3;
-                                            shader_52(t15, t30, t31, t32, l10, l10);
+                                            shader_52(t15, t30, t31, t32, 0i, 0i);
                                             let t33 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 40u));
                                             l3 = t33;
                                             let t34 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 36u));
@@ -49673,7 +49673,7 @@
                                         let t48 = l4 + l3;
                                         let t49 = l5 + l3;
                                         let t50 = l6 + l3;
-                                        shader_52(t36, t48, t49, t50, l10, l10);
+                                        shader_52(t36, t48, t49, t50, 0i, 0i);
                                         let t51 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 72u));
                                         l3 = t51;
                                         let t52 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 68u));
@@ -49706,7 +49706,7 @@
                                     let t66 = l1 + l6;
                                     let t67 = l2 + l6;
                                     let t68 = l3 + l6;
-                                    shader_52(t54, t66, t67, t68, l10, l10);
+                                    shader_52(t54, t66, t67, t68, 0i, 0i);
                                     let t69 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 88u));
                                     l3 = t69;
                                     let t70 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 84u));
@@ -49723,11 +49723,11 @@
                                 if (shader_target != 0u) {
                                     break;
                                 }
-                                let t72 = shader_53(l1, l4, l7, l10, l10);
+                                let t72 = shader_53(l1, l4, l7, 0i, 0i);
                                 l1 = t72;
-                                let t73 = shader_53(l2, l5, l7, l10, l10);
+                                let t73 = shader_53(l2, l5, l7, 0i, 0i);
                                 l2 = t73;
-                                let t74 = shader_53(l3, l6, l7, l10, l10);
+                                let t74 = shader_53(l3, l6, l7, 0i, 0i);
                                 l3 = t74;
                                 shader_target = 1u;
                                 break;
@@ -49751,7 +49751,7 @@
                             let t82 = i32(l3 < l11);
                             let t83 = select(l11, l3, t82 != 0i);
                             let t84 = t79 - t83;
-                            shader_51(t75, t84, l4, l5, l6, l10, l10);
+                            shader_51(t75, t84, l4, l5, l6, 0i, 0i);
                             let t85 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 16u));
                             l6 = t85;
                             let t86 = l1 * 0x1.333334p-2f;
@@ -49773,7 +49773,7 @@
                             let t99 = l6 + l3;
                             let t100 = l1 + l3;
                             let t101 = l2 + l3;
-                            shader_52(l10, t99, t100, t101, l10, l10);
+                            shader_52(l10, t99, t100, t101, 0i, 0i);
                             let t102 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 8u));
                             l3 = t102;
                             let t103 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 4u));
@@ -49841,7 +49841,7 @@
                         if (t4 != 0i) {
                             break;
                         }
-                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, l11, l11);
+                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, 0i, 0i);
                         let t5 = shader_keep_f32(0x1.0p0f) - l4;
                         l3 = t5;
                         let t6 = l3 * l7;
@@ -50019,7 +50019,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -50769,7 +50769,7 @@
                     let t3 = bitcast<i32>(bitcast<u32>(l14) + 24u);
                     let t4 = l7 * l11;
                     l15 = t4;
-                    shader_46(t3, l15, l4, l5, l14, l14);
+                    shader_46(t3, l15, l4, l5, 0i, 0i);
                     let t5 = bitcast<f32>(shader_load_stack(bitcast<u32>(l14) + 28u));
                     l16 = t5;
                     let t6 = bitcast<f32>(shader_load_stack(bitcast<u32>(l14) + 24u));
@@ -50832,7 +50832,7 @@
                             break;
                         }
                         let t19 = bitcast<i32>(bitcast<u32>(l14) + 8u);
-                        shader_47(t19, l18, l19, l20, l4, l7, l21, l22, l6, l14, l14);
+                        shader_47(t19, l18, l19, l20, l4, l7, l21, l22, l6, 0i, 0i);
                         let t20 = bitcast<f32>(shader_load_stack(bitcast<u32>(l14) + 16u));
                         let t21 = l15 * t20;
                         l11 = t21;
@@ -51978,7 +51978,7 @@
                                                                             let t49 = bitcast<f32>(l18);
                                                                             let t50 = bitcast<f32>(l23);
                                                                             let t51 = bitcast<f32>(l25);
-                                                                            shader_55(l7, t42, t45, t48, l10, t49, t50, t51, l1, l1);
+                                                                            shader_55(l7, t42, t45, t48, l10, t49, t50, t51, 0i, 0i);
                                                                             let t52 = bitcast<i32>(shader_load_stack(bitcast<u32>(l7) + 8u));
                                                                             l15 = t52;
                                                                             let t53 = bitcast<i32>(shader_load_stack(bitcast<u32>(l7) + 4u));
@@ -53245,7 +53245,7 @@
                         let t82 = bitcast<f32>(l18);
                         l43 = t82;
                         let t83 = t81 + l43;
-                        shader_56(t51, dispatch.bases[0u].z, l19, t75, t83, l4, l4);
+                        shader_56(t51, dispatch.bases[0u].z, l19, t75, t83, 0i, 0i);
                         let t84 = bitcast<f32>(l23);
                         l38 = t84;
                         let t85 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1264u));
@@ -53281,7 +53281,7 @@
                         let t104 = shader_i64_shr_u(l49, vec2<u32>(32u, 0u).x);
                         let t105 = bitcast<i32>(t104.x);
                         let t106 = unpack2x16float(bitcast<u32>(t105)).x;
-                        shader_49(t92, t101, t103, t106, l4, l4);
+                        shader_49(t92, t101, t103, t106, 0i, 0i);
                         let t107 = bitcast<i32>(bitcast<u32>(l4) + 1232u);
                         let t108 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1248u));
                         let t109 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1252u));
@@ -53289,7 +53289,7 @@
                         let t111 = shader_i64_shr_u(l49, vec2<u32>(48u, 0u).x);
                         let t112 = bitcast<i32>(t111.x);
                         let t113 = unpack2x16float(bitcast<u32>(t112)).x;
-                        shader_44(t107, t108, t109, t110, t113, l4, l4);
+                        shader_44(t107, t108, t109, t110, t113, 0i, 0i);
                         let t114 = bitcast<f32>(l22);
                         l50 = t114;
                         let t115 = bitcast<i32>(bitcast<u32>(l22) & 8388607u);
@@ -53431,7 +53431,7 @@
                                                     break;
                                                 }
                                                 let t197 = bitcast<i32>(bitcast<u32>(l4) + 1216u);
-                                                shader_56(t197, dispatch.bases[0u].z, l19, l83, l35, l4, l4);
+                                                shader_56(t197, dispatch.bases[0u].z, l19, l83, l35, 0i, 0i);
                                                 let t198 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1216u));
                                                 l38 = t198;
                                                 let t199 = i32(l38 > 0.0f);
@@ -53593,7 +53593,7 @@
                                 let t250 = l81 + l63;
                                 l92 = t250;
                                 let t251 = bitcast<f32>(bitcast<u32>(l88) & 2147483647u);
-                                let t252 = shader_37(t251, 0x1.0p0f, l4, l4);
+                                let t252 = shader_37(t251, 0x1.0p0f, 0i, 0i);
                                 l50 = t252;
                                 let t253 = bitcast<i32>(heap[dispatch.bases[1u].x + 8u]);
                                 let t254 = bitcast<i32>(heap[dispatch.bases[1u].x + 9u]);
@@ -53703,7 +53703,7 @@
                                         let t295 = bitcast<i32>(heap[dispatch.bases[1u].x + 35u]);
                                         l15 = t295;
                                         let t296 = bitcast<i32>(bitcast<u32>(l4) + 1360u);
-                                        shader_41(t296, l4, l4);
+                                        shader_41(t296, 0i, 0i);
                                         let t297 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1388u));
                                         l98 = t297;
                                         let t298 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1384u));
@@ -53747,7 +53747,7 @@
                                         let t317 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1440u));
                                         l16 = t317;
                                         let t318 = bitcast<i32>(bitcast<u32>(l4) + 1456u);
-                                        shader_41(t318, l4, l4);
+                                        shader_41(t318, 0i, 0i);
                                         shader_store_byte(bitcast<u32>(l4) + 1344u, bitcast<u32>(l16));
                                         let t319 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1536u));
                                         shader_store_byte(bitcast<u32>(l4) + 1328u, bitcast<u32>(t319));
@@ -53878,7 +53878,7 @@
                                                 break;
                                             }
                                             let t372 = bitcast<i32>(bitcast<u32>(l4) + 1552u);
-                                            shader_41(t372, l4, l4);
+                                            shader_41(t372, 0i, 0i);
                                             let t373 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1632u));
                                             shader_store_byte(bitcast<u32>(l4) + 1312u, bitcast<u32>(t373));
                                             let t374 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1580u));
@@ -53922,7 +53922,7 @@
                                             let t393 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1584u));
                                             l158 = t393;
                                             l86 = 0x1.0p0f;
-                                            let t394 = shader_36(l35, 0x1.0p0f, l4, l4);
+                                            let t394 = shader_36(l35, 0x1.0p0f, 0i, 0i);
                                             l159 = t394;
                                             shader_local6[0u] = 0u;
                                             shader_local6[1u] = 0u;
@@ -54168,13 +54168,13 @@
                                                                                                 l164 = t413;
                                                                                                 loop {
                                                                                                     let t414 = bitcast<f32>(bitcast<u32>(l35) ^ 2147483648u);
-                                                                                                    let t415 = shader_34(t414, 0.0f, l4, l4);
-                                                                                                    let t416 = shader_37(t415, 0x1.0p0f, l4, l4);
+                                                                                                    let t415 = shader_34(t414, 0.0f, 0i, 0i);
+                                                                                                    let t416 = shader_37(t415, 0x1.0p0f, 0i, 0i);
                                                                                                     let t417 = select(0x1.0p0f, l159, l0 != 0i);
                                                                                                     l160 = t417;
                                                                                                     let t418 = select(l159, 0x1.0p0f, l0 != 0i);
                                                                                                     l165 = t418;
-                                                                                                    let t419 = shader_137(t416, l160, l165, l4, l4);
+                                                                                                    let t419 = shader_137(t416, l160, l165, 0i, 0i);
                                                                                                     l87 = t419;
                                                                                                     let t420 = shader_keep_f32(0x1.0p0f) - l87;
                                                                                                     let t421 = l86 * t420;
@@ -54185,7 +54185,7 @@
                                                                                                         break;
                                                                                                     }
                                                                                                     let t424 = bitcast<i32>(bitcast<u32>(l4) + 1200u);
-                                                                                                    shader_138(t424, l85, l50, l38, l84, l82, l81, l160, l165, l4, l4);
+                                                                                                    shader_138(t424, l85, l50, l38, l84, l82, l81, l160, l165, 0i, 0i);
                                                                                                     let t425 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1212u));
                                                                                                     let t426 = i32(t425 == 1i);
                                                                                                     if (t426 != 0i) {
@@ -55625,7 +55625,7 @@
                                                                                                                             let t1613 = bitcast<f32>(t1612);
                                                                                                                             let t1614 = t1613 - l163;
                                                                                                                             let t1615 = t1614 / l38;
-                                                                                                                            let t1616 = shader_34(t1615, 0.0f, l4, l4);
+                                                                                                                            let t1616 = shader_34(t1615, 0.0f, 0i, 0i);
                                                                                                                             l35 = t1616;
                                                                                                                             let t1617 = l35 * l85;
                                                                                                                             let t1618 = t1617 + l161;
@@ -55741,8 +55741,8 @@
                                                                                                                         l161 = 0.0f;
                                                                                                                         l166 = 0.0f;
                                                                                                                         let t1678 = l38 / -0x1.333334p-3f;
-                                                                                                                        let t1679 = shader_34(t1678, 0.0f, l4, l4);
-                                                                                                                        let t1680 = shader_37(t1679, 0x1.0p0f, l4, l4);
+                                                                                                                        let t1679 = shader_34(t1678, 0.0f, 0i, 0i);
+                                                                                                                        let t1680 = shader_37(t1679, 0x1.0p0f, 0i, 0i);
                                                                                                                         l35 = t1680;
                                                                                                                         let t1681 = l35 * l35;
                                                                                                                         let t1682 = l35 + l35;
@@ -55798,7 +55798,7 @@
                                                                                                                     shader_store_stack(bitcast<u32>(l4) + 1832u, bitcast<u32>(l0));
                                                                                                                     let t1699 = bitcast<i32>(bitcast<u32>(l4) + 1184u);
                                                                                                                     let t1700 = bitcast<i32>(bitcast<u32>(l4) + 1832u);
-                                                                                                                    shader_71(t1699, l85, l50, l38, 0.0f, t1700, l4);
+                                                                                                                    shader_71(t1699, l85, l50, l38, 0.0f, t1700, 0i);
                                                                                                                     let t1701 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1192u));
                                                                                                                     l82 = t1701;
                                                                                                                     let t1702 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1188u));
@@ -55968,7 +55968,7 @@
                                                                                                                 shader_store_byte(bitcast<u32>(l4) + 1828u, 1u);
                                                                                                                 let t1770 = bitcast<i32>(bitcast<u32>(l4) + 1168u);
                                                                                                                 let t1771 = bitcast<i32>(bitcast<u32>(l4) + 1756u);
-                                                                                                                shader_72(t1770, l85, l50, l38, t1771, l4);
+                                                                                                                shader_72(t1770, l85, l50, l38, t1771, 0i);
                                                                                                                 loop {
                                                                                                                     let t1772 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1176u));
                                                                                                                     let t1773 = i32(t1772 == 1i);
@@ -55982,7 +55982,7 @@
                                                                                                                     let t1777 = bitcast<f32>(t1776);
                                                                                                                     l81 = t1777;
                                                                                                                     let t1778 = bitcast<i32>(bitcast<u32>(l4) + 1756u);
-                                                                                                                    let t1779 = shader_73(l84, l81, 0.0f, t1778, l4);
+                                                                                                                    let t1779 = shader_73(l84, l81, 0.0f, t1778, 0i);
                                                                                                                     l35 = t1779;
                                                                                                                     let t1780 = i32(l35 > 0.0f);
                                                                                                                     let t1781 = i32(t1780 == 0i);
@@ -56001,10 +56001,10 @@
                                                                                                                         l163 = t1786;
                                                                                                                         let t1787 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1812u));
                                                                                                                         l161 = t1787;
-                                                                                                                        let t1788 = shader_74(l84, t1784, t1785, l163, l161, l4, l4);
+                                                                                                                        let t1788 = shader_74(l84, t1784, t1785, l163, l161, 0i, 0i);
                                                                                                                         let t1789 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1808u));
                                                                                                                         let t1790 = bitcast<f32>(l20);
-                                                                                                                        let t1791 = shader_74(l81, t1789, t1790, l163, l161, l4, l4);
+                                                                                                                        let t1791 = shader_74(l81, t1789, t1790, l163, l161, 0i, 0i);
                                                                                                                         let t1792 = t1788 * t1791;
                                                                                                                         let t1793 = l35 * t1792;
                                                                                                                         l35 = t1793;
@@ -56061,12 +56061,12 @@
                                                                                                             break;
                                                                                                         }
                                                                                                         let t1811 = bitcast<i32>(bitcast<u32>(l4) + 1152u);
-                                                                                                        shader_49(t1811, l160, l87, l82, l4, l4);
+                                                                                                        shader_49(t1811, l160, l87, l82, 0i, 0i);
                                                                                                         let t1812 = bitcast<i32>(bitcast<u32>(l4) + 1136u);
                                                                                                         let t1813 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1152u));
                                                                                                         let t1814 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1156u));
                                                                                                         let t1815 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1160u));
-                                                                                                        shader_44(t1812, t1813, t1814, t1815, 0x1.0p0f, l4, l4);
+                                                                                                        shader_44(t1812, t1813, t1814, t1815, 0x1.0p0f, 0i, 0i);
                                                                                                         l0 = 1i;
                                                                                                         let t1816 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1148u));
                                                                                                         l166 = t1816;
@@ -56189,7 +56189,7 @@
                                                                                                                     let t1859 = vec2<u32>(t1857.x ^ t1858.x, t1857.y ^ t1858.y);
                                                                                                                     let t1860 = shader_f32_convert_i64_s(t1859);
                                                                                                                     let t1861 = t1860 + 0x1.0p-1f;
-                                                                                                                    let t1862 = shader_34(l168, t1861, l4, l4);
+                                                                                                                    let t1862 = shader_34(l168, t1861, 0i, 0i);
                                                                                                                     let t1863 = l22 >> (31u & 31u);
                                                                                                                     l30 = t1863;
                                                                                                                     let t1864 = bitcast<i32>(bitcast<u32>(l22) ^ bitcast<u32>(l30));
@@ -56198,7 +56198,7 @@
                                                                                                                     let t1867 = vec2<u32>(t1865.x ^ t1866.x, t1865.y ^ t1866.y);
                                                                                                                     let t1868 = shader_f32_convert_i64_s(t1867);
                                                                                                                     let t1869 = t1868 + -0x1.0p-1f;
-                                                                                                                    let t1870 = shader_37(t1862, t1869, l4, l4);
+                                                                                                                    let t1870 = shader_37(t1862, t1869, 0i, 0i);
                                                                                                                     l164 = t1870;
                                                                                                                     let t1871 = l1 >> (31u & 31u);
                                                                                                                     l30 = t1871;
@@ -56208,7 +56208,7 @@
                                                                                                                     let t1875 = vec2<u32>(t1873.x ^ t1874.x, t1873.y ^ t1874.y);
                                                                                                                     let t1876 = shader_f32_convert_i64_s(t1875);
                                                                                                                     let t1877 = t1876 + 0x1.0p-1f;
-                                                                                                                    let t1878 = shader_34(l165, t1877, l4, l4);
+                                                                                                                    let t1878 = shader_34(l165, t1877, 0i, 0i);
                                                                                                                     let t1879 = l24 >> (31u & 31u);
                                                                                                                     l30 = t1879;
                                                                                                                     let t1880 = bitcast<i32>(bitcast<u32>(l24) ^ bitcast<u32>(l30));
@@ -56217,7 +56217,7 @@
                                                                                                                     let t1883 = vec2<u32>(t1881.x ^ t1882.x, t1881.y ^ t1882.y);
                                                                                                                     let t1884 = shader_f32_convert_i64_s(t1883);
                                                                                                                     let t1885 = t1884 + -0x1.0p-1f;
-                                                                                                                    let t1886 = shader_37(t1878, t1885, l4, l4);
+                                                                                                                    let t1886 = shader_37(t1878, t1885, 0i, 0i);
                                                                                                                     l169 = t1886;
                                                                                                                     loop {
                                                                                                                         loop {
@@ -56260,9 +56260,9 @@
                                                                                                                         l84 = t1901;
                                                                                                                         let t1902 = t1895 / l84;
                                                                                                                         let t1903 = t1902 + -0x1.0p-1f;
-                                                                                                                        let t1904 = shader_34(t1903, -0x1.0p0f, l4, l4);
+                                                                                                                        let t1904 = shader_34(t1903, -0x1.0p0f, 0i, 0i);
                                                                                                                         let t1905 = f32(bitcast<u32>(l28));
-                                                                                                                        let t1906 = shader_37(t1904, t1905, l4, l4);
+                                                                                                                        let t1906 = shader_37(t1904, t1905, 0i, 0i);
                                                                                                                         l35 = t1906;
                                                                                                                         let t1907 = l31 >> (31u & 31u);
                                                                                                                         l30 = t1907;
@@ -56274,9 +56274,9 @@
                                                                                                                         let t1913 = l169 - t1912;
                                                                                                                         let t1914 = t1913 / l84;
                                                                                                                         let t1915 = t1914 + -0x1.0p-1f;
-                                                                                                                        let t1916 = shader_34(t1915, -0x1.0p0f, l4, l4);
+                                                                                                                        let t1916 = shader_34(t1915, -0x1.0p0f, 0i, 0i);
                                                                                                                         let t1917 = f32(bitcast<u32>(l25));
-                                                                                                                        let t1918 = shader_37(t1916, t1917, l4, l4);
+                                                                                                                        let t1918 = shader_37(t1916, t1917, 0i, 0i);
                                                                                                                         l81 = t1918;
                                                                                                                         let t1919 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                                                         let t1920 = floor(l35);
@@ -56286,7 +56286,7 @@
                                                                                                                         l82 = t1922;
                                                                                                                         let t1923 = i32(l82 >= -0x1.0p30f);
                                                                                                                         let t1924 = select(-0x1.0p30f, l82, t1923 != 0i);
-                                                                                                                        let t1925 = shader_118(t1919, t1924, l4, l4);
+                                                                                                                        let t1925 = shader_118(t1919, t1924, 0i, 0i);
                                                                                                                         loop {
                                                                                                                             loop {
                                                                                                                                 let t1926 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
@@ -56304,7 +56304,7 @@
                                                                                                                                 l164 = t1932;
                                                                                                                                 let t1933 = i32(l164 >= -0x1.0p30f);
                                                                                                                                 let t1934 = select(-0x1.0p30f, l164, t1933 != 0i);
-                                                                                                                                let t1935 = shader_118(t1929, t1934, l4, l4);
+                                                                                                                                let t1935 = shader_118(t1929, t1934, 0i, 0i);
                                                                                                                                 loop {
                                                                                                                                     let t1936 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                                                                     let t1937 = i32(t1936 == 1i);
@@ -56716,13 +56716,13 @@
                                                                                                                         }
                                                                                                                         let t2088 = l168 - l60;
                                                                                                                         let t2089 = t2088 + -0x1.0p-1f;
-                                                                                                                        let t2090 = shader_34(t2089, -0x1.0p0f, l4, l4);
-                                                                                                                        let t2091 = shader_37(t2090, l71, l4, l4);
+                                                                                                                        let t2090 = shader_34(t2089, -0x1.0p0f, 0i, 0i);
+                                                                                                                        let t2091 = shader_37(t2090, l71, 0i, 0i);
                                                                                                                         l164 = t2091;
                                                                                                                         let t2092 = l165 - l61;
                                                                                                                         let t2093 = t2092 + -0x1.0p-1f;
-                                                                                                                        let t2094 = shader_34(t2093, -0x1.0p0f, l4, l4);
-                                                                                                                        let t2095 = shader_37(t2094, l70, l4, l4);
+                                                                                                                        let t2094 = shader_34(t2093, -0x1.0p0f, 0i, 0i);
+                                                                                                                        let t2095 = shader_37(t2094, l70, 0i, 0i);
                                                                                                                         l170 = t2095;
                                                                                                                         let t2096 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                                                         let t2097 = floor(l164);
@@ -56732,7 +56732,7 @@
                                                                                                                         l171 = t2099;
                                                                                                                         let t2100 = i32(l171 >= -0x1.0p30f);
                                                                                                                         let t2101 = select(-0x1.0p30f, l171, t2100 != 0i);
-                                                                                                                        let t2102 = shader_118(t2096, t2101, l4, l4);
+                                                                                                                        let t2102 = shader_118(t2096, t2101, 0i, 0i);
                                                                                                                         let t2103 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                                                         let t2104 = i32(t2103 == 1i);
                                                                                                                         if (t2104 != 0i) {
@@ -56749,7 +56749,7 @@
                                                                                                                         l172 = t2109;
                                                                                                                         let t2110 = i32(l172 >= -0x1.0p30f);
                                                                                                                         let t2111 = select(-0x1.0p30f, l172, t2110 != 0i);
-                                                                                                                        let t2112 = shader_118(t2106, t2111, l4, l4);
+                                                                                                                        let t2112 = shader_118(t2106, t2111, 0i, 0i);
                                                                                                                         let t2113 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                                                         let t2114 = i32(t2113 == 1i);
                                                                                                                         if (t2114 != 0i) {
@@ -57061,7 +57061,7 @@
                                                                                                                     if (shader_target != 0u) {
                                                                                                                         break;
                                                                                                                     }
-                                                                                                                    let t2253 = shader_34(l93, 0.0f, l4, l4);
+                                                                                                                    let t2253 = shader_34(l93, 0.0f, 0i, 0i);
                                                                                                                     l172 = t2253;
                                                                                                                     let t2254 = l35 - l171;
                                                                                                                     let t2255 = l172 * t2254;
@@ -57129,9 +57129,9 @@
                                                                                                                     let t2279 = t2277 + t2278;
                                                                                                                     let t2280 = l82 * 0x1.27bb3p-4f;
                                                                                                                     let t2281 = t2279 + t2280;
-                                                                                                                    let t2282 = shader_34(l35, 0.0f, l4, l4);
+                                                                                                                    let t2282 = shader_34(l35, 0.0f, 0i, 0i);
                                                                                                                     let t2283 = bitcast<i32>(bitcast<u32>(l4) + 1308u);
-                                                                                                                    shader_61(t2276, l84, l81, l82, l171, l169, l164, l170, t2281, t2282, l4, t2283);
+                                                                                                                    shader_61(t2276, l84, l81, l82, l171, l169, 0.0f, 0.0f, t2281, t2282, 0i, 0i);
                                                                                                                     let t2284 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1128u));
                                                                                                                     l82 = t2284;
                                                                                                                     shader_store_stack(bitcast<u32>(l4) + 1300u, bitcast<u32>(l82));
@@ -57200,7 +57200,7 @@
                                                                                                                         l172 = t2307;
                                                                                                                         let t2308 = l172 * 0x1.a57212p-5f;
                                                                                                                         let t2309 = t2302 + t2308;
-                                                                                                                        let t2310 = shader_34(t2309, 0.0f, l4, l4);
+                                                                                                                        let t2310 = shader_34(t2309, 0.0f, 0i, 0i);
                                                                                                                         let t2311 = pow(t2310, shader_keep_f32(0x1.555556p-2f));
                                                                                                                         l173 = t2311;
                                                                                                                         let t2312 = l173 * 0x1.a86968p-6f;
@@ -57209,7 +57209,7 @@
                                                                                                                         let t2315 = t2313 + t2314;
                                                                                                                         let t2316 = l172 * 0x1.b7e5ep-4f;
                                                                                                                         let t2317 = t2315 + t2316;
-                                                                                                                        let t2318 = shader_34(t2317, 0.0f, l4, l4);
+                                                                                                                        let t2318 = shader_34(t2317, 0.0f, 0i, 0i);
                                                                                                                         let t2319 = pow(t2318, shader_keep_f32(0x1.555556p-2f));
                                                                                                                         l174 = t2319;
                                                                                                                         let t2320 = l174 * 0x1.90c776p-1f;
@@ -57219,7 +57219,7 @@
                                                                                                                         let t2324 = t2322 + t2323;
                                                                                                                         let t2325 = l172 * 0x1.428c92p-1f;
                                                                                                                         let t2326 = t2324 + t2325;
-                                                                                                                        let t2327 = shader_34(t2326, 0.0f, l4, l4);
+                                                                                                                        let t2327 = shader_34(t2326, 0.0f, 0i, 0i);
                                                                                                                         let t2328 = pow(t2327, shader_keep_f32(0x1.555556p-2f));
                                                                                                                         l169 = t2328;
                                                                                                                         let t2329 = l169 * -0x1.9e0acp-1f;
@@ -57260,22 +57260,22 @@
                                                                                                                     let t2348 = bitcast<i32>(bitcast<u32>(l4) + 1284u);
                                                                                                                     let t2349 = l170 * l164;
                                                                                                                     let t2350 = l169 + t2349;
-                                                                                                                    let t2351 = shader_75(t2347, t2348, t2350, l171, l172, l4, l4);
+                                                                                                                    let t2351 = shader_75(t2347, t2348, t2350, l171, l172, 0i, 0i);
                                                                                                                     let t2352 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1288u));
                                                                                                                     let t2353 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1284u));
-                                                                                                                    shader_49(t2346, t2351, t2352, t2353, l4, l4);
+                                                                                                                    shader_49(t2346, t2351, t2352, t2353, 0i, 0i);
                                                                                                                     let t2354 = bitcast<i32>(bitcast<u32>(l4) + 1088u);
                                                                                                                     let t2355 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1104u));
                                                                                                                     let t2356 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1108u));
                                                                                                                     let t2357 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1112u));
                                                                                                                     let t2358 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                                                     let t2359 = bitcast<i32>(bitcast<u32>(l4) + 1308u);
-                                                                                                                    shader_60(t2354, t2355, t2356, t2357, t2358, l4, t2359);
+                                                                                                                    shader_60(t2354, t2355, t2356, t2357, t2358, 0i, 0i);
                                                                                                                     let t2360 = bitcast<i32>(bitcast<u32>(l4) + 1072u);
                                                                                                                     let t2361 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1088u));
                                                                                                                     let t2362 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1092u));
                                                                                                                     let t2363 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1096u));
-                                                                                                                    shader_44(t2360, t2361, t2362, t2363, l35, l4, l4);
+                                                                                                                    shader_44(t2360, t2361, t2362, t2363, l35, 0i, 0i);
                                                                                                                     let t2364 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1084u));
                                                                                                                     l35 = t2364;
                                                                                                                     let t2365 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1080u));
@@ -57396,20 +57396,20 @@
                                                                                                                 let t2408 = bitcast<f32>(l0);
                                                                                                                 let t2409 = bitcast<f32>(l28);
                                                                                                                 let t2410 = bitcast<f32>(l30);
-                                                                                                                shader_49(t2407, t2408, t2409, t2410, l4, l4);
+                                                                                                                shader_49(t2407, t2408, t2409, t2410, 0i, 0i);
                                                                                                                 let t2411 = bitcast<i32>(bitcast<u32>(l4) + 1040u);
                                                                                                                 let t2412 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1056u));
                                                                                                                 let t2413 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1060u));
                                                                                                                 let t2414 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1064u));
                                                                                                                 let t2415 = bitcast<f32>(l1);
-                                                                                                                shader_44(t2411, t2412, t2413, t2414, t2415, l4, l4);
+                                                                                                                shader_44(t2411, t2412, t2413, t2414, t2415, 0i, 0i);
                                                                                                                 let t2416 = bitcast<i32>(bitcast<u32>(l4) + 1024u);
                                                                                                                 let t2417 = l50 / l38;
                                                                                                                 let t2418 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1040u));
                                                                                                                 let t2419 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1044u));
                                                                                                                 let t2420 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1048u));
                                                                                                                 let t2421 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1052u));
-                                                                                                                shader_45(t2416, l84, l81, l82, l35, 3i, 0i, t2417, t2418, t2419, t2420, t2421, l4, l4);
+                                                                                                                shader_45(t2416, l84, l81, l82, l35, 3i, 0i, t2417, t2418, t2419, t2420, t2421, 0i, 0i);
                                                                                                                 let t2422 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1036u));
                                                                                                                 l35 = t2422;
                                                                                                                 let t2423 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1032u));
@@ -57564,7 +57564,7 @@
                                                                                                             }
                                                                                                             let t2477 = bitcast<i32>(bitcast<u32>(l4) + 1008u);
                                                                                                             let t2478 = bitcast<f32>(bitcast<u32>(l81) ^ 2147483648u);
-                                                                                                            shader_56(t2477, dispatch.bases[0u].z, l19, l84, t2478, l4, l4);
+                                                                                                            shader_56(t2477, dispatch.bases[0u].z, l19, l84, t2478, 0i, 0i);
                                                                                                             l163 = shader_f32(2139095040u);
                                                                                                             let t2479 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1008u));
                                                                                                             l161 = t2479;
@@ -57588,8 +57588,8 @@
                                                                                                             if (shader_target != 0u) {
                                                                                                                 break;
                                                                                                             }
-                                                                                                            let t2489 = shader_37(l160, l163, l4, l4);
-                                                                                                            let t2490 = shader_37(l87, t2489, l4, l4);
+                                                                                                            let t2489 = shader_37(l160, l163, 0i, 0i);
+                                                                                                            let t2490 = shader_37(l87, t2489, 0i, 0i);
                                                                                                             l162 = t2490;
                                                                                                             let t2491 = bitcast<i32>(l162);
                                                                                                             l0 = t2491;
@@ -57814,7 +57814,7 @@
                                                                                                                 if (shader_target != 0u) {
                                                                                                                     break;
                                                                                                                 }
-                                                                                                                let t2568 = shader_37(l87, l163, l4, l4);
+                                                                                                                let t2568 = shader_37(l87, l163, 0i, 0i);
                                                                                                                 let t2569 = i32(l160 <= t2568);
                                                                                                                 let t2570 = select(l165, l160, t2569 != 0i);
                                                                                                                 l165 = t2570;
@@ -57832,7 +57832,7 @@
                                                                                                                 if (t2572 != 0i) {
                                                                                                                     break;
                                                                                                                 }
-                                                                                                                let t2573 = shader_37(l87, l160, l4, l4);
+                                                                                                                let t2573 = shader_37(l87, l160, 0i, 0i);
                                                                                                                 let t2574 = i32(l163 < t2573);
                                                                                                                 let t2575 = select(l165, l163, t2574 != 0i);
                                                                                                                 l165 = t2575;
@@ -57886,7 +57886,7 @@
                                                                                                                 let t2587 = t2586 + l81;
                                                                                                                 l162 = t2587;
                                                                                                                 let t2588 = bitcast<f32>(bitcast<u32>(l162) ^ 2147483648u);
-                                                                                                                shader_56(t2583, dispatch.bases[0u].z, l19, l161, t2588, l4, l4);
+                                                                                                                shader_56(t2583, dispatch.bases[0u].z, l19, l161, t2588, 0i, 0i);
                                                                                                                 let t2589 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 168u));
                                                                                                                 l82 = t2589;
                                                                                                                 let t2590 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 164u));
@@ -58064,7 +58064,7 @@
                                                                                                                     let t2643 = bitcast<f32>(t2642);
                                                                                                                     let t2644 = t2643 - l35;
                                                                                                                     let t2645 = t2644 / l38;
-                                                                                                                    let t2646 = shader_34(t2645, 0.0f, l4, l4);
+                                                                                                                    let t2646 = shader_34(t2645, 0.0f, 0i, 0i);
                                                                                                                     l82 = t2646;
                                                                                                                     let t2647 = l82 * l85;
                                                                                                                     let t2648 = t2647 + l84;
@@ -58180,8 +58180,8 @@
                                                                                                                 l164 = 0.0f;
                                                                                                                 l165 = 0.0f;
                                                                                                                 let t2708 = l38 / -0x1.333334p-3f;
-                                                                                                                let t2709 = shader_34(t2708, 0.0f, l4, l4);
-                                                                                                                let t2710 = shader_37(t2709, 0x1.0p0f, l4, l4);
+                                                                                                                let t2709 = shader_34(t2708, 0.0f, 0i, 0i);
+                                                                                                                let t2710 = shader_37(t2709, 0x1.0p0f, 0i, 0i);
                                                                                                                 l35 = t2710;
                                                                                                                 let t2711 = l35 * l35;
                                                                                                                 let t2712 = l35 + l35;
@@ -58237,7 +58237,7 @@
                                                                                                             shader_store_stack(bitcast<u32>(l4) + 1716u, bitcast<u32>(l0));
                                                                                                             let t2729 = bitcast<i32>(bitcast<u32>(l4) + 992u);
                                                                                                             let t2730 = bitcast<i32>(bitcast<u32>(l4) + 1716u);
-                                                                                                            shader_71(t2729, l85, l50, l38, 0.0f, t2730, l4);
+                                                                                                            shader_71(t2729, l85, l50, l38, 0.0f, t2730, 0i);
                                                                                                             let t2731 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1000u));
                                                                                                             l82 = t2731;
                                                                                                             let t2732 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 996u));
@@ -58365,7 +58365,7 @@
                                                                                                                     shader_store_byte(bitcast<u32>(l4) + 1712u, 1u);
                                                                                                                     let t2781 = bitcast<i32>(bitcast<u32>(l4) + 976u);
                                                                                                                     let t2782 = bitcast<i32>(bitcast<u32>(l4) + 1640u);
-                                                                                                                    shader_72(t2781, l85, l50, l38, t2782, l4);
+                                                                                                                    shader_72(t2781, l85, l50, l38, t2782, 0i);
                                                                                                                     loop {
                                                                                                                         let t2783 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 984u));
                                                                                                                         let t2784 = i32(t2783 == 1i);
@@ -58379,7 +58379,7 @@
                                                                                                                         let t2788 = bitcast<f32>(t2787);
                                                                                                                         l81 = t2788;
                                                                                                                         let t2789 = bitcast<i32>(bitcast<u32>(l4) + 1640u);
-                                                                                                                        let t2790 = shader_73(l84, l81, 0.0f, t2789, l4);
+                                                                                                                        let t2790 = shader_73(l84, l81, 0.0f, t2789, 0i);
                                                                                                                         l35 = t2790;
                                                                                                                         let t2791 = i32(l35 > 0.0f);
                                                                                                                         let t2792 = i32(t2791 == 0i);
@@ -58398,10 +58398,10 @@
                                                                                                                             l160 = t2797;
                                                                                                                             let t2798 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1696u));
                                                                                                                             l163 = t2798;
-                                                                                                                            let t2799 = shader_74(l84, t2795, t2796, l160, l163, l4, l4);
+                                                                                                                            let t2799 = shader_74(l84, t2795, t2796, l160, l163, 0i, 0i);
                                                                                                                             let t2800 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1692u));
                                                                                                                             let t2801 = bitcast<f32>(l20);
-                                                                                                                            let t2802 = shader_74(l81, t2800, t2801, l160, l163, l4, l4);
+                                                                                                                            let t2802 = shader_74(l81, t2800, t2801, l160, l163, 0i, 0i);
                                                                                                                             let t2803 = t2799 * t2802;
                                                                                                                             let t2804 = l35 * t2803;
                                                                                                                             l35 = t2804;
@@ -58458,12 +58458,12 @@
                                                                                                                 break;
                                                                                                             }
                                                                                                             let t2822 = bitcast<i32>(bitcast<u32>(l4) + 960u);
-                                                                                                            shader_49(t2822, l87, l86, l82, l4, l4);
+                                                                                                            shader_49(t2822, l87, l86, l82, 0i, 0i);
                                                                                                             let t2823 = bitcast<i32>(bitcast<u32>(l4) + 944u);
                                                                                                             let t2824 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 960u));
                                                                                                             let t2825 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 964u));
                                                                                                             let t2826 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 968u));
-                                                                                                            shader_44(t2823, t2824, t2825, t2826, 0x1.0p0f, l4, l4);
+                                                                                                            shader_44(t2823, t2824, t2825, t2826, 0x1.0p0f, 0i, 0i);
                                                                                                             l0 = 1i;
                                                                                                             let t2827 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 956u));
                                                                                                             l165 = t2827;
@@ -58587,7 +58587,7 @@
                                                                                                                 let t2872 = vec2<u32>(t2870.x ^ t2871.x, t2870.y ^ t2871.y);
                                                                                                                 let t2873 = shader_f32_convert_i64_s(t2872);
                                                                                                                 let t2874 = t2873 + 0x1.0p-1f;
-                                                                                                                let t2875 = shader_34(l166, t2874, l4, l4);
+                                                                                                                let t2875 = shader_34(l166, t2874, 0i, 0i);
                                                                                                                 let t2876 = l22 >> (31u & 31u);
                                                                                                                 l30 = t2876;
                                                                                                                 let t2877 = bitcast<i32>(bitcast<u32>(l22) ^ bitcast<u32>(l30));
@@ -58596,7 +58596,7 @@
                                                                                                                 let t2880 = vec2<u32>(t2878.x ^ t2879.x, t2878.y ^ t2879.y);
                                                                                                                 let t2881 = shader_f32_convert_i64_s(t2880);
                                                                                                                 let t2882 = t2881 + -0x1.0p-1f;
-                                                                                                                let t2883 = shader_37(t2875, t2882, l4, l4);
+                                                                                                                let t2883 = shader_37(t2875, t2882, 0i, 0i);
                                                                                                                 l168 = t2883;
                                                                                                                 let t2884 = l1 >> (31u & 31u);
                                                                                                                 l30 = t2884;
@@ -58606,7 +58606,7 @@
                                                                                                                 let t2888 = vec2<u32>(t2886.x ^ t2887.x, t2886.y ^ t2887.y);
                                                                                                                 let t2889 = shader_f32_convert_i64_s(t2888);
                                                                                                                 let t2890 = t2889 + 0x1.0p-1f;
-                                                                                                                let t2891 = shader_34(l162, t2890, l4, l4);
+                                                                                                                let t2891 = shader_34(l162, t2890, 0i, 0i);
                                                                                                                 let t2892 = l24 >> (31u & 31u);
                                                                                                                 l30 = t2892;
                                                                                                                 let t2893 = bitcast<i32>(bitcast<u32>(l24) ^ bitcast<u32>(l30));
@@ -58615,7 +58615,7 @@
                                                                                                                 let t2896 = vec2<u32>(t2894.x ^ t2895.x, t2894.y ^ t2895.y);
                                                                                                                 let t2897 = shader_f32_convert_i64_s(t2896);
                                                                                                                 let t2898 = t2897 + -0x1.0p-1f;
-                                                                                                                let t2899 = shader_37(t2891, t2898, l4, l4);
+                                                                                                                let t2899 = shader_37(t2891, t2898, 0i, 0i);
                                                                                                                 l169 = t2899;
                                                                                                                 loop {
                                                                                                                     loop {
@@ -58658,9 +58658,9 @@
                                                                                                                     l81 = t2914;
                                                                                                                     let t2915 = t2908 / l81;
                                                                                                                     let t2916 = t2915 + -0x1.0p-1f;
-                                                                                                                    let t2917 = shader_34(t2916, -0x1.0p0f, l4, l4);
+                                                                                                                    let t2917 = shader_34(t2916, -0x1.0p0f, 0i, 0i);
                                                                                                                     let t2918 = f32(bitcast<u32>(l28));
-                                                                                                                    let t2919 = shader_37(t2917, t2918, l4, l4);
+                                                                                                                    let t2919 = shader_37(t2917, t2918, 0i, 0i);
                                                                                                                     l84 = t2919;
                                                                                                                     let t2920 = l31 >> (31u & 31u);
                                                                                                                     l30 = t2920;
@@ -58672,9 +58672,9 @@
                                                                                                                     let t2926 = l169 - t2925;
                                                                                                                     let t2927 = t2926 / l81;
                                                                                                                     let t2928 = t2927 + -0x1.0p-1f;
-                                                                                                                    let t2929 = shader_34(t2928, -0x1.0p0f, l4, l4);
+                                                                                                                    let t2929 = shader_34(t2928, -0x1.0p0f, 0i, 0i);
                                                                                                                     let t2930 = f32(bitcast<u32>(l25));
-                                                                                                                    let t2931 = shader_37(t2929, t2930, l4, l4);
+                                                                                                                    let t2931 = shader_37(t2929, t2930, 0i, 0i);
                                                                                                                     l82 = t2931;
                                                                                                                     let t2932 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                                                     let t2933 = floor(l84);
@@ -58684,7 +58684,7 @@
                                                                                                                     l86 = t2935;
                                                                                                                     let t2936 = i32(l86 >= -0x1.0p30f);
                                                                                                                     let t2937 = select(-0x1.0p30f, l86, t2936 != 0i);
-                                                                                                                    let t2938 = shader_118(t2932, t2937, l4, l4);
+                                                                                                                    let t2938 = shader_118(t2932, t2937, 0i, 0i);
                                                                                                                     loop {
                                                                                                                         loop {
                                                                                                                             let t2939 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
@@ -58702,7 +58702,7 @@
                                                                                                                             l168 = t2945;
                                                                                                                             let t2946 = i32(l168 >= -0x1.0p30f);
                                                                                                                             let t2947 = select(-0x1.0p30f, l168, t2946 != 0i);
-                                                                                                                            let t2948 = shader_118(t2942, t2947, l4, l4);
+                                                                                                                            let t2948 = shader_118(t2942, t2947, 0i, 0i);
                                                                                                                             loop {
                                                                                                                                 let t2949 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                                                                 let t2950 = i32(t2949 == 1i);
@@ -59116,13 +59116,13 @@
                                                                                                                     }
                                                                                                                     let t3101 = l166 - l60;
                                                                                                                     let t3102 = t3101 + -0x1.0p-1f;
-                                                                                                                    let t3103 = shader_34(t3102, -0x1.0p0f, l4, l4);
-                                                                                                                    let t3104 = shader_37(t3103, l71, l4, l4);
+                                                                                                                    let t3103 = shader_34(t3102, -0x1.0p0f, 0i, 0i);
+                                                                                                                    let t3104 = shader_37(t3103, l71, 0i, 0i);
                                                                                                                     l168 = t3104;
                                                                                                                     let t3105 = l162 - l61;
                                                                                                                     let t3106 = t3105 + -0x1.0p-1f;
-                                                                                                                    let t3107 = shader_34(t3106, -0x1.0p0f, l4, l4);
-                                                                                                                    let t3108 = shader_37(t3107, l70, l4, l4);
+                                                                                                                    let t3107 = shader_34(t3106, -0x1.0p0f, 0i, 0i);
+                                                                                                                    let t3108 = shader_37(t3107, l70, 0i, 0i);
                                                                                                                     l170 = t3108;
                                                                                                                     let t3109 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                                                     let t3110 = floor(l168);
@@ -59132,7 +59132,7 @@
                                                                                                                     l171 = t3112;
                                                                                                                     let t3113 = i32(l171 >= -0x1.0p30f);
                                                                                                                     let t3114 = select(-0x1.0p30f, l171, t3113 != 0i);
-                                                                                                                    let t3115 = shader_118(t3109, t3114, l4, l4);
+                                                                                                                    let t3115 = shader_118(t3109, t3114, 0i, 0i);
                                                                                                                     let t3116 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                                                     let t3117 = i32(t3116 == 1i);
                                                                                                                     if (t3117 != 0i) {
@@ -59149,7 +59149,7 @@
                                                                                                                     l172 = t3122;
                                                                                                                     let t3123 = i32(l172 >= -0x1.0p30f);
                                                                                                                     let t3124 = select(-0x1.0p30f, l172, t3123 != 0i);
-                                                                                                                    let t3125 = shader_118(t3119, t3124, l4, l4);
+                                                                                                                    let t3125 = shader_118(t3119, t3124, 0i, 0i);
                                                                                                                     let t3126 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                                                     let t3127 = i32(t3126 == 1i);
                                                                                                                     if (t3127 != 0i) {
@@ -59461,7 +59461,7 @@
                                                                                                                 if (shader_target != 0u) {
                                                                                                                     break;
                                                                                                                 }
-                                                                                                                let t3266 = shader_34(l93, 0.0f, l4, l4);
+                                                                                                                let t3266 = shader_34(l93, 0.0f, 0i, 0i);
                                                                                                                 l172 = t3266;
                                                                                                                 let t3267 = l84 - l171;
                                                                                                                 let t3268 = l172 * t3267;
@@ -59529,9 +59529,9 @@
                                                                                                                 let t3292 = t3290 + t3291;
                                                                                                                 let t3293 = l86 * 0x1.27bb3p-4f;
                                                                                                                 let t3294 = t3292 + t3293;
-                                                                                                                let t3295 = shader_34(l84, 0.0f, l4, l4);
+                                                                                                                let t3295 = shader_34(l84, 0.0f, 0i, 0i);
                                                                                                                 let t3296 = bitcast<i32>(bitcast<u32>(l4) + 1308u);
-                                                                                                                shader_61(t3289, l81, l82, l86, l171, l169, l168, l170, t3294, t3295, l4, t3296);
+                                                                                                                shader_61(t3289, l81, l82, l86, l171, l169, 0.0f, 0.0f, t3294, t3295, 0i, 0i);
                                                                                                                 let t3297 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 936u));
                                                                                                                 l86 = t3297;
                                                                                                                 shader_store_stack(bitcast<u32>(l4) + 1300u, bitcast<u32>(l86));
@@ -59600,7 +59600,7 @@
                                                                                                                     l172 = t3320;
                                                                                                                     let t3321 = l172 * 0x1.a57212p-5f;
                                                                                                                     let t3322 = t3315 + t3321;
-                                                                                                                    let t3323 = shader_34(t3322, 0.0f, l4, l4);
+                                                                                                                    let t3323 = shader_34(t3322, 0.0f, 0i, 0i);
                                                                                                                     let t3324 = pow(t3323, shader_keep_f32(0x1.555556p-2f));
                                                                                                                     l173 = t3324;
                                                                                                                     let t3325 = l173 * 0x1.a86968p-6f;
@@ -59609,7 +59609,7 @@
                                                                                                                     let t3328 = t3326 + t3327;
                                                                                                                     let t3329 = l172 * 0x1.b7e5ep-4f;
                                                                                                                     let t3330 = t3328 + t3329;
-                                                                                                                    let t3331 = shader_34(t3330, 0.0f, l4, l4);
+                                                                                                                    let t3331 = shader_34(t3330, 0.0f, 0i, 0i);
                                                                                                                     let t3332 = pow(t3331, shader_keep_f32(0x1.555556p-2f));
                                                                                                                     l174 = t3332;
                                                                                                                     let t3333 = l174 * 0x1.90c776p-1f;
@@ -59619,7 +59619,7 @@
                                                                                                                     let t3337 = t3335 + t3336;
                                                                                                                     let t3338 = l172 * 0x1.428c92p-1f;
                                                                                                                     let t3339 = t3337 + t3338;
-                                                                                                                    let t3340 = shader_34(t3339, 0.0f, l4, l4);
+                                                                                                                    let t3340 = shader_34(t3339, 0.0f, 0i, 0i);
                                                                                                                     let t3341 = pow(t3340, shader_keep_f32(0x1.555556p-2f));
                                                                                                                     l169 = t3341;
                                                                                                                     let t3342 = l169 * -0x1.9e0acp-1f;
@@ -59660,22 +59660,22 @@
                                                                                                                 let t3361 = bitcast<i32>(bitcast<u32>(l4) + 1284u);
                                                                                                                 let t3362 = l170 * l168;
                                                                                                                 let t3363 = l169 + t3362;
-                                                                                                                let t3364 = shader_75(t3360, t3361, t3363, l171, l172, l4, l4);
+                                                                                                                let t3364 = shader_75(t3360, t3361, t3363, l171, l172, 0i, 0i);
                                                                                                                 let t3365 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1288u));
                                                                                                                 let t3366 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1284u));
-                                                                                                                shader_49(t3359, t3364, t3365, t3366, l4, l4);
+                                                                                                                shader_49(t3359, t3364, t3365, t3366, 0i, 0i);
                                                                                                                 let t3367 = bitcast<i32>(bitcast<u32>(l4) + 896u);
                                                                                                                 let t3368 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 912u));
                                                                                                                 let t3369 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 916u));
                                                                                                                 let t3370 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 920u));
                                                                                                                 let t3371 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                                                 let t3372 = bitcast<i32>(bitcast<u32>(l4) + 1308u);
-                                                                                                                shader_60(t3367, t3368, t3369, t3370, t3371, l4, t3372);
+                                                                                                                shader_60(t3367, t3368, t3369, t3370, t3371, 0i, 0i);
                                                                                                                 let t3373 = bitcast<i32>(bitcast<u32>(l4) + 880u);
                                                                                                                 let t3374 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 896u));
                                                                                                                 let t3375 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 900u));
                                                                                                                 let t3376 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 904u));
-                                                                                                                shader_44(t3373, t3374, t3375, t3376, l84, l4, l4);
+                                                                                                                shader_44(t3373, t3374, t3375, t3376, l84, 0i, 0i);
                                                                                                                 let t3377 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 892u));
                                                                                                                 l84 = t3377;
                                                                                                                 let t3378 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 888u));
@@ -59796,20 +59796,20 @@
                                                                                                             let t3421 = bitcast<f32>(l0);
                                                                                                             let t3422 = bitcast<f32>(l28);
                                                                                                             let t3423 = bitcast<f32>(l30);
-                                                                                                            shader_49(t3420, t3421, t3422, t3423, l4, l4);
+                                                                                                            shader_49(t3420, t3421, t3422, t3423, 0i, 0i);
                                                                                                             let t3424 = bitcast<i32>(bitcast<u32>(l4) + 848u);
                                                                                                             let t3425 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 864u));
                                                                                                             let t3426 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 868u));
                                                                                                             let t3427 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 872u));
                                                                                                             let t3428 = bitcast<f32>(l1);
-                                                                                                            shader_44(t3424, t3425, t3426, t3427, t3428, l4, l4);
+                                                                                                            shader_44(t3424, t3425, t3426, t3427, t3428, 0i, 0i);
                                                                                                             let t3429 = bitcast<i32>(bitcast<u32>(l4) + 832u);
                                                                                                             let t3430 = l50 / l38;
                                                                                                             let t3431 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 848u));
                                                                                                             let t3432 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 852u));
                                                                                                             let t3433 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 856u));
                                                                                                             let t3434 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 860u));
-                                                                                                            shader_45(t3429, l81, l82, l86, l84, 3i, 0i, t3430, t3431, t3432, t3433, t3434, l4, l4);
+                                                                                                            shader_45(t3429, l81, l82, l86, l84, 3i, 0i, t3430, t3431, t3432, t3433, t3434, 0i, 0i);
                                                                                                             let t3435 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 844u));
                                                                                                             l84 = t3435;
                                                                                                             let t3436 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 840u));
@@ -59967,16 +59967,16 @@
                                                                                                             if (shader_target != 0u) {
                                                                                                                 break;
                                                                                                             }
-                                                                                                            let t3474 = shader_34(l143, 0.0f, l4, l4);
-                                                                                                            let t3475 = shader_37(t3474, 0x1.0p0f, l4, l4);
+                                                                                                            let t3474 = shader_34(l143, 0.0f, 0i, 0i);
+                                                                                                            let t3475 = shader_37(t3474, 0x1.0p0f, 0i, 0i);
                                                                                                             l35 = t3475;
                                                                                                             let t3476 = bitcast<i32>(bitcast<u32>(l4) + 208u);
-                                                                                                            shader_49(t3476, l146, l145, l144, l4, l4);
+                                                                                                            shader_49(t3476, l146, l145, l144, 0i, 0i);
                                                                                                             let t3477 = bitcast<i32>(bitcast<u32>(l4) + 192u);
                                                                                                             let t3478 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 208u));
                                                                                                             let t3479 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 212u));
                                                                                                             let t3480 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 216u));
-                                                                                                            shader_44(t3477, t3478, t3479, t3480, l143, l4, l4);
+                                                                                                            shader_44(t3477, t3478, t3479, t3480, l143, 0i, 0i);
                                                                                                             let t3481 = bitcast<i32>(bitcast<u32>(l4) + 176u);
                                                                                                             let t3482 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 192u));
                                                                                                             l38 = t3482;
@@ -59999,7 +59999,7 @@
                                                                                                             l38 = t3494;
                                                                                                             let t3495 = i32(l35 < l38);
                                                                                                             let t3496 = select(l38, l35, t3495 != 0i);
-                                                                                                            shader_44(t3481, t3486, t3491, t3496, l35, l4, l4);
+                                                                                                            shader_44(t3481, t3486, t3491, t3496, l35, 0i, 0i);
                                                                                                             let t3497 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 188u));
                                                                                                             l35 = t3497;
                                                                                                             let t3498 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 184u));
@@ -60034,16 +60034,16 @@
                                                                                                         if (shader_target != 0u) {
                                                                                                             break;
                                                                                                         }
-                                                                                                        let t3507 = shader_34(l143, 0.0f, l4, l4);
-                                                                                                        let t3508 = shader_37(t3507, 0x1.0p0f, l4, l4);
+                                                                                                        let t3507 = shader_34(l143, 0.0f, 0i, 0i);
+                                                                                                        let t3508 = shader_37(t3507, 0x1.0p0f, 0i, 0i);
                                                                                                         l35 = t3508;
                                                                                                         let t3509 = bitcast<i32>(bitcast<u32>(l4) + 256u);
-                                                                                                        shader_49(t3509, l146, l145, l144, l4, l4);
+                                                                                                        shader_49(t3509, l146, l145, l144, 0i, 0i);
                                                                                                         let t3510 = bitcast<i32>(bitcast<u32>(l4) + 240u);
                                                                                                         let t3511 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 256u));
                                                                                                         let t3512 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 260u));
                                                                                                         let t3513 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 264u));
-                                                                                                        shader_44(t3510, t3511, t3512, t3513, l143, l4, l4);
+                                                                                                        shader_44(t3510, t3511, t3512, t3513, l143, 0i, 0i);
                                                                                                         let t3514 = bitcast<i32>(bitcast<u32>(l4) + 224u);
                                                                                                         let t3515 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 240u));
                                                                                                         l38 = t3515;
@@ -60066,7 +60066,7 @@
                                                                                                         l38 = t3527;
                                                                                                         let t3528 = i32(l35 < l38);
                                                                                                         let t3529 = select(l38, l35, t3528 != 0i);
-                                                                                                        shader_44(t3514, t3519, t3524, t3529, l35, l4, l4);
+                                                                                                        shader_44(t3514, t3519, t3524, t3529, l35, 0i, 0i);
                                                                                                         let t3530 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 236u));
                                                                                                         l35 = t3530;
                                                                                                         let t3531 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 232u));
@@ -60111,16 +60111,16 @@
                                                                                                     if (shader_target != 0u) {
                                                                                                         break;
                                                                                                     }
-                                                                                                    let t3542 = shader_34(l102, 0.0f, l4, l4);
-                                                                                                    let t3543 = shader_37(t3542, 0x1.0p0f, l4, l4);
+                                                                                                    let t3542 = shader_34(l102, 0.0f, 0i, 0i);
+                                                                                                    let t3543 = shader_37(t3542, 0x1.0p0f, 0i, 0i);
                                                                                                     l35 = t3543;
                                                                                                     let t3544 = bitcast<i32>(bitcast<u32>(l4) + 384u);
-                                                                                                    shader_49(t3544, l105, l104, l103, l4, l4);
+                                                                                                    shader_49(t3544, l105, l104, l103, 0i, 0i);
                                                                                                     let t3545 = bitcast<i32>(bitcast<u32>(l4) + 368u);
                                                                                                     let t3546 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 384u));
                                                                                                     let t3547 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 388u));
                                                                                                     let t3548 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 392u));
-                                                                                                    shader_44(t3545, t3546, t3547, t3548, l102, l4, l4);
+                                                                                                    shader_44(t3545, t3546, t3547, t3548, l102, 0i, 0i);
                                                                                                     let t3549 = bitcast<i32>(bitcast<u32>(l4) + 352u);
                                                                                                     let t3550 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 368u));
                                                                                                     l38 = t3550;
@@ -60143,7 +60143,7 @@
                                                                                                     l38 = t3562;
                                                                                                     let t3563 = i32(l35 < l38);
                                                                                                     let t3564 = select(l38, l35, t3563 != 0i);
-                                                                                                    shader_44(t3549, t3554, t3559, t3564, l35, l4, l4);
+                                                                                                    shader_44(t3549, t3554, t3559, t3564, l35, 0i, 0i);
                                                                                                     let t3565 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 364u));
                                                                                                     l35 = t3565;
                                                                                                     let t3566 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 360u));
@@ -60183,16 +60183,16 @@
                                                                                                 if (shader_target != 0u) {
                                                                                                     break;
                                                                                                 }
-                                                                                                let t3576 = shader_34(l143, 0.0f, l4, l4);
-                                                                                                let t3577 = shader_37(t3576, 0x1.0p0f, l4, l4);
+                                                                                                let t3576 = shader_34(l143, 0.0f, 0i, 0i);
+                                                                                                let t3577 = shader_37(t3576, 0x1.0p0f, 0i, 0i);
                                                                                                 l35 = t3577;
                                                                                                 let t3578 = bitcast<i32>(bitcast<u32>(l4) + 336u);
-                                                                                                shader_49(t3578, l146, l145, l144, l4, l4);
+                                                                                                shader_49(t3578, l146, l145, l144, 0i, 0i);
                                                                                                 let t3579 = bitcast<i32>(bitcast<u32>(l4) + 320u);
                                                                                                 let t3580 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 336u));
                                                                                                 let t3581 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 340u));
                                                                                                 let t3582 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 344u));
-                                                                                                shader_44(t3579, t3580, t3581, t3582, l143, l4, l4);
+                                                                                                shader_44(t3579, t3580, t3581, t3582, l143, 0i, 0i);
                                                                                                 let t3583 = bitcast<i32>(bitcast<u32>(l4) + 304u);
                                                                                                 let t3584 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 320u));
                                                                                                 l38 = t3584;
@@ -60215,7 +60215,7 @@
                                                                                                 l38 = t3596;
                                                                                                 let t3597 = i32(l35 < l38);
                                                                                                 let t3598 = select(l38, l35, t3597 != 0i);
-                                                                                                shader_44(t3583, t3588, t3593, t3598, l35, l4, l4);
+                                                                                                shader_44(t3583, t3588, t3593, t3598, l35, 0i, 0i);
                                                                                                 let t3599 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 312u));
                                                                                                 l35 = t3599;
                                                                                                 let t3600 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 308u));
@@ -60295,16 +60295,16 @@
                                                                                                 if (shader_target != 0u) {
                                                                                                     break;
                                                                                                 }
-                                                                                                let t3633 = shader_34(l102, 0.0f, l4, l4);
-                                                                                                let t3634 = shader_37(t3633, 0x1.0p0f, l4, l4);
+                                                                                                let t3633 = shader_34(l102, 0.0f, 0i, 0i);
+                                                                                                let t3634 = shader_37(t3633, 0x1.0p0f, 0i, 0i);
                                                                                                 l35 = t3634;
                                                                                                 let t3635 = bitcast<i32>(bitcast<u32>(l4) + 816u);
-                                                                                                shader_49(t3635, l105, l104, l103, l4, l4);
+                                                                                                shader_49(t3635, l105, l104, l103, 0i, 0i);
                                                                                                 let t3636 = bitcast<i32>(bitcast<u32>(l4) + 800u);
                                                                                                 let t3637 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 816u));
                                                                                                 let t3638 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 820u));
                                                                                                 let t3639 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 824u));
-                                                                                                shader_44(t3636, t3637, t3638, t3639, l102, l4, l4);
+                                                                                                shader_44(t3636, t3637, t3638, t3639, l102, 0i, 0i);
                                                                                                 let t3640 = bitcast<i32>(bitcast<u32>(l4) + 784u);
                                                                                                 let t3641 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 800u));
                                                                                                 l38 = t3641;
@@ -60327,7 +60327,7 @@
                                                                                                 l38 = t3653;
                                                                                                 let t3654 = i32(l35 < l38);
                                                                                                 let t3655 = select(l38, l35, t3654 != 0i);
-                                                                                                shader_44(t3640, t3645, t3650, t3655, l35, l4, l4);
+                                                                                                shader_44(t3640, t3645, t3650, t3655, l35, 0i, 0i);
                                                                                                 let t3656 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 796u));
                                                                                                 l35 = t3656;
                                                                                                 let t3657 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 792u));
@@ -60366,7 +60366,7 @@
                                                                                                     shader_target = 20u;
                                                                                                     break;
                                                                                                 }
-                                                                                                let t3671 = shader_37(l35, 0x1.0p6f, l4, l4);
+                                                                                                let t3671 = shader_37(l35, 0x1.0p6f, 0i, 0i);
                                                                                                 let t3672 = ceil(t3671);
                                                                                                 l35 = t3672;
                                                                                                 let t3673 = i32(l35);
@@ -60376,8 +60376,8 @@
                                                                                                 let t3677 = i32(t3676 < 0x1.0p30f);
                                                                                                 let t3678 = select(t3675, t3673, t3677 != 0i);
                                                                                                 let t3679 = bitcast<i32>(bitcast<u32>(t3678) + 2u);
-                                                                                                let t3680 = shader_35(t3679, 3i, l4, l4);
-                                                                                                let t3681 = shader_38(t3680, 32i, l4, l4);
+                                                                                                let t3680 = shader_35(t3679, 3i, 0i, 0i);
+                                                                                                let t3681 = shader_38(t3680, 32i, 0i, 0i);
                                                                                                 l0 = t3681;
                                                                                                 let t3682 = i32(l0 <= 1i);
                                                                                                 if (t3682 != 0i) {
@@ -60497,8 +60497,8 @@
                                                                                                         break;
                                                                                                     }
                                                                                                     loop {
-                                                                                                        let t3698 = shader_34(l129, l152, l4, l4);
-                                                                                                        let t3699 = shader_34(l111, t3698, l4, l4);
+                                                                                                        let t3698 = shader_34(l129, l152, 0i, 0i);
+                                                                                                        let t3699 = shader_34(l111, t3698, 0i, 0i);
                                                                                                         l35 = t3699;
                                                                                                         let t3700 = i32(l35 > 0.0f);
                                                                                                         let t3701 = i32(t3700 == 0i);
@@ -60878,7 +60878,7 @@
                                                                                                 let t3827 = vec2<u32>(t3825.x ^ t3826.x, t3825.y ^ t3826.y);
                                                                                                 let t3828 = shader_f32_convert_i64_s(t3827);
                                                                                                 let t3829 = t3828 + 0x1.0p-1f;
-                                                                                                let t3830 = shader_34(l114, t3829, l4, l4);
+                                                                                                let t3830 = shader_34(l114, t3829, 0i, 0i);
                                                                                                 let t3831 = l1 >> (31u & 31u);
                                                                                                 l28 = t3831;
                                                                                                 let t3832 = bitcast<i32>(bitcast<u32>(l1) ^ bitcast<u32>(l28));
@@ -60887,7 +60887,7 @@
                                                                                                 let t3835 = vec2<u32>(t3833.x ^ t3834.x, t3833.y ^ t3834.y);
                                                                                                 let t3836 = shader_f32_convert_i64_s(t3835);
                                                                                                 let t3837 = t3836 + -0x1.0p-1f;
-                                                                                                let t3838 = shader_37(t3830, t3837, l4, l4);
+                                                                                                let t3838 = shader_37(t3830, t3837, 0i, 0i);
                                                                                                 l84 = t3838;
                                                                                                 let t3839 = l30 >> (31u & 31u);
                                                                                                 l28 = t3839;
@@ -60897,7 +60897,7 @@
                                                                                                 let t3843 = vec2<u32>(t3841.x ^ t3842.x, t3841.y ^ t3842.y);
                                                                                                 let t3844 = shader_f32_convert_i64_s(t3843);
                                                                                                 let t3845 = t3844 + 0x1.0p-1f;
-                                                                                                let t3846 = shader_34(l113, t3845, l4, l4);
+                                                                                                let t3846 = shader_34(l113, t3845, 0i, 0i);
                                                                                                 let t3847 = l29 >> (31u & 31u);
                                                                                                 l28 = t3847;
                                                                                                 let t3848 = bitcast<i32>(bitcast<u32>(l29) ^ bitcast<u32>(l28));
@@ -60906,7 +60906,7 @@
                                                                                                 let t3851 = vec2<u32>(t3849.x ^ t3850.x, t3849.y ^ t3850.y);
                                                                                                 let t3852 = shader_f32_convert_i64_s(t3851);
                                                                                                 let t3853 = t3852 + -0x1.0p-1f;
-                                                                                                let t3854 = shader_37(t3846, t3853, l4, l4);
+                                                                                                let t3854 = shader_37(t3846, t3853, 0i, 0i);
                                                                                                 l81 = t3854;
                                                                                                 loop {
                                                                                                     let t3855 = i32(l0 >= 1i);
@@ -60949,9 +60949,9 @@
                                                                                                 l38 = t3869;
                                                                                                 let t3870 = t3863 / l38;
                                                                                                 let t3871 = t3870 + -0x1.0p-1f;
-                                                                                                let t3872 = shader_34(t3871, -0x1.0p0f, l4, l4);
+                                                                                                let t3872 = shader_34(t3871, -0x1.0p0f, 0i, 0i);
                                                                                                 let t3873 = f32(bitcast<u32>(l0));
-                                                                                                let t3874 = shader_37(t3872, t3873, l4, l4);
+                                                                                                let t3874 = shader_37(t3872, t3873, 0i, 0i);
                                                                                                 l35 = t3874;
                                                                                                 let t3875 = l14 >> (31u & 31u);
                                                                                                 l28 = t3875;
@@ -60963,9 +60963,9 @@
                                                                                                 let t3881 = l81 - t3880;
                                                                                                 let t3882 = t3881 / l38;
                                                                                                 let t3883 = t3882 + -0x1.0p-1f;
-                                                                                                let t3884 = shader_34(t3883, -0x1.0p0f, l4, l4);
+                                                                                                let t3884 = shader_34(t3883, -0x1.0p0f, 0i, 0i);
                                                                                                 let t3885 = f32(bitcast<u32>(l31));
-                                                                                                let t3886 = shader_37(t3884, t3885, l4, l4);
+                                                                                                let t3886 = shader_37(t3884, t3885, 0i, 0i);
                                                                                                 l50 = t3886;
                                                                                                 let t3887 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                                 let t3888 = floor(l35);
@@ -60975,7 +60975,7 @@
                                                                                                 l85 = t3890;
                                                                                                 let t3891 = i32(l85 >= -0x1.0p30f);
                                                                                                 let t3892 = select(-0x1.0p30f, l85, t3891 != 0i);
-                                                                                                let t3893 = shader_118(t3887, t3892, l4, l4);
+                                                                                                let t3893 = shader_118(t3887, t3892, 0i, 0i);
                                                                                                 let t3894 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                                 let t3895 = i32(t3894 == 1i);
                                                                                                 if (t3895 != 0i) {
@@ -60992,7 +60992,7 @@
                                                                                                 l84 = t3900;
                                                                                                 let t3901 = i32(l84 >= -0x1.0p30f);
                                                                                                 let t3902 = select(-0x1.0p30f, l84, t3901 != 0i);
-                                                                                                let t3903 = shader_118(t3897, t3902, l4, l4);
+                                                                                                let t3903 = shader_118(t3897, t3902, 0i, 0i);
                                                                                                 loop {
                                                                                                     let t3904 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                                     let t3905 = i32(t3904 == 1i);
@@ -61423,13 +61423,13 @@
                                                                                     }
                                                                                     let t4058 = l114 - l60;
                                                                                     let t4059 = t4058 + -0x1.0p-1f;
-                                                                                    let t4060 = shader_34(t4059, -0x1.0p0f, l4, l4);
-                                                                                    let t4061 = shader_37(t4060, l71, l4, l4);
+                                                                                    let t4060 = shader_34(t4059, -0x1.0p0f, 0i, 0i);
+                                                                                    let t4061 = shader_37(t4060, l71, 0i, 0i);
                                                                                     l84 = t4061;
                                                                                     let t4062 = l113 - l61;
                                                                                     let t4063 = t4062 + -0x1.0p-1f;
-                                                                                    let t4064 = shader_34(t4063, -0x1.0p0f, l4, l4);
-                                                                                    let t4065 = shader_37(t4064, l70, l4, l4);
+                                                                                    let t4064 = shader_34(t4063, -0x1.0p0f, 0i, 0i);
+                                                                                    let t4065 = shader_37(t4064, l70, 0i, 0i);
                                                                                     l82 = t4065;
                                                                                     let t4066 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                     let t4067 = floor(l84);
@@ -61439,7 +61439,7 @@
                                                                                     l86 = t4069;
                                                                                     let t4070 = i32(l86 >= -0x1.0p30f);
                                                                                     let t4071 = select(-0x1.0p30f, l86, t4070 != 0i);
-                                                                                    let t4072 = shader_118(t4066, t4071, l4, l4);
+                                                                                    let t4072 = shader_118(t4066, t4071, 0i, 0i);
                                                                                     let t4073 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                     let t4074 = i32(t4073 == 1i);
                                                                                     if (t4074 != 0i) {
@@ -61456,7 +61456,7 @@
                                                                                     l87 = t4079;
                                                                                     let t4080 = i32(l87 >= -0x1.0p30f);
                                                                                     let t4081 = select(-0x1.0p30f, l87, t4080 != 0i);
-                                                                                    let t4082 = shader_118(t4076, t4081, l4, l4);
+                                                                                    let t4082 = shader_118(t4076, t4081, 0i, 0i);
                                                                                     let t4083 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                     let t4084 = i32(t4083 == 1i);
                                                                                     if (t4084 != 0i) {
@@ -61768,7 +61768,7 @@
                                                                                 if (shader_target != 0u) {
                                                                                     break;
                                                                                 }
-                                                                                let t4223 = shader_34(l93, 0.0f, l4, l4);
+                                                                                let t4223 = shader_34(l93, 0.0f, 0i, 0i);
                                                                                 l87 = t4223;
                                                                                 let t4224 = l35 - l86;
                                                                                 let t4225 = l87 * t4224;
@@ -61836,9 +61836,9 @@
                                                                                 let t4249 = t4247 + t4248;
                                                                                 let t4250 = l85 * 0x1.27bb3p-4f;
                                                                                 let t4251 = t4249 + t4250;
-                                                                                let t4252 = shader_34(l35, 0.0f, l4, l4);
+                                                                                let t4252 = shader_34(l35, 0.0f, 0i, 0i);
                                                                                 let t4253 = bitcast<i32>(bitcast<u32>(l4) + 1308u);
-                                                                                shader_61(t4246, l38, l50, l85, l86, l81, l84, l82, t4251, t4252, l4, t4253);
+                                                                                shader_61(t4246, l38, l50, l85, l86, l81, 0.0f, 0.0f, t4251, t4252, 0i, 0i);
                                                                                 let t4254 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 728u));
                                                                                 l85 = t4254;
                                                                                 shader_store_stack(bitcast<u32>(l4) + 1300u, bitcast<u32>(l85));
@@ -61907,7 +61907,7 @@
                                                                                     l87 = t4277;
                                                                                     let t4278 = l87 * 0x1.a57212p-5f;
                                                                                     let t4279 = t4272 + t4278;
-                                                                                    let t4280 = shader_34(t4279, 0.0f, l4, l4);
+                                                                                    let t4280 = shader_34(t4279, 0.0f, 0i, 0i);
                                                                                     let t4281 = pow(t4280, shader_keep_f32(0x1.555556p-2f));
                                                                                     l160 = t4281;
                                                                                     let t4282 = l160 * 0x1.a86968p-6f;
@@ -61916,7 +61916,7 @@
                                                                                     let t4285 = t4283 + t4284;
                                                                                     let t4286 = l87 * 0x1.b7e5ep-4f;
                                                                                     let t4287 = t4285 + t4286;
-                                                                                    let t4288 = shader_34(t4287, 0.0f, l4, l4);
+                                                                                    let t4288 = shader_34(t4287, 0.0f, 0i, 0i);
                                                                                     let t4289 = pow(t4288, shader_keep_f32(0x1.555556p-2f));
                                                                                     l163 = t4289;
                                                                                     let t4290 = l163 * 0x1.90c776p-1f;
@@ -61926,7 +61926,7 @@
                                                                                     let t4294 = t4292 + t4293;
                                                                                     let t4295 = l87 * 0x1.428c92p-1f;
                                                                                     let t4296 = t4294 + t4295;
-                                                                                    let t4297 = shader_34(t4296, 0.0f, l4, l4);
+                                                                                    let t4297 = shader_34(t4296, 0.0f, 0i, 0i);
                                                                                     let t4298 = pow(t4297, shader_keep_f32(0x1.555556p-2f));
                                                                                     l81 = t4298;
                                                                                     let t4299 = l81 * -0x1.9e0acp-1f;
@@ -61967,22 +61967,22 @@
                                                                                 let t4318 = bitcast<i32>(bitcast<u32>(l4) + 1284u);
                                                                                 let t4319 = l82 * l84;
                                                                                 let t4320 = l81 + t4319;
-                                                                                let t4321 = shader_75(t4317, t4318, t4320, l86, l87, l4, l4);
+                                                                                let t4321 = shader_75(t4317, t4318, t4320, l86, l87, 0i, 0i);
                                                                                 let t4322 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1288u));
                                                                                 let t4323 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1284u));
-                                                                                shader_49(t4316, t4321, t4322, t4323, l4, l4);
+                                                                                shader_49(t4316, t4321, t4322, t4323, 0i, 0i);
                                                                                 let t4324 = bitcast<i32>(bitcast<u32>(l4) + 688u);
                                                                                 let t4325 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 704u));
                                                                                 let t4326 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 708u));
                                                                                 let t4327 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 712u));
                                                                                 let t4328 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                 let t4329 = bitcast<i32>(bitcast<u32>(l4) + 1308u);
-                                                                                shader_60(t4324, t4325, t4326, t4327, t4328, l4, t4329);
+                                                                                shader_60(t4324, t4325, t4326, t4327, t4328, 0i, 0i);
                                                                                 let t4330 = bitcast<i32>(bitcast<u32>(l4) + 672u);
                                                                                 let t4331 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 688u));
                                                                                 let t4332 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 692u));
                                                                                 let t4333 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 696u));
-                                                                                shader_44(t4330, t4331, t4332, t4333, l35, l4, l4);
+                                                                                shader_44(t4330, t4331, t4332, t4333, l35, 0i, 0i);
                                                                                 let t4334 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 684u));
                                                                                 l35 = t4334;
                                                                                 let t4335 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 680u));
@@ -62004,12 +62004,12 @@
                                                                                     break;
                                                                                 }
                                                                                 let t4340 = bitcast<i32>(bitcast<u32>(l4) + 656u);
-                                                                                shader_49(t4340, l101, l100, l99, l4, l4);
+                                                                                shader_49(t4340, l101, l100, l99, 0i, 0i);
                                                                                 let t4341 = bitcast<i32>(bitcast<u32>(l4) + 640u);
                                                                                 let t4342 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 656u));
                                                                                 let t4343 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 660u));
                                                                                 let t4344 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 664u));
-                                                                                shader_44(t4341, t4342, t4343, t4344, l98, l4, l4);
+                                                                                shader_44(t4341, t4342, t4343, t4344, l98, 0i, 0i);
                                                                                 let t4345 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 652u));
                                                                                 l84 = t4345;
                                                                                 let t4346 = l35 - l84;
@@ -62090,20 +62090,20 @@
                                                                                 let t4385 = bitcast<f32>(l0);
                                                                                 let t4386 = bitcast<f32>(l28);
                                                                                 let t4387 = bitcast<f32>(l30);
-                                                                                shader_49(t4384, t4385, t4386, t4387, l4, l4);
+                                                                                shader_49(t4384, t4385, t4386, t4387, 0i, 0i);
                                                                                 let t4388 = bitcast<i32>(bitcast<u32>(l4) + 608u);
                                                                                 let t4389 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 624u));
                                                                                 let t4390 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 628u));
                                                                                 let t4391 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 632u));
                                                                                 let t4392 = bitcast<f32>(l1);
-                                                                                shader_44(t4388, t4389, t4390, t4391, t4392, l4, l4);
+                                                                                shader_44(t4388, t4389, t4390, t4391, t4392, 0i, 0i);
                                                                                 let t4393 = bitcast<i32>(bitcast<u32>(l4) + 592u);
                                                                                 let t4394 = l81 / l84;
                                                                                 let t4395 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 608u));
                                                                                 let t4396 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 612u));
                                                                                 let t4397 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 616u));
                                                                                 let t4398 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 620u));
-                                                                                shader_45(t4393, l38, l50, l85, l35, 3i, 0i, t4394, t4395, t4396, t4397, t4398, l4, l4);
+                                                                                shader_45(t4393, l38, l50, l85, l35, 3i, 0i, t4394, t4395, t4396, t4397, t4398, 0i, 0i);
                                                                                 let t4399 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 604u));
                                                                                 l35 = t4399;
                                                                                 let t4400 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 600u));
@@ -62267,7 +62267,7 @@
                                                                                     let t4480 = vec2<u32>(t4478.x ^ t4479.x, t4478.y ^ t4479.y);
                                                                                     let t4481 = shader_f32_convert_i64_s(t4480);
                                                                                     let t4482 = t4481 + 0x1.0p-1f;
-                                                                                    let t4483 = shader_34(l81, t4482, l4, l4);
+                                                                                    let t4483 = shader_34(l81, t4482, 0i, 0i);
                                                                                     let t4484 = l24 >> (31u & 31u);
                                                                                     l1 = t4484;
                                                                                     let t4485 = bitcast<i32>(bitcast<u32>(l24) ^ bitcast<u32>(l1));
@@ -62276,7 +62276,7 @@
                                                                                     let t4488 = vec2<u32>(t4486.x ^ t4487.x, t4486.y ^ t4487.y);
                                                                                     let t4489 = shader_f32_convert_i64_s(t4488);
                                                                                     let t4490 = t4489 + -0x1.0p-1f;
-                                                                                    let t4491 = shader_37(t4483, t4490, l4, l4);
+                                                                                    let t4491 = shader_37(t4483, t4490, 0i, 0i);
                                                                                     l82 = t4491;
                                                                                     let t4492 = l22 >> (31u & 31u);
                                                                                     l1 = t4492;
@@ -62286,7 +62286,7 @@
                                                                                     let t4496 = vec2<u32>(t4494.x ^ t4495.x, t4494.y ^ t4495.y);
                                                                                     let t4497 = shader_f32_convert_i64_s(t4496);
                                                                                     let t4498 = t4497 + 0x1.0p-1f;
-                                                                                    let t4499 = shader_34(l84, t4498, l4, l4);
+                                                                                    let t4499 = shader_34(l84, t4498, 0i, 0i);
                                                                                     let t4500 = l25 >> (31u & 31u);
                                                                                     l1 = t4500;
                                                                                     let t4501 = bitcast<i32>(bitcast<u32>(l25) ^ bitcast<u32>(l1));
@@ -62295,7 +62295,7 @@
                                                                                     let t4504 = vec2<u32>(t4502.x ^ t4503.x, t4502.y ^ t4503.y);
                                                                                     let t4505 = shader_f32_convert_i64_s(t4504);
                                                                                     let t4506 = t4505 + -0x1.0p-1f;
-                                                                                    let t4507 = shader_37(t4499, t4506, l4, l4);
+                                                                                    let t4507 = shader_37(t4499, t4506, 0i, 0i);
                                                                                     l86 = t4507;
                                                                                     loop {
                                                                                         loop {
@@ -62338,9 +62338,9 @@
                                                                                         l38 = t4522;
                                                                                         let t4523 = t4516 / l38;
                                                                                         let t4524 = t4523 + -0x1.0p-1f;
-                                                                                        let t4525 = shader_34(t4524, -0x1.0p0f, l4, l4);
+                                                                                        let t4525 = shader_34(t4524, -0x1.0p0f, 0i, 0i);
                                                                                         let t4526 = f32(bitcast<u32>(l30));
-                                                                                        let t4527 = shader_37(t4525, t4526, l4, l4);
+                                                                                        let t4527 = shader_37(t4525, t4526, 0i, 0i);
                                                                                         l35 = t4527;
                                                                                         let t4528 = l13 >> (31u & 31u);
                                                                                         l1 = t4528;
@@ -62352,9 +62352,9 @@
                                                                                         let t4534 = l86 - t4533;
                                                                                         let t4535 = t4534 / l38;
                                                                                         let t4536 = t4535 + -0x1.0p-1f;
-                                                                                        let t4537 = shader_34(t4536, -0x1.0p0f, l4, l4);
+                                                                                        let t4537 = shader_34(t4536, -0x1.0p0f, 0i, 0i);
                                                                                         let t4538 = f32(bitcast<u32>(l29));
-                                                                                        let t4539 = shader_37(t4537, t4538, l4, l4);
+                                                                                        let t4539 = shader_37(t4537, t4538, 0i, 0i);
                                                                                         l50 = t4539;
                                                                                         let t4540 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                         let t4541 = floor(l35);
@@ -62364,7 +62364,7 @@
                                                                                         l85 = t4543;
                                                                                         let t4544 = i32(l85 >= -0x1.0p30f);
                                                                                         let t4545 = select(-0x1.0p30f, l85, t4544 != 0i);
-                                                                                        let t4546 = shader_118(t4540, t4545, l4, l4);
+                                                                                        let t4546 = shader_118(t4540, t4545, 0i, 0i);
                                                                                         loop {
                                                                                             loop {
                                                                                                 let t4547 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
@@ -62382,7 +62382,7 @@
                                                                                                 l82 = t4553;
                                                                                                 let t4554 = i32(l82 >= -0x1.0p30f);
                                                                                                 let t4555 = select(-0x1.0p30f, l82, t4554 != 0i);
-                                                                                                let t4556 = shader_118(t4550, t4555, l4, l4);
+                                                                                                let t4556 = shader_118(t4550, t4555, 0i, 0i);
                                                                                                 loop {
                                                                                                     let t4557 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                                     let t4558 = i32(t4557 == 1i);
@@ -62794,13 +62794,13 @@
                                                                                         }
                                                                                         let t4709 = l81 - l60;
                                                                                         let t4710 = t4709 + -0x1.0p-1f;
-                                                                                        let t4711 = shader_34(t4710, -0x1.0p0f, l4, l4);
-                                                                                        let t4712 = shader_37(t4711, l71, l4, l4);
+                                                                                        let t4711 = shader_34(t4710, -0x1.0p0f, 0i, 0i);
+                                                                                        let t4712 = shader_37(t4711, l71, 0i, 0i);
                                                                                         l81 = t4712;
                                                                                         let t4713 = l84 - l61;
                                                                                         let t4714 = t4713 + -0x1.0p-1f;
-                                                                                        let t4715 = shader_34(t4714, -0x1.0p0f, l4, l4);
-                                                                                        let t4716 = shader_37(t4715, l70, l4, l4);
+                                                                                        let t4715 = shader_34(t4714, -0x1.0p0f, 0i, 0i);
+                                                                                        let t4716 = shader_37(t4715, l70, 0i, 0i);
                                                                                         l82 = t4716;
                                                                                         let t4717 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                         let t4718 = floor(l81);
@@ -62810,7 +62810,7 @@
                                                                                         l86 = t4720;
                                                                                         let t4721 = i32(l86 >= -0x1.0p30f);
                                                                                         let t4722 = select(-0x1.0p30f, l86, t4721 != 0i);
-                                                                                        let t4723 = shader_118(t4717, t4722, l4, l4);
+                                                                                        let t4723 = shader_118(t4717, t4722, 0i, 0i);
                                                                                         let t4724 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                         let t4725 = i32(t4724 == 1i);
                                                                                         if (t4725 != 0i) {
@@ -62827,7 +62827,7 @@
                                                                                         l87 = t4730;
                                                                                         let t4731 = i32(l87 >= -0x1.0p30f);
                                                                                         let t4732 = select(-0x1.0p30f, l87, t4731 != 0i);
-                                                                                        let t4733 = shader_118(t4727, t4732, l4, l4);
+                                                                                        let t4733 = shader_118(t4727, t4732, 0i, 0i);
                                                                                         let t4734 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                                         let t4735 = i32(t4734 == 1i);
                                                                                         if (t4735 != 0i) {
@@ -63139,7 +63139,7 @@
                                                                                     if (shader_target != 0u) {
                                                                                         break;
                                                                                     }
-                                                                                    let t4874 = shader_34(l93, 0.0f, l4, l4);
+                                                                                    let t4874 = shader_34(l93, 0.0f, 0i, 0i);
                                                                                     l84 = t4874;
                                                                                     let t4875 = l35 - l160;
                                                                                     let t4876 = l84 * t4875;
@@ -63204,9 +63204,9 @@
                                                                                     let t4900 = t4898 + t4899;
                                                                                     let t4901 = l85 * 0x1.27bb3p-4f;
                                                                                     let t4902 = t4900 + t4901;
-                                                                                    let t4903 = shader_34(l35, 0.0f, l4, l4);
+                                                                                    let t4903 = shader_34(l35, 0.0f, 0i, 0i);
                                                                                     let t4904 = bitcast<i32>(bitcast<u32>(l4) + 1308u);
-                                                                                    shader_61(t4897, l38, l50, l85, l86, l81, l84, l82, t4902, t4903, l4, t4904);
+                                                                                    shader_61(t4897, l38, l50, l85, l86, l81, 0.0f, 0.0f, t4902, t4903, 0i, 0i);
                                                                                     let t4905 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 584u));
                                                                                     l85 = t4905;
                                                                                     shader_store_stack(bitcast<u32>(l4) + 1300u, bitcast<u32>(l85));
@@ -63275,7 +63275,7 @@
                                                                                         l87 = t4928;
                                                                                         let t4929 = l87 * 0x1.a57212p-5f;
                                                                                         let t4930 = t4923 + t4929;
-                                                                                        let t4931 = shader_34(t4930, 0.0f, l4, l4);
+                                                                                        let t4931 = shader_34(t4930, 0.0f, 0i, 0i);
                                                                                         let t4932 = pow(t4931, shader_keep_f32(0x1.555556p-2f));
                                                                                         l160 = t4932;
                                                                                         let t4933 = l160 * 0x1.a86968p-6f;
@@ -63284,7 +63284,7 @@
                                                                                         let t4936 = t4934 + t4935;
                                                                                         let t4937 = l87 * 0x1.b7e5ep-4f;
                                                                                         let t4938 = t4936 + t4937;
-                                                                                        let t4939 = shader_34(t4938, 0.0f, l4, l4);
+                                                                                        let t4939 = shader_34(t4938, 0.0f, 0i, 0i);
                                                                                         let t4940 = pow(t4939, shader_keep_f32(0x1.555556p-2f));
                                                                                         l146 = t4940;
                                                                                         let t4941 = l146 * 0x1.90c776p-1f;
@@ -63294,7 +63294,7 @@
                                                                                         let t4945 = t4943 + t4944;
                                                                                         let t4946 = l87 * 0x1.428c92p-1f;
                                                                                         let t4947 = t4945 + t4946;
-                                                                                        let t4948 = shader_34(t4947, 0.0f, l4, l4);
+                                                                                        let t4948 = shader_34(t4947, 0.0f, 0i, 0i);
                                                                                         let t4949 = pow(t4948, shader_keep_f32(0x1.555556p-2f));
                                                                                         l81 = t4949;
                                                                                         let t4950 = l81 * -0x1.9e0acp-1f;
@@ -63335,22 +63335,22 @@
                                                                                     let t4969 = bitcast<i32>(bitcast<u32>(l4) + 1284u);
                                                                                     let t4970 = l82 * l84;
                                                                                     let t4971 = l81 + t4970;
-                                                                                    let t4972 = shader_75(t4968, t4969, t4971, l86, l87, l4, l4);
+                                                                                    let t4972 = shader_75(t4968, t4969, t4971, l86, l87, 0i, 0i);
                                                                                     let t4973 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1288u));
                                                                                     let t4974 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1284u));
-                                                                                    shader_49(t4967, t4972, t4973, t4974, l4, l4);
+                                                                                    shader_49(t4967, t4972, t4973, t4974, 0i, 0i);
                                                                                     let t4975 = bitcast<i32>(bitcast<u32>(l4) + 544u);
                                                                                     let t4976 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 560u));
                                                                                     let t4977 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 564u));
                                                                                     let t4978 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 568u));
                                                                                     let t4979 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                                                     let t4980 = bitcast<i32>(bitcast<u32>(l4) + 1308u);
-                                                                                    shader_60(t4975, t4976, t4977, t4978, t4979, l4, t4980);
+                                                                                    shader_60(t4975, t4976, t4977, t4978, t4979, 0i, 0i);
                                                                                     let t4981 = bitcast<i32>(bitcast<u32>(l4) + 528u);
                                                                                     let t4982 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 544u));
                                                                                     let t4983 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 548u));
                                                                                     let t4984 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 552u));
-                                                                                    shader_44(t4981, t4982, t4983, t4984, l35, l4, l4);
+                                                                                    shader_44(t4981, t4982, t4983, t4984, l35, 0i, 0i);
                                                                                     let t4985 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 540u));
                                                                                     l35 = t4985;
                                                                                     let t4986 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 536u));
@@ -63370,12 +63370,12 @@
                                                                                         break;
                                                                                     }
                                                                                     let t4990 = bitcast<i32>(bitcast<u32>(l4) + 512u);
-                                                                                    shader_49(t4990, l101, l100, l99, l4, l4);
+                                                                                    shader_49(t4990, l101, l100, l99, 0i, 0i);
                                                                                     let t4991 = bitcast<i32>(bitcast<u32>(l4) + 496u);
                                                                                     let t4992 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 512u));
                                                                                     let t4993 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 516u));
                                                                                     let t4994 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 520u));
-                                                                                    shader_44(t4991, t4992, t4993, t4994, l98, l4, l4);
+                                                                                    shader_44(t4991, t4992, t4993, t4994, l98, 0i, 0i);
                                                                                     let t4995 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 508u));
                                                                                     l84 = t4995;
                                                                                     let t4996 = l35 - l84;
@@ -63456,20 +63456,20 @@
                                                                                     let t5035 = bitcast<f32>(l30);
                                                                                     let t5036 = bitcast<f32>(l1);
                                                                                     let t5037 = bitcast<f32>(l22);
-                                                                                    shader_49(t5034, t5035, t5036, t5037, l4, l4);
+                                                                                    shader_49(t5034, t5035, t5036, t5037, 0i, 0i);
                                                                                     let t5038 = bitcast<i32>(bitcast<u32>(l4) + 464u);
                                                                                     let t5039 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 480u));
                                                                                     let t5040 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 484u));
                                                                                     let t5041 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 488u));
                                                                                     let t5042 = bitcast<f32>(l24);
-                                                                                    shader_44(t5038, t5039, t5040, t5041, t5042, l4, l4);
+                                                                                    shader_44(t5038, t5039, t5040, t5041, t5042, 0i, 0i);
                                                                                     let t5043 = bitcast<i32>(bitcast<u32>(l4) + 448u);
                                                                                     let t5044 = l81 / l84;
                                                                                     let t5045 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 464u));
                                                                                     let t5046 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 468u));
                                                                                     let t5047 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 472u));
                                                                                     let t5048 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 476u));
-                                                                                    shader_45(t5043, l38, l50, l85, l35, 3i, 0i, t5044, t5045, t5046, t5047, t5048, l4, l4);
+                                                                                    shader_45(t5043, l38, l50, l85, l35, 3i, 0i, t5044, t5045, t5046, t5047, t5048, 0i, 0i);
                                                                                     let t5049 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 460u));
                                                                                     l35 = t5049;
                                                                                     let t5050 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 456u));
@@ -63487,8 +63487,8 @@
                                                                                 let t5054 = l145 + t5053;
                                                                                 let t5055 = t5054 / l112;
                                                                                 l84 = t5055;
-                                                                                let t5056 = shader_34(l84, 0.0f, l4, l4);
-                                                                                let t5057 = shader_37(t5056, 0x1.0p0f, l4, l4);
+                                                                                let t5056 = shader_34(l84, 0.0f, 0i, 0i);
+                                                                                let t5057 = shader_37(t5056, 0x1.0p0f, 0i, 0i);
                                                                                 l35 = t5057;
                                                                                 let t5058 = bitcast<i32>(bitcast<u32>(l4) + 432u);
                                                                                 let t5059 = l110 * l38;
@@ -63500,12 +63500,12 @@
                                                                                 let t5065 = l110 * l85;
                                                                                 let t5066 = l144 + t5065;
                                                                                 let t5067 = t5066 / l112;
-                                                                                shader_49(t5058, t5061, t5064, t5067, l4, l4);
+                                                                                shader_49(t5058, t5061, t5064, t5067, 0i, 0i);
                                                                                 let t5068 = bitcast<i32>(bitcast<u32>(l4) + 416u);
                                                                                 let t5069 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 432u));
                                                                                 let t5070 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 436u));
                                                                                 let t5071 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 440u));
-                                                                                shader_44(t5068, t5069, t5070, t5071, l84, l4, l4);
+                                                                                shader_44(t5068, t5069, t5070, t5071, l84, 0i, 0i);
                                                                                 let t5072 = bitcast<i32>(bitcast<u32>(l4) + 400u);
                                                                                 let t5073 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 416u));
                                                                                 l38 = t5073;
@@ -63528,7 +63528,7 @@
                                                                                 l38 = t5085;
                                                                                 let t5086 = i32(l35 < l38);
                                                                                 let t5087 = select(l38, l35, t5086 != 0i);
-                                                                                shader_44(t5072, t5077, t5082, t5087, l35, l4, l4);
+                                                                                shader_44(t5072, t5077, t5082, t5087, l35, 0i, 0i);
                                                                                 let t5088 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 408u));
                                                                                 l35 = t5088;
                                                                                 let t5089 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 404u));
@@ -63583,7 +63583,7 @@
                                                                             break;
                                                                         }
                                                                         let t5112 = bitcast<i32>(bitcast<u32>(l4) + 288u);
-                                                                        shader_49(t5112, l94, l135, l136, l4, l4);
+                                                                        shader_49(t5112, l94, l135, l136, 0i, 0i);
                                                                         let t5113 = bitcast<i32>(bitcast<u32>(l4) + 272u);
                                                                         let t5114 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 288u));
                                                                         let t5115 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 292u));
@@ -63596,7 +63596,7 @@
                                                                         let t5121 = vec2<u32>(t5119.x ^ t5120.x, t5119.y ^ t5120.y);
                                                                         let t5122 = shader_f32_convert_i64_s(t5121);
                                                                         let t5123 = l137 / t5122;
-                                                                        shader_44(t5113, t5114, t5115, t5116, t5123, l4, l4);
+                                                                        shader_44(t5113, t5114, t5115, t5116, t5123, 0i, 0i);
                                                                         let t5124 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 284u));
                                                                         l35 = t5124;
                                                                         let t5125 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 280u));
@@ -63707,16 +63707,16 @@
                                         if (shader_target != 0u) {
                                             break;
                                         }
-                                        let t5137 = shader_34(l102, 0.0f, l4, l4);
-                                        let t5138 = shader_37(t5137, 0x1.0p0f, l4, l4);
+                                        let t5137 = shader_34(l102, 0.0f, 0i, 0i);
+                                        let t5138 = shader_37(t5137, 0x1.0p0f, 0i, 0i);
                                         l35 = t5138;
                                         let t5139 = bitcast<i32>(bitcast<u32>(l4) + 768u);
-                                        shader_49(t5139, l105, l104, l103, l4, l4);
+                                        shader_49(t5139, l105, l104, l103, 0i, 0i);
                                         let t5140 = bitcast<i32>(bitcast<u32>(l4) + 752u);
                                         let t5141 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 768u));
                                         let t5142 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 772u));
                                         let t5143 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 776u));
-                                        shader_44(t5140, t5141, t5142, t5143, l102, l4, l4);
+                                        shader_44(t5140, t5141, t5142, t5143, l102, 0i, 0i);
                                         let t5144 = bitcast<i32>(bitcast<u32>(l4) + 736u);
                                         let t5145 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 752u));
                                         l38 = t5145;
@@ -63739,7 +63739,7 @@
                                         l38 = t5157;
                                         let t5158 = i32(l35 < l38);
                                         let t5159 = select(l38, l35, t5158 != 0i);
-                                        shader_44(t5144, t5149, t5154, t5159, l35, l4, l4);
+                                        shader_44(t5144, t5149, t5154, t5159, l35, 0i, 0i);
                                         let t5160 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 748u));
                                         l35 = t5160;
                                         let t5161 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 744u));
@@ -63850,7 +63850,7 @@
                                                 let t5210 = vec2<u32>(t5208.x ^ t5209.x, t5208.y ^ t5209.y);
                                                 let t5211 = shader_f32_convert_i64_s(t5210);
                                                 let t5212 = t5211 + 0x1.0p-1f;
-                                                let t5213 = shader_34(l82, t5212, l4, l4);
+                                                let t5213 = shader_34(l82, t5212, 0i, 0i);
                                                 let t5214 = l1 >> (31u & 31u);
                                                 l28 = t5214;
                                                 let t5215 = bitcast<i32>(bitcast<u32>(l1) ^ bitcast<u32>(l28));
@@ -63859,7 +63859,7 @@
                                                 let t5218 = vec2<u32>(t5216.x ^ t5217.x, t5216.y ^ t5217.y);
                                                 let t5219 = shader_f32_convert_i64_s(t5218);
                                                 let t5220 = t5219 + -0x1.0p-1f;
-                                                let t5221 = shader_37(t5213, t5220, l4, l4);
+                                                let t5221 = shader_37(t5213, t5220, 0i, 0i);
                                                 l81 = t5221;
                                                 let t5222 = l30 >> (31u & 31u);
                                                 l28 = t5222;
@@ -63869,7 +63869,7 @@
                                                 let t5226 = vec2<u32>(t5224.x ^ t5225.x, t5224.y ^ t5225.y);
                                                 let t5227 = shader_f32_convert_i64_s(t5226);
                                                 let t5228 = t5227 + 0x1.0p-1f;
-                                                let t5229 = shader_34(l84, t5228, l4, l4);
+                                                let t5229 = shader_34(l84, t5228, 0i, 0i);
                                                 let t5230 = l22 >> (31u & 31u);
                                                 l28 = t5230;
                                                 let t5231 = bitcast<i32>(bitcast<u32>(l22) ^ bitcast<u32>(l28));
@@ -63878,7 +63878,7 @@
                                                 let t5234 = vec2<u32>(t5232.x ^ t5233.x, t5232.y ^ t5233.y);
                                                 let t5235 = shader_f32_convert_i64_s(t5234);
                                                 let t5236 = t5235 + -0x1.0p-1f;
-                                                let t5237 = shader_37(t5229, t5236, l4, l4);
+                                                let t5237 = shader_37(t5229, t5236, 0i, 0i);
                                                 l86 = t5237;
                                                 loop {
                                                     loop {
@@ -63921,9 +63921,9 @@
                                                     l38 = t5252;
                                                     let t5253 = t5246 / l38;
                                                     let t5254 = t5253 + -0x1.0p-1f;
-                                                    let t5255 = shader_34(t5254, -0x1.0p0f, l4, l4);
+                                                    let t5255 = shader_34(t5254, -0x1.0p0f, 0i, 0i);
                                                     let t5256 = f32(bitcast<u32>(l0));
-                                                    let t5257 = shader_37(t5255, t5256, l4, l4);
+                                                    let t5257 = shader_37(t5255, t5256, 0i, 0i);
                                                     l35 = t5257;
                                                     let t5258 = l29 >> (31u & 31u);
                                                     l28 = t5258;
@@ -63935,9 +63935,9 @@
                                                     let t5264 = l86 - t5263;
                                                     let t5265 = t5264 / l38;
                                                     let t5266 = t5265 + -0x1.0p-1f;
-                                                    let t5267 = shader_34(t5266, -0x1.0p0f, l4, l4);
+                                                    let t5267 = shader_34(t5266, -0x1.0p0f, 0i, 0i);
                                                     let t5268 = f32(bitcast<u32>(l24));
-                                                    let t5269 = shader_37(t5267, t5268, l4, l4);
+                                                    let t5269 = shader_37(t5267, t5268, 0i, 0i);
                                                     l50 = t5269;
                                                     let t5270 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                     let t5271 = floor(l35);
@@ -63947,7 +63947,7 @@
                                                     l85 = t5273;
                                                     let t5274 = i32(l85 >= -0x1.0p30f);
                                                     let t5275 = select(-0x1.0p30f, l85, t5274 != 0i);
-                                                    let t5276 = shader_118(t5270, t5275, l4, l4);
+                                                    let t5276 = shader_118(t5270, t5275, 0i, 0i);
                                                     loop {
                                                         loop {
                                                             let t5277 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
@@ -63965,7 +63965,7 @@
                                                             l81 = t5283;
                                                             let t5284 = i32(l81 >= -0x1.0p30f);
                                                             let t5285 = select(-0x1.0p30f, l81, t5284 != 0i);
-                                                            let t5286 = shader_118(t5280, t5285, l4, l4);
+                                                            let t5286 = shader_118(t5280, t5285, 0i, 0i);
                                                             loop {
                                                                 let t5287 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                                 let t5288 = i32(t5287 == 1i);
@@ -64377,13 +64377,13 @@
                                                     }
                                                     let t5439 = l82 - l60;
                                                     let t5440 = t5439 + -0x1.0p-1f;
-                                                    let t5441 = shader_34(t5440, -0x1.0p0f, l4, l4);
-                                                    let t5442 = shader_37(t5441, l71, l4, l4);
+                                                    let t5441 = shader_34(t5440, -0x1.0p0f, 0i, 0i);
+                                                    let t5442 = shader_37(t5441, l71, 0i, 0i);
                                                     l81 = t5442;
                                                     let t5443 = l84 - l61;
                                                     let t5444 = t5443 + -0x1.0p-1f;
-                                                    let t5445 = shader_34(t5444, -0x1.0p0f, l4, l4);
-                                                    let t5446 = shader_37(t5445, l70, l4, l4);
+                                                    let t5445 = shader_34(t5444, -0x1.0p0f, 0i, 0i);
+                                                    let t5446 = shader_37(t5445, l70, 0i, 0i);
                                                     l82 = t5446;
                                                     let t5447 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                     let t5448 = floor(l81);
@@ -64393,7 +64393,7 @@
                                                     l86 = t5450;
                                                     let t5451 = i32(l86 >= -0x1.0p30f);
                                                     let t5452 = select(-0x1.0p30f, l86, t5451 != 0i);
-                                                    let t5453 = shader_118(t5447, t5452, l4, l4);
+                                                    let t5453 = shader_118(t5447, t5452, 0i, 0i);
                                                     let t5454 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                     let t5455 = i32(t5454 == 1i);
                                                     if (t5455 != 0i) {
@@ -64410,7 +64410,7 @@
                                                     l87 = t5460;
                                                     let t5461 = i32(l87 >= -0x1.0p30f);
                                                     let t5462 = select(-0x1.0p30f, l87, t5461 != 0i);
-                                                    let t5463 = shader_118(t5457, t5462, l4, l4);
+                                                    let t5463 = shader_118(t5457, t5462, 0i, 0i);
                                                     let t5464 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1296u));
                                                     let t5465 = i32(t5464 == 1i);
                                                     if (t5465 != 0i) {
@@ -64722,7 +64722,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t5604 = shader_34(l93, 0.0f, l4, l4);
+                                                let t5604 = shader_34(l93, 0.0f, 0i, 0i);
                                                 l84 = t5604;
                                                 let t5605 = l35 - l160;
                                                 let t5606 = l84 * t5605;
@@ -64760,13 +64760,13 @@
                                             let t5622 = bitcast<f32>(l0);
                                             let t5623 = bitcast<f32>(l28);
                                             let t5624 = bitcast<f32>(l30);
-                                            shader_49(t5621, t5622, t5623, t5624, l4, l4);
+                                            shader_49(t5621, t5622, t5623, t5624, 0i, 0i);
                                             let t5625 = bitcast<i32>(bitcast<u32>(l4) + 128u);
                                             let t5626 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 144u));
                                             let t5627 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 148u));
                                             let t5628 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 152u));
                                             let t5629 = bitcast<f32>(l1);
-                                            shader_44(t5625, t5626, t5627, t5628, t5629, l4, l4);
+                                            shader_44(t5625, t5626, t5627, t5628, t5629, 0i, 0i);
                                             let t5630 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 140u));
                                             l82 = t5630;
                                             let t5631 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 136u));
@@ -64817,9 +64817,9 @@
                                                 let t5647 = t5645 + t5646;
                                                 let t5648 = l50 * 0x1.27bb3p-4f;
                                                 let t5649 = t5647 + t5648;
-                                                let t5650 = shader_34(l35, 0.0f, l4, l4);
+                                                let t5650 = shader_34(l35, 0.0f, 0i, 0i);
                                                 let t5651 = bitcast<i32>(bitcast<u32>(l4) + 1308u);
-                                                shader_61(t5644, l85, l38, l50, l161, l81, l84, l163, t5649, t5650, l4, t5651);
+                                                shader_61(t5644, l85, l38, l50, l161, l81, 0.0f, 0.0f, t5649, t5650, 0i, 0i);
                                                 let t5652 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 120u));
                                                 l50 = t5652;
                                                 shader_store_stack(bitcast<u32>(l4) + 1300u, bitcast<u32>(l50));
@@ -64888,7 +64888,7 @@
                                                     l162 = t5675;
                                                     let t5676 = l162 * 0x1.a57212p-5f;
                                                     let t5677 = t5670 + t5676;
-                                                    let t5678 = shader_34(t5677, 0.0f, l4, l4);
+                                                    let t5678 = shader_34(t5677, 0.0f, 0i, 0i);
                                                     let t5679 = pow(t5678, shader_keep_f32(0x1.555556p-2f));
                                                     l164 = t5679;
                                                     let t5680 = l164 * 0x1.a86968p-6f;
@@ -64897,7 +64897,7 @@
                                                     let t5683 = t5681 + t5682;
                                                     let t5684 = l162 * 0x1.b7e5ep-4f;
                                                     let t5685 = t5683 + t5684;
-                                                    let t5686 = shader_34(t5685, 0.0f, l4, l4);
+                                                    let t5686 = shader_34(t5685, 0.0f, 0i, 0i);
                                                     let t5687 = pow(t5686, shader_keep_f32(0x1.555556p-2f));
                                                     l165 = t5687;
                                                     let t5688 = l165 * 0x1.90c776p-1f;
@@ -64907,7 +64907,7 @@
                                                     let t5692 = t5690 + t5691;
                                                     let t5693 = l162 * 0x1.428c92p-1f;
                                                     let t5694 = t5692 + t5693;
-                                                    let t5695 = shader_34(t5694, 0.0f, l4, l4);
+                                                    let t5695 = shader_34(t5694, 0.0f, 0i, 0i);
                                                     let t5696 = pow(t5695, shader_keep_f32(0x1.555556p-2f));
                                                     l81 = t5696;
                                                     let t5697 = l81 * -0x1.9e0acp-1f;
@@ -64948,22 +64948,22 @@
                                                 let t5716 = bitcast<i32>(bitcast<u32>(l4) + 1284u);
                                                 let t5717 = l163 * l84;
                                                 let t5718 = l81 + t5717;
-                                                let t5719 = shader_75(t5715, t5716, t5718, l161, l162, l4, l4);
+                                                let t5719 = shader_75(t5715, t5716, t5718, l161, l162, 0i, 0i);
                                                 let t5720 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1288u));
                                                 let t5721 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1284u));
-                                                shader_49(t5714, t5719, t5720, t5721, l4, l4);
+                                                shader_49(t5714, t5719, t5720, t5721, 0i, 0i);
                                                 let t5722 = bitcast<i32>(bitcast<u32>(l4) + 80u);
                                                 let t5723 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 96u));
                                                 let t5724 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 100u));
                                                 let t5725 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 104u));
                                                 let t5726 = bitcast<i32>(bitcast<u32>(l4) + 1292u);
                                                 let t5727 = bitcast<i32>(bitcast<u32>(l4) + 1308u);
-                                                shader_60(t5722, t5723, t5724, t5725, t5726, l4, t5727);
+                                                shader_60(t5722, t5723, t5724, t5725, t5726, 0i, 0i);
                                                 let t5728 = bitcast<i32>(bitcast<u32>(l4) + 64u);
                                                 let t5729 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 80u));
                                                 let t5730 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 84u));
                                                 let t5731 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 88u));
-                                                shader_44(t5728, t5729, t5730, t5731, l35, l4, l4);
+                                                shader_44(t5728, t5729, t5730, t5731, l35, 0i, 0i);
                                                 let t5732 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 76u));
                                                 l35 = t5732;
                                                 let t5733 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 72u));
@@ -64978,7 +64978,7 @@
                                                 break;
                                             }
                                             let t5736 = bitcast<i32>(bitcast<u32>(l4) + 48u);
-                                            shader_45(t5736, l85, l38, l50, l35, 3i, 0i, 0x1.0p0f, l160, l87, l86, l82, l4, l4);
+                                            shader_45(t5736, l85, l38, l50, l35, 3i, 0i, 0x1.0p0f, l160, l87, l86, l82, 0i, 0i);
                                             let t5737 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 60u));
                                             l35 = t5737;
                                             let t5738 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 56u));
@@ -65042,13 +65042,13 @@
                         let t5749 = l77 / l35;
                         let t5750 = l78 / l35;
                         let t5751 = l79 / l35;
-                        shader_49(t5747, t5749, t5750, t5751, l4, l4);
+                        shader_49(t5747, t5749, t5750, t5751, 0i, 0i);
                         let t5752 = bitcast<i32>(bitcast<u32>(l4) + 16u);
                         let t5753 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 32u));
                         let t5754 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 36u));
                         let t5755 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 40u));
                         let t5756 = l80 / l35;
-                        shader_44(t5752, t5753, t5754, t5755, t5756, l4, l4);
+                        shader_44(t5752, t5753, t5754, t5755, t5756, 0i, 0i);
                         let t5757 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 28u));
                         l35 = t5757;
                         let t5758 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 24u));
@@ -65122,7 +65122,7 @@
                                 shader_target = 0u;
                             }
                             let t5787 = bitcast<i32>(bitcast<u32>(l4) + 8u);
-                            shader_66(t5787, l85, l50, l38, l35, l4, l4);
+                            shader_66(t5787, l85, l50, l38, l35, 0i, 0i);
                             let t5788 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 8u), shader_load_stack(bitcast<u32>(l4) + 12u));
                             heap[dispatch.bases[0u].x + (bitcast<u32>(l48) >> 2u)] = t5788.x;
                             heap[dispatch.bases[0u].x + ((bitcast<u32>(l48) >> 2u) + 1u)] = t5788.y;
@@ -65133,7 +65133,7 @@
                         if (shader_target != 0u) {
                             break;
                         }
-                        shader_66(l4, l85, l50, l38, l35, l4, l4);
+                        shader_66(l4, l85, l50, l38, l35, 0i, 0i);
                         let t5789 = vec2<u32>(shader_load_stack(bitcast<u32>(l4)), shader_load_stack(bitcast<u32>(l4) + 4u));
                         heap[dispatch.bases[0u].x + (bitcast<u32>(l48) >> 2u)] = t5789.x;
                         heap[dispatch.bases[0u].x + ((bitcast<u32>(l48) >> 2u) + 1u)] = t5789.y;
@@ -65149,7 +65149,7 @@
                 fn shader_142_1_3_4_12_13(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_143_1_3_4_12_13(l0, l1, l1, l1);
+                    shader_143_1_3_4_12_13(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -65517,7 +65517,7 @@
                                                                             let t49 = bitcast<f32>(l18);
                                                                             let t50 = bitcast<f32>(l23);
                                                                             let t51 = bitcast<f32>(l25);
-                                                                            shader_55(l7, t42, t45, t48, l10, t49, t50, t51, l1, l1);
+                                                                            shader_55(l7, t42, t45, t48, l10, t49, t50, t51, 0i, 0i);
                                                                             let t52 = bitcast<i32>(shader_load_stack(bitcast<u32>(l7) + 8u));
                                                                             l15 = t52;
                                                                             let t53 = bitcast<i32>(shader_load_stack(bitcast<u32>(l7) + 4u));
@@ -66630,7 +66630,7 @@
                         let t79 = t77 + t78;
                         let t80 = bitcast<f32>(l27);
                         let t81 = t79 - t80;
-                        shader_56(l4, dispatch.bases[0u].z, l19, t71, t81, l0, l0);
+                        shader_56(l4, dispatch.bases[0u].z, l19, t71, t81, 0i, 0i);
                         let t82 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4)));
                         l33 = t82;
                         loop {
@@ -66845,7 +66845,7 @@
                 fn shader_140_1_3_4_5(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_141_1_3_4_5(l0, l1, l1, l1);
+                    shader_141_1_3_4_5(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -67107,7 +67107,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -67648,9 +67648,9 @@
                                 if (t8 != 0i) {
                                     break;
                                 }
-                                let t9 = shader_184(l2, l10, l10);
+                                let t9 = shader_184(l2, 0i, 0i);
                                 l15 = t9;
-                                let t10 = shader_184(l3, l10, l10);
+                                let t10 = shader_184(l3, 0i, 0i);
                                 l16 = t10;
                                 let t11 = bitcast<i32>(bitcast<u32>(l10) + 8u);
                                 let t12 = shader_f32_convert_i64_s(l15);
@@ -67664,7 +67664,7 @@
                                 l11 = t17;
                                 let t18 = i32(l11 >= -0x1.0p30f);
                                 let t19 = select(-0x1.0p30f, l11, t18 != 0i);
-                                let t20 = shader_118(t11, t19, l10, l10);
+                                let t20 = shader_118(t11, t19, 0i, 0i);
                                 let t21 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 12u));
                                 let t22 = i32(t21 == 1i);
                                 if (t22 != 0i) {
@@ -67684,7 +67684,7 @@
                                 l11 = t29;
                                 let t30 = i32(l11 >= -0x1.0p30f);
                                 let t31 = select(-0x1.0p30f, l11, t30 != 0i);
-                                let t32 = shader_118(l10, t31, l10, l10);
+                                let t32 = shader_118(l10, t31, 0i, 0i);
                                 let t33 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 4u));
                                 let t34 = i32(t33 == 1i);
                                 if (t34 != 0i) {
@@ -68249,7 +68249,7 @@
                         let t81 = vec2<u32>(t79.x ^ t80.x, t79.y ^ t80.y);
                         let t82 = shader_f32_convert_i64_s(t81);
                         let t83 = t76 + t82;
-                        shader_57(l4, dispatch.bases[1u].w, l17, l18, l19, l20, t68, t83, l4, l4);
+                        shader_57(l4, dispatch.bases[1u].w, l17, l18, l19, l20, t68, t83, 0i, 0i);
                         let t84 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 4u));
                         l31 = t84;
                         let t85 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -68424,7 +68424,7 @@
                 fn shader_96_1_2_5_6_8_9_10(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_97_1_2_5_6_8_9_10(l0, l1, l1, l1);
+                    shader_97_1_2_5_6_8_9_10(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -69378,7 +69378,7 @@
                                             let t12 = i32(l6 < l5);
                                             let t13 = select(l5, l6, t12 != 0i);
                                             let t14 = t9 - t13;
-                                            shader_51(t5, t14, l1, l2, l3, l10, l10);
+                                            shader_51(t5, t14, l1, l2, l3, 0i, 0i);
                                             let t15 = bitcast<i32>(bitcast<u32>(l10) + 32u);
                                             let t16 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 48u));
                                             l6 = t16;
@@ -69401,7 +69401,7 @@
                                             let t30 = l6 + l3;
                                             let t31 = l1 + l3;
                                             let t32 = l2 + l3;
-                                            shader_52(t15, t30, t31, t32, l10, l10);
+                                            shader_52(t15, t30, t31, t32, 0i, 0i);
                                             let t33 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 40u));
                                             l3 = t33;
                                             let t34 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 36u));
@@ -69434,7 +69434,7 @@
                                         let t48 = l4 + l3;
                                         let t49 = l5 + l3;
                                         let t50 = l6 + l3;
-                                        shader_52(t36, t48, t49, t50, l10, l10);
+                                        shader_52(t36, t48, t49, t50, 0i, 0i);
                                         let t51 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 72u));
                                         l3 = t51;
                                         let t52 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 68u));
@@ -69467,7 +69467,7 @@
                                     let t66 = l1 + l6;
                                     let t67 = l2 + l6;
                                     let t68 = l3 + l6;
-                                    shader_52(t54, t66, t67, t68, l10, l10);
+                                    shader_52(t54, t66, t67, t68, 0i, 0i);
                                     let t69 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 88u));
                                     l3 = t69;
                                     let t70 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 84u));
@@ -69484,11 +69484,11 @@
                                 if (shader_target != 0u) {
                                     break;
                                 }
-                                let t72 = shader_53(l1, l4, l7, l10, l10);
+                                let t72 = shader_53(l1, l4, l7, 0i, 0i);
                                 l1 = t72;
-                                let t73 = shader_53(l2, l5, l7, l10, l10);
+                                let t73 = shader_53(l2, l5, l7, 0i, 0i);
                                 l2 = t73;
-                                let t74 = shader_53(l3, l6, l7, l10, l10);
+                                let t74 = shader_53(l3, l6, l7, 0i, 0i);
                                 l3 = t74;
                                 shader_target = 1u;
                                 break;
@@ -69512,7 +69512,7 @@
                             let t82 = i32(l3 < l11);
                             let t83 = select(l11, l3, t82 != 0i);
                             let t84 = t79 - t83;
-                            shader_51(t75, t84, l4, l5, l6, l10, l10);
+                            shader_51(t75, t84, l4, l5, l6, 0i, 0i);
                             let t85 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 16u));
                             l6 = t85;
                             let t86 = l1 * 0x1.333334p-2f;
@@ -69534,7 +69534,7 @@
                             let t99 = l6 + l3;
                             let t100 = l1 + l3;
                             let t101 = l2 + l3;
-                            shader_52(l10, t99, t100, t101, l10, l10);
+                            shader_52(l10, t99, t100, t101, 0i, 0i);
                             let t102 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 8u));
                             l3 = t102;
                             let t103 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 4u));
@@ -69602,7 +69602,7 @@
                         if (t4 != 0i) {
                             break;
                         }
-                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, l11, l11);
+                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, 0i, 0i);
                         let t5 = shader_keep_f32(0x1.0p0f) - l4;
                         l3 = t5;
                         let t6 = l3 * l7;
@@ -69661,7 +69661,7 @@
                     let t3 = bitcast<i32>(bitcast<u32>(l13) + 24u);
                     let t4 = l4 * l10;
                     l14 = t4;
-                    shader_46(t3, l14, l8, l9, l13, l13);
+                    shader_46(t3, l14, l8, l9, 0i, 0i);
                     let t5 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 28u));
                     l15 = t5;
                     let t6 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 24u));
@@ -69728,7 +69728,7 @@
                             break;
                         }
                         let t21 = bitcast<i32>(bitcast<u32>(l13) + 8u);
-                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, l13, l13);
+                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, 0i, 0i);
                         let t22 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 16u));
                         let t23 = l14 * t22;
                         l4 = t23;
@@ -69934,7 +69934,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -70475,9 +70475,9 @@
                                 if (t8 != 0i) {
                                     break;
                                 }
-                                let t9 = shader_184(l2, l10, l10);
+                                let t9 = shader_184(l2, 0i, 0i);
                                 l15 = t9;
-                                let t10 = shader_184(l3, l10, l10);
+                                let t10 = shader_184(l3, 0i, 0i);
                                 l16 = t10;
                                 let t11 = bitcast<i32>(bitcast<u32>(l10) + 8u);
                                 let t12 = shader_f32_convert_i64_s(l15);
@@ -70491,7 +70491,7 @@
                                 l11 = t17;
                                 let t18 = i32(l11 >= -0x1.0p30f);
                                 let t19 = select(-0x1.0p30f, l11, t18 != 0i);
-                                let t20 = shader_118(t11, t19, l10, l10);
+                                let t20 = shader_118(t11, t19, 0i, 0i);
                                 let t21 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 12u));
                                 let t22 = i32(t21 == 1i);
                                 if (t22 != 0i) {
@@ -70511,7 +70511,7 @@
                                 l11 = t29;
                                 let t30 = i32(l11 >= -0x1.0p30f);
                                 let t31 = select(-0x1.0p30f, l11, t30 != 0i);
-                                let t32 = shader_118(l10, t31, l10, l10);
+                                let t32 = shader_118(l10, t31, 0i, 0i);
                                 let t33 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 4u));
                                 let t34 = i32(t33 == 1i);
                                 if (t34 != 0i) {
@@ -71196,7 +71196,7 @@
                             let t105 = vec2<u32>(t103.x ^ t104.x, t103.y ^ t104.y);
                             let t106 = shader_f32_convert_i64_s(t105);
                             let t107 = t100 + t106;
-                            shader_57(t63, dispatch.bases[1u].y, l24, l25, l26, l27, t92, t107, l4, l4);
+                            shader_57(t63, dispatch.bases[1u].y, l24, l25, l26, l27, t92, t107, 0i, 0i);
                             let t108 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 16u));
                             l42 = t108;
                             let t109 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 20u));
@@ -71260,7 +71260,7 @@
                         l45 = t147;
                         let t148 = bitcast<i32>(bitcast<u32>(l5) << (8u & 31u));
                         let t149 = bitcast<i32>(bitcast<u32>(t148) | bitcast<u32>(l6));
-                        shader_48(l4, l37, l38, l39, l40, l41, l42, l44, l45, t149, l36, l4, l4);
+                        shader_48(l4, l37, l38, l39, l40, l41, l42, l44, l45, t149, l36, 0i, 0i);
                         let t150 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                         l37 = t150;
                         let t151 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -71394,7 +71394,7 @@
                 fn shader_88_1_2_4_7_8_9_10_11_12(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_89_1_2_4_7_8_9_10_11_12(l0, l1, l1, l1);
+                    shader_89_1_2_4_7_8_9_10_11_12(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -71741,7 +71741,7 @@
                 fn shader_112_2(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_113_2(l0, l1, l1, l1);
+                    shader_113_2(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -72372,9 +72372,9 @@
                                         if (shader_target != 0u) {
                                             break;
                                         }
-                                        let t135 = shader_54(l16, l15, l5, l0, l0);
+                                        let t135 = shader_54(l16, l15, l5, 0i, 0i);
                                         let t136 = bitcast<i32>(bitcast<u32>(t135) * bitcast<u32>(l0));
-                                        let t137 = shader_54(l24, l0, l5, l0, l0);
+                                        let t137 = shader_54(l24, l0, l5, 0i, 0i);
                                         let t138 = bitcast<i32>(bitcast<u32>(t136) + bitcast<u32>(t137));
                                         let t139 = bitcast<i32>(bitcast<u32>(t138) << (3u & 31u));
                                         let t140 = vec2<u32>(heap[dispatch.bases[1u].w + (bitcast<u32>(t139) >> 2u)], heap[dispatch.bases[1u].w + ((bitcast<u32>(t139) >> 2u) + 1u)]);
@@ -72853,9 +72853,9 @@
                                     if (shader_target != 0u) {
                                         break;
                                     }
-                                    let t227 = shader_54(l17, l15, l5, l0, l0);
+                                    let t227 = shader_54(l17, l15, l5, 0i, 0i);
                                     let t228 = bitcast<i32>(bitcast<u32>(t227) * bitcast<u32>(l0));
-                                    let t229 = shader_54(l16, l0, l5, l0, l0);
+                                    let t229 = shader_54(l16, l0, l5, 0i, 0i);
                                     let t230 = bitcast<i32>(bitcast<u32>(t228) + bitcast<u32>(t229));
                                     let t231 = bitcast<i32>(bitcast<u32>(t230) << (3u & 31u));
                                     let t232 = vec2<u32>(heap[dispatch.bases[1u].w + (bitcast<u32>(t231) >> 2u)], heap[dispatch.bases[1u].w + ((bitcast<u32>(t231) >> 2u) + 1u)]);
@@ -73033,9 +73033,9 @@
                                             if (shader_target != 0u) {
                                                 break;
                                             }
-                                            let t274 = shader_54(l17, l15, l5, l0, l0);
+                                            let t274 = shader_54(l17, l15, l5, 0i, 0i);
                                             let t275 = bitcast<i32>(bitcast<u32>(t274) * bitcast<u32>(l0));
-                                            let t276 = shader_54(l16, l0, l5, l0, l0);
+                                            let t276 = shader_54(l16, l0, l5, 0i, 0i);
                                             let t277 = bitcast<i32>(bitcast<u32>(t275) + bitcast<u32>(t276));
                                             let t278 = bitcast<i32>(bitcast<u32>(t277) << (3u & 31u));
                                             let t279 = vec2<u32>(heap[dispatch.bases[1u].w + (bitcast<u32>(t278) >> 2u)], heap[dispatch.bases[1u].w + ((bitcast<u32>(t278) >> 2u) + 1u)]);
@@ -73550,9 +73550,9 @@
                                     if (shader_target != 0u) {
                                         break;
                                     }
-                                    let t381 = shader_54(l1, l15, l5, l0, l0);
+                                    let t381 = shader_54(l1, l15, l5, 0i, 0i);
                                     let t382 = bitcast<i32>(bitcast<u32>(t381) * bitcast<u32>(l0));
-                                    let t383 = shader_54(l16, l0, l5, l0, l0);
+                                    let t383 = shader_54(l16, l0, l5, 0i, 0i);
                                     let t384 = bitcast<i32>(bitcast<u32>(t382) + bitcast<u32>(t383));
                                     let t385 = bitcast<i32>(bitcast<u32>(t384) << (3u & 31u));
                                     let t386 = vec2<u32>(heap[dispatch.bases[1u].w + (bitcast<u32>(t385) >> 2u)], heap[dispatch.bases[1u].w + ((bitcast<u32>(t385) >> 2u) + 1u)]);
@@ -73783,7 +73783,7 @@
                 fn shader_119_1_2_5_6_8_9(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_120_1_2_5_6_8_9(l0, l1, l1, l1);
+                    shader_120_1_2_5_6_8_9(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -73875,7 +73875,7 @@
                 fn shader_144_1(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_145_1(l0, l1, l1, l1);
+                    shader_145_1(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -74874,7 +74874,7 @@
                                             let t12 = i32(l6 < l5);
                                             let t13 = select(l5, l6, t12 != 0i);
                                             let t14 = t9 - t13;
-                                            shader_51(t5, t14, l1, l2, l3, l10, l10);
+                                            shader_51(t5, t14, l1, l2, l3, 0i, 0i);
                                             let t15 = bitcast<i32>(bitcast<u32>(l10) + 32u);
                                             let t16 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 48u));
                                             l6 = t16;
@@ -74897,7 +74897,7 @@
                                             let t30 = l6 + l3;
                                             let t31 = l1 + l3;
                                             let t32 = l2 + l3;
-                                            shader_52(t15, t30, t31, t32, l10, l10);
+                                            shader_52(t15, t30, t31, t32, 0i, 0i);
                                             let t33 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 40u));
                                             l3 = t33;
                                             let t34 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 36u));
@@ -74930,7 +74930,7 @@
                                         let t48 = l4 + l3;
                                         let t49 = l5 + l3;
                                         let t50 = l6 + l3;
-                                        shader_52(t36, t48, t49, t50, l10, l10);
+                                        shader_52(t36, t48, t49, t50, 0i, 0i);
                                         let t51 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 72u));
                                         l3 = t51;
                                         let t52 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 68u));
@@ -74963,7 +74963,7 @@
                                     let t66 = l1 + l6;
                                     let t67 = l2 + l6;
                                     let t68 = l3 + l6;
-                                    shader_52(t54, t66, t67, t68, l10, l10);
+                                    shader_52(t54, t66, t67, t68, 0i, 0i);
                                     let t69 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 88u));
                                     l3 = t69;
                                     let t70 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 84u));
@@ -74980,11 +74980,11 @@
                                 if (shader_target != 0u) {
                                     break;
                                 }
-                                let t72 = shader_53(l1, l4, l7, l10, l10);
+                                let t72 = shader_53(l1, l4, l7, 0i, 0i);
                                 l1 = t72;
-                                let t73 = shader_53(l2, l5, l7, l10, l10);
+                                let t73 = shader_53(l2, l5, l7, 0i, 0i);
                                 l2 = t73;
-                                let t74 = shader_53(l3, l6, l7, l10, l10);
+                                let t74 = shader_53(l3, l6, l7, 0i, 0i);
                                 l3 = t74;
                                 shader_target = 1u;
                                 break;
@@ -75008,7 +75008,7 @@
                             let t82 = i32(l3 < l11);
                             let t83 = select(l11, l3, t82 != 0i);
                             let t84 = t79 - t83;
-                            shader_51(t75, t84, l4, l5, l6, l10, l10);
+                            shader_51(t75, t84, l4, l5, l6, 0i, 0i);
                             let t85 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 16u));
                             l6 = t85;
                             let t86 = l1 * 0x1.333334p-2f;
@@ -75030,7 +75030,7 @@
                             let t99 = l6 + l3;
                             let t100 = l1 + l3;
                             let t101 = l2 + l3;
-                            shader_52(l10, t99, t100, t101, l10, l10);
+                            shader_52(l10, t99, t100, t101, 0i, 0i);
                             let t102 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 8u));
                             l3 = t102;
                             let t103 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 4u));
@@ -75098,7 +75098,7 @@
                         if (t4 != 0i) {
                             break;
                         }
-                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, l11, l11);
+                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, 0i, 0i);
                         let t5 = shader_keep_f32(0x1.0p0f) - l4;
                         l3 = t5;
                         let t6 = l3 * l7;
@@ -75157,7 +75157,7 @@
                     let t3 = bitcast<i32>(bitcast<u32>(l13) + 24u);
                     let t4 = l4 * l10;
                     l14 = t4;
-                    shader_46(t3, l14, l8, l9, l13, l13);
+                    shader_46(t3, l14, l8, l9, 0i, 0i);
                     let t5 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 28u));
                     l15 = t5;
                     let t6 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 24u));
@@ -75224,7 +75224,7 @@
                             break;
                         }
                         let t21 = bitcast<i32>(bitcast<u32>(l13) + 8u);
-                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, l13, l13);
+                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, 0i, 0i);
                         let t22 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 16u));
                         let t23 = l14 * t22;
                         l4 = t23;
@@ -75565,7 +75565,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -76106,9 +76106,9 @@
                                 if (t8 != 0i) {
                                     break;
                                 }
-                                let t9 = shader_184(l2, l10, l10);
+                                let t9 = shader_184(l2, 0i, 0i);
                                 l15 = t9;
-                                let t10 = shader_184(l3, l10, l10);
+                                let t10 = shader_184(l3, 0i, 0i);
                                 l16 = t10;
                                 let t11 = bitcast<i32>(bitcast<u32>(l10) + 8u);
                                 let t12 = shader_f32_convert_i64_s(l15);
@@ -76122,7 +76122,7 @@
                                 l11 = t17;
                                 let t18 = i32(l11 >= -0x1.0p30f);
                                 let t19 = select(-0x1.0p30f, l11, t18 != 0i);
-                                let t20 = shader_118(t11, t19, l10, l10);
+                                let t20 = shader_118(t11, t19, 0i, 0i);
                                 let t21 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 12u));
                                 let t22 = i32(t21 == 1i);
                                 if (t22 != 0i) {
@@ -76142,7 +76142,7 @@
                                 l11 = t29;
                                 let t30 = i32(l11 >= -0x1.0p30f);
                                 let t31 = select(-0x1.0p30f, l11, t30 != 0i);
-                                let t32 = shader_118(l10, t31, l10, l10);
+                                let t32 = shader_118(l10, t31, 0i, 0i);
                                 let t33 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 4u));
                                 let t34 = i32(t33 == 1i);
                                 if (t34 != 0i) {
@@ -76774,7 +76774,7 @@
                     let t3 = bitcast<i32>(bitcast<u32>(l14) + 24u);
                     let t4 = l7 * l11;
                     l15 = t4;
-                    shader_46(t3, l15, l4, l5, l14, l14);
+                    shader_46(t3, l15, l4, l5, 0i, 0i);
                     let t5 = bitcast<f32>(shader_load_stack(bitcast<u32>(l14) + 28u));
                     l16 = t5;
                     let t6 = bitcast<f32>(shader_load_stack(bitcast<u32>(l14) + 24u));
@@ -76837,7 +76837,7 @@
                             break;
                         }
                         let t19 = bitcast<i32>(bitcast<u32>(l14) + 8u);
-                        shader_47(t19, l18, l19, l20, l4, l7, l21, l22, l6, l14, l14);
+                        shader_47(t19, l18, l19, l20, l4, l7, l21, l22, l6, 0i, 0i);
                         let t20 = bitcast<f32>(shader_load_stack(bitcast<u32>(l14) + 16u));
                         let t21 = l15 * t20;
                         l11 = t21;
@@ -76919,7 +76919,7 @@
                     l6 = t2;
                     shader_g0 = l6;
                     let t3 = bitcast<i32>(bitcast<u32>(l6) + 24u);
-                    shader_70(t3, l0, l1, l6, l6);
+                    shader_70(t3, l0, l1, 0i, 0i);
                     l1 = 0.0f;
                     loop {
                         let t4 = bitcast<i32>(shader_load_byte(bitcast<u32>(l6) + 40u));
@@ -76930,7 +76930,7 @@
                         let t6 = bitcast<i32>(bitcast<u32>(l6) + 8u);
                         let t7 = vec2<u32>(shader_load_stack(bitcast<u32>(l6) + 24u), shader_load_stack(bitcast<u32>(l6) + 28u));
                         let t8 = vec2<u32>(shader_load_stack(bitcast<u32>(l6) + 32u), shader_load_stack(bitcast<u32>(l6) + 36u));
-                        shader_68(t6, l2, l3, t7, t8, l6, l6);
+                        shader_68(t6, l2, l3, t7, t8, 0i, 0i);
                         let t9 = vec2<u32>(shader_load_stack(bitcast<u32>(l6) + 8u), shader_load_stack(bitcast<u32>(l6) + 12u));
                         let t10 = shader_i64_shr_u(t9, vec2<u32>(40u, 0u).x);
                         let t11 = shader_f32_convert_i64_u(t10);
@@ -77287,31 +77287,31 @@
                                         let t109 = vec2<u32>(t107.x ^ t108.x, t107.y ^ t108.y);
                                         let t110 = shader_f32_convert_i64_s(t109);
                                         let t111 = t104 + t110;
-                                        shader_57(t67, dispatch.bases[1u].y, l22, l23, l24, l25, t96, t111, l4, l4);
+                                        shader_57(t67, dispatch.bases[1u].y, l22, l23, l24, l25, t96, t111, 0i, 0i);
                                         let t112 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3516u));
                                         l18 = t112;
                                         let t113 = bitcast<i32>(bitcast<u32>(l4) + 3488u);
                                         let t114 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3504u));
                                         let t115 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3508u));
                                         let t116 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3512u));
-                                        shader_49(t113, t114, t115, t116, l4, l4);
+                                        shader_49(t113, t114, t115, t116, 0i, 0i);
                                         let t117 = bitcast<i32>(bitcast<u32>(l4) + 3472u);
                                         let t118 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3488u));
                                         let t119 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3492u));
                                         let t120 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3496u));
-                                        shader_44(t117, t118, t119, t120, l18, l4, l4);
+                                        shader_44(t117, t118, t119, t120, l18, 0i, 0i);
                                         let t121 = bitcast<i32>(bitcast<u32>(l4) + 3456u);
                                         let t122 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3472u));
                                         let t123 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3476u));
                                         let t124 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3480u));
                                         let t125 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3484u));
-                                        shader_45(t121, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l32, t122, t123, t124, t125, l4, l4);
+                                        shader_45(t121, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l32, t122, t123, t124, t125, 0i, 0i);
                                         let t126 = bitcast<i32>(bitcast<u32>(l4) + 3448u);
                                         let t127 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3456u));
                                         let t128 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3460u));
                                         let t129 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3464u));
                                         let t130 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3468u));
-                                        shader_66(t126, t127, t128, t129, t130, l4, l4);
+                                        shader_66(t126, t127, t128, t129, t130, 0i, 0i);
                                         let t131 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3454u) | (shader_load_byte(bitcast<u32>(l4) + 3455u) << 8u));
                                         l16 = t131;
                                         let t132 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3448u) | (shader_load_byte(bitcast<u32>(l4) + 3449u) << 8u));
@@ -77325,13 +77325,13 @@
                                         l19 = t136;
                                         let t137 = bitcast<i32>(bitcast<u32>(l4) + 3432u);
                                         let t138 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t137, t138, l19, l18, l4, l4);
+                                        shader_49(t137, t138, l19, l18, 0i, 0i);
                                         let t139 = bitcast<i32>(bitcast<u32>(l4) + 3416u);
                                         let t140 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3432u));
                                         let t141 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3436u));
                                         let t142 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3440u));
                                         let t143 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t139, t140, t141, t142, t143, l4, l4);
+                                        shader_44(t139, t140, t141, t142, t143, 0i, 0i);
                                         let t144 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3428u));
                                         l21 = t144;
                                         let t145 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3424u));
@@ -77532,7 +77532,7 @@
                                         let t198 = shader_i64_shr_u(l33, vec2<u32>(32u, 0u).x);
                                         let t199 = bitcast<i32>(t198.x);
                                         let t200 = unpack2x16float(bitcast<u32>(t199)).x;
-                                        shader_49(t186, t195, t197, t200, l4, l4);
+                                        shader_49(t186, t195, t197, t200, 0i, 0i);
                                         let t201 = bitcast<i32>(bitcast<u32>(l4) + 3840u);
                                         let t202 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3856u));
                                         let t203 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3860u));
@@ -77540,7 +77540,7 @@
                                         let t205 = shader_i64_shr_u(l33, vec2<u32>(48u, 0u).x);
                                         let t206 = bitcast<i32>(t205.x);
                                         let t207 = unpack2x16float(bitcast<u32>(t206)).x;
-                                        shader_44(t201, t202, t203, t204, t207, l4, l4);
+                                        shader_44(t201, t202, t203, t204, t207, 0i, 0i);
                                         let t208 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3852u));
                                         l21 = t208;
                                         let t209 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3848u));
@@ -77712,31 +77712,31 @@
                                                 let t289 = vec2<u32>(t287.x ^ t288.x, t287.y ^ t288.y);
                                                 let t290 = shader_f32_convert_i64_s(t289);
                                                 let t291 = t284 + t290;
-                                                shader_57(t247, dispatch.bases[3u].y, l24, l25, l26, l27, t276, t291, l4, l4);
+                                                shader_57(t247, dispatch.bases[3u].y, l24, l25, l26, l27, t276, t291, 0i, 0i);
                                                 let t292 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3836u));
                                                 l36 = t292;
                                                 let t293 = bitcast<i32>(bitcast<u32>(l4) + 3808u);
                                                 let t294 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3824u));
                                                 let t295 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3828u));
                                                 let t296 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3832u));
-                                                shader_49(t293, t294, t295, t296, l4, l4);
+                                                shader_49(t293, t294, t295, t296, 0i, 0i);
                                                 let t297 = bitcast<i32>(bitcast<u32>(l4) + 3792u);
                                                 let t298 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3808u));
                                                 let t299 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3812u));
                                                 let t300 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3816u));
-                                                shader_44(t297, t298, t299, t300, l36, l4, l4);
+                                                shader_44(t297, t298, t299, t300, l36, 0i, 0i);
                                                 let t301 = bitcast<i32>(bitcast<u32>(l4) + 3776u);
                                                 let t302 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3792u));
                                                 let t303 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3796u));
                                                 let t304 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3800u));
                                                 let t305 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3804u));
-                                                shader_45(t301, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l40, t302, t303, t304, t305, l4, l4);
+                                                shader_45(t301, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l40, t302, t303, t304, t305, 0i, 0i);
                                                 let t306 = bitcast<i32>(bitcast<u32>(l4) + 3768u);
                                                 let t307 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3776u));
                                                 let t308 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3780u));
                                                 let t309 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3784u));
                                                 let t310 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3788u));
-                                                shader_66(t306, t307, t308, t309, t310, l4, l4);
+                                                shader_66(t306, t307, t308, t309, t310, 0i, 0i);
                                                 let t311 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3774u) | (shader_load_byte(bitcast<u32>(l4) + 3775u) << 8u));
                                                 l16 = t311;
                                                 let t312 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3768u) | (shader_load_byte(bitcast<u32>(l4) + 3769u) << 8u));
@@ -77750,13 +77750,13 @@
                                                 l37 = t316;
                                                 let t317 = bitcast<i32>(bitcast<u32>(l4) + 3752u);
                                                 let t318 = unpack2x16float(bitcast<u32>(l1)).x;
-                                                shader_49(t317, t318, l37, l36, l4, l4);
+                                                shader_49(t317, t318, l37, l36, 0i, 0i);
                                                 let t319 = bitcast<i32>(bitcast<u32>(l4) + 3736u);
                                                 let t320 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3752u));
                                                 let t321 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3756u));
                                                 let t322 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3760u));
                                                 let t323 = unpack2x16float(bitcast<u32>(l16)).x;
-                                                shader_44(t319, t320, t321, t322, t323, l4, l4);
+                                                shader_44(t319, t320, t321, t322, t323, 0i, 0i);
                                                 let t324 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3748u));
                                                 l39 = t324;
                                                 let t325 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3744u));
@@ -77774,13 +77774,13 @@
                                                 break;
                                             }
                                             let t328 = bitcast<i32>(bitcast<u32>(l4) + 3720u);
-                                            shader_45(t328, l18, l19, l20, l21, 6i, 0i, 0x1.0p0f, l36, l37, l38, l39, l4, l4);
+                                            shader_45(t328, l18, l19, l20, l21, 6i, 0i, 0x1.0p0f, l36, l37, l38, l39, 0i, 0i);
                                             let t329 = bitcast<i32>(bitcast<u32>(l4) + 3712u);
                                             let t330 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3720u));
                                             let t331 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3724u));
                                             let t332 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3728u));
                                             let t333 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3732u));
-                                            shader_66(t329, t330, t331, t332, t333, l4, l4);
+                                            shader_66(t329, t330, t331, t332, t333, 0i, 0i);
                                             let t334 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3718u) | (shader_load_byte(bitcast<u32>(l4) + 3719u) << 8u));
                                             l16 = t334;
                                             let t335 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3712u) | (shader_load_byte(bitcast<u32>(l4) + 3713u) << 8u));
@@ -77794,13 +77794,13 @@
                                             l19 = t339;
                                             let t340 = bitcast<i32>(bitcast<u32>(l4) + 3696u);
                                             let t341 = unpack2x16float(bitcast<u32>(l1)).x;
-                                            shader_49(t340, t341, l19, l18, l4, l4);
+                                            shader_49(t340, t341, l19, l18, 0i, 0i);
                                             let t342 = bitcast<i32>(bitcast<u32>(l4) + 3680u);
                                             let t343 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3696u));
                                             let t344 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3700u));
                                             let t345 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3704u));
                                             let t346 = unpack2x16float(bitcast<u32>(l16)).x;
-                                            shader_44(t342, t343, t344, t345, t346, l4, l4);
+                                            shader_44(t342, t343, t344, t345, t346, 0i, 0i);
                                             let t347 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3692u));
                                             l21 = t347;
                                             let t348 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3688u));
@@ -77886,10 +77886,10 @@
                                         let t401 = l36 / l38;
                                         let t402 = vec2<u32>(heap[dispatch.bases[1u].x + 56u], heap[dispatch.bases[1u].x + 57u]);
                                         let t403 = vec2<u32>(heap[dispatch.bases[1u].x + 58u], heap[dispatch.bases[1u].x + 59u]);
-                                        let t404 = shader_69(t392, t401, t402, t403, l4, l4);
+                                        let t404 = shader_69(t392, t401, t402, t403, 0i, 0i);
                                         let t405 = bitcast<f32>(l28);
                                         let t406 = t404 * t405;
-                                        shader_59(t368, l18, l19, l20, l21, t406, l4, l4);
+                                        shader_59(t368, l18, l19, l20, l21, t406, 0i, 0i);
                                         let t407 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3676u));
                                         l18 = t407;
                                         let t408 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3672u));
@@ -77916,10 +77916,10 @@
                                             let t419 = l36 / l37;
                                             let t420 = vec2<u32>(heap[dispatch.bases[1u].x + 60u], heap[dispatch.bases[1u].x + 61u]);
                                             let t421 = vec2<u32>(heap[dispatch.bases[1u].x + 62u], heap[dispatch.bases[1u].x + 63u]);
-                                            let t422 = shader_69(t418, t419, t420, t421, l4, l4);
+                                            let t422 = shader_69(t418, t419, t420, t421, 0i, 0i);
                                             let t423 = bitcast<f32>(l15);
                                             let t424 = t422 * t423;
-                                            shader_59(t416, l21, l20, l19, l18, t424, l4, l4);
+                                            shader_59(t416, l21, l20, l19, l18, t424, 0i, 0i);
                                             let t425 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3660u));
                                             l18 = t425;
                                             let t426 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3656u));
@@ -77945,10 +77945,10 @@
                                             let t437 = l36 / l37;
                                             let t438 = vec2<u32>(heap[dispatch.bases[1u].x + 64u], heap[dispatch.bases[1u].x + 65u]);
                                             let t439 = vec2<u32>(heap[dispatch.bases[1u].x + 66u], heap[dispatch.bases[1u].x + 67u]);
-                                            let t440 = shader_69(t436, t437, t438, t439, l4, l4);
+                                            let t440 = shader_69(t436, t437, t438, t439, 0i, 0i);
                                             let t441 = bitcast<f32>(l15);
                                             let t442 = t440 * t441;
-                                            shader_59(t434, l21, l20, l19, l18, t442, l4, l4);
+                                            shader_59(t434, l21, l20, l19, l18, t442, 0i, 0i);
                                             let t443 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3644u));
                                             l18 = t443;
                                             let t444 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3640u));
@@ -77974,10 +77974,10 @@
                                             let t455 = l36 / l37;
                                             let t456 = vec2<u32>(heap[dispatch.bases[1u].x + 68u], heap[dispatch.bases[1u].x + 69u]);
                                             let t457 = vec2<u32>(heap[dispatch.bases[1u].x + 70u], heap[dispatch.bases[1u].x + 71u]);
-                                            let t458 = shader_69(t454, t455, t456, t457, l4, l4);
+                                            let t458 = shader_69(t454, t455, t456, t457, 0i, 0i);
                                             let t459 = bitcast<f32>(l1);
                                             let t460 = t458 * t459;
-                                            shader_59(t452, l21, l20, l19, l18, t460, l4, l4);
+                                            shader_59(t452, l21, l20, l19, l18, t460, 0i, 0i);
                                             let t461 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3628u));
                                             l18 = t461;
                                             let t462 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3624u));
@@ -77992,7 +77992,7 @@
                                             break;
                                         }
                                         let t465 = bitcast<i32>(bitcast<u32>(l4) + 3608u);
-                                        shader_66(t465, l21, l20, l19, l18, l4, l4);
+                                        shader_66(t465, l21, l20, l19, l18, 0i, 0i);
                                         let t466 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3614u) | (shader_load_byte(bitcast<u32>(l4) + 3615u) << 8u));
                                         l16 = t466;
                                         let t467 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3608u) | (shader_load_byte(bitcast<u32>(l4) + 3609u) << 8u));
@@ -78006,13 +78006,13 @@
                                         l19 = t471;
                                         let t472 = bitcast<i32>(bitcast<u32>(l4) + 3592u);
                                         let t473 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t472, t473, l19, l18, l4, l4);
+                                        shader_49(t472, t473, l19, l18, 0i, 0i);
                                         let t474 = bitcast<i32>(bitcast<u32>(l4) + 3576u);
                                         let t475 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3592u));
                                         let t476 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3596u));
                                         let t477 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3600u));
                                         let t478 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t474, t475, t476, t477, t478, l4, l4);
+                                        shader_44(t474, t475, t476, t477, t478, 0i, 0i);
                                         let t479 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3588u));
                                         l21 = t479;
                                         let t480 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3584u));
@@ -78029,13 +78029,13 @@
                                     let t483 = bitcast<i32>(bitcast<u32>(l4) + 3560u);
                                     let t484 = bitcast<i32>(bitcast<u32>(l17) << (8u & 31u));
                                     let t485 = bitcast<i32>(bitcast<u32>(t484) | bitcast<u32>(l22));
-                                    shader_48(t483, l18, l19, l20, l21, 0.0f, 0.0f, 0.0f, 0.0f, t485, l32, l4, l4);
+                                    shader_48(t483, l18, l19, l20, l21, 0.0f, 0.0f, 0.0f, 0.0f, t485, l32, 0i, 0i);
                                     let t486 = bitcast<i32>(bitcast<u32>(l4) + 3552u);
                                     let t487 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3560u));
                                     let t488 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3564u));
                                     let t489 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3568u));
                                     let t490 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3572u));
-                                    shader_66(t486, t487, t488, t489, t490, l4, l4);
+                                    shader_66(t486, t487, t488, t489, t490, 0i, 0i);
                                     let t491 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3558u) | (shader_load_byte(bitcast<u32>(l4) + 3559u) << 8u));
                                     l16 = t491;
                                     let t492 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3552u) | (shader_load_byte(bitcast<u32>(l4) + 3553u) << 8u));
@@ -78049,13 +78049,13 @@
                                     l19 = t496;
                                     let t497 = bitcast<i32>(bitcast<u32>(l4) + 3536u);
                                     let t498 = unpack2x16float(bitcast<u32>(l1)).x;
-                                    shader_49(t497, t498, l19, l18, l4, l4);
+                                    shader_49(t497, t498, l19, l18, 0i, 0i);
                                     let t499 = bitcast<i32>(bitcast<u32>(l4) + 3520u);
                                     let t500 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3536u));
                                     let t501 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3540u));
                                     let t502 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3544u));
                                     let t503 = unpack2x16float(bitcast<u32>(l16)).x;
-                                    shader_44(t499, t500, t501, t502, t503, l4, l4);
+                                    shader_44(t499, t500, t501, t502, t503, 0i, 0i);
                                     let t504 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3532u));
                                     l21 = t504;
                                     let t505 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3528u));
@@ -78204,31 +78204,31 @@
                                         let t586 = vec2<u32>(t584.x ^ t585.x, t584.y ^ t585.y);
                                         let t587 = shader_f32_convert_i64_s(t586);
                                         let t588 = t581 + t587;
-                                        shader_57(t544, dispatch.bases[1u].z, l22, l23, l24, l25, t573, t588, l4, l4);
+                                        shader_57(t544, dispatch.bases[1u].z, l22, l23, l24, l25, t573, t588, 0i, 0i);
                                         let t589 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3052u));
                                         l36 = t589;
                                         let t590 = bitcast<i32>(bitcast<u32>(l4) + 3024u);
                                         let t591 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3040u));
                                         let t592 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3044u));
                                         let t593 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3048u));
-                                        shader_49(t590, t591, t592, t593, l4, l4);
+                                        shader_49(t590, t591, t592, t593, 0i, 0i);
                                         let t594 = bitcast<i32>(bitcast<u32>(l4) + 3008u);
                                         let t595 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3024u));
                                         let t596 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3028u));
                                         let t597 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3032u));
-                                        shader_44(t594, t595, t596, t597, l36, l4, l4);
+                                        shader_44(t594, t595, t596, t597, l36, 0i, 0i);
                                         let t598 = bitcast<i32>(bitcast<u32>(l4) + 2992u);
                                         let t599 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3008u));
                                         let t600 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3012u));
                                         let t601 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3016u));
                                         let t602 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3020u));
-                                        shader_45(t598, l18, l19, l20, l21, 3i, 0i, l32, t599, t600, t601, t602, l4, l4);
+                                        shader_45(t598, l18, l19, l20, l21, 3i, 0i, l32, t599, t600, t601, t602, 0i, 0i);
                                         let t603 = bitcast<i32>(bitcast<u32>(l4) + 2984u);
                                         let t604 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2992u));
                                         let t605 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2996u));
                                         let t606 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3000u));
                                         let t607 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3004u));
-                                        shader_66(t603, t604, t605, t606, t607, l4, l4);
+                                        shader_66(t603, t604, t605, t606, t607, 0i, 0i);
                                         let t608 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2990u) | (shader_load_byte(bitcast<u32>(l4) + 2991u) << 8u));
                                         l16 = t608;
                                         let t609 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2984u) | (shader_load_byte(bitcast<u32>(l4) + 2985u) << 8u));
@@ -78242,13 +78242,13 @@
                                         l19 = t613;
                                         let t614 = bitcast<i32>(bitcast<u32>(l4) + 2968u);
                                         let t615 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t614, t615, l19, l18, l4, l4);
+                                        shader_49(t614, t615, l19, l18, 0i, 0i);
                                         let t616 = bitcast<i32>(bitcast<u32>(l4) + 2952u);
                                         let t617 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2968u));
                                         let t618 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2972u));
                                         let t619 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2976u));
                                         let t620 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t616, t617, t618, t619, t620, l4, l4);
+                                        shader_44(t616, t617, t618, t619, t620, 0i, 0i);
                                         let t621 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2964u));
                                         l21 = t621;
                                         let t622 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2960u));
@@ -78436,7 +78436,7 @@
                                         let t675 = shader_i64_shr_u(l33, vec2<u32>(32u, 0u).x);
                                         let t676 = bitcast<i32>(t675.x);
                                         let t677 = unpack2x16float(bitcast<u32>(t676)).x;
-                                        shader_49(t663, t672, t674, t677, l4, l4);
+                                        shader_49(t663, t672, t674, t677, 0i, 0i);
                                         let t678 = bitcast<i32>(bitcast<u32>(l4) + 3384u);
                                         let t679 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3400u));
                                         let t680 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3404u));
@@ -78444,7 +78444,7 @@
                                         let t682 = shader_i64_shr_u(l33, vec2<u32>(48u, 0u).x);
                                         let t683 = bitcast<i32>(t682.x);
                                         let t684 = unpack2x16float(bitcast<u32>(t683)).x;
-                                        shader_44(t678, t679, t680, t681, t684, l4, l4);
+                                        shader_44(t678, t679, t680, t681, t684, 0i, 0i);
                                         let t685 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3396u));
                                         l38 = t685;
                                         let t686 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3392u));
@@ -78616,31 +78616,31 @@
                                                 let t766 = vec2<u32>(t764.x ^ t765.x, t764.y ^ t765.y);
                                                 let t767 = shader_f32_convert_i64_s(t766);
                                                 let t768 = t761 + t767;
-                                                shader_57(t724, dispatch.bases[3u].z, l24, l25, l26, l27, t753, t768, l4, l4);
+                                                shader_57(t724, dispatch.bases[3u].z, l24, l25, l26, l27, t753, t768, 0i, 0i);
                                                 let t769 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3372u));
                                                 l40 = t769;
                                                 let t770 = bitcast<i32>(bitcast<u32>(l4) + 3344u);
                                                 let t771 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3360u));
                                                 let t772 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3364u));
                                                 let t773 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3368u));
-                                                shader_49(t770, t771, t772, t773, l4, l4);
+                                                shader_49(t770, t771, t772, t773, 0i, 0i);
                                                 let t774 = bitcast<i32>(bitcast<u32>(l4) + 3328u);
                                                 let t775 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3344u));
                                                 let t776 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3348u));
                                                 let t777 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3352u));
-                                                shader_44(t774, t775, t776, t777, l40, l4, l4);
+                                                shader_44(t774, t775, t776, t777, l40, 0i, 0i);
                                                 let t778 = bitcast<i32>(bitcast<u32>(l4) + 3312u);
                                                 let t779 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3328u));
                                                 let t780 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3332u));
                                                 let t781 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3336u));
                                                 let t782 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3340u));
-                                                shader_45(t778, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t779, t780, t781, t782, l4, l4);
+                                                shader_45(t778, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t779, t780, t781, t782, 0i, 0i);
                                                 let t783 = bitcast<i32>(bitcast<u32>(l4) + 3304u);
                                                 let t784 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3312u));
                                                 let t785 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3316u));
                                                 let t786 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3320u));
                                                 let t787 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3324u));
-                                                shader_66(t783, t784, t785, t786, t787, l4, l4);
+                                                shader_66(t783, t784, t785, t786, t787, 0i, 0i);
                                                 let t788 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3310u) | (shader_load_byte(bitcast<u32>(l4) + 3311u) << 8u));
                                                 l16 = t788;
                                                 let t789 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3304u) | (shader_load_byte(bitcast<u32>(l4) + 3305u) << 8u));
@@ -78654,13 +78654,13 @@
                                                 l41 = t793;
                                                 let t794 = bitcast<i32>(bitcast<u32>(l4) + 3288u);
                                                 let t795 = unpack2x16float(bitcast<u32>(l1)).x;
-                                                shader_49(t794, t795, l41, l40, l4, l4);
+                                                shader_49(t794, t795, l41, l40, 0i, 0i);
                                                 let t796 = bitcast<i32>(bitcast<u32>(l4) + 3272u);
                                                 let t797 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3288u));
                                                 let t798 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3292u));
                                                 let t799 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3296u));
                                                 let t800 = unpack2x16float(bitcast<u32>(l16)).x;
-                                                shader_44(t796, t797, t798, t799, t800, l4, l4);
+                                                shader_44(t796, t797, t798, t799, t800, 0i, 0i);
                                                 let t801 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3284u));
                                                 l43 = t801;
                                                 let t802 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3280u));
@@ -78678,13 +78678,13 @@
                                                 break;
                                             }
                                             let t805 = bitcast<i32>(bitcast<u32>(l4) + 3256u);
-                                            shader_45(t805, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, l4, l4);
+                                            shader_45(t805, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, 0i, 0i);
                                             let t806 = bitcast<i32>(bitcast<u32>(l4) + 3248u);
                                             let t807 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3256u));
                                             let t808 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3260u));
                                             let t809 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3264u));
                                             let t810 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3268u));
-                                            shader_66(t806, t807, t808, t809, t810, l4, l4);
+                                            shader_66(t806, t807, t808, t809, t810, 0i, 0i);
                                             let t811 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3254u) | (shader_load_byte(bitcast<u32>(l4) + 3255u) << 8u));
                                             l16 = t811;
                                             let t812 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3248u) | (shader_load_byte(bitcast<u32>(l4) + 3249u) << 8u));
@@ -78698,13 +78698,13 @@
                                             l36 = t816;
                                             let t817 = bitcast<i32>(bitcast<u32>(l4) + 3232u);
                                             let t818 = unpack2x16float(bitcast<u32>(l1)).x;
-                                            shader_49(t817, t818, l36, l32, l4, l4);
+                                            shader_49(t817, t818, l36, l32, 0i, 0i);
                                             let t819 = bitcast<i32>(bitcast<u32>(l4) + 3216u);
                                             let t820 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3232u));
                                             let t821 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3236u));
                                             let t822 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3240u));
                                             let t823 = unpack2x16float(bitcast<u32>(l16)).x;
-                                            shader_44(t819, t820, t821, t822, t823, l4, l4);
+                                            shader_44(t819, t820, t821, t822, t823, 0i, 0i);
                                             let t824 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3228u));
                                             l38 = t824;
                                             let t825 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3224u));
@@ -78790,10 +78790,10 @@
                                         let t878 = l40 / l42;
                                         let t879 = vec2<u32>(heap[dispatch.bases[1u].x + 136u], heap[dispatch.bases[1u].x + 137u]);
                                         let t880 = vec2<u32>(heap[dispatch.bases[1u].x + 138u], heap[dispatch.bases[1u].x + 139u]);
-                                        let t881 = shader_69(t869, t878, t879, t880, l4, l4);
+                                        let t881 = shader_69(t869, t878, t879, t880, 0i, 0i);
                                         let t882 = bitcast<f32>(l28);
                                         let t883 = t881 * t882;
-                                        shader_59(t845, l32, l36, l37, l38, t883, l4, l4);
+                                        shader_59(t845, l32, l36, l37, l38, t883, 0i, 0i);
                                         let t884 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3212u));
                                         l32 = t884;
                                         let t885 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3208u));
@@ -78820,10 +78820,10 @@
                                             let t896 = l40 / l41;
                                             let t897 = vec2<u32>(heap[dispatch.bases[1u].x + 140u], heap[dispatch.bases[1u].x + 141u]);
                                             let t898 = vec2<u32>(heap[dispatch.bases[1u].x + 142u], heap[dispatch.bases[1u].x + 143u]);
-                                            let t899 = shader_69(t895, t896, t897, t898, l4, l4);
+                                            let t899 = shader_69(t895, t896, t897, t898, 0i, 0i);
                                             let t900 = bitcast<f32>(l15);
                                             let t901 = t899 * t900;
-                                            shader_59(t893, l38, l37, l36, l32, t901, l4, l4);
+                                            shader_59(t893, l38, l37, l36, l32, t901, 0i, 0i);
                                             let t902 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3196u));
                                             l32 = t902;
                                             let t903 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3192u));
@@ -78849,10 +78849,10 @@
                                             let t914 = l40 / l41;
                                             let t915 = vec2<u32>(heap[dispatch.bases[1u].x + 144u], heap[dispatch.bases[1u].x + 145u]);
                                             let t916 = vec2<u32>(heap[dispatch.bases[1u].x + 146u], heap[dispatch.bases[1u].x + 147u]);
-                                            let t917 = shader_69(t913, t914, t915, t916, l4, l4);
+                                            let t917 = shader_69(t913, t914, t915, t916, 0i, 0i);
                                             let t918 = bitcast<f32>(l15);
                                             let t919 = t917 * t918;
-                                            shader_59(t911, l38, l37, l36, l32, t919, l4, l4);
+                                            shader_59(t911, l38, l37, l36, l32, t919, 0i, 0i);
                                             let t920 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3180u));
                                             l32 = t920;
                                             let t921 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3176u));
@@ -78878,10 +78878,10 @@
                                             let t932 = l40 / l41;
                                             let t933 = vec2<u32>(heap[dispatch.bases[1u].x + 148u], heap[dispatch.bases[1u].x + 149u]);
                                             let t934 = vec2<u32>(heap[dispatch.bases[1u].x + 150u], heap[dispatch.bases[1u].x + 151u]);
-                                            let t935 = shader_69(t931, t932, t933, t934, l4, l4);
+                                            let t935 = shader_69(t931, t932, t933, t934, 0i, 0i);
                                             let t936 = bitcast<f32>(l1);
                                             let t937 = t935 * t936;
-                                            shader_59(t929, l38, l37, l36, l32, t937, l4, l4);
+                                            shader_59(t929, l38, l37, l36, l32, t937, 0i, 0i);
                                             let t938 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3164u));
                                             l32 = t938;
                                             let t939 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3160u));
@@ -78896,7 +78896,7 @@
                                             break;
                                         }
                                         let t942 = bitcast<i32>(bitcast<u32>(l4) + 3144u);
-                                        shader_66(t942, l38, l37, l36, l32, l4, l4);
+                                        shader_66(t942, l38, l37, l36, l32, 0i, 0i);
                                         let t943 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3150u) | (shader_load_byte(bitcast<u32>(l4) + 3151u) << 8u));
                                         l16 = t943;
                                         let t944 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3144u) | (shader_load_byte(bitcast<u32>(l4) + 3145u) << 8u));
@@ -78910,13 +78910,13 @@
                                         l36 = t948;
                                         let t949 = bitcast<i32>(bitcast<u32>(l4) + 3128u);
                                         let t950 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t949, t950, l36, l32, l4, l4);
+                                        shader_49(t949, t950, l36, l32, 0i, 0i);
                                         let t951 = bitcast<i32>(bitcast<u32>(l4) + 3112u);
                                         let t952 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3128u));
                                         let t953 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3132u));
                                         let t954 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3136u));
                                         let t955 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t951, t952, t953, t954, t955, l4, l4);
+                                        shader_44(t951, t952, t953, t954, t955, 0i, 0i);
                                         let t956 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3124u));
                                         l38 = t956;
                                         let t957 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3120u));
@@ -78936,13 +78936,13 @@
                                     let t960 = bitcast<i32>(bitcast<u32>(l4) + 3096u);
                                     let t961 = bitcast<i32>(bitcast<u32>(l17) << (8u & 31u));
                                     let t962 = bitcast<i32>(bitcast<u32>(t961) | bitcast<u32>(l22));
-                                    shader_48(t960, l32, l36, l37, l38, l18, l19, l20, l21, t962, l39, l4, l4);
+                                    shader_48(t960, l32, l36, l37, l38, l18, l19, l20, l21, t962, l39, 0i, 0i);
                                     let t963 = bitcast<i32>(bitcast<u32>(l4) + 3088u);
                                     let t964 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3096u));
                                     let t965 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3100u));
                                     let t966 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3104u));
                                     let t967 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3108u));
-                                    shader_66(t963, t964, t965, t966, t967, l4, l4);
+                                    shader_66(t963, t964, t965, t966, t967, 0i, 0i);
                                     let t968 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3094u) | (shader_load_byte(bitcast<u32>(l4) + 3095u) << 8u));
                                     l16 = t968;
                                     let t969 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 3088u) | (shader_load_byte(bitcast<u32>(l4) + 3089u) << 8u));
@@ -78956,13 +78956,13 @@
                                     l19 = t973;
                                     let t974 = bitcast<i32>(bitcast<u32>(l4) + 3072u);
                                     let t975 = unpack2x16float(bitcast<u32>(l1)).x;
-                                    shader_49(t974, t975, l19, l18, l4, l4);
+                                    shader_49(t974, t975, l19, l18, 0i, 0i);
                                     let t976 = bitcast<i32>(bitcast<u32>(l4) + 3056u);
                                     let t977 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3072u));
                                     let t978 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3076u));
                                     let t979 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3080u));
                                     let t980 = unpack2x16float(bitcast<u32>(l16)).x;
-                                    shader_44(t976, t977, t978, t979, t980, l4, l4);
+                                    shader_44(t976, t977, t978, t979, t980, 0i, 0i);
                                     let t981 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3068u));
                                     l21 = t981;
                                     let t982 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 3064u));
@@ -79111,31 +79111,31 @@
                                         let t1063 = vec2<u32>(t1061.x ^ t1062.x, t1061.y ^ t1062.y);
                                         let t1064 = shader_f32_convert_i64_s(t1063);
                                         let t1065 = t1058 + t1064;
-                                        shader_57(t1021, dispatch.bases[1u].w, l22, l23, l24, l25, t1050, t1065, l4, l4);
+                                        shader_57(t1021, dispatch.bases[1u].w, l22, l23, l24, l25, t1050, t1065, 0i, 0i);
                                         let t1066 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2588u));
                                         l36 = t1066;
                                         let t1067 = bitcast<i32>(bitcast<u32>(l4) + 2560u);
                                         let t1068 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2576u));
                                         let t1069 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2580u));
                                         let t1070 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2584u));
-                                        shader_49(t1067, t1068, t1069, t1070, l4, l4);
+                                        shader_49(t1067, t1068, t1069, t1070, 0i, 0i);
                                         let t1071 = bitcast<i32>(bitcast<u32>(l4) + 2544u);
                                         let t1072 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2560u));
                                         let t1073 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2564u));
                                         let t1074 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2568u));
-                                        shader_44(t1071, t1072, t1073, t1074, l36, l4, l4);
+                                        shader_44(t1071, t1072, t1073, t1074, l36, 0i, 0i);
                                         let t1075 = bitcast<i32>(bitcast<u32>(l4) + 2528u);
                                         let t1076 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2544u));
                                         let t1077 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2548u));
                                         let t1078 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2552u));
                                         let t1079 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2556u));
-                                        shader_45(t1075, l18, l19, l20, l21, 3i, 0i, l32, t1076, t1077, t1078, t1079, l4, l4);
+                                        shader_45(t1075, l18, l19, l20, l21, 3i, 0i, l32, t1076, t1077, t1078, t1079, 0i, 0i);
                                         let t1080 = bitcast<i32>(bitcast<u32>(l4) + 2520u);
                                         let t1081 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2528u));
                                         let t1082 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2532u));
                                         let t1083 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2536u));
                                         let t1084 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2540u));
-                                        shader_66(t1080, t1081, t1082, t1083, t1084, l4, l4);
+                                        shader_66(t1080, t1081, t1082, t1083, t1084, 0i, 0i);
                                         let t1085 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2526u) | (shader_load_byte(bitcast<u32>(l4) + 2527u) << 8u));
                                         l16 = t1085;
                                         let t1086 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2520u) | (shader_load_byte(bitcast<u32>(l4) + 2521u) << 8u));
@@ -79149,13 +79149,13 @@
                                         l19 = t1090;
                                         let t1091 = bitcast<i32>(bitcast<u32>(l4) + 2504u);
                                         let t1092 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t1091, t1092, l19, l18, l4, l4);
+                                        shader_49(t1091, t1092, l19, l18, 0i, 0i);
                                         let t1093 = bitcast<i32>(bitcast<u32>(l4) + 2488u);
                                         let t1094 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2504u));
                                         let t1095 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2508u));
                                         let t1096 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2512u));
                                         let t1097 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t1093, t1094, t1095, t1096, t1097, l4, l4);
+                                        shader_44(t1093, t1094, t1095, t1096, t1097, 0i, 0i);
                                         let t1098 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2500u));
                                         l21 = t1098;
                                         let t1099 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2496u));
@@ -79343,7 +79343,7 @@
                                         let t1152 = shader_i64_shr_u(l33, vec2<u32>(32u, 0u).x);
                                         let t1153 = bitcast<i32>(t1152.x);
                                         let t1154 = unpack2x16float(bitcast<u32>(t1153)).x;
-                                        shader_49(t1140, t1149, t1151, t1154, l4, l4);
+                                        shader_49(t1140, t1149, t1151, t1154, 0i, 0i);
                                         let t1155 = bitcast<i32>(bitcast<u32>(l4) + 2920u);
                                         let t1156 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2936u));
                                         let t1157 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2940u));
@@ -79351,7 +79351,7 @@
                                         let t1159 = shader_i64_shr_u(l33, vec2<u32>(48u, 0u).x);
                                         let t1160 = bitcast<i32>(t1159.x);
                                         let t1161 = unpack2x16float(bitcast<u32>(t1160)).x;
-                                        shader_44(t1155, t1156, t1157, t1158, t1161, l4, l4);
+                                        shader_44(t1155, t1156, t1157, t1158, t1161, 0i, 0i);
                                         let t1162 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2932u));
                                         l38 = t1162;
                                         let t1163 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2928u));
@@ -79523,31 +79523,31 @@
                                                 let t1243 = vec2<u32>(t1241.x ^ t1242.x, t1241.y ^ t1242.y);
                                                 let t1244 = shader_f32_convert_i64_s(t1243);
                                                 let t1245 = t1238 + t1244;
-                                                shader_57(t1201, dispatch.bases[3u].w, l24, l25, l26, l27, t1230, t1245, l4, l4);
+                                                shader_57(t1201, dispatch.bases[3u].w, l24, l25, l26, l27, t1230, t1245, 0i, 0i);
                                                 let t1246 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2908u));
                                                 l40 = t1246;
                                                 let t1247 = bitcast<i32>(bitcast<u32>(l4) + 2880u);
                                                 let t1248 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2896u));
                                                 let t1249 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2900u));
                                                 let t1250 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2904u));
-                                                shader_49(t1247, t1248, t1249, t1250, l4, l4);
+                                                shader_49(t1247, t1248, t1249, t1250, 0i, 0i);
                                                 let t1251 = bitcast<i32>(bitcast<u32>(l4) + 2864u);
                                                 let t1252 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2880u));
                                                 let t1253 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2884u));
                                                 let t1254 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2888u));
-                                                shader_44(t1251, t1252, t1253, t1254, l40, l4, l4);
+                                                shader_44(t1251, t1252, t1253, t1254, l40, 0i, 0i);
                                                 let t1255 = bitcast<i32>(bitcast<u32>(l4) + 2848u);
                                                 let t1256 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2864u));
                                                 let t1257 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2868u));
                                                 let t1258 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2872u));
                                                 let t1259 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2876u));
-                                                shader_45(t1255, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t1256, t1257, t1258, t1259, l4, l4);
+                                                shader_45(t1255, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t1256, t1257, t1258, t1259, 0i, 0i);
                                                 let t1260 = bitcast<i32>(bitcast<u32>(l4) + 2840u);
                                                 let t1261 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2848u));
                                                 let t1262 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2852u));
                                                 let t1263 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2856u));
                                                 let t1264 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2860u));
-                                                shader_66(t1260, t1261, t1262, t1263, t1264, l4, l4);
+                                                shader_66(t1260, t1261, t1262, t1263, t1264, 0i, 0i);
                                                 let t1265 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2846u) | (shader_load_byte(bitcast<u32>(l4) + 2847u) << 8u));
                                                 l16 = t1265;
                                                 let t1266 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2840u) | (shader_load_byte(bitcast<u32>(l4) + 2841u) << 8u));
@@ -79561,13 +79561,13 @@
                                                 l41 = t1270;
                                                 let t1271 = bitcast<i32>(bitcast<u32>(l4) + 2824u);
                                                 let t1272 = unpack2x16float(bitcast<u32>(l1)).x;
-                                                shader_49(t1271, t1272, l41, l40, l4, l4);
+                                                shader_49(t1271, t1272, l41, l40, 0i, 0i);
                                                 let t1273 = bitcast<i32>(bitcast<u32>(l4) + 2808u);
                                                 let t1274 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2824u));
                                                 let t1275 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2828u));
                                                 let t1276 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2832u));
                                                 let t1277 = unpack2x16float(bitcast<u32>(l16)).x;
-                                                shader_44(t1273, t1274, t1275, t1276, t1277, l4, l4);
+                                                shader_44(t1273, t1274, t1275, t1276, t1277, 0i, 0i);
                                                 let t1278 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2820u));
                                                 l43 = t1278;
                                                 let t1279 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2816u));
@@ -79585,13 +79585,13 @@
                                                 break;
                                             }
                                             let t1282 = bitcast<i32>(bitcast<u32>(l4) + 2792u);
-                                            shader_45(t1282, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, l4, l4);
+                                            shader_45(t1282, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, 0i, 0i);
                                             let t1283 = bitcast<i32>(bitcast<u32>(l4) + 2784u);
                                             let t1284 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2792u));
                                             let t1285 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2796u));
                                             let t1286 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2800u));
                                             let t1287 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2804u));
-                                            shader_66(t1283, t1284, t1285, t1286, t1287, l4, l4);
+                                            shader_66(t1283, t1284, t1285, t1286, t1287, 0i, 0i);
                                             let t1288 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2790u) | (shader_load_byte(bitcast<u32>(l4) + 2791u) << 8u));
                                             l16 = t1288;
                                             let t1289 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2784u) | (shader_load_byte(bitcast<u32>(l4) + 2785u) << 8u));
@@ -79605,13 +79605,13 @@
                                             l36 = t1293;
                                             let t1294 = bitcast<i32>(bitcast<u32>(l4) + 2768u);
                                             let t1295 = unpack2x16float(bitcast<u32>(l1)).x;
-                                            shader_49(t1294, t1295, l36, l32, l4, l4);
+                                            shader_49(t1294, t1295, l36, l32, 0i, 0i);
                                             let t1296 = bitcast<i32>(bitcast<u32>(l4) + 2752u);
                                             let t1297 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2768u));
                                             let t1298 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2772u));
                                             let t1299 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2776u));
                                             let t1300 = unpack2x16float(bitcast<u32>(l16)).x;
-                                            shader_44(t1296, t1297, t1298, t1299, t1300, l4, l4);
+                                            shader_44(t1296, t1297, t1298, t1299, t1300, 0i, 0i);
                                             let t1301 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2764u));
                                             l38 = t1301;
                                             let t1302 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2760u));
@@ -79697,10 +79697,10 @@
                                         let t1355 = l40 / l42;
                                         let t1356 = vec2<u32>(heap[dispatch.bases[1u].x + 216u], heap[dispatch.bases[1u].x + 217u]);
                                         let t1357 = vec2<u32>(heap[dispatch.bases[1u].x + 218u], heap[dispatch.bases[1u].x + 219u]);
-                                        let t1358 = shader_69(t1346, t1355, t1356, t1357, l4, l4);
+                                        let t1358 = shader_69(t1346, t1355, t1356, t1357, 0i, 0i);
                                         let t1359 = bitcast<f32>(l28);
                                         let t1360 = t1358 * t1359;
-                                        shader_59(t1322, l32, l36, l37, l38, t1360, l4, l4);
+                                        shader_59(t1322, l32, l36, l37, l38, t1360, 0i, 0i);
                                         let t1361 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2748u));
                                         l32 = t1361;
                                         let t1362 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2744u));
@@ -79727,10 +79727,10 @@
                                             let t1373 = l40 / l41;
                                             let t1374 = vec2<u32>(heap[dispatch.bases[1u].x + 220u], heap[dispatch.bases[1u].x + 221u]);
                                             let t1375 = vec2<u32>(heap[dispatch.bases[1u].x + 222u], heap[dispatch.bases[1u].x + 223u]);
-                                            let t1376 = shader_69(t1372, t1373, t1374, t1375, l4, l4);
+                                            let t1376 = shader_69(t1372, t1373, t1374, t1375, 0i, 0i);
                                             let t1377 = bitcast<f32>(l15);
                                             let t1378 = t1376 * t1377;
-                                            shader_59(t1370, l38, l37, l36, l32, t1378, l4, l4);
+                                            shader_59(t1370, l38, l37, l36, l32, t1378, 0i, 0i);
                                             let t1379 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2732u));
                                             l32 = t1379;
                                             let t1380 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2728u));
@@ -79756,10 +79756,10 @@
                                             let t1391 = l40 / l41;
                                             let t1392 = vec2<u32>(heap[dispatch.bases[1u].x + 224u], heap[dispatch.bases[1u].x + 225u]);
                                             let t1393 = vec2<u32>(heap[dispatch.bases[1u].x + 226u], heap[dispatch.bases[1u].x + 227u]);
-                                            let t1394 = shader_69(t1390, t1391, t1392, t1393, l4, l4);
+                                            let t1394 = shader_69(t1390, t1391, t1392, t1393, 0i, 0i);
                                             let t1395 = bitcast<f32>(l15);
                                             let t1396 = t1394 * t1395;
-                                            shader_59(t1388, l38, l37, l36, l32, t1396, l4, l4);
+                                            shader_59(t1388, l38, l37, l36, l32, t1396, 0i, 0i);
                                             let t1397 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2716u));
                                             l32 = t1397;
                                             let t1398 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2712u));
@@ -79785,10 +79785,10 @@
                                             let t1409 = l40 / l41;
                                             let t1410 = vec2<u32>(heap[dispatch.bases[1u].x + 228u], heap[dispatch.bases[1u].x + 229u]);
                                             let t1411 = vec2<u32>(heap[dispatch.bases[1u].x + 230u], heap[dispatch.bases[1u].x + 231u]);
-                                            let t1412 = shader_69(t1408, t1409, t1410, t1411, l4, l4);
+                                            let t1412 = shader_69(t1408, t1409, t1410, t1411, 0i, 0i);
                                             let t1413 = bitcast<f32>(l1);
                                             let t1414 = t1412 * t1413;
-                                            shader_59(t1406, l38, l37, l36, l32, t1414, l4, l4);
+                                            shader_59(t1406, l38, l37, l36, l32, t1414, 0i, 0i);
                                             let t1415 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2700u));
                                             l32 = t1415;
                                             let t1416 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2696u));
@@ -79803,7 +79803,7 @@
                                             break;
                                         }
                                         let t1419 = bitcast<i32>(bitcast<u32>(l4) + 2680u);
-                                        shader_66(t1419, l38, l37, l36, l32, l4, l4);
+                                        shader_66(t1419, l38, l37, l36, l32, 0i, 0i);
                                         let t1420 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2686u) | (shader_load_byte(bitcast<u32>(l4) + 2687u) << 8u));
                                         l16 = t1420;
                                         let t1421 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2680u) | (shader_load_byte(bitcast<u32>(l4) + 2681u) << 8u));
@@ -79817,13 +79817,13 @@
                                         l36 = t1425;
                                         let t1426 = bitcast<i32>(bitcast<u32>(l4) + 2664u);
                                         let t1427 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t1426, t1427, l36, l32, l4, l4);
+                                        shader_49(t1426, t1427, l36, l32, 0i, 0i);
                                         let t1428 = bitcast<i32>(bitcast<u32>(l4) + 2648u);
                                         let t1429 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2664u));
                                         let t1430 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2668u));
                                         let t1431 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2672u));
                                         let t1432 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t1428, t1429, t1430, t1431, t1432, l4, l4);
+                                        shader_44(t1428, t1429, t1430, t1431, t1432, 0i, 0i);
                                         let t1433 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2660u));
                                         l38 = t1433;
                                         let t1434 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2656u));
@@ -79843,13 +79843,13 @@
                                     let t1437 = bitcast<i32>(bitcast<u32>(l4) + 2632u);
                                     let t1438 = bitcast<i32>(bitcast<u32>(l17) << (8u & 31u));
                                     let t1439 = bitcast<i32>(bitcast<u32>(t1438) | bitcast<u32>(l22));
-                                    shader_48(t1437, l32, l36, l37, l38, l18, l19, l20, l21, t1439, l39, l4, l4);
+                                    shader_48(t1437, l32, l36, l37, l38, l18, l19, l20, l21, t1439, l39, 0i, 0i);
                                     let t1440 = bitcast<i32>(bitcast<u32>(l4) + 2624u);
                                     let t1441 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2632u));
                                     let t1442 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2636u));
                                     let t1443 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2640u));
                                     let t1444 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2644u));
-                                    shader_66(t1440, t1441, t1442, t1443, t1444, l4, l4);
+                                    shader_66(t1440, t1441, t1442, t1443, t1444, 0i, 0i);
                                     let t1445 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2630u) | (shader_load_byte(bitcast<u32>(l4) + 2631u) << 8u));
                                     l16 = t1445;
                                     let t1446 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2624u) | (shader_load_byte(bitcast<u32>(l4) + 2625u) << 8u));
@@ -79863,13 +79863,13 @@
                                     l19 = t1450;
                                     let t1451 = bitcast<i32>(bitcast<u32>(l4) + 2608u);
                                     let t1452 = unpack2x16float(bitcast<u32>(l1)).x;
-                                    shader_49(t1451, t1452, l19, l18, l4, l4);
+                                    shader_49(t1451, t1452, l19, l18, 0i, 0i);
                                     let t1453 = bitcast<i32>(bitcast<u32>(l4) + 2592u);
                                     let t1454 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2608u));
                                     let t1455 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2612u));
                                     let t1456 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2616u));
                                     let t1457 = unpack2x16float(bitcast<u32>(l16)).x;
-                                    shader_44(t1453, t1454, t1455, t1456, t1457, l4, l4);
+                                    shader_44(t1453, t1454, t1455, t1456, t1457, 0i, 0i);
                                     let t1458 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2604u));
                                     l21 = t1458;
                                     let t1459 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2600u));
@@ -80018,31 +80018,31 @@
                                         let t1540 = vec2<u32>(t1538.x ^ t1539.x, t1538.y ^ t1539.y);
                                         let t1541 = shader_f32_convert_i64_s(t1540);
                                         let t1542 = t1535 + t1541;
-                                        shader_57(t1498, dispatch.bases[2u].x, l22, l23, l24, l25, t1527, t1542, l4, l4);
+                                        shader_57(t1498, dispatch.bases[2u].x, l22, l23, l24, l25, t1527, t1542, 0i, 0i);
                                         let t1543 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2124u));
                                         l36 = t1543;
                                         let t1544 = bitcast<i32>(bitcast<u32>(l4) + 2096u);
                                         let t1545 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2112u));
                                         let t1546 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2116u));
                                         let t1547 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2120u));
-                                        shader_49(t1544, t1545, t1546, t1547, l4, l4);
+                                        shader_49(t1544, t1545, t1546, t1547, 0i, 0i);
                                         let t1548 = bitcast<i32>(bitcast<u32>(l4) + 2080u);
                                         let t1549 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2096u));
                                         let t1550 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2100u));
                                         let t1551 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2104u));
-                                        shader_44(t1548, t1549, t1550, t1551, l36, l4, l4);
+                                        shader_44(t1548, t1549, t1550, t1551, l36, 0i, 0i);
                                         let t1552 = bitcast<i32>(bitcast<u32>(l4) + 2064u);
                                         let t1553 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2080u));
                                         let t1554 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2084u));
                                         let t1555 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2088u));
                                         let t1556 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2092u));
-                                        shader_45(t1552, l18, l19, l20, l21, 3i, 0i, l32, t1553, t1554, t1555, t1556, l4, l4);
+                                        shader_45(t1552, l18, l19, l20, l21, 3i, 0i, l32, t1553, t1554, t1555, t1556, 0i, 0i);
                                         let t1557 = bitcast<i32>(bitcast<u32>(l4) + 2056u);
                                         let t1558 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2064u));
                                         let t1559 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2068u));
                                         let t1560 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2072u));
                                         let t1561 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2076u));
-                                        shader_66(t1557, t1558, t1559, t1560, t1561, l4, l4);
+                                        shader_66(t1557, t1558, t1559, t1560, t1561, 0i, 0i);
                                         let t1562 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2062u) | (shader_load_byte(bitcast<u32>(l4) + 2063u) << 8u));
                                         l16 = t1562;
                                         let t1563 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2056u) | (shader_load_byte(bitcast<u32>(l4) + 2057u) << 8u));
@@ -80056,13 +80056,13 @@
                                         l19 = t1567;
                                         let t1568 = bitcast<i32>(bitcast<u32>(l4) + 2040u);
                                         let t1569 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t1568, t1569, l19, l18, l4, l4);
+                                        shader_49(t1568, t1569, l19, l18, 0i, 0i);
                                         let t1570 = bitcast<i32>(bitcast<u32>(l4) + 2024u);
                                         let t1571 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2040u));
                                         let t1572 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2044u));
                                         let t1573 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2048u));
                                         let t1574 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t1570, t1571, t1572, t1573, t1574, l4, l4);
+                                        shader_44(t1570, t1571, t1572, t1573, t1574, 0i, 0i);
                                         let t1575 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2036u));
                                         l21 = t1575;
                                         let t1576 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2032u));
@@ -80250,7 +80250,7 @@
                                         let t1629 = shader_i64_shr_u(l33, vec2<u32>(32u, 0u).x);
                                         let t1630 = bitcast<i32>(t1629.x);
                                         let t1631 = unpack2x16float(bitcast<u32>(t1630)).x;
-                                        shader_49(t1617, t1626, t1628, t1631, l4, l4);
+                                        shader_49(t1617, t1626, t1628, t1631, 0i, 0i);
                                         let t1632 = bitcast<i32>(bitcast<u32>(l4) + 2456u);
                                         let t1633 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2472u));
                                         let t1634 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2476u));
@@ -80258,7 +80258,7 @@
                                         let t1636 = shader_i64_shr_u(l33, vec2<u32>(48u, 0u).x);
                                         let t1637 = bitcast<i32>(t1636.x);
                                         let t1638 = unpack2x16float(bitcast<u32>(t1637)).x;
-                                        shader_44(t1632, t1633, t1634, t1635, t1638, l4, l4);
+                                        shader_44(t1632, t1633, t1634, t1635, t1638, 0i, 0i);
                                         let t1639 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2468u));
                                         l38 = t1639;
                                         let t1640 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2464u));
@@ -80430,31 +80430,31 @@
                                                 let t1720 = vec2<u32>(t1718.x ^ t1719.x, t1718.y ^ t1719.y);
                                                 let t1721 = shader_f32_convert_i64_s(t1720);
                                                 let t1722 = t1715 + t1721;
-                                                shader_57(t1678, dispatch.bases[4u].x, l24, l25, l26, l27, t1707, t1722, l4, l4);
+                                                shader_57(t1678, dispatch.bases[4u].x, l24, l25, l26, l27, t1707, t1722, 0i, 0i);
                                                 let t1723 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2444u));
                                                 l40 = t1723;
                                                 let t1724 = bitcast<i32>(bitcast<u32>(l4) + 2416u);
                                                 let t1725 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2432u));
                                                 let t1726 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2436u));
                                                 let t1727 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2440u));
-                                                shader_49(t1724, t1725, t1726, t1727, l4, l4);
+                                                shader_49(t1724, t1725, t1726, t1727, 0i, 0i);
                                                 let t1728 = bitcast<i32>(bitcast<u32>(l4) + 2400u);
                                                 let t1729 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2416u));
                                                 let t1730 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2420u));
                                                 let t1731 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2424u));
-                                                shader_44(t1728, t1729, t1730, t1731, l40, l4, l4);
+                                                shader_44(t1728, t1729, t1730, t1731, l40, 0i, 0i);
                                                 let t1732 = bitcast<i32>(bitcast<u32>(l4) + 2384u);
                                                 let t1733 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2400u));
                                                 let t1734 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2404u));
                                                 let t1735 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2408u));
                                                 let t1736 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2412u));
-                                                shader_45(t1732, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t1733, t1734, t1735, t1736, l4, l4);
+                                                shader_45(t1732, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t1733, t1734, t1735, t1736, 0i, 0i);
                                                 let t1737 = bitcast<i32>(bitcast<u32>(l4) + 2376u);
                                                 let t1738 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2384u));
                                                 let t1739 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2388u));
                                                 let t1740 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2392u));
                                                 let t1741 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2396u));
-                                                shader_66(t1737, t1738, t1739, t1740, t1741, l4, l4);
+                                                shader_66(t1737, t1738, t1739, t1740, t1741, 0i, 0i);
                                                 let t1742 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2382u) | (shader_load_byte(bitcast<u32>(l4) + 2383u) << 8u));
                                                 l16 = t1742;
                                                 let t1743 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2376u) | (shader_load_byte(bitcast<u32>(l4) + 2377u) << 8u));
@@ -80468,13 +80468,13 @@
                                                 l41 = t1747;
                                                 let t1748 = bitcast<i32>(bitcast<u32>(l4) + 2360u);
                                                 let t1749 = unpack2x16float(bitcast<u32>(l1)).x;
-                                                shader_49(t1748, t1749, l41, l40, l4, l4);
+                                                shader_49(t1748, t1749, l41, l40, 0i, 0i);
                                                 let t1750 = bitcast<i32>(bitcast<u32>(l4) + 2344u);
                                                 let t1751 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2360u));
                                                 let t1752 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2364u));
                                                 let t1753 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2368u));
                                                 let t1754 = unpack2x16float(bitcast<u32>(l16)).x;
-                                                shader_44(t1750, t1751, t1752, t1753, t1754, l4, l4);
+                                                shader_44(t1750, t1751, t1752, t1753, t1754, 0i, 0i);
                                                 let t1755 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2356u));
                                                 l43 = t1755;
                                                 let t1756 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2352u));
@@ -80492,13 +80492,13 @@
                                                 break;
                                             }
                                             let t1759 = bitcast<i32>(bitcast<u32>(l4) + 2328u);
-                                            shader_45(t1759, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, l4, l4);
+                                            shader_45(t1759, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, 0i, 0i);
                                             let t1760 = bitcast<i32>(bitcast<u32>(l4) + 2320u);
                                             let t1761 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2328u));
                                             let t1762 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2332u));
                                             let t1763 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2336u));
                                             let t1764 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2340u));
-                                            shader_66(t1760, t1761, t1762, t1763, t1764, l4, l4);
+                                            shader_66(t1760, t1761, t1762, t1763, t1764, 0i, 0i);
                                             let t1765 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2326u) | (shader_load_byte(bitcast<u32>(l4) + 2327u) << 8u));
                                             l16 = t1765;
                                             let t1766 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2320u) | (shader_load_byte(bitcast<u32>(l4) + 2321u) << 8u));
@@ -80512,13 +80512,13 @@
                                             l36 = t1770;
                                             let t1771 = bitcast<i32>(bitcast<u32>(l4) + 2304u);
                                             let t1772 = unpack2x16float(bitcast<u32>(l1)).x;
-                                            shader_49(t1771, t1772, l36, l32, l4, l4);
+                                            shader_49(t1771, t1772, l36, l32, 0i, 0i);
                                             let t1773 = bitcast<i32>(bitcast<u32>(l4) + 2288u);
                                             let t1774 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2304u));
                                             let t1775 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2308u));
                                             let t1776 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2312u));
                                             let t1777 = unpack2x16float(bitcast<u32>(l16)).x;
-                                            shader_44(t1773, t1774, t1775, t1776, t1777, l4, l4);
+                                            shader_44(t1773, t1774, t1775, t1776, t1777, 0i, 0i);
                                             let t1778 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2300u));
                                             l38 = t1778;
                                             let t1779 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2296u));
@@ -80604,10 +80604,10 @@
                                         let t1832 = l40 / l42;
                                         let t1833 = vec2<u32>(heap[dispatch.bases[1u].x + 296u], heap[dispatch.bases[1u].x + 297u]);
                                         let t1834 = vec2<u32>(heap[dispatch.bases[1u].x + 298u], heap[dispatch.bases[1u].x + 299u]);
-                                        let t1835 = shader_69(t1823, t1832, t1833, t1834, l4, l4);
+                                        let t1835 = shader_69(t1823, t1832, t1833, t1834, 0i, 0i);
                                         let t1836 = bitcast<f32>(l28);
                                         let t1837 = t1835 * t1836;
-                                        shader_59(t1799, l32, l36, l37, l38, t1837, l4, l4);
+                                        shader_59(t1799, l32, l36, l37, l38, t1837, 0i, 0i);
                                         let t1838 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2284u));
                                         l32 = t1838;
                                         let t1839 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2280u));
@@ -80634,10 +80634,10 @@
                                             let t1850 = l40 / l41;
                                             let t1851 = vec2<u32>(heap[dispatch.bases[1u].x + 300u], heap[dispatch.bases[1u].x + 301u]);
                                             let t1852 = vec2<u32>(heap[dispatch.bases[1u].x + 302u], heap[dispatch.bases[1u].x + 303u]);
-                                            let t1853 = shader_69(t1849, t1850, t1851, t1852, l4, l4);
+                                            let t1853 = shader_69(t1849, t1850, t1851, t1852, 0i, 0i);
                                             let t1854 = bitcast<f32>(l15);
                                             let t1855 = t1853 * t1854;
-                                            shader_59(t1847, l38, l37, l36, l32, t1855, l4, l4);
+                                            shader_59(t1847, l38, l37, l36, l32, t1855, 0i, 0i);
                                             let t1856 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2268u));
                                             l32 = t1856;
                                             let t1857 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2264u));
@@ -80663,10 +80663,10 @@
                                             let t1868 = l40 / l41;
                                             let t1869 = vec2<u32>(heap[dispatch.bases[1u].x + 304u], heap[dispatch.bases[1u].x + 305u]);
                                             let t1870 = vec2<u32>(heap[dispatch.bases[1u].x + 306u], heap[dispatch.bases[1u].x + 307u]);
-                                            let t1871 = shader_69(t1867, t1868, t1869, t1870, l4, l4);
+                                            let t1871 = shader_69(t1867, t1868, t1869, t1870, 0i, 0i);
                                             let t1872 = bitcast<f32>(l15);
                                             let t1873 = t1871 * t1872;
-                                            shader_59(t1865, l38, l37, l36, l32, t1873, l4, l4);
+                                            shader_59(t1865, l38, l37, l36, l32, t1873, 0i, 0i);
                                             let t1874 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2252u));
                                             l32 = t1874;
                                             let t1875 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2248u));
@@ -80692,10 +80692,10 @@
                                             let t1886 = l40 / l41;
                                             let t1887 = vec2<u32>(heap[dispatch.bases[1u].x + 308u], heap[dispatch.bases[1u].x + 309u]);
                                             let t1888 = vec2<u32>(heap[dispatch.bases[1u].x + 310u], heap[dispatch.bases[1u].x + 311u]);
-                                            let t1889 = shader_69(t1885, t1886, t1887, t1888, l4, l4);
+                                            let t1889 = shader_69(t1885, t1886, t1887, t1888, 0i, 0i);
                                             let t1890 = bitcast<f32>(l1);
                                             let t1891 = t1889 * t1890;
-                                            shader_59(t1883, l38, l37, l36, l32, t1891, l4, l4);
+                                            shader_59(t1883, l38, l37, l36, l32, t1891, 0i, 0i);
                                             let t1892 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2236u));
                                             l32 = t1892;
                                             let t1893 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2232u));
@@ -80710,7 +80710,7 @@
                                             break;
                                         }
                                         let t1896 = bitcast<i32>(bitcast<u32>(l4) + 2216u);
-                                        shader_66(t1896, l38, l37, l36, l32, l4, l4);
+                                        shader_66(t1896, l38, l37, l36, l32, 0i, 0i);
                                         let t1897 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2222u) | (shader_load_byte(bitcast<u32>(l4) + 2223u) << 8u));
                                         l16 = t1897;
                                         let t1898 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2216u) | (shader_load_byte(bitcast<u32>(l4) + 2217u) << 8u));
@@ -80724,13 +80724,13 @@
                                         l36 = t1902;
                                         let t1903 = bitcast<i32>(bitcast<u32>(l4) + 2200u);
                                         let t1904 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t1903, t1904, l36, l32, l4, l4);
+                                        shader_49(t1903, t1904, l36, l32, 0i, 0i);
                                         let t1905 = bitcast<i32>(bitcast<u32>(l4) + 2184u);
                                         let t1906 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2200u));
                                         let t1907 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2204u));
                                         let t1908 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2208u));
                                         let t1909 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t1905, t1906, t1907, t1908, t1909, l4, l4);
+                                        shader_44(t1905, t1906, t1907, t1908, t1909, 0i, 0i);
                                         let t1910 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2196u));
                                         l38 = t1910;
                                         let t1911 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2192u));
@@ -80750,13 +80750,13 @@
                                     let t1914 = bitcast<i32>(bitcast<u32>(l4) + 2168u);
                                     let t1915 = bitcast<i32>(bitcast<u32>(l17) << (8u & 31u));
                                     let t1916 = bitcast<i32>(bitcast<u32>(t1915) | bitcast<u32>(l22));
-                                    shader_48(t1914, l32, l36, l37, l38, l18, l19, l20, l21, t1916, l39, l4, l4);
+                                    shader_48(t1914, l32, l36, l37, l38, l18, l19, l20, l21, t1916, l39, 0i, 0i);
                                     let t1917 = bitcast<i32>(bitcast<u32>(l4) + 2160u);
                                     let t1918 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2168u));
                                     let t1919 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2172u));
                                     let t1920 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2176u));
                                     let t1921 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2180u));
-                                    shader_66(t1917, t1918, t1919, t1920, t1921, l4, l4);
+                                    shader_66(t1917, t1918, t1919, t1920, t1921, 0i, 0i);
                                     let t1922 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2166u) | (shader_load_byte(bitcast<u32>(l4) + 2167u) << 8u));
                                     l16 = t1922;
                                     let t1923 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 2160u) | (shader_load_byte(bitcast<u32>(l4) + 2161u) << 8u));
@@ -80770,13 +80770,13 @@
                                     l19 = t1927;
                                     let t1928 = bitcast<i32>(bitcast<u32>(l4) + 2144u);
                                     let t1929 = unpack2x16float(bitcast<u32>(l1)).x;
-                                    shader_49(t1928, t1929, l19, l18, l4, l4);
+                                    shader_49(t1928, t1929, l19, l18, 0i, 0i);
                                     let t1930 = bitcast<i32>(bitcast<u32>(l4) + 2128u);
                                     let t1931 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2144u));
                                     let t1932 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2148u));
                                     let t1933 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2152u));
                                     let t1934 = unpack2x16float(bitcast<u32>(l16)).x;
-                                    shader_44(t1930, t1931, t1932, t1933, t1934, l4, l4);
+                                    shader_44(t1930, t1931, t1932, t1933, t1934, 0i, 0i);
                                     let t1935 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2140u));
                                     l21 = t1935;
                                     let t1936 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2136u));
@@ -80925,31 +80925,31 @@
                                         let t2017 = vec2<u32>(t2015.x ^ t2016.x, t2015.y ^ t2016.y);
                                         let t2018 = shader_f32_convert_i64_s(t2017);
                                         let t2019 = t2012 + t2018;
-                                        shader_57(t1975, dispatch.bases[2u].y, l22, l23, l24, l25, t2004, t2019, l4, l4);
+                                        shader_57(t1975, dispatch.bases[2u].y, l22, l23, l24, l25, t2004, t2019, 0i, 0i);
                                         let t2020 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1660u));
                                         l36 = t2020;
                                         let t2021 = bitcast<i32>(bitcast<u32>(l4) + 1632u);
                                         let t2022 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1648u));
                                         let t2023 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1652u));
                                         let t2024 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1656u));
-                                        shader_49(t2021, t2022, t2023, t2024, l4, l4);
+                                        shader_49(t2021, t2022, t2023, t2024, 0i, 0i);
                                         let t2025 = bitcast<i32>(bitcast<u32>(l4) + 1616u);
                                         let t2026 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1632u));
                                         let t2027 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1636u));
                                         let t2028 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1640u));
-                                        shader_44(t2025, t2026, t2027, t2028, l36, l4, l4);
+                                        shader_44(t2025, t2026, t2027, t2028, l36, 0i, 0i);
                                         let t2029 = bitcast<i32>(bitcast<u32>(l4) + 1600u);
                                         let t2030 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1616u));
                                         let t2031 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1620u));
                                         let t2032 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1624u));
                                         let t2033 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1628u));
-                                        shader_45(t2029, l18, l19, l20, l21, 3i, 0i, l32, t2030, t2031, t2032, t2033, l4, l4);
+                                        shader_45(t2029, l18, l19, l20, l21, 3i, 0i, l32, t2030, t2031, t2032, t2033, 0i, 0i);
                                         let t2034 = bitcast<i32>(bitcast<u32>(l4) + 1592u);
                                         let t2035 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1600u));
                                         let t2036 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1604u));
                                         let t2037 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1608u));
                                         let t2038 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1612u));
-                                        shader_66(t2034, t2035, t2036, t2037, t2038, l4, l4);
+                                        shader_66(t2034, t2035, t2036, t2037, t2038, 0i, 0i);
                                         let t2039 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1598u) | (shader_load_byte(bitcast<u32>(l4) + 1599u) << 8u));
                                         l16 = t2039;
                                         let t2040 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1592u) | (shader_load_byte(bitcast<u32>(l4) + 1593u) << 8u));
@@ -80963,13 +80963,13 @@
                                         l19 = t2044;
                                         let t2045 = bitcast<i32>(bitcast<u32>(l4) + 1576u);
                                         let t2046 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t2045, t2046, l19, l18, l4, l4);
+                                        shader_49(t2045, t2046, l19, l18, 0i, 0i);
                                         let t2047 = bitcast<i32>(bitcast<u32>(l4) + 1560u);
                                         let t2048 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1576u));
                                         let t2049 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1580u));
                                         let t2050 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1584u));
                                         let t2051 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t2047, t2048, t2049, t2050, t2051, l4, l4);
+                                        shader_44(t2047, t2048, t2049, t2050, t2051, 0i, 0i);
                                         let t2052 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1572u));
                                         l21 = t2052;
                                         let t2053 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1568u));
@@ -81157,7 +81157,7 @@
                                         let t2106 = shader_i64_shr_u(l33, vec2<u32>(32u, 0u).x);
                                         let t2107 = bitcast<i32>(t2106.x);
                                         let t2108 = unpack2x16float(bitcast<u32>(t2107)).x;
-                                        shader_49(t2094, t2103, t2105, t2108, l4, l4);
+                                        shader_49(t2094, t2103, t2105, t2108, 0i, 0i);
                                         let t2109 = bitcast<i32>(bitcast<u32>(l4) + 1992u);
                                         let t2110 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2008u));
                                         let t2111 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2012u));
@@ -81165,7 +81165,7 @@
                                         let t2113 = shader_i64_shr_u(l33, vec2<u32>(48u, 0u).x);
                                         let t2114 = bitcast<i32>(t2113.x);
                                         let t2115 = unpack2x16float(bitcast<u32>(t2114)).x;
-                                        shader_44(t2109, t2110, t2111, t2112, t2115, l4, l4);
+                                        shader_44(t2109, t2110, t2111, t2112, t2115, 0i, 0i);
                                         let t2116 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2004u));
                                         l38 = t2116;
                                         let t2117 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 2000u));
@@ -81337,31 +81337,31 @@
                                                 let t2197 = vec2<u32>(t2195.x ^ t2196.x, t2195.y ^ t2196.y);
                                                 let t2198 = shader_f32_convert_i64_s(t2197);
                                                 let t2199 = t2192 + t2198;
-                                                shader_57(t2155, dispatch.bases[4u].y, l24, l25, l26, l27, t2184, t2199, l4, l4);
+                                                shader_57(t2155, dispatch.bases[4u].y, l24, l25, l26, l27, t2184, t2199, 0i, 0i);
                                                 let t2200 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1980u));
                                                 l40 = t2200;
                                                 let t2201 = bitcast<i32>(bitcast<u32>(l4) + 1952u);
                                                 let t2202 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1968u));
                                                 let t2203 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1972u));
                                                 let t2204 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1976u));
-                                                shader_49(t2201, t2202, t2203, t2204, l4, l4);
+                                                shader_49(t2201, t2202, t2203, t2204, 0i, 0i);
                                                 let t2205 = bitcast<i32>(bitcast<u32>(l4) + 1936u);
                                                 let t2206 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1952u));
                                                 let t2207 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1956u));
                                                 let t2208 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1960u));
-                                                shader_44(t2205, t2206, t2207, t2208, l40, l4, l4);
+                                                shader_44(t2205, t2206, t2207, t2208, l40, 0i, 0i);
                                                 let t2209 = bitcast<i32>(bitcast<u32>(l4) + 1920u);
                                                 let t2210 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1936u));
                                                 let t2211 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1940u));
                                                 let t2212 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1944u));
                                                 let t2213 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1948u));
-                                                shader_45(t2209, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t2210, t2211, t2212, t2213, l4, l4);
+                                                shader_45(t2209, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t2210, t2211, t2212, t2213, 0i, 0i);
                                                 let t2214 = bitcast<i32>(bitcast<u32>(l4) + 1912u);
                                                 let t2215 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1920u));
                                                 let t2216 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1924u));
                                                 let t2217 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1928u));
                                                 let t2218 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1932u));
-                                                shader_66(t2214, t2215, t2216, t2217, t2218, l4, l4);
+                                                shader_66(t2214, t2215, t2216, t2217, t2218, 0i, 0i);
                                                 let t2219 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1918u) | (shader_load_byte(bitcast<u32>(l4) + 1919u) << 8u));
                                                 l16 = t2219;
                                                 let t2220 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1912u) | (shader_load_byte(bitcast<u32>(l4) + 1913u) << 8u));
@@ -81375,13 +81375,13 @@
                                                 l41 = t2224;
                                                 let t2225 = bitcast<i32>(bitcast<u32>(l4) + 1896u);
                                                 let t2226 = unpack2x16float(bitcast<u32>(l1)).x;
-                                                shader_49(t2225, t2226, l41, l40, l4, l4);
+                                                shader_49(t2225, t2226, l41, l40, 0i, 0i);
                                                 let t2227 = bitcast<i32>(bitcast<u32>(l4) + 1880u);
                                                 let t2228 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1896u));
                                                 let t2229 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1900u));
                                                 let t2230 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1904u));
                                                 let t2231 = unpack2x16float(bitcast<u32>(l16)).x;
-                                                shader_44(t2227, t2228, t2229, t2230, t2231, l4, l4);
+                                                shader_44(t2227, t2228, t2229, t2230, t2231, 0i, 0i);
                                                 let t2232 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1892u));
                                                 l43 = t2232;
                                                 let t2233 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1888u));
@@ -81399,13 +81399,13 @@
                                                 break;
                                             }
                                             let t2236 = bitcast<i32>(bitcast<u32>(l4) + 1864u);
-                                            shader_45(t2236, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, l4, l4);
+                                            shader_45(t2236, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, 0i, 0i);
                                             let t2237 = bitcast<i32>(bitcast<u32>(l4) + 1856u);
                                             let t2238 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1864u));
                                             let t2239 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1868u));
                                             let t2240 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1872u));
                                             let t2241 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1876u));
-                                            shader_66(t2237, t2238, t2239, t2240, t2241, l4, l4);
+                                            shader_66(t2237, t2238, t2239, t2240, t2241, 0i, 0i);
                                             let t2242 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1862u) | (shader_load_byte(bitcast<u32>(l4) + 1863u) << 8u));
                                             l16 = t2242;
                                             let t2243 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1856u) | (shader_load_byte(bitcast<u32>(l4) + 1857u) << 8u));
@@ -81419,13 +81419,13 @@
                                             l36 = t2247;
                                             let t2248 = bitcast<i32>(bitcast<u32>(l4) + 1840u);
                                             let t2249 = unpack2x16float(bitcast<u32>(l1)).x;
-                                            shader_49(t2248, t2249, l36, l32, l4, l4);
+                                            shader_49(t2248, t2249, l36, l32, 0i, 0i);
                                             let t2250 = bitcast<i32>(bitcast<u32>(l4) + 1824u);
                                             let t2251 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1840u));
                                             let t2252 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1844u));
                                             let t2253 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1848u));
                                             let t2254 = unpack2x16float(bitcast<u32>(l16)).x;
-                                            shader_44(t2250, t2251, t2252, t2253, t2254, l4, l4);
+                                            shader_44(t2250, t2251, t2252, t2253, t2254, 0i, 0i);
                                             let t2255 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1836u));
                                             l38 = t2255;
                                             let t2256 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1832u));
@@ -81511,10 +81511,10 @@
                                         let t2309 = l40 / l42;
                                         let t2310 = vec2<u32>(heap[dispatch.bases[1u].x + 376u], heap[dispatch.bases[1u].x + 377u]);
                                         let t2311 = vec2<u32>(heap[dispatch.bases[1u].x + 378u], heap[dispatch.bases[1u].x + 379u]);
-                                        let t2312 = shader_69(t2300, t2309, t2310, t2311, l4, l4);
+                                        let t2312 = shader_69(t2300, t2309, t2310, t2311, 0i, 0i);
                                         let t2313 = bitcast<f32>(l28);
                                         let t2314 = t2312 * t2313;
-                                        shader_59(t2276, l32, l36, l37, l38, t2314, l4, l4);
+                                        shader_59(t2276, l32, l36, l37, l38, t2314, 0i, 0i);
                                         let t2315 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1820u));
                                         l32 = t2315;
                                         let t2316 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1816u));
@@ -81541,10 +81541,10 @@
                                             let t2327 = l40 / l41;
                                             let t2328 = vec2<u32>(heap[dispatch.bases[1u].x + 380u], heap[dispatch.bases[1u].x + 381u]);
                                             let t2329 = vec2<u32>(heap[dispatch.bases[1u].x + 382u], heap[dispatch.bases[1u].x + 383u]);
-                                            let t2330 = shader_69(t2326, t2327, t2328, t2329, l4, l4);
+                                            let t2330 = shader_69(t2326, t2327, t2328, t2329, 0i, 0i);
                                             let t2331 = bitcast<f32>(l15);
                                             let t2332 = t2330 * t2331;
-                                            shader_59(t2324, l38, l37, l36, l32, t2332, l4, l4);
+                                            shader_59(t2324, l38, l37, l36, l32, t2332, 0i, 0i);
                                             let t2333 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1804u));
                                             l32 = t2333;
                                             let t2334 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1800u));
@@ -81570,10 +81570,10 @@
                                             let t2345 = l40 / l41;
                                             let t2346 = vec2<u32>(heap[dispatch.bases[1u].x + 384u], heap[dispatch.bases[1u].x + 385u]);
                                             let t2347 = vec2<u32>(heap[dispatch.bases[1u].x + 386u], heap[dispatch.bases[1u].x + 387u]);
-                                            let t2348 = shader_69(t2344, t2345, t2346, t2347, l4, l4);
+                                            let t2348 = shader_69(t2344, t2345, t2346, t2347, 0i, 0i);
                                             let t2349 = bitcast<f32>(l15);
                                             let t2350 = t2348 * t2349;
-                                            shader_59(t2342, l38, l37, l36, l32, t2350, l4, l4);
+                                            shader_59(t2342, l38, l37, l36, l32, t2350, 0i, 0i);
                                             let t2351 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1788u));
                                             l32 = t2351;
                                             let t2352 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1784u));
@@ -81599,10 +81599,10 @@
                                             let t2363 = l40 / l41;
                                             let t2364 = vec2<u32>(heap[dispatch.bases[1u].x + 388u], heap[dispatch.bases[1u].x + 389u]);
                                             let t2365 = vec2<u32>(heap[dispatch.bases[1u].x + 390u], heap[dispatch.bases[1u].x + 391u]);
-                                            let t2366 = shader_69(t2362, t2363, t2364, t2365, l4, l4);
+                                            let t2366 = shader_69(t2362, t2363, t2364, t2365, 0i, 0i);
                                             let t2367 = bitcast<f32>(l1);
                                             let t2368 = t2366 * t2367;
-                                            shader_59(t2360, l38, l37, l36, l32, t2368, l4, l4);
+                                            shader_59(t2360, l38, l37, l36, l32, t2368, 0i, 0i);
                                             let t2369 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1772u));
                                             l32 = t2369;
                                             let t2370 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1768u));
@@ -81617,7 +81617,7 @@
                                             break;
                                         }
                                         let t2373 = bitcast<i32>(bitcast<u32>(l4) + 1752u);
-                                        shader_66(t2373, l38, l37, l36, l32, l4, l4);
+                                        shader_66(t2373, l38, l37, l36, l32, 0i, 0i);
                                         let t2374 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1758u) | (shader_load_byte(bitcast<u32>(l4) + 1759u) << 8u));
                                         l16 = t2374;
                                         let t2375 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1752u) | (shader_load_byte(bitcast<u32>(l4) + 1753u) << 8u));
@@ -81631,13 +81631,13 @@
                                         l36 = t2379;
                                         let t2380 = bitcast<i32>(bitcast<u32>(l4) + 1736u);
                                         let t2381 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t2380, t2381, l36, l32, l4, l4);
+                                        shader_49(t2380, t2381, l36, l32, 0i, 0i);
                                         let t2382 = bitcast<i32>(bitcast<u32>(l4) + 1720u);
                                         let t2383 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1736u));
                                         let t2384 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1740u));
                                         let t2385 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1744u));
                                         let t2386 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t2382, t2383, t2384, t2385, t2386, l4, l4);
+                                        shader_44(t2382, t2383, t2384, t2385, t2386, 0i, 0i);
                                         let t2387 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1732u));
                                         l38 = t2387;
                                         let t2388 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1728u));
@@ -81657,13 +81657,13 @@
                                     let t2391 = bitcast<i32>(bitcast<u32>(l4) + 1704u);
                                     let t2392 = bitcast<i32>(bitcast<u32>(l17) << (8u & 31u));
                                     let t2393 = bitcast<i32>(bitcast<u32>(t2392) | bitcast<u32>(l22));
-                                    shader_48(t2391, l32, l36, l37, l38, l18, l19, l20, l21, t2393, l39, l4, l4);
+                                    shader_48(t2391, l32, l36, l37, l38, l18, l19, l20, l21, t2393, l39, 0i, 0i);
                                     let t2394 = bitcast<i32>(bitcast<u32>(l4) + 1696u);
                                     let t2395 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1704u));
                                     let t2396 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1708u));
                                     let t2397 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1712u));
                                     let t2398 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1716u));
-                                    shader_66(t2394, t2395, t2396, t2397, t2398, l4, l4);
+                                    shader_66(t2394, t2395, t2396, t2397, t2398, 0i, 0i);
                                     let t2399 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1702u) | (shader_load_byte(bitcast<u32>(l4) + 1703u) << 8u));
                                     l16 = t2399;
                                     let t2400 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1696u) | (shader_load_byte(bitcast<u32>(l4) + 1697u) << 8u));
@@ -81677,13 +81677,13 @@
                                     l19 = t2404;
                                     let t2405 = bitcast<i32>(bitcast<u32>(l4) + 1680u);
                                     let t2406 = unpack2x16float(bitcast<u32>(l1)).x;
-                                    shader_49(t2405, t2406, l19, l18, l4, l4);
+                                    shader_49(t2405, t2406, l19, l18, 0i, 0i);
                                     let t2407 = bitcast<i32>(bitcast<u32>(l4) + 1664u);
                                     let t2408 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1680u));
                                     let t2409 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1684u));
                                     let t2410 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1688u));
                                     let t2411 = unpack2x16float(bitcast<u32>(l16)).x;
-                                    shader_44(t2407, t2408, t2409, t2410, t2411, l4, l4);
+                                    shader_44(t2407, t2408, t2409, t2410, t2411, 0i, 0i);
                                     let t2412 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1676u));
                                     l21 = t2412;
                                     let t2413 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1672u));
@@ -81832,31 +81832,31 @@
                                         let t2494 = vec2<u32>(t2492.x ^ t2493.x, t2492.y ^ t2493.y);
                                         let t2495 = shader_f32_convert_i64_s(t2494);
                                         let t2496 = t2489 + t2495;
-                                        shader_57(t2452, dispatch.bases[2u].z, l22, l23, l24, l25, t2481, t2496, l4, l4);
+                                        shader_57(t2452, dispatch.bases[2u].z, l22, l23, l24, l25, t2481, t2496, 0i, 0i);
                                         let t2497 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1196u));
                                         l36 = t2497;
                                         let t2498 = bitcast<i32>(bitcast<u32>(l4) + 1168u);
                                         let t2499 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1184u));
                                         let t2500 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1188u));
                                         let t2501 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1192u));
-                                        shader_49(t2498, t2499, t2500, t2501, l4, l4);
+                                        shader_49(t2498, t2499, t2500, t2501, 0i, 0i);
                                         let t2502 = bitcast<i32>(bitcast<u32>(l4) + 1152u);
                                         let t2503 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1168u));
                                         let t2504 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1172u));
                                         let t2505 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1176u));
-                                        shader_44(t2502, t2503, t2504, t2505, l36, l4, l4);
+                                        shader_44(t2502, t2503, t2504, t2505, l36, 0i, 0i);
                                         let t2506 = bitcast<i32>(bitcast<u32>(l4) + 1136u);
                                         let t2507 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1152u));
                                         let t2508 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1156u));
                                         let t2509 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1160u));
                                         let t2510 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1164u));
-                                        shader_45(t2506, l18, l19, l20, l21, 3i, 0i, l32, t2507, t2508, t2509, t2510, l4, l4);
+                                        shader_45(t2506, l18, l19, l20, l21, 3i, 0i, l32, t2507, t2508, t2509, t2510, 0i, 0i);
                                         let t2511 = bitcast<i32>(bitcast<u32>(l4) + 1128u);
                                         let t2512 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1136u));
                                         let t2513 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1140u));
                                         let t2514 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1144u));
                                         let t2515 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1148u));
-                                        shader_66(t2511, t2512, t2513, t2514, t2515, l4, l4);
+                                        shader_66(t2511, t2512, t2513, t2514, t2515, 0i, 0i);
                                         let t2516 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1134u) | (shader_load_byte(bitcast<u32>(l4) + 1135u) << 8u));
                                         l16 = t2516;
                                         let t2517 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1128u) | (shader_load_byte(bitcast<u32>(l4) + 1129u) << 8u));
@@ -81870,13 +81870,13 @@
                                         l19 = t2521;
                                         let t2522 = bitcast<i32>(bitcast<u32>(l4) + 1112u);
                                         let t2523 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t2522, t2523, l19, l18, l4, l4);
+                                        shader_49(t2522, t2523, l19, l18, 0i, 0i);
                                         let t2524 = bitcast<i32>(bitcast<u32>(l4) + 1096u);
                                         let t2525 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1112u));
                                         let t2526 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1116u));
                                         let t2527 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1120u));
                                         let t2528 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t2524, t2525, t2526, t2527, t2528, l4, l4);
+                                        shader_44(t2524, t2525, t2526, t2527, t2528, 0i, 0i);
                                         let t2529 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1108u));
                                         l21 = t2529;
                                         let t2530 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1104u));
@@ -82064,7 +82064,7 @@
                                         let t2583 = shader_i64_shr_u(l33, vec2<u32>(32u, 0u).x);
                                         let t2584 = bitcast<i32>(t2583.x);
                                         let t2585 = unpack2x16float(bitcast<u32>(t2584)).x;
-                                        shader_49(t2571, t2580, t2582, t2585, l4, l4);
+                                        shader_49(t2571, t2580, t2582, t2585, 0i, 0i);
                                         let t2586 = bitcast<i32>(bitcast<u32>(l4) + 1528u);
                                         let t2587 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1544u));
                                         let t2588 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1548u));
@@ -82072,7 +82072,7 @@
                                         let t2590 = shader_i64_shr_u(l33, vec2<u32>(48u, 0u).x);
                                         let t2591 = bitcast<i32>(t2590.x);
                                         let t2592 = unpack2x16float(bitcast<u32>(t2591)).x;
-                                        shader_44(t2586, t2587, t2588, t2589, t2592, l4, l4);
+                                        shader_44(t2586, t2587, t2588, t2589, t2592, 0i, 0i);
                                         let t2593 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1540u));
                                         l38 = t2593;
                                         let t2594 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1536u));
@@ -82244,31 +82244,31 @@
                                                 let t2674 = vec2<u32>(t2672.x ^ t2673.x, t2672.y ^ t2673.y);
                                                 let t2675 = shader_f32_convert_i64_s(t2674);
                                                 let t2676 = t2669 + t2675;
-                                                shader_57(t2632, dispatch.bases[4u].z, l24, l25, l26, l27, t2661, t2676, l4, l4);
+                                                shader_57(t2632, dispatch.bases[4u].z, l24, l25, l26, l27, t2661, t2676, 0i, 0i);
                                                 let t2677 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1516u));
                                                 l40 = t2677;
                                                 let t2678 = bitcast<i32>(bitcast<u32>(l4) + 1488u);
                                                 let t2679 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1504u));
                                                 let t2680 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1508u));
                                                 let t2681 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1512u));
-                                                shader_49(t2678, t2679, t2680, t2681, l4, l4);
+                                                shader_49(t2678, t2679, t2680, t2681, 0i, 0i);
                                                 let t2682 = bitcast<i32>(bitcast<u32>(l4) + 1472u);
                                                 let t2683 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1488u));
                                                 let t2684 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1492u));
                                                 let t2685 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1496u));
-                                                shader_44(t2682, t2683, t2684, t2685, l40, l4, l4);
+                                                shader_44(t2682, t2683, t2684, t2685, l40, 0i, 0i);
                                                 let t2686 = bitcast<i32>(bitcast<u32>(l4) + 1456u);
                                                 let t2687 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1472u));
                                                 let t2688 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1476u));
                                                 let t2689 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1480u));
                                                 let t2690 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1484u));
-                                                shader_45(t2686, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t2687, t2688, t2689, t2690, l4, l4);
+                                                shader_45(t2686, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t2687, t2688, t2689, t2690, 0i, 0i);
                                                 let t2691 = bitcast<i32>(bitcast<u32>(l4) + 1448u);
                                                 let t2692 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1456u));
                                                 let t2693 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1460u));
                                                 let t2694 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1464u));
                                                 let t2695 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1468u));
-                                                shader_66(t2691, t2692, t2693, t2694, t2695, l4, l4);
+                                                shader_66(t2691, t2692, t2693, t2694, t2695, 0i, 0i);
                                                 let t2696 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1454u) | (shader_load_byte(bitcast<u32>(l4) + 1455u) << 8u));
                                                 l16 = t2696;
                                                 let t2697 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1448u) | (shader_load_byte(bitcast<u32>(l4) + 1449u) << 8u));
@@ -82282,13 +82282,13 @@
                                                 l41 = t2701;
                                                 let t2702 = bitcast<i32>(bitcast<u32>(l4) + 1432u);
                                                 let t2703 = unpack2x16float(bitcast<u32>(l1)).x;
-                                                shader_49(t2702, t2703, l41, l40, l4, l4);
+                                                shader_49(t2702, t2703, l41, l40, 0i, 0i);
                                                 let t2704 = bitcast<i32>(bitcast<u32>(l4) + 1416u);
                                                 let t2705 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1432u));
                                                 let t2706 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1436u));
                                                 let t2707 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1440u));
                                                 let t2708 = unpack2x16float(bitcast<u32>(l16)).x;
-                                                shader_44(t2704, t2705, t2706, t2707, t2708, l4, l4);
+                                                shader_44(t2704, t2705, t2706, t2707, t2708, 0i, 0i);
                                                 let t2709 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1428u));
                                                 l43 = t2709;
                                                 let t2710 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1424u));
@@ -82306,13 +82306,13 @@
                                                 break;
                                             }
                                             let t2713 = bitcast<i32>(bitcast<u32>(l4) + 1400u);
-                                            shader_45(t2713, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, l4, l4);
+                                            shader_45(t2713, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, 0i, 0i);
                                             let t2714 = bitcast<i32>(bitcast<u32>(l4) + 1392u);
                                             let t2715 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1400u));
                                             let t2716 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1404u));
                                             let t2717 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1408u));
                                             let t2718 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1412u));
-                                            shader_66(t2714, t2715, t2716, t2717, t2718, l4, l4);
+                                            shader_66(t2714, t2715, t2716, t2717, t2718, 0i, 0i);
                                             let t2719 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1398u) | (shader_load_byte(bitcast<u32>(l4) + 1399u) << 8u));
                                             l16 = t2719;
                                             let t2720 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1392u) | (shader_load_byte(bitcast<u32>(l4) + 1393u) << 8u));
@@ -82326,13 +82326,13 @@
                                             l36 = t2724;
                                             let t2725 = bitcast<i32>(bitcast<u32>(l4) + 1376u);
                                             let t2726 = unpack2x16float(bitcast<u32>(l1)).x;
-                                            shader_49(t2725, t2726, l36, l32, l4, l4);
+                                            shader_49(t2725, t2726, l36, l32, 0i, 0i);
                                             let t2727 = bitcast<i32>(bitcast<u32>(l4) + 1360u);
                                             let t2728 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1376u));
                                             let t2729 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1380u));
                                             let t2730 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1384u));
                                             let t2731 = unpack2x16float(bitcast<u32>(l16)).x;
-                                            shader_44(t2727, t2728, t2729, t2730, t2731, l4, l4);
+                                            shader_44(t2727, t2728, t2729, t2730, t2731, 0i, 0i);
                                             let t2732 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1372u));
                                             l38 = t2732;
                                             let t2733 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1368u));
@@ -82418,10 +82418,10 @@
                                         let t2786 = l40 / l42;
                                         let t2787 = vec2<u32>(heap[dispatch.bases[1u].x + 456u], heap[dispatch.bases[1u].x + 457u]);
                                         let t2788 = vec2<u32>(heap[dispatch.bases[1u].x + 458u], heap[dispatch.bases[1u].x + 459u]);
-                                        let t2789 = shader_69(t2777, t2786, t2787, t2788, l4, l4);
+                                        let t2789 = shader_69(t2777, t2786, t2787, t2788, 0i, 0i);
                                         let t2790 = bitcast<f32>(l28);
                                         let t2791 = t2789 * t2790;
-                                        shader_59(t2753, l32, l36, l37, l38, t2791, l4, l4);
+                                        shader_59(t2753, l32, l36, l37, l38, t2791, 0i, 0i);
                                         let t2792 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1356u));
                                         l32 = t2792;
                                         let t2793 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1352u));
@@ -82448,10 +82448,10 @@
                                             let t2804 = l40 / l41;
                                             let t2805 = vec2<u32>(heap[dispatch.bases[1u].x + 460u], heap[dispatch.bases[1u].x + 461u]);
                                             let t2806 = vec2<u32>(heap[dispatch.bases[1u].x + 462u], heap[dispatch.bases[1u].x + 463u]);
-                                            let t2807 = shader_69(t2803, t2804, t2805, t2806, l4, l4);
+                                            let t2807 = shader_69(t2803, t2804, t2805, t2806, 0i, 0i);
                                             let t2808 = bitcast<f32>(l15);
                                             let t2809 = t2807 * t2808;
-                                            shader_59(t2801, l38, l37, l36, l32, t2809, l4, l4);
+                                            shader_59(t2801, l38, l37, l36, l32, t2809, 0i, 0i);
                                             let t2810 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1340u));
                                             l32 = t2810;
                                             let t2811 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1336u));
@@ -82477,10 +82477,10 @@
                                             let t2822 = l40 / l41;
                                             let t2823 = vec2<u32>(heap[dispatch.bases[1u].x + 464u], heap[dispatch.bases[1u].x + 465u]);
                                             let t2824 = vec2<u32>(heap[dispatch.bases[1u].x + 466u], heap[dispatch.bases[1u].x + 467u]);
-                                            let t2825 = shader_69(t2821, t2822, t2823, t2824, l4, l4);
+                                            let t2825 = shader_69(t2821, t2822, t2823, t2824, 0i, 0i);
                                             let t2826 = bitcast<f32>(l15);
                                             let t2827 = t2825 * t2826;
-                                            shader_59(t2819, l38, l37, l36, l32, t2827, l4, l4);
+                                            shader_59(t2819, l38, l37, l36, l32, t2827, 0i, 0i);
                                             let t2828 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1324u));
                                             l32 = t2828;
                                             let t2829 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1320u));
@@ -82506,10 +82506,10 @@
                                             let t2840 = l40 / l41;
                                             let t2841 = vec2<u32>(heap[dispatch.bases[1u].x + 468u], heap[dispatch.bases[1u].x + 469u]);
                                             let t2842 = vec2<u32>(heap[dispatch.bases[1u].x + 470u], heap[dispatch.bases[1u].x + 471u]);
-                                            let t2843 = shader_69(t2839, t2840, t2841, t2842, l4, l4);
+                                            let t2843 = shader_69(t2839, t2840, t2841, t2842, 0i, 0i);
                                             let t2844 = bitcast<f32>(l1);
                                             let t2845 = t2843 * t2844;
-                                            shader_59(t2837, l38, l37, l36, l32, t2845, l4, l4);
+                                            shader_59(t2837, l38, l37, l36, l32, t2845, 0i, 0i);
                                             let t2846 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1308u));
                                             l32 = t2846;
                                             let t2847 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1304u));
@@ -82524,7 +82524,7 @@
                                             break;
                                         }
                                         let t2850 = bitcast<i32>(bitcast<u32>(l4) + 1288u);
-                                        shader_66(t2850, l38, l37, l36, l32, l4, l4);
+                                        shader_66(t2850, l38, l37, l36, l32, 0i, 0i);
                                         let t2851 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1294u) | (shader_load_byte(bitcast<u32>(l4) + 1295u) << 8u));
                                         l16 = t2851;
                                         let t2852 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1288u) | (shader_load_byte(bitcast<u32>(l4) + 1289u) << 8u));
@@ -82538,13 +82538,13 @@
                                         l36 = t2856;
                                         let t2857 = bitcast<i32>(bitcast<u32>(l4) + 1272u);
                                         let t2858 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t2857, t2858, l36, l32, l4, l4);
+                                        shader_49(t2857, t2858, l36, l32, 0i, 0i);
                                         let t2859 = bitcast<i32>(bitcast<u32>(l4) + 1256u);
                                         let t2860 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1272u));
                                         let t2861 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1276u));
                                         let t2862 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1280u));
                                         let t2863 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t2859, t2860, t2861, t2862, t2863, l4, l4);
+                                        shader_44(t2859, t2860, t2861, t2862, t2863, 0i, 0i);
                                         let t2864 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1268u));
                                         l38 = t2864;
                                         let t2865 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1264u));
@@ -82564,13 +82564,13 @@
                                     let t2868 = bitcast<i32>(bitcast<u32>(l4) + 1240u);
                                     let t2869 = bitcast<i32>(bitcast<u32>(l17) << (8u & 31u));
                                     let t2870 = bitcast<i32>(bitcast<u32>(t2869) | bitcast<u32>(l22));
-                                    shader_48(t2868, l32, l36, l37, l38, l18, l19, l20, l21, t2870, l39, l4, l4);
+                                    shader_48(t2868, l32, l36, l37, l38, l18, l19, l20, l21, t2870, l39, 0i, 0i);
                                     let t2871 = bitcast<i32>(bitcast<u32>(l4) + 1232u);
                                     let t2872 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1240u));
                                     let t2873 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1244u));
                                     let t2874 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1248u));
                                     let t2875 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1252u));
-                                    shader_66(t2871, t2872, t2873, t2874, t2875, l4, l4);
+                                    shader_66(t2871, t2872, t2873, t2874, t2875, 0i, 0i);
                                     let t2876 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1238u) | (shader_load_byte(bitcast<u32>(l4) + 1239u) << 8u));
                                     l16 = t2876;
                                     let t2877 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 1232u) | (shader_load_byte(bitcast<u32>(l4) + 1233u) << 8u));
@@ -82584,13 +82584,13 @@
                                     l19 = t2881;
                                     let t2882 = bitcast<i32>(bitcast<u32>(l4) + 1216u);
                                     let t2883 = unpack2x16float(bitcast<u32>(l1)).x;
-                                    shader_49(t2882, t2883, l19, l18, l4, l4);
+                                    shader_49(t2882, t2883, l19, l18, 0i, 0i);
                                     let t2884 = bitcast<i32>(bitcast<u32>(l4) + 1200u);
                                     let t2885 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1216u));
                                     let t2886 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1220u));
                                     let t2887 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1224u));
                                     let t2888 = unpack2x16float(bitcast<u32>(l16)).x;
-                                    shader_44(t2884, t2885, t2886, t2887, t2888, l4, l4);
+                                    shader_44(t2884, t2885, t2886, t2887, t2888, 0i, 0i);
                                     let t2889 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1212u));
                                     l21 = t2889;
                                     let t2890 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1208u));
@@ -82739,31 +82739,31 @@
                                         let t2971 = vec2<u32>(t2969.x ^ t2970.x, t2969.y ^ t2970.y);
                                         let t2972 = shader_f32_convert_i64_s(t2971);
                                         let t2973 = t2966 + t2972;
-                                        shader_57(t2929, dispatch.bases[2u].w, l22, l23, l24, l25, t2958, t2973, l4, l4);
+                                        shader_57(t2929, dispatch.bases[2u].w, l22, l23, l24, l25, t2958, t2973, 0i, 0i);
                                         let t2974 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 732u));
                                         l36 = t2974;
                                         let t2975 = bitcast<i32>(bitcast<u32>(l4) + 704u);
                                         let t2976 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 720u));
                                         let t2977 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 724u));
                                         let t2978 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 728u));
-                                        shader_49(t2975, t2976, t2977, t2978, l4, l4);
+                                        shader_49(t2975, t2976, t2977, t2978, 0i, 0i);
                                         let t2979 = bitcast<i32>(bitcast<u32>(l4) + 688u);
                                         let t2980 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 704u));
                                         let t2981 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 708u));
                                         let t2982 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 712u));
-                                        shader_44(t2979, t2980, t2981, t2982, l36, l4, l4);
+                                        shader_44(t2979, t2980, t2981, t2982, l36, 0i, 0i);
                                         let t2983 = bitcast<i32>(bitcast<u32>(l4) + 672u);
                                         let t2984 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 688u));
                                         let t2985 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 692u));
                                         let t2986 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 696u));
                                         let t2987 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 700u));
-                                        shader_45(t2983, l18, l19, l20, l21, 3i, 0i, l32, t2984, t2985, t2986, t2987, l4, l4);
+                                        shader_45(t2983, l18, l19, l20, l21, 3i, 0i, l32, t2984, t2985, t2986, t2987, 0i, 0i);
                                         let t2988 = bitcast<i32>(bitcast<u32>(l4) + 664u);
                                         let t2989 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 672u));
                                         let t2990 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 676u));
                                         let t2991 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 680u));
                                         let t2992 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 684u));
-                                        shader_66(t2988, t2989, t2990, t2991, t2992, l4, l4);
+                                        shader_66(t2988, t2989, t2990, t2991, t2992, 0i, 0i);
                                         let t2993 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 670u) | (shader_load_byte(bitcast<u32>(l4) + 671u) << 8u));
                                         l16 = t2993;
                                         let t2994 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 664u) | (shader_load_byte(bitcast<u32>(l4) + 665u) << 8u));
@@ -82777,13 +82777,13 @@
                                         l19 = t2998;
                                         let t2999 = bitcast<i32>(bitcast<u32>(l4) + 648u);
                                         let t3000 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t2999, t3000, l19, l18, l4, l4);
+                                        shader_49(t2999, t3000, l19, l18, 0i, 0i);
                                         let t3001 = bitcast<i32>(bitcast<u32>(l4) + 632u);
                                         let t3002 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 648u));
                                         let t3003 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 652u));
                                         let t3004 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 656u));
                                         let t3005 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t3001, t3002, t3003, t3004, t3005, l4, l4);
+                                        shader_44(t3001, t3002, t3003, t3004, t3005, 0i, 0i);
                                         let t3006 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 644u));
                                         l21 = t3006;
                                         let t3007 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 640u));
@@ -82971,7 +82971,7 @@
                                         let t3060 = shader_i64_shr_u(l33, vec2<u32>(32u, 0u).x);
                                         let t3061 = bitcast<i32>(t3060.x);
                                         let t3062 = unpack2x16float(bitcast<u32>(t3061)).x;
-                                        shader_49(t3048, t3057, t3059, t3062, l4, l4);
+                                        shader_49(t3048, t3057, t3059, t3062, 0i, 0i);
                                         let t3063 = bitcast<i32>(bitcast<u32>(l4) + 1064u);
                                         let t3064 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1080u));
                                         let t3065 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1084u));
@@ -82979,7 +82979,7 @@
                                         let t3067 = shader_i64_shr_u(l33, vec2<u32>(48u, 0u).x);
                                         let t3068 = bitcast<i32>(t3067.x);
                                         let t3069 = unpack2x16float(bitcast<u32>(t3068)).x;
-                                        shader_44(t3063, t3064, t3065, t3066, t3069, l4, l4);
+                                        shader_44(t3063, t3064, t3065, t3066, t3069, 0i, 0i);
                                         let t3070 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1076u));
                                         l38 = t3070;
                                         let t3071 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1072u));
@@ -83151,31 +83151,31 @@
                                                 let t3151 = vec2<u32>(t3149.x ^ t3150.x, t3149.y ^ t3150.y);
                                                 let t3152 = shader_f32_convert_i64_s(t3151);
                                                 let t3153 = t3146 + t3152;
-                                                shader_57(t3109, dispatch.bases[4u].w, l24, l25, l26, l27, t3138, t3153, l4, l4);
+                                                shader_57(t3109, dispatch.bases[4u].w, l24, l25, l26, l27, t3138, t3153, 0i, 0i);
                                                 let t3154 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1052u));
                                                 l40 = t3154;
                                                 let t3155 = bitcast<i32>(bitcast<u32>(l4) + 1024u);
                                                 let t3156 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1040u));
                                                 let t3157 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1044u));
                                                 let t3158 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1048u));
-                                                shader_49(t3155, t3156, t3157, t3158, l4, l4);
+                                                shader_49(t3155, t3156, t3157, t3158, 0i, 0i);
                                                 let t3159 = bitcast<i32>(bitcast<u32>(l4) + 1008u);
                                                 let t3160 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1024u));
                                                 let t3161 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1028u));
                                                 let t3162 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1032u));
-                                                shader_44(t3159, t3160, t3161, t3162, l40, l4, l4);
+                                                shader_44(t3159, t3160, t3161, t3162, l40, 0i, 0i);
                                                 let t3163 = bitcast<i32>(bitcast<u32>(l4) + 992u);
                                                 let t3164 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1008u));
                                                 let t3165 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1012u));
                                                 let t3166 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1016u));
                                                 let t3167 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1020u));
-                                                shader_45(t3163, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t3164, t3165, t3166, t3167, l4, l4);
+                                                shader_45(t3163, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t3164, t3165, t3166, t3167, 0i, 0i);
                                                 let t3168 = bitcast<i32>(bitcast<u32>(l4) + 984u);
                                                 let t3169 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 992u));
                                                 let t3170 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 996u));
                                                 let t3171 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1000u));
                                                 let t3172 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 1004u));
-                                                shader_66(t3168, t3169, t3170, t3171, t3172, l4, l4);
+                                                shader_66(t3168, t3169, t3170, t3171, t3172, 0i, 0i);
                                                 let t3173 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 990u) | (shader_load_byte(bitcast<u32>(l4) + 991u) << 8u));
                                                 l16 = t3173;
                                                 let t3174 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 984u) | (shader_load_byte(bitcast<u32>(l4) + 985u) << 8u));
@@ -83189,13 +83189,13 @@
                                                 l41 = t3178;
                                                 let t3179 = bitcast<i32>(bitcast<u32>(l4) + 968u);
                                                 let t3180 = unpack2x16float(bitcast<u32>(l1)).x;
-                                                shader_49(t3179, t3180, l41, l40, l4, l4);
+                                                shader_49(t3179, t3180, l41, l40, 0i, 0i);
                                                 let t3181 = bitcast<i32>(bitcast<u32>(l4) + 952u);
                                                 let t3182 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 968u));
                                                 let t3183 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 972u));
                                                 let t3184 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 976u));
                                                 let t3185 = unpack2x16float(bitcast<u32>(l16)).x;
-                                                shader_44(t3181, t3182, t3183, t3184, t3185, l4, l4);
+                                                shader_44(t3181, t3182, t3183, t3184, t3185, 0i, 0i);
                                                 let t3186 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 964u));
                                                 l43 = t3186;
                                                 let t3187 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 960u));
@@ -83213,13 +83213,13 @@
                                                 break;
                                             }
                                             let t3190 = bitcast<i32>(bitcast<u32>(l4) + 936u);
-                                            shader_45(t3190, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, l4, l4);
+                                            shader_45(t3190, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, 0i, 0i);
                                             let t3191 = bitcast<i32>(bitcast<u32>(l4) + 928u);
                                             let t3192 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 936u));
                                             let t3193 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 940u));
                                             let t3194 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 944u));
                                             let t3195 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 948u));
-                                            shader_66(t3191, t3192, t3193, t3194, t3195, l4, l4);
+                                            shader_66(t3191, t3192, t3193, t3194, t3195, 0i, 0i);
                                             let t3196 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 934u) | (shader_load_byte(bitcast<u32>(l4) + 935u) << 8u));
                                             l16 = t3196;
                                             let t3197 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 928u) | (shader_load_byte(bitcast<u32>(l4) + 929u) << 8u));
@@ -83233,13 +83233,13 @@
                                             l36 = t3201;
                                             let t3202 = bitcast<i32>(bitcast<u32>(l4) + 912u);
                                             let t3203 = unpack2x16float(bitcast<u32>(l1)).x;
-                                            shader_49(t3202, t3203, l36, l32, l4, l4);
+                                            shader_49(t3202, t3203, l36, l32, 0i, 0i);
                                             let t3204 = bitcast<i32>(bitcast<u32>(l4) + 896u);
                                             let t3205 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 912u));
                                             let t3206 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 916u));
                                             let t3207 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 920u));
                                             let t3208 = unpack2x16float(bitcast<u32>(l16)).x;
-                                            shader_44(t3204, t3205, t3206, t3207, t3208, l4, l4);
+                                            shader_44(t3204, t3205, t3206, t3207, t3208, 0i, 0i);
                                             let t3209 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 908u));
                                             l38 = t3209;
                                             let t3210 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 904u));
@@ -83325,10 +83325,10 @@
                                         let t3263 = l40 / l42;
                                         let t3264 = vec2<u32>(heap[dispatch.bases[1u].x + 536u], heap[dispatch.bases[1u].x + 537u]);
                                         let t3265 = vec2<u32>(heap[dispatch.bases[1u].x + 538u], heap[dispatch.bases[1u].x + 539u]);
-                                        let t3266 = shader_69(t3254, t3263, t3264, t3265, l4, l4);
+                                        let t3266 = shader_69(t3254, t3263, t3264, t3265, 0i, 0i);
                                         let t3267 = bitcast<f32>(l28);
                                         let t3268 = t3266 * t3267;
-                                        shader_59(t3230, l32, l36, l37, l38, t3268, l4, l4);
+                                        shader_59(t3230, l32, l36, l37, l38, t3268, 0i, 0i);
                                         let t3269 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 892u));
                                         l32 = t3269;
                                         let t3270 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 888u));
@@ -83355,10 +83355,10 @@
                                             let t3281 = l40 / l41;
                                             let t3282 = vec2<u32>(heap[dispatch.bases[1u].x + 540u], heap[dispatch.bases[1u].x + 541u]);
                                             let t3283 = vec2<u32>(heap[dispatch.bases[1u].x + 542u], heap[dispatch.bases[1u].x + 543u]);
-                                            let t3284 = shader_69(t3280, t3281, t3282, t3283, l4, l4);
+                                            let t3284 = shader_69(t3280, t3281, t3282, t3283, 0i, 0i);
                                             let t3285 = bitcast<f32>(l15);
                                             let t3286 = t3284 * t3285;
-                                            shader_59(t3278, l38, l37, l36, l32, t3286, l4, l4);
+                                            shader_59(t3278, l38, l37, l36, l32, t3286, 0i, 0i);
                                             let t3287 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 876u));
                                             l32 = t3287;
                                             let t3288 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 872u));
@@ -83384,10 +83384,10 @@
                                             let t3299 = l40 / l41;
                                             let t3300 = vec2<u32>(heap[dispatch.bases[1u].x + 544u], heap[dispatch.bases[1u].x + 545u]);
                                             let t3301 = vec2<u32>(heap[dispatch.bases[1u].x + 546u], heap[dispatch.bases[1u].x + 547u]);
-                                            let t3302 = shader_69(t3298, t3299, t3300, t3301, l4, l4);
+                                            let t3302 = shader_69(t3298, t3299, t3300, t3301, 0i, 0i);
                                             let t3303 = bitcast<f32>(l15);
                                             let t3304 = t3302 * t3303;
-                                            shader_59(t3296, l38, l37, l36, l32, t3304, l4, l4);
+                                            shader_59(t3296, l38, l37, l36, l32, t3304, 0i, 0i);
                                             let t3305 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 860u));
                                             l32 = t3305;
                                             let t3306 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 856u));
@@ -83413,10 +83413,10 @@
                                             let t3317 = l40 / l41;
                                             let t3318 = vec2<u32>(heap[dispatch.bases[1u].x + 548u], heap[dispatch.bases[1u].x + 549u]);
                                             let t3319 = vec2<u32>(heap[dispatch.bases[1u].x + 550u], heap[dispatch.bases[1u].x + 551u]);
-                                            let t3320 = shader_69(t3316, t3317, t3318, t3319, l4, l4);
+                                            let t3320 = shader_69(t3316, t3317, t3318, t3319, 0i, 0i);
                                             let t3321 = bitcast<f32>(l1);
                                             let t3322 = t3320 * t3321;
-                                            shader_59(t3314, l38, l37, l36, l32, t3322, l4, l4);
+                                            shader_59(t3314, l38, l37, l36, l32, t3322, 0i, 0i);
                                             let t3323 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 844u));
                                             l32 = t3323;
                                             let t3324 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 840u));
@@ -83431,7 +83431,7 @@
                                             break;
                                         }
                                         let t3327 = bitcast<i32>(bitcast<u32>(l4) + 824u);
-                                        shader_66(t3327, l38, l37, l36, l32, l4, l4);
+                                        shader_66(t3327, l38, l37, l36, l32, 0i, 0i);
                                         let t3328 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 830u) | (shader_load_byte(bitcast<u32>(l4) + 831u) << 8u));
                                         l16 = t3328;
                                         let t3329 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 824u) | (shader_load_byte(bitcast<u32>(l4) + 825u) << 8u));
@@ -83445,13 +83445,13 @@
                                         l36 = t3333;
                                         let t3334 = bitcast<i32>(bitcast<u32>(l4) + 808u);
                                         let t3335 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t3334, t3335, l36, l32, l4, l4);
+                                        shader_49(t3334, t3335, l36, l32, 0i, 0i);
                                         let t3336 = bitcast<i32>(bitcast<u32>(l4) + 792u);
                                         let t3337 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 808u));
                                         let t3338 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 812u));
                                         let t3339 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 816u));
                                         let t3340 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t3336, t3337, t3338, t3339, t3340, l4, l4);
+                                        shader_44(t3336, t3337, t3338, t3339, t3340, 0i, 0i);
                                         let t3341 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 804u));
                                         l38 = t3341;
                                         let t3342 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 800u));
@@ -83471,13 +83471,13 @@
                                     let t3345 = bitcast<i32>(bitcast<u32>(l4) + 776u);
                                     let t3346 = bitcast<i32>(bitcast<u32>(l17) << (8u & 31u));
                                     let t3347 = bitcast<i32>(bitcast<u32>(t3346) | bitcast<u32>(l22));
-                                    shader_48(t3345, l32, l36, l37, l38, l18, l19, l20, l21, t3347, l39, l4, l4);
+                                    shader_48(t3345, l32, l36, l37, l38, l18, l19, l20, l21, t3347, l39, 0i, 0i);
                                     let t3348 = bitcast<i32>(bitcast<u32>(l4) + 768u);
                                     let t3349 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 776u));
                                     let t3350 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 780u));
                                     let t3351 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 784u));
                                     let t3352 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 788u));
-                                    shader_66(t3348, t3349, t3350, t3351, t3352, l4, l4);
+                                    shader_66(t3348, t3349, t3350, t3351, t3352, 0i, 0i);
                                     let t3353 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 774u) | (shader_load_byte(bitcast<u32>(l4) + 775u) << 8u));
                                     l16 = t3353;
                                     let t3354 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 768u) | (shader_load_byte(bitcast<u32>(l4) + 769u) << 8u));
@@ -83491,13 +83491,13 @@
                                     l19 = t3358;
                                     let t3359 = bitcast<i32>(bitcast<u32>(l4) + 752u);
                                     let t3360 = unpack2x16float(bitcast<u32>(l1)).x;
-                                    shader_49(t3359, t3360, l19, l18, l4, l4);
+                                    shader_49(t3359, t3360, l19, l18, 0i, 0i);
                                     let t3361 = bitcast<i32>(bitcast<u32>(l4) + 736u);
                                     let t3362 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 752u));
                                     let t3363 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 756u));
                                     let t3364 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 760u));
                                     let t3365 = unpack2x16float(bitcast<u32>(l16)).x;
-                                    shader_44(t3361, t3362, t3363, t3364, t3365, l4, l4);
+                                    shader_44(t3361, t3362, t3363, t3364, t3365, 0i, 0i);
                                     let t3366 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 748u));
                                     l21 = t3366;
                                     let t3367 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 744u));
@@ -83645,31 +83645,31 @@
                                     let t3448 = vec2<u32>(t3446.x ^ t3447.x, t3446.y ^ t3447.y);
                                     let t3449 = shader_f32_convert_i64_s(t3448);
                                     let t3450 = t3443 + t3449;
-                                    shader_57(t3406, dispatch.bases[3u].x, l5, l22, l23, l24, t3435, t3450, l4, l4);
+                                    shader_57(t3406, dispatch.bases[3u].x, l5, l22, l23, l24, t3435, t3450, 0i, 0i);
                                     let t3451 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 268u));
                                     l36 = t3451;
                                     let t3452 = bitcast<i32>(bitcast<u32>(l4) + 240u);
                                     let t3453 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 256u));
                                     let t3454 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 260u));
                                     let t3455 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 264u));
-                                    shader_49(t3452, t3453, t3454, t3455, l4, l4);
+                                    shader_49(t3452, t3453, t3454, t3455, 0i, 0i);
                                     let t3456 = bitcast<i32>(bitcast<u32>(l4) + 224u);
                                     let t3457 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 240u));
                                     let t3458 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 244u));
                                     let t3459 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 248u));
-                                    shader_44(t3456, t3457, t3458, t3459, l36, l4, l4);
+                                    shader_44(t3456, t3457, t3458, t3459, l36, 0i, 0i);
                                     let t3460 = bitcast<i32>(bitcast<u32>(l4) + 208u);
                                     let t3461 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 224u));
                                     let t3462 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 228u));
                                     let t3463 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 232u));
                                     let t3464 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 236u));
-                                    shader_45(t3460, l18, l19, l20, l21, 3i, 0i, l32, t3461, t3462, t3463, t3464, l4, l4);
+                                    shader_45(t3460, l18, l19, l20, l21, 3i, 0i, l32, t3461, t3462, t3463, t3464, 0i, 0i);
                                     let t3465 = bitcast<i32>(bitcast<u32>(l4) + 200u);
                                     let t3466 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 208u));
                                     let t3467 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 212u));
                                     let t3468 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 216u));
                                     let t3469 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 220u));
-                                    shader_66(t3465, t3466, t3467, t3468, t3469, l4, l4);
+                                    shader_66(t3465, t3466, t3467, t3468, t3469, 0i, 0i);
                                     let t3470 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 206u) | (shader_load_byte(bitcast<u32>(l4) + 207u) << 8u));
                                     l16 = t3470;
                                     let t3471 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 200u) | (shader_load_byte(bitcast<u32>(l4) + 201u) << 8u));
@@ -83683,13 +83683,13 @@
                                     l19 = t3475;
                                     let t3476 = bitcast<i32>(bitcast<u32>(l4) + 184u);
                                     let t3477 = unpack2x16float(bitcast<u32>(l1)).x;
-                                    shader_49(t3476, t3477, l19, l18, l4, l4);
+                                    shader_49(t3476, t3477, l19, l18, 0i, 0i);
                                     let t3478 = bitcast<i32>(bitcast<u32>(l4) + 168u);
                                     let t3479 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 184u));
                                     let t3480 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 188u));
                                     let t3481 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 192u));
                                     let t3482 = unpack2x16float(bitcast<u32>(l16)).x;
-                                    shader_44(t3478, t3479, t3480, t3481, t3482, l4, l4);
+                                    shader_44(t3478, t3479, t3480, t3481, t3482, 0i, 0i);
                                     let t3483 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 180u));
                                     l21 = t3483;
                                     let t3484 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 176u));
@@ -83877,7 +83877,7 @@
                                     let t3537 = shader_i64_shr_u(l33, vec2<u32>(32u, 0u).x);
                                     let t3538 = bitcast<i32>(t3537.x);
                                     let t3539 = unpack2x16float(bitcast<u32>(t3538)).x;
-                                    shader_49(t3525, t3534, t3536, t3539, l4, l4);
+                                    shader_49(t3525, t3534, t3536, t3539, 0i, 0i);
                                     let t3540 = bitcast<i32>(bitcast<u32>(l4) + 600u);
                                     let t3541 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 616u));
                                     let t3542 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 620u));
@@ -83885,7 +83885,7 @@
                                     let t3544 = shader_i64_shr_u(l33, vec2<u32>(48u, 0u).x);
                                     let t3545 = bitcast<i32>(t3544.x);
                                     let t3546 = unpack2x16float(bitcast<u32>(t3545)).x;
-                                    shader_44(t3540, t3541, t3542, t3543, t3546, l4, l4);
+                                    shader_44(t3540, t3541, t3542, t3543, t3546, 0i, 0i);
                                     let t3547 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 612u));
                                     l38 = t3547;
                                     let t3548 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 608u));
@@ -84057,31 +84057,31 @@
                                             let t3628 = vec2<u32>(t3626.x ^ t3627.x, t3626.y ^ t3627.y);
                                             let t3629 = shader_f32_convert_i64_s(t3628);
                                             let t3630 = t3623 + t3629;
-                                            shader_57(t3586, dispatch.bases[5u].x, l23, l24, l25, l26, t3615, t3630, l4, l4);
+                                            shader_57(t3586, dispatch.bases[5u].x, l23, l24, l25, l26, t3615, t3630, 0i, 0i);
                                             let t3631 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 588u));
                                             l40 = t3631;
                                             let t3632 = bitcast<i32>(bitcast<u32>(l4) + 560u);
                                             let t3633 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 576u));
                                             let t3634 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 580u));
                                             let t3635 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 584u));
-                                            shader_49(t3632, t3633, t3634, t3635, l4, l4);
+                                            shader_49(t3632, t3633, t3634, t3635, 0i, 0i);
                                             let t3636 = bitcast<i32>(bitcast<u32>(l4) + 544u);
                                             let t3637 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 560u));
                                             let t3638 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 564u));
                                             let t3639 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 568u));
-                                            shader_44(t3636, t3637, t3638, t3639, l40, l4, l4);
+                                            shader_44(t3636, t3637, t3638, t3639, l40, 0i, 0i);
                                             let t3640 = bitcast<i32>(bitcast<u32>(l4) + 528u);
                                             let t3641 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 544u));
                                             let t3642 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 548u));
                                             let t3643 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 552u));
                                             let t3644 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 556u));
-                                            shader_45(t3640, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t3641, t3642, t3643, t3644, l4, l4);
+                                            shader_45(t3640, 0.0f, 0.0f, 0.0f, 0.0f, 3i, 0i, l44, t3641, t3642, t3643, t3644, 0i, 0i);
                                             let t3645 = bitcast<i32>(bitcast<u32>(l4) + 520u);
                                             let t3646 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 528u));
                                             let t3647 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 532u));
                                             let t3648 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 536u));
                                             let t3649 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 540u));
-                                            shader_66(t3645, t3646, t3647, t3648, t3649, l4, l4);
+                                            shader_66(t3645, t3646, t3647, t3648, t3649, 0i, 0i);
                                             let t3650 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 526u) | (shader_load_byte(bitcast<u32>(l4) + 527u) << 8u));
                                             l16 = t3650;
                                             let t3651 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 520u) | (shader_load_byte(bitcast<u32>(l4) + 521u) << 8u));
@@ -84095,13 +84095,13 @@
                                             l41 = t3655;
                                             let t3656 = bitcast<i32>(bitcast<u32>(l4) + 504u);
                                             let t3657 = unpack2x16float(bitcast<u32>(l1)).x;
-                                            shader_49(t3656, t3657, l41, l40, l4, l4);
+                                            shader_49(t3656, t3657, l41, l40, 0i, 0i);
                                             let t3658 = bitcast<i32>(bitcast<u32>(l4) + 488u);
                                             let t3659 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 504u));
                                             let t3660 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 508u));
                                             let t3661 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 512u));
                                             let t3662 = unpack2x16float(bitcast<u32>(l16)).x;
-                                            shader_44(t3658, t3659, t3660, t3661, t3662, l4, l4);
+                                            shader_44(t3658, t3659, t3660, t3661, t3662, 0i, 0i);
                                             let t3663 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 500u));
                                             l43 = t3663;
                                             let t3664 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 496u));
@@ -84119,13 +84119,13 @@
                                             break;
                                         }
                                         let t3667 = bitcast<i32>(bitcast<u32>(l4) + 472u);
-                                        shader_45(t3667, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, l4, l4);
+                                        shader_45(t3667, l32, l36, l37, l38, 6i, 0i, 0x1.0p0f, l40, l41, l42, l43, 0i, 0i);
                                         let t3668 = bitcast<i32>(bitcast<u32>(l4) + 464u);
                                         let t3669 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 472u));
                                         let t3670 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 476u));
                                         let t3671 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 480u));
                                         let t3672 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 484u));
-                                        shader_66(t3668, t3669, t3670, t3671, t3672, l4, l4);
+                                        shader_66(t3668, t3669, t3670, t3671, t3672, 0i, 0i);
                                         let t3673 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 470u) | (shader_load_byte(bitcast<u32>(l4) + 471u) << 8u));
                                         l16 = t3673;
                                         let t3674 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 464u) | (shader_load_byte(bitcast<u32>(l4) + 465u) << 8u));
@@ -84139,13 +84139,13 @@
                                         l36 = t3678;
                                         let t3679 = bitcast<i32>(bitcast<u32>(l4) + 448u);
                                         let t3680 = unpack2x16float(bitcast<u32>(l1)).x;
-                                        shader_49(t3679, t3680, l36, l32, l4, l4);
+                                        shader_49(t3679, t3680, l36, l32, 0i, 0i);
                                         let t3681 = bitcast<i32>(bitcast<u32>(l4) + 432u);
                                         let t3682 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 448u));
                                         let t3683 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 452u));
                                         let t3684 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 456u));
                                         let t3685 = unpack2x16float(bitcast<u32>(l16)).x;
-                                        shader_44(t3681, t3682, t3683, t3684, t3685, l4, l4);
+                                        shader_44(t3681, t3682, t3683, t3684, t3685, 0i, 0i);
                                         let t3686 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 444u));
                                         l38 = t3686;
                                         let t3687 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 440u));
@@ -84231,10 +84231,10 @@
                                     let t3740 = l40 / l42;
                                     let t3741 = vec2<u32>(heap[dispatch.bases[1u].x + 616u], heap[dispatch.bases[1u].x + 617u]);
                                     let t3742 = vec2<u32>(heap[dispatch.bases[1u].x + 618u], heap[dispatch.bases[1u].x + 619u]);
-                                    let t3743 = shader_69(t3731, t3740, t3741, t3742, l4, l4);
+                                    let t3743 = shader_69(t3731, t3740, t3741, t3742, 0i, 0i);
                                     let t3744 = bitcast<f32>(l27);
                                     let t3745 = t3743 * t3744;
-                                    shader_59(t3707, l32, l36, l37, l38, t3745, l4, l4);
+                                    shader_59(t3707, l32, l36, l37, l38, t3745, 0i, 0i);
                                     let t3746 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 428u));
                                     l32 = t3746;
                                     let t3747 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 424u));
@@ -84261,10 +84261,10 @@
                                         let t3758 = l40 / l41;
                                         let t3759 = vec2<u32>(heap[dispatch.bases[1u].x + 620u], heap[dispatch.bases[1u].x + 621u]);
                                         let t3760 = vec2<u32>(heap[dispatch.bases[1u].x + 622u], heap[dispatch.bases[1u].x + 623u]);
-                                        let t3761 = shader_69(t3757, t3758, t3759, t3760, l4, l4);
+                                        let t3761 = shader_69(t3757, t3758, t3759, t3760, 0i, 0i);
                                         let t3762 = bitcast<f32>(l15);
                                         let t3763 = t3761 * t3762;
-                                        shader_59(t3755, l38, l37, l36, l32, t3763, l4, l4);
+                                        shader_59(t3755, l38, l37, l36, l32, t3763, 0i, 0i);
                                         let t3764 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 412u));
                                         l32 = t3764;
                                         let t3765 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 408u));
@@ -84290,10 +84290,10 @@
                                         let t3776 = l40 / l41;
                                         let t3777 = vec2<u32>(heap[dispatch.bases[1u].x + 624u], heap[dispatch.bases[1u].x + 625u]);
                                         let t3778 = vec2<u32>(heap[dispatch.bases[1u].x + 626u], heap[dispatch.bases[1u].x + 627u]);
-                                        let t3779 = shader_69(t3775, t3776, t3777, t3778, l4, l4);
+                                        let t3779 = shader_69(t3775, t3776, t3777, t3778, 0i, 0i);
                                         let t3780 = bitcast<f32>(l15);
                                         let t3781 = t3779 * t3780;
-                                        shader_59(t3773, l38, l37, l36, l32, t3781, l4, l4);
+                                        shader_59(t3773, l38, l37, l36, l32, t3781, 0i, 0i);
                                         let t3782 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 396u));
                                         l32 = t3782;
                                         let t3783 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 392u));
@@ -84319,10 +84319,10 @@
                                         let t3794 = l40 / l41;
                                         let t3795 = vec2<u32>(heap[dispatch.bases[1u].x + 628u], heap[dispatch.bases[1u].x + 629u]);
                                         let t3796 = vec2<u32>(heap[dispatch.bases[1u].x + 630u], heap[dispatch.bases[1u].x + 631u]);
-                                        let t3797 = shader_69(t3793, t3794, t3795, t3796, l4, l4);
+                                        let t3797 = shader_69(t3793, t3794, t3795, t3796, 0i, 0i);
                                         let t3798 = bitcast<f32>(l1);
                                         let t3799 = t3797 * t3798;
-                                        shader_59(t3791, l38, l37, l36, l32, t3799, l4, l4);
+                                        shader_59(t3791, l38, l37, l36, l32, t3799, 0i, 0i);
                                         let t3800 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 380u));
                                         l32 = t3800;
                                         let t3801 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 376u));
@@ -84337,7 +84337,7 @@
                                         break;
                                     }
                                     let t3804 = bitcast<i32>(bitcast<u32>(l4) + 360u);
-                                    shader_66(t3804, l38, l37, l36, l32, l4, l4);
+                                    shader_66(t3804, l38, l37, l36, l32, 0i, 0i);
                                     let t3805 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 366u) | (shader_load_byte(bitcast<u32>(l4) + 367u) << 8u));
                                     l16 = t3805;
                                     let t3806 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 360u) | (shader_load_byte(bitcast<u32>(l4) + 361u) << 8u));
@@ -84351,13 +84351,13 @@
                                     l36 = t3810;
                                     let t3811 = bitcast<i32>(bitcast<u32>(l4) + 344u);
                                     let t3812 = unpack2x16float(bitcast<u32>(l1)).x;
-                                    shader_49(t3811, t3812, l36, l32, l4, l4);
+                                    shader_49(t3811, t3812, l36, l32, 0i, 0i);
                                     let t3813 = bitcast<i32>(bitcast<u32>(l4) + 328u);
                                     let t3814 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 344u));
                                     let t3815 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 348u));
                                     let t3816 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 352u));
                                     let t3817 = unpack2x16float(bitcast<u32>(l16)).x;
-                                    shader_44(t3813, t3814, t3815, t3816, t3817, l4, l4);
+                                    shader_44(t3813, t3814, t3815, t3816, t3817, 0i, 0i);
                                     let t3818 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 340u));
                                     l38 = t3818;
                                     let t3819 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 336u));
@@ -84377,13 +84377,13 @@
                                 let t3822 = bitcast<i32>(bitcast<u32>(l4) + 312u);
                                 let t3823 = bitcast<i32>(bitcast<u32>(l17) << (8u & 31u));
                                 let t3824 = bitcast<i32>(bitcast<u32>(t3823) | bitcast<u32>(l5));
-                                shader_48(t3822, l32, l36, l37, l38, l18, l19, l20, l21, t3824, l39, l4, l4);
+                                shader_48(t3822, l32, l36, l37, l38, l18, l19, l20, l21, t3824, l39, 0i, 0i);
                                 let t3825 = bitcast<i32>(bitcast<u32>(l4) + 304u);
                                 let t3826 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 312u));
                                 let t3827 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 316u));
                                 let t3828 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 320u));
                                 let t3829 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 324u));
-                                shader_66(t3825, t3826, t3827, t3828, t3829, l4, l4);
+                                shader_66(t3825, t3826, t3827, t3828, t3829, 0i, 0i);
                                 let t3830 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 310u) | (shader_load_byte(bitcast<u32>(l4) + 311u) << 8u));
                                 l16 = t3830;
                                 let t3831 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 304u) | (shader_load_byte(bitcast<u32>(l4) + 305u) << 8u));
@@ -84397,13 +84397,13 @@
                                 l19 = t3835;
                                 let t3836 = bitcast<i32>(bitcast<u32>(l4) + 288u);
                                 let t3837 = unpack2x16float(bitcast<u32>(l1)).x;
-                                shader_49(t3836, t3837, l19, l18, l4, l4);
+                                shader_49(t3836, t3837, l19, l18, 0i, 0i);
                                 let t3838 = bitcast<i32>(bitcast<u32>(l4) + 272u);
                                 let t3839 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 288u));
                                 let t3840 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 292u));
                                 let t3841 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 296u));
                                 let t3842 = unpack2x16float(bitcast<u32>(l16)).x;
-                                shader_44(t3838, t3839, t3840, t3841, t3842, l4, l4);
+                                shader_44(t3838, t3839, t3840, t3841, t3842, 0i, 0i);
                                 let t3843 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 284u));
                                 l21 = t3843;
                                 let t3844 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 280u));
@@ -84492,10 +84492,10 @@
                             let t3897 = l32 / l37;
                             let t3898 = vec2<u32>(heap[dispatch.bases[0u].w + 56u], heap[dispatch.bases[0u].w + 57u]);
                             let t3899 = vec2<u32>(heap[dispatch.bases[0u].w + 58u], heap[dispatch.bases[0u].w + 59u]);
-                            let t3900 = shader_69(t3888, t3897, t3898, t3899, l4, l4);
+                            let t3900 = shader_69(t3888, t3897, t3898, t3899, 0i, 0i);
                             let t3901 = bitcast<f32>(l25);
                             let t3902 = t3900 * t3901;
-                            shader_59(t3864, l18, l19, l20, l21, t3902, l4, l4);
+                            shader_59(t3864, l18, l19, l20, l21, t3902, 0i, 0i);
                             let t3903 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 164u));
                             l18 = t3903;
                             let t3904 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 160u));
@@ -84522,10 +84522,10 @@
                                 let t3915 = l32 / l36;
                                 let t3916 = vec2<u32>(heap[dispatch.bases[0u].w + 60u], heap[dispatch.bases[0u].w + 61u]);
                                 let t3917 = vec2<u32>(heap[dispatch.bases[0u].w + 62u], heap[dispatch.bases[0u].w + 63u]);
-                                let t3918 = shader_69(t3914, t3915, t3916, t3917, l4, l4);
+                                let t3918 = shader_69(t3914, t3915, t3916, t3917, 0i, 0i);
                                 let t3919 = bitcast<f32>(l15);
                                 let t3920 = t3918 * t3919;
-                                shader_59(t3912, l21, l20, l19, l18, t3920, l4, l4);
+                                shader_59(t3912, l21, l20, l19, l18, t3920, 0i, 0i);
                                 let t3921 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 148u));
                                 l18 = t3921;
                                 let t3922 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 144u));
@@ -84551,10 +84551,10 @@
                                 let t3933 = l32 / l36;
                                 let t3934 = vec2<u32>(heap[dispatch.bases[0u].w + 64u], heap[dispatch.bases[0u].w + 65u]);
                                 let t3935 = vec2<u32>(heap[dispatch.bases[0u].w + 66u], heap[dispatch.bases[0u].w + 67u]);
-                                let t3936 = shader_69(t3932, t3933, t3934, t3935, l4, l4);
+                                let t3936 = shader_69(t3932, t3933, t3934, t3935, 0i, 0i);
                                 let t3937 = bitcast<f32>(l15);
                                 let t3938 = t3936 * t3937;
-                                shader_59(t3930, l21, l20, l19, l18, t3938, l4, l4);
+                                shader_59(t3930, l21, l20, l19, l18, t3938, 0i, 0i);
                                 let t3939 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 132u));
                                 l18 = t3939;
                                 let t3940 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 128u));
@@ -84580,10 +84580,10 @@
                                 let t3951 = l32 / l36;
                                 let t3952 = vec2<u32>(heap[dispatch.bases[0u].w + 68u], heap[dispatch.bases[0u].w + 69u]);
                                 let t3953 = vec2<u32>(heap[dispatch.bases[0u].w + 70u], heap[dispatch.bases[0u].w + 71u]);
-                                let t3954 = shader_69(t3950, t3951, t3952, t3953, l4, l4);
+                                let t3954 = shader_69(t3950, t3951, t3952, t3953, 0i, 0i);
                                 let t3955 = bitcast<f32>(l1);
                                 let t3956 = t3954 * t3955;
-                                shader_59(t3948, l21, l20, l19, l18, t3956, l4, l4);
+                                shader_59(t3948, l21, l20, l19, l18, t3956, 0i, 0i);
                                 let t3957 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 116u));
                                 l18 = t3957;
                                 let t3958 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 112u));
@@ -84598,7 +84598,7 @@
                                 break;
                             }
                             let t3961 = bitcast<i32>(bitcast<u32>(l4) + 96u);
-                            shader_66(t3961, l21, l20, l19, l18, l4, l4);
+                            shader_66(t3961, l21, l20, l19, l18, 0i, 0i);
                             let t3962 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 102u) | (shader_load_byte(bitcast<u32>(l4) + 103u) << 8u));
                             l16 = t3962;
                             let t3963 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 96u) | (shader_load_byte(bitcast<u32>(l4) + 97u) << 8u));
@@ -84612,13 +84612,13 @@
                             l19 = t3967;
                             let t3968 = bitcast<i32>(bitcast<u32>(l4) + 80u);
                             let t3969 = unpack2x16float(bitcast<u32>(l1)).x;
-                            shader_49(t3968, t3969, l19, l18, l4, l4);
+                            shader_49(t3968, t3969, l19, l18, 0i, 0i);
                             let t3970 = bitcast<i32>(bitcast<u32>(l4) + 64u);
                             let t3971 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 80u));
                             let t3972 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 84u));
                             let t3973 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 88u));
                             let t3974 = unpack2x16float(bitcast<u32>(l16)).x;
-                            shader_44(t3970, t3971, t3972, t3973, t3974, l4, l4);
+                            shader_44(t3970, t3971, t3972, t3973, t3974, 0i, 0i);
                             let t3975 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 76u));
                             l21 = t3975;
                             let t3976 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 72u));
@@ -84701,7 +84701,7 @@
                         let t4012 = shader_i64_shr_u(l33, vec2<u32>(32u, 0u).x);
                         let t4013 = bitcast<i32>(t4012.x);
                         let t4014 = unpack2x16float(bitcast<u32>(t4013)).x;
-                        shader_49(t4000, t4009, t4011, t4014, l4, l4);
+                        shader_49(t4000, t4009, t4011, t4014, 0i, 0i);
                         let t4015 = bitcast<i32>(bitcast<u32>(l4) + 32u);
                         let t4016 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 48u));
                         let t4017 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 52u));
@@ -84709,7 +84709,7 @@
                         let t4019 = shader_i64_shr_u(l33, vec2<u32>(48u, 0u).x);
                         let t4020 = bitcast<i32>(t4019.x);
                         let t4021 = unpack2x16float(bitcast<u32>(t4020)).x;
-                        shader_44(t4015, t4016, t4017, t4018, t4021, l4, l4);
+                        shader_44(t4015, t4016, t4017, t4018, t4021, 0i, 0i);
                         let t4022 = bitcast<i32>(bitcast<u32>(l4) + 16u);
                         let t4023 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 32u));
                         l36 = t4023;
@@ -84721,7 +84721,7 @@
                         l39 = t4026;
                         let t4027 = bitcast<i32>(bitcast<u32>(l16) << (8u & 31u));
                         let t4028 = bitcast<i32>(bitcast<u32>(t4027) | bitcast<u32>(l17));
-                        shader_48(t4022, l18, l19, l20, l21, l36, l37, l38, l39, t4028, l32, l4, l4);
+                        shader_48(t4022, l18, l19, l20, l21, l36, l37, l38, l39, t4028, l32, 0i, 0i);
                         let t4029 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 28u));
                         l18 = t4029;
                         let t4030 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 24u));
@@ -84795,7 +84795,7 @@
                                 shader_target = 0u;
                             }
                             let t4059 = bitcast<i32>(bitcast<u32>(l4) + 8u);
-                            shader_66(t4059, l21, l20, l19, l18, l4, l4);
+                            shader_66(t4059, l21, l20, l19, l18, 0i, 0i);
                             let t4060 = vec2<u32>(shader_load_stack(bitcast<u32>(l4) + 8u), shader_load_stack(bitcast<u32>(l4) + 12u));
                             heap[dispatch.bases[0u].x + (bitcast<u32>(l7) >> 2u)] = t4060.x;
                             heap[dispatch.bases[0u].x + ((bitcast<u32>(l7) >> 2u) + 1u)] = t4060.y;
@@ -84806,7 +84806,7 @@
                         if (shader_target != 0u) {
                             break;
                         }
-                        shader_66(l4, l21, l20, l19, l18, l4, l4);
+                        shader_66(l4, l21, l20, l19, l18, 0i, 0i);
                         let t4061 = vec2<u32>(shader_load_stack(bitcast<u32>(l4)), shader_load_stack(bitcast<u32>(l4) + 4u));
                         heap[dispatch.bases[0u].x + (bitcast<u32>(l7) >> 2u)] = t4061.x;
                         heap[dispatch.bases[0u].x + ((bitcast<u32>(l7) >> 2u) + 1u)] = t4061.y;
@@ -84822,7 +84822,7 @@
                 fn shader_100_2_3_4(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_101_2_3_4(l0, l1, l1, l1);
+                    shader_101_2_3_4(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -85017,7 +85017,7 @@
                 fn shader_129_3(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_130_3(l0, l1, l1, l1);
+                    shader_130_3(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -85265,7 +85265,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -85924,7 +85924,7 @@
                         l31 = t82;
                         let t83 = i32(l31 >= -0x1.0p30f);
                         let t84 = select(-0x1.0p30f, l31, t83 != 0i);
-                        let t85 = shader_118(t79, t84, l0, l0);
+                        let t85 = shader_118(t79, t84, 0i, 0i);
                         loop {
                             loop {
                                 let t86 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 12u));
@@ -85941,7 +85941,7 @@
                                 l32 = t91;
                                 let t92 = i32(l32 >= -0x1.0p30f);
                                 let t93 = select(-0x1.0p30f, l32, t92 != 0i);
-                                let t94 = shader_118(l4, t93, l0, l0);
+                                let t94 = shader_118(l4, t93, 0i, 0i);
                                 loop {
                                     let t95 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 4u));
                                     let t96 = i32(t95 == 1i);
@@ -86602,7 +86602,7 @@
                 fn shader_131_1_3_4_5(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_132_1_3_4_5(l0, l1, l1, l1);
+                    shader_132_1_3_4_5(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -86908,7 +86908,7 @@
                 fn shader_106_1_3_4(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_107_1_3_4(l0, l1, l1, l1);
+                    shader_107_1_3_4(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -87516,7 +87516,7 @@
                             let t119 = t118 * -0x1.0p-19f;
                             let t120 = t114 + t119;
                             shader_store_stack(bitcast<u32>(l4) + 76u, bitcast<u32>(t120));
-                            shader_63(l4);
+                            shader_63(0i);
                             let t121 = i32(shader_keep(96i) == 0i);
                             if (t121 != 0i) {
                                 shader_target = 1u;
@@ -88087,7 +88087,7 @@
                                                     shader_store_stack(bitcast<u32>(l4) + 556u, bitcast<u32>(l8));
                                                     let t141 = bitcast<i32>(bitcast<u32>(l4) + 96u);
                                                     let t142 = bitcast<i32>(bitcast<u32>(l4) + 556u);
-                                                    shader_62(t141, t142, l5, l5);
+                                                    shader_62(t141, t142, 0i, 0i);
                                                     loop {
                                                         let t143 = i32(shader_keep(96i) == 0i);
                                                         l5 = t143;
@@ -88269,7 +88269,7 @@
                                                     }
                                                     let t228 = bitcast<i32>(bitcast<u32>(l4) + 288u);
                                                     let t229 = bitcast<i32>(bitcast<u32>(l4) + 460u);
-                                                    shader_65(t228, l24, l23, t229, l5);
+                                                    shader_65(t228, l24, l23, t229, 0i);
                                                     let t230 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 304u));
                                                     let t231 = i32(t230 == 1i);
                                                     if (t231 != 0i) {
@@ -88487,7 +88487,7 @@
                                                     shader_store_stack(bitcast<u32>(l4) + 428u, bitcast<u32>(l12));
                                                     shader_store_stack(bitcast<u32>(l4) + 424u, bitcast<u32>(l8));
                                                     let t306 = bitcast<i32>(bitcast<u32>(l4) + 424u);
-                                                    shader_62(l4, t306, l5, l5);
+                                                    shader_62(l4, t306, 0i, 0i);
                                                     loop {
                                                         let t307 = i32(shader_keep(96i) == 0i);
                                                         l5 = t307;
@@ -88677,7 +88677,7 @@
                                                     }
                                                     let t391 = bitcast<i32>(bitcast<u32>(l4) + 308u);
                                                     let t392 = bitcast<i32>(bitcast<u32>(l4) + 328u);
-                                                    shader_65(t391, l24, l23, t392, l5);
+                                                    shader_65(t391, l24, l23, t392, 0i);
                                                     let t393 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 324u));
                                                     let t394 = i32(t393 == 1i);
                                                     if (t394 != 0i) {
@@ -88815,7 +88815,7 @@
                 fn shader_125_1_8(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_126_1_8(l0, l1, l1, l1);
+                    shader_126_1_8(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -89657,7 +89657,7 @@
                             let t119 = t118 * -0x1.0p-19f;
                             let t120 = t114 + t119;
                             shader_store_stack(bitcast<u32>(l4) + 76u, bitcast<u32>(t120));
-                            shader_63(l4);
+                            shader_63(0i);
                             let t121 = i32(shader_keep(96i) == 0i);
                             if (t121 != 0i) {
                                 shader_target = 1u;
@@ -90284,7 +90284,7 @@
                                     shader_store_stack(bitcast<u32>(l4) + 476u, bitcast<u32>(l13));
                                     let t122 = bitcast<i32>(bitcast<u32>(l4) + 16u);
                                     let t123 = bitcast<i32>(bitcast<u32>(l4) + 476u);
-                                    shader_62(t122, t123, l0, l0);
+                                    shader_62(t122, t123, 0i, 0i);
                                     loop {
                                         let t124 = i32(shader_keep(96i) == 0i);
                                         l0 = t124;
@@ -90478,7 +90478,7 @@
                                         let t218 = t217 * 0x1.0p-2f;
                                         let t219 = t218 + l20;
                                         let t220 = bitcast<i32>(bitcast<u32>(l4) + 380u);
-                                        shader_65(t209, t214, t219, t220, l0);
+                                        shader_65(t209, t214, t219, t220, 0i);
                                         loop {
                                             let t221 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 224u));
                                             let t222 = i32(t221 == 1i);
@@ -90796,7 +90796,7 @@
                                         shader_store_stack(bitcast<u32>(l4) + 344u, bitcast<u32>(l13));
                                         let t338 = bitcast<i32>(bitcast<u32>(l4) + 112u);
                                         let t339 = bitcast<i32>(bitcast<u32>(l4) + 344u);
-                                        shader_62(t338, t339, l0, l0);
+                                        shader_62(t338, t339, 0i, 0i);
                                         loop {
                                             let t340 = i32(shader_keep(96i) == 0i);
                                             l13 = t340;
@@ -91017,7 +91017,7 @@
                                             }
                                             let t447 = bitcast<i32>(bitcast<u32>(l4) + 228u);
                                             let t448 = bitcast<i32>(bitcast<u32>(l4) + 248u);
-                                            shader_65(t447, l43, l42, t448, l0);
+                                            shader_65(t447, l43, l42, t448, 0i);
                                             let t449 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 244u));
                                             let t450 = i32(t449 == 1i);
                                             if (t450 != 0i) {
@@ -91407,7 +91407,7 @@
                                         if (shader_target != 0u) {
                                             break;
                                         }
-                                        shader_58(l4, dispatch.bases[1u].z, dispatch.bases[1u].w, dispatch.bases[2u].x, l1, l13, l44, l0, l0);
+                                        shader_58(l4, dispatch.bases[1u].z, dispatch.bases[1u].w, dispatch.bases[2u].x, l1, l13, l44, 0i, 0i);
                                         let t598 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                                         l42 = t598;
                                         let t599 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -91726,7 +91726,7 @@
                 fn shader_121_1(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_122_1(l0, l1, l1, l1);
+                    shader_122_1(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -92646,7 +92646,7 @@
                                             let t12 = i32(l6 < l5);
                                             let t13 = select(l5, l6, t12 != 0i);
                                             let t14 = t9 - t13;
-                                            shader_51(t5, t14, l1, l2, l3, l10, l10);
+                                            shader_51(t5, t14, l1, l2, l3, 0i, 0i);
                                             let t15 = bitcast<i32>(bitcast<u32>(l10) + 32u);
                                             let t16 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 48u));
                                             l6 = t16;
@@ -92669,7 +92669,7 @@
                                             let t30 = l6 + l3;
                                             let t31 = l1 + l3;
                                             let t32 = l2 + l3;
-                                            shader_52(t15, t30, t31, t32, l10, l10);
+                                            shader_52(t15, t30, t31, t32, 0i, 0i);
                                             let t33 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 40u));
                                             l3 = t33;
                                             let t34 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 36u));
@@ -92702,7 +92702,7 @@
                                         let t48 = l4 + l3;
                                         let t49 = l5 + l3;
                                         let t50 = l6 + l3;
-                                        shader_52(t36, t48, t49, t50, l10, l10);
+                                        shader_52(t36, t48, t49, t50, 0i, 0i);
                                         let t51 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 72u));
                                         l3 = t51;
                                         let t52 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 68u));
@@ -92735,7 +92735,7 @@
                                     let t66 = l1 + l6;
                                     let t67 = l2 + l6;
                                     let t68 = l3 + l6;
-                                    shader_52(t54, t66, t67, t68, l10, l10);
+                                    shader_52(t54, t66, t67, t68, 0i, 0i);
                                     let t69 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 88u));
                                     l3 = t69;
                                     let t70 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 84u));
@@ -92752,11 +92752,11 @@
                                 if (shader_target != 0u) {
                                     break;
                                 }
-                                let t72 = shader_53(l1, l4, l7, l10, l10);
+                                let t72 = shader_53(l1, l4, l7, 0i, 0i);
                                 l1 = t72;
-                                let t73 = shader_53(l2, l5, l7, l10, l10);
+                                let t73 = shader_53(l2, l5, l7, 0i, 0i);
                                 l2 = t73;
-                                let t74 = shader_53(l3, l6, l7, l10, l10);
+                                let t74 = shader_53(l3, l6, l7, 0i, 0i);
                                 l3 = t74;
                                 shader_target = 1u;
                                 break;
@@ -92780,7 +92780,7 @@
                             let t82 = i32(l3 < l11);
                             let t83 = select(l11, l3, t82 != 0i);
                             let t84 = t79 - t83;
-                            shader_51(t75, t84, l4, l5, l6, l10, l10);
+                            shader_51(t75, t84, l4, l5, l6, 0i, 0i);
                             let t85 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 16u));
                             l6 = t85;
                             let t86 = l1 * 0x1.333334p-2f;
@@ -92802,7 +92802,7 @@
                             let t99 = l6 + l3;
                             let t100 = l1 + l3;
                             let t101 = l2 + l3;
-                            shader_52(l10, t99, t100, t101, l10, l10);
+                            shader_52(l10, t99, t100, t101, 0i, 0i);
                             let t102 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 8u));
                             l3 = t102;
                             let t103 = bitcast<f32>(shader_load_stack(bitcast<u32>(l10) + 4u));
@@ -92870,7 +92870,7 @@
                         if (t4 != 0i) {
                             break;
                         }
-                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, l11, l11);
+                        shader_50(l11, l1, l2, l3, l5, l6, l7, l8, 0i, 0i);
                         let t5 = shader_keep_f32(0x1.0p0f) - l4;
                         l3 = t5;
                         let t6 = l3 * l7;
@@ -92929,7 +92929,7 @@
                     let t3 = bitcast<i32>(bitcast<u32>(l13) + 24u);
                     let t4 = l4 * l10;
                     l14 = t4;
-                    shader_46(t3, l14, l8, l9, l13, l13);
+                    shader_46(t3, l14, l8, l9, 0i, 0i);
                     let t5 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 28u));
                     l15 = t5;
                     let t6 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 24u));
@@ -92996,7 +92996,7 @@
                             break;
                         }
                         let t21 = bitcast<i32>(bitcast<u32>(l13) + 8u);
-                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, l13, l13);
+                        shader_47(t21, l18, l19, l20, l8, l10, l21, l22, l17, 0i, 0i);
                         let t22 = bitcast<f32>(shader_load_stack(bitcast<u32>(l13) + 16u));
                         let t23 = l14 * t22;
                         l4 = t23;
@@ -93304,7 +93304,7 @@
                         l39 = t86;
                         let t87 = bitcast<i32>(bitcast<u32>(l5) << (8u & 31u));
                         let t88 = bitcast<i32>(bitcast<u32>(t87) | bitcast<u32>(l6));
-                        shader_48(l4, l31, l32, l33, l34, l35, l37, l38, l39, t88, l30, l4, l4);
+                        shader_48(l4, l31, l32, l33, l34, l35, l37, l38, l39, t88, l30, 0i, 0i);
                         let t89 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                         l31 = t89;
                         let t90 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 8u));
@@ -93438,7 +93438,7 @@
                 fn shader_86_1_2_4_5_7_8_9(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_87_1_2_4_5_7_8_9(l0, l1, l1, l1);
+                    shader_87_1_2_4_5_7_8_9(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -93698,7 +93698,7 @@
                         let t18 = shader_i64_shr_u(l7, vec2<u32>(48u, 0u).x);
                         let t19 = bitcast<i32>(t18.x);
                         let t20 = unpack2x16float(bitcast<u32>(t19)).x;
-                        shader_39(l3, t7, t8, t12, t14, t17, t20, l3, l3);
+                        shader_39(l3, t7, t8, t12, t14, t17, t20, 0i, 0i);
                         let t21 = bitcast<f32>(shader_load_stack(bitcast<u32>(l3)));
                         let t22 = bitcast<i32>(pack2x16float(vec2<f32>(t21, 0.0f)) & 65535u);
                         l4 = t22;
@@ -93733,7 +93733,7 @@
                 fn shader_104_1_2(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_105_1_2(l0, l0, l0);
+                    shader_105_1_2(l0, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)
@@ -93916,7 +93916,7 @@
                 fn shader_156(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_157(l0, l1, l1, l1);
+                    shader_157(l0, l1, 0i, 0i);
                 }
 
                 struct Shader_Handed {
@@ -94436,7 +94436,7 @@
                 fn shader_154(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_155(l0, l1, l1, l1);
+                    shader_155(l0, l1, 0i, 0i);
                 }
 
                 struct Shader_Handed {
@@ -94499,7 +94499,7 @@
                 fn shader_148(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_149(l0, l0, l0);
+                    shader_149(l0, 0i, 0i);
                 }
 
                 struct Shader_Handed {
@@ -94766,7 +94766,7 @@
                                                 if (shader_target != 0u) {
                                                     break;
                                                 }
-                                                let t12 = shader_185(l1, l5, l5);
+                                                let t12 = shader_185(l1, 0i, 0i);
                                                 l4 = t12;
                                                 let t13 = i32(l5 >= l4);
                                                 l7 = t13;
@@ -95307,9 +95307,9 @@
                                 if (t8 != 0i) {
                                     break;
                                 }
-                                let t9 = shader_184(l2, l10, l10);
+                                let t9 = shader_184(l2, 0i, 0i);
                                 l15 = t9;
-                                let t10 = shader_184(l3, l10, l10);
+                                let t10 = shader_184(l3, 0i, 0i);
                                 l16 = t10;
                                 let t11 = bitcast<i32>(bitcast<u32>(l10) + 8u);
                                 let t12 = shader_f32_convert_i64_s(l15);
@@ -95323,7 +95323,7 @@
                                 l11 = t17;
                                 let t18 = i32(l11 >= -0x1.0p30f);
                                 let t19 = select(-0x1.0p30f, l11, t18 != 0i);
-                                let t20 = shader_118(t11, t19, l10, l10);
+                                let t20 = shader_118(t11, t19, 0i, 0i);
                                 let t21 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 12u));
                                 let t22 = i32(t21 == 1i);
                                 if (t22 != 0i) {
@@ -95343,7 +95343,7 @@
                                 l11 = t29;
                                 let t30 = i32(l11 >= -0x1.0p30f);
                                 let t31 = select(-0x1.0p30f, l11, t30 != 0i);
-                                let t32 = shader_118(l10, t31, l10, l10);
+                                let t32 = shader_118(l10, t31, 0i, 0i);
                                 let t33 = bitcast<i32>(shader_load_byte(bitcast<u32>(l10) + 4u));
                                 let t34 = i32(t33 == 1i);
                                 if (t34 != 0i) {
@@ -95897,7 +95897,7 @@
                                                 let t43 = l18 - t42;
                                                 let t44 = bitcast<f32>(l16);
                                                 let t45 = l17 - t44;
-                                                shader_57(t41, dispatch.bases[0u].x, l5, l6, l7, l8, t43, t45, l4, l4);
+                                                shader_57(t41, dispatch.bases[0u].x, l5, l6, l7, l8, t43, t45, 0i, 0i);
                                                 let t46 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 32u));
                                                 l19 = t46;
                                                 let t47 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 44u));
@@ -95916,7 +95916,7 @@
                                                 let t58 = bitcast<i32>(heap[dispatch.bases[1u].y + 3u]);
                                                 let t59 = bitcast<f32>(t58);
                                                 let t60 = l17 - t59;
-                                                shader_57(t55, dispatch.bases[0u].x, l5, l6, l7, l8, t57, t60, l4, l4);
+                                                shader_57(t55, dispatch.bases[0u].x, l5, l6, l7, l8, t57, t60, 0i, 0i);
                                                 let t61 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 20u));
                                                 l21 = t61;
                                                 let t62 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 28u));
@@ -95935,7 +95935,7 @@
                                                 let t72 = l18 - t71;
                                                 let t73 = bitcast<f32>(l16);
                                                 let t74 = l17 - t73;
-                                                shader_57(l4, dispatch.bases[0u].x, l5, l6, l7, l8, t72, t74, l4, l4);
+                                                shader_57(l4, dispatch.bases[0u].x, l5, l6, l7, l8, t72, t74, 0i, 0i);
                                                 let t75 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 12u));
                                                 l23 = t75;
                                                 let t76 = i32(l22 <= l23);
@@ -96054,7 +96054,7 @@
                                                     let t114 = t113 + l25;
                                                     let t115 = l28 * l23;
                                                     let t116 = t115 + l27;
-                                                    shader_57(t107, dispatch.bases[0u].x, l5, l6, l7, l8, t114, t116, l4, l4);
+                                                    shader_57(t107, dispatch.bases[0u].x, l5, l6, l7, l8, t114, t116, 0i, 0i);
                                                     let t117 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 60u));
                                                     let t118 = l22 + t117;
                                                     l22 = t118;
@@ -96159,7 +96159,7 @@
                                                 let t149 = t148 + l27;
                                                 let t150 = l25 * l19;
                                                 let t151 = t150 + l24;
-                                                shader_57(t147, dispatch.bases[0u].x, l5, l6, l7, l8, t149, t151, l4, l4);
+                                                shader_57(t147, dispatch.bases[0u].x, l5, l6, l7, l8, t149, t151, 0i, 0i);
                                                 let t152 = l20 + l19;
                                                 l20 = t152;
                                                 let t153 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 76u));
@@ -96339,7 +96339,7 @@
                                         let t255 = t252 + t254;
                                         let t256 = bitcast<f32>(l15);
                                         let t257 = t255 + t256;
-                                        shader_57(t235, dispatch.bases[0u].x, l5, l6, l7, l8, t249, t257, l4, l4);
+                                        shader_57(t235, dispatch.bases[0u].x, l5, l6, l7, l8, t249, t257, 0i, 0i);
                                         let t258 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 108u));
                                         l22 = t258;
                                         let t259 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 104u));
@@ -96356,7 +96356,7 @@
                                         break;
                                     }
                                     let t262 = bitcast<i32>(bitcast<u32>(l4) + 80u);
-                                    shader_57(t262, dispatch.bases[0u].x, l5, l6, l7, l8, l18, l17, l4, l4);
+                                    shader_57(t262, dispatch.bases[0u].x, l5, l6, l7, l8, l18, l17, 0i, 0i);
                                     let t263 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 92u));
                                     l22 = t263;
                                     let t264 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 88u));
@@ -96775,7 +96775,7 @@
                                                         break;
                                                     }
                                                     let t456 = bitcast<i32>(bitcast<u32>(l4) + 136u);
-                                                    let t457 = shader_118(t456, l20, l4, l4);
+                                                    let t457 = shader_118(t456, l20, 0i, 0i);
                                                     let t458 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 140u));
                                                     let t459 = i32(t458 == 1i);
                                                     if (t459 != 0i) {
@@ -96785,7 +96785,7 @@
                                                     let t460 = bitcast<i32>(shader_load_stack(bitcast<u32>(l4) + 136u));
                                                     l16 = t460;
                                                     let t461 = bitcast<i32>(bitcast<u32>(l4) + 136u);
-                                                    let t462 = shader_118(t461, l28, l4, l4);
+                                                    let t462 = shader_118(t461, l28, 0i, 0i);
                                                     loop {
                                                         loop {
                                                             let t463 = bitcast<i32>(shader_load_byte(bitcast<u32>(l4) + 140u));
@@ -96974,7 +96974,7 @@
                                         break;
                                     }
                                     let t508 = bitcast<i32>(bitcast<u32>(l4) + 112u);
-                                    shader_57(t508, dispatch.bases[0u].x, l5, l6, l7, l8, l18, l17, l4, l4);
+                                    shader_57(t508, dispatch.bases[0u].x, l5, l6, l7, l8, l18, l17, 0i, 0i);
                                     let t509 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 124u));
                                     l22 = t509;
                                     let t510 = bitcast<f32>(shader_load_stack(bitcast<u32>(l4) + 120u));
@@ -97479,7 +97479,7 @@
                 fn shader_116_1_3_4_5(p0: i32, p1: i32) {
                     var l0: i32 = p0;
                     var l1: i32 = p1;
-                    shader_117_1_3_4_5(l0, l1, l1, l1);
+                    shader_117_1_3_4_5(l0, l1, 0i, 0i);
                 }
 
                 @compute @workgroup_size(64, 1, 1)

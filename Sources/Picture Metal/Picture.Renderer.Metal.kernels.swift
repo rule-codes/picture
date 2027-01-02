@@ -762,7 +762,7 @@
                         float t169 = sqrt(t168);
                         int t170 = int(l5 == int(1u));
                         float t171 = (t170 != 0u) ? l1 : t169;
-                        shader_58(s, l4, s.r9, s.r10, s.r11, int(0u), l7, t171, l4, l4);
+                        shader_58(s, l4, s.r9, s.r10, s.r11, int(0u), l7, t171, int(0u), int(0u));
                         float t172 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                         l34 = t172;
                         float t173 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -809,7 +809,7 @@
 
             static __attribute__((always_inline)) void shader_168(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_169(s, l0, l1, l2, l2);
+                shader_169(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_163_1_2_5_6_7_8_12_13(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -1097,7 +1097,7 @@
                         float t122 = sqrt(t121);
                         int t123 = int(l5 == int(1u));
                         float t124 = (t123 != 0u) ? l37 : t122;
-                        shader_58(s, l4, s.r9, s.r10, s.r11, int(0u), l7, t124, l4, l4);
+                        shader_58(s, l4, s.r9, s.r10, s.r11, int(0u), l7, t124, int(0u), int(0u));
                         float t125 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                         l37 = t125;
                         float t126 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -1276,7 +1276,7 @@
             }
 
             static __attribute__((always_inline)) void shader_162_1_2_5_6_7_8_12_13(thread Shader_State & s, int l0, int l1) {
-                shader_163_1_2_5_6_7_8_12_13(s, l0, l1, l1, l1);
+                shader_163_1_2_5_6_7_8_12_13(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_103_2_5_6(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -1605,7 +1605,7 @@
             }
 
             static __attribute__((always_inline)) void shader_102_2_5_6(thread Shader_State & s, int l0, int l1) {
-                shader_103_2_5_6(s, l0, l1, l1, l1);
+                shader_103_2_5_6(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_128_2(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -1790,7 +1790,7 @@
             }
 
             static __attribute__((always_inline)) void shader_127_2(thread Shader_State & s, int l0, int l1) {
-                shader_128_2(s, l0, l1, l1, l1);
+                shader_128_2(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_46(thread Shader_State & s, int l0, float l1, float l2, int l3, int l4, int l5) {
@@ -2578,7 +2578,7 @@
                                         int t12 = int(l6 < l5);
                                         float t13 = (t12 != 0u) ? l6 : l5;
                                         float t14 = t9 - t13;
-                                        shader_51(s, t5, t14, l1, l2, l3, l10, l10);
+                                        shader_51(s, t5, t14, l1, l2, l3, int(0u), int(0u));
                                         int t15 = int(uint(l10) + 32u);
                                         float t16 = as_type<float>(shader_load_stack(s, uint(l10) + 48u));
                                         l6 = t16;
@@ -2601,7 +2601,7 @@
                                         float t30 = l6 + l3;
                                         float t31 = l1 + l3;
                                         float t32 = l2 + l3;
-                                        shader_52(s, t15, t30, t31, t32, l10, l10);
+                                        shader_52(s, t15, t30, t31, t32, int(0u), int(0u));
                                         float t33 = as_type<float>(shader_load_stack(s, uint(l10) + 40u));
                                         l3 = t33;
                                         float t34 = as_type<float>(shader_load_stack(s, uint(l10) + 36u));
@@ -2633,7 +2633,7 @@
                                     float t48 = l4 + l3;
                                     float t49 = l5 + l3;
                                     float t50 = l6 + l3;
-                                    shader_52(s, t36, t48, t49, t50, l10, l10);
+                                    shader_52(s, t36, t48, t49, t50, int(0u), int(0u));
                                     float t51 = as_type<float>(shader_load_stack(s, uint(l10) + 72u));
                                     l3 = t51;
                                     float t52 = as_type<float>(shader_load_stack(s, uint(l10) + 68u));
@@ -2665,7 +2665,7 @@
                                 float t66 = l1 + l6;
                                 float t67 = l2 + l6;
                                 float t68 = l3 + l6;
-                                shader_52(s, t54, t66, t67, t68, l10, l10);
+                                shader_52(s, t54, t66, t67, t68, int(0u), int(0u));
                                 float t69 = as_type<float>(shader_load_stack(s, uint(l10) + 88u));
                                 l3 = t69;
                                 float t70 = as_type<float>(shader_load_stack(s, uint(l10) + 84u));
@@ -2681,11 +2681,11 @@
                             if (target != 0u) {
                                 break;
                             }
-                            float t72 = shader_53(s, l1, l4, l7, l10, l10);
+                            float t72 = shader_53(s, l1, l4, l7, int(0u), int(0u));
                             l1 = t72;
-                            float t73 = shader_53(s, l2, l5, l7, l10, l10);
+                            float t73 = shader_53(s, l2, l5, l7, int(0u), int(0u));
                             l2 = t73;
-                            float t74 = shader_53(s, l3, l6, l7, l10, l10);
+                            float t74 = shader_53(s, l3, l6, l7, int(0u), int(0u));
                             l3 = t74;
                             target = 1u;
                             break;
@@ -2708,7 +2708,7 @@
                         int t82 = int(l3 < l11);
                         float t83 = (t82 != 0u) ? l3 : l11;
                         float t84 = t79 - t83;
-                        shader_51(s, t75, t84, l4, l5, l6, l10, l10);
+                        shader_51(s, t75, t84, l4, l5, l6, int(0u), int(0u));
                         float t85 = as_type<float>(shader_load_stack(s, uint(l10) + 16u));
                         l6 = t85;
                         float t86 = l1 * as_type<float>(1050253722u);
@@ -2730,7 +2730,7 @@
                         float t99 = l6 + l3;
                         float t100 = l1 + l3;
                         float t101 = l2 + l3;
-                        shader_52(s, l10, t99, t100, t101, l10, l10);
+                        shader_52(s, l10, t99, t100, t101, int(0u), int(0u));
                         float t102 = as_type<float>(shader_load_stack(s, uint(l10) + 8u));
                         l3 = t102;
                         float t103 = as_type<float>(shader_load_stack(s, uint(l10) + 4u));
@@ -2785,7 +2785,7 @@
                     if (t4 != 0u) {
                         break;
                     }
-                    shader_50(s, l11, l1, l2, l3, l5, l6, l7, l8, l11, l11);
+                    shader_50(s, l11, l1, l2, l3, l5, l6, l7, l8, int(0u), int(0u));
                     float t5 = as_type<float>(1065353216u) - l4;
                     l3 = t5;
                     float t6 = l3 * l7;
@@ -2830,7 +2830,7 @@
                 int t3 = int(uint(l13) + 24u);
                 float t4 = l4 * l10;
                 l14 = t4;
-                shader_46(s, t3, l14, l8, l9, l13, l13);
+                shader_46(s, t3, l14, l8, l9, int(0u), int(0u));
                 float t5 = as_type<float>(shader_load_stack(s, uint(l13) + 28u));
                 l15 = t5;
                 float t6 = as_type<float>(shader_load_stack(s, uint(l13) + 24u));
@@ -2894,7 +2894,7 @@
                         break;
                     }
                     int t21 = int(uint(l13) + 8u);
-                    shader_47(s, t21, l18, l19, l20, l8, l10, l21, l22, l17, l13, l13);
+                    shader_47(s, t21, l18, l19, l20, l8, l10, l21, l22, l17, int(0u), int(0u));
                     float t22 = as_type<float>(shader_load_stack(s, uint(l13) + 16u));
                     float t23 = l14 * t22;
                     l4 = t23;
@@ -3163,7 +3163,7 @@
                     l35 = t74;
                     int t75 = int(uint(l5) << 8u);
                     int t76 = int(uint(t75) | uint(l6));
-                    shader_48(s, l4, l27, l28, l29, l30, l32, l33, l34, l35, t76, l26, l4, l4);
+                    shader_48(s, l4, l27, l28, l29, l30, l32, l33, l34, l35, t76, l26, int(0u), int(0u));
                     float t77 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                     l27 = t77;
                     float t78 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -3289,7 +3289,7 @@
             }
 
             static __attribute__((always_inline)) void shader_84_1_2_4_6_7_8(thread Shader_State & s, int l0, int l1) {
-                shader_85_1_2_4_6_7_8(s, l0, l1, l1, l1);
+                shader_85_1_2_4_6_7_8(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_91_1_3(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -3368,7 +3368,7 @@
             }
 
             static __attribute__((always_inline)) void shader_90_1_3(thread Shader_State & s, int l0, int l1) {
-                shader_91_1_3(s, l0, l1, l1, l1);
+                shader_91_1_3(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) long shader_184(thread Shader_State & s, int l0, int l1, int l2) {
@@ -3553,7 +3553,7 @@
                     l4 = t86;
                     int t87 = int(uint(l14) - uint(l9));
                     int t88 = int(uint(t87) + 4294967293u);
-                    long t89 = shader_184(s, t88, l4, l4);
+                    long t89 = shader_184(s, t88, int(0u), int(0u));
                     float t90 = float(t89);
                     float t91 = l8 * t90;
                     float t92 = l13 + t91;
@@ -3821,7 +3821,7 @@
                                             target = 7u;
                                             break;
                                         }
-                                        shader_40(s, s.w2, l19, l19, l20, l7, l4, l4);
+                                        shader_40(s, s.w2, l19, l19, l20, l7, int(0u), int(0u));
                                         target = 7u;
                                         break;
                                     } while (false);
@@ -3880,7 +3880,7 @@
                                 float t112 = l23 - l22;
                                 float t113 = as_type<float>(as_type<uint>(t112) & 2147483647u);
                                 float t114 = l21 * t113;
-                                shader_40(s, s.w2, l19, l20, t114, l7, l4, l4);
+                                shader_40(s, s.w2, l19, l20, t114, l7, int(0u), int(0u));
                             } while (false);
                             if (target == 7u) {
                                 target = 0u;
@@ -3980,7 +3980,7 @@
             }
 
             static __attribute__((always_inline)) void shader_114_1(thread Shader_State & s, int l0, int l1) {
-                shader_115_1(s, l1, l1, l1);
+                shader_115_1(s, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_68(thread Shader_State & s, int l0, long l1, long l2, long l3, long l4, int l5, int l6) {
@@ -4130,14 +4130,14 @@
                 long t6 = long(ulong(uint(l1)));
                 long t7 = long(ulong(t5) | ulong(t6));
                 long t8 = long(ulong(uint(l3)));
-                shader_68(s, t3, l4, l5, t7, t8, l8, l8);
+                shader_68(s, t3, l4, l5, t7, t8, int(0u), int(0u));
                 long t9 = long(ulong(shader_load_stack(s, uint(l8) + 24u)) | (ulong(shader_load_stack(s, uint(l8) + 28u)) << 32u));
                 l9 = t9;
                 long t10 = long(ulong(shader_load_stack(s, uint(l8) + 16u)) | (ulong(shader_load_stack(s, uint(l8) + 20u)) << 32u));
                 l10 = t10;
                 l5 = long(0ul);
                 while (true) {
-                    shader_68(s, l8, l10, l9, l5, long(0ul), l8, l8);
+                    shader_68(s, l8, l10, l9, l5, long(0ul), int(0u), int(0u));
                     long t11 = long(ulong(l5) + 1ul);
                     l5 = t11;
                     long t12 = long(ulong(shader_load_stack(s, uint(l8))) | (ulong(shader_load_stack(s, uint(l8) + 4u)) << 32u));
@@ -4510,7 +4510,7 @@
                         if (target != 0u) {
                             break;
                         }
-                        shader_67(s, l14, l22, l24, l23, l0, l1, l22, l22);
+                        shader_67(s, l14, l22, l24, l23, l0, l1, int(0u), int(0u));
                         long t113 = long(ulong(shader_load_stack(s, uint(l14))) | (ulong(shader_load_stack(s, uint(l14) + 4u)) << 32u));
                         shader_store_stack(s, uint(l14) + 12u, uint(t113));
                         shader_store_stack(s, uint(l14) + 16u, uint(ulong(t113) >> 32u));
@@ -4793,7 +4793,7 @@
                                             if (target != 0u) {
                                                 break;
                                             }
-                                            int t12 = shader_185(s, l1, l5, l5);
+                                            int t12 = shader_185(s, l1, int(0u), int(0u));
                                             l4 = t12;
                                             int t13 = int(l5 >= l4);
                                             l7 = t13;
@@ -5298,9 +5298,9 @@
                             if (t8 != 0u) {
                                 break;
                             }
-                            long t9 = shader_184(s, l2, l10, l10);
+                            long t9 = shader_184(s, l2, int(0u), int(0u));
                             l15 = t9;
-                            long t10 = shader_184(s, l3, l10, l10);
+                            long t10 = shader_184(s, l3, int(0u), int(0u));
                             l16 = t10;
                             int t11 = int(uint(l10) + 8u);
                             float t12 = float(l15);
@@ -5314,7 +5314,7 @@
                             l11 = t17;
                             int t18 = int(l11 >= as_type<float>(3464495104u));
                             float t19 = (t18 != 0u) ? l11 : as_type<float>(3464495104u);
-                            int t20 = shader_118(s, t11, t19, l10, l10);
+                            int t20 = shader_118(s, t11, t19, int(0u), int(0u));
                             int t21 = int(shader_load_byte(s, uint(l10) + 12u));
                             int t22 = int(t21 == int(1u));
                             if (t22 != 0u) {
@@ -5334,7 +5334,7 @@
                             l11 = t29;
                             int t30 = int(l11 >= as_type<float>(3464495104u));
                             float t31 = (t30 != 0u) ? l11 : as_type<float>(3464495104u);
-                            int t32 = shader_118(s, l10, t31, l10, l10);
+                            int t32 = shader_118(s, l10, t31, int(0u), int(0u));
                             int t33 = int(shader_load_byte(s, uint(l10) + 4u));
                             int t34 = int(t33 == int(1u));
                             if (t34 != 0u) {
@@ -6050,7 +6050,7 @@
                         l63 = t118;
                         float t119 = as_type<float>(l43);
                         l64 = t119;
-                        float t120 = shader_43(s, l44, l45, s.r16, l48, l49, l50, l51, l52, l53, l65, l63, l64, l4, l4);
+                        float t120 = shader_43(s, l44, l45, s.r16, l48, l49, l50, l51, l52, l53, l65, l63, l64, int(0u), int(0u));
                         float t121 = as_type<float>(l42);
                         l66 = t121;
                         float t122 = t120 * l66;
@@ -6059,7 +6059,7 @@
                         float t124 = as_type<float>(l35);
                         float t125 = l61 * t124;
                         float t126 = t125 + as_type<float>(0u);
-                        float t127 = shader_43(s, l46, l47, s.r17, l54, l55, l56, l57, l58, l59, l65, l63, l64, l4, l4);
+                        float t127 = shader_43(s, l46, l47, s.r17, l54, l55, l56, l57, l58, l59, l65, l63, l64, int(0u), int(0u));
                         float t128 = t127 * l66;
                         float t129 = l62 + t128;
                         l62 = t129;
@@ -6076,7 +6076,7 @@
                         float t140 = t137 + t139;
                         float t141 = as_type<float>(l40);
                         float t142 = t140 + t141;
-                        shader_57(s, t107, s.r3, l20, l21, l22, l23, t134, t142, l4, l4);
+                        shader_57(s, t107, s.r3, l20, l21, l22, l23, t134, t142, int(0u), int(0u));
                         float t143 = as_type<float>(shader_load_stack(s, uint(l4) + 28u));
                         l64 = t143;
                         float t144 = as_type<float>(shader_load_stack(s, uint(l4) + 24u));
@@ -6115,7 +6115,7 @@
                     l68 = t163;
                     int t164 = int(uint(l5) << 8u);
                     int t165 = int(uint(t164) | uint(l6));
-                    shader_48(s, l4, l61, l62, l63, l64, l65, l66, l67, l68, t165, l60, l4, l4);
+                    shader_48(s, l4, l61, l62, l63, l64, l65, l66, l67, l68, t165, l60, int(0u), int(0u));
                     float t166 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                     l61 = t166;
                     float t167 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -6241,7 +6241,7 @@
             }
 
             static __attribute__((always_inline)) void shader_82_1_2_4_6_7_8_9_10_11_12_13_14_15_18_19(thread Shader_State & s, int l0, int l1) {
-                shader_83_1_2_4_6_7_8_9_10_11_12_13_14_15_18_19(s, l0, l1, l1, l1);
+                shader_83_1_2_4_6_7_8_9_10_11_12_13_14_15_18_19(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_81_1_3_4_5_6_7_8_9_12_13(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -6440,7 +6440,7 @@
                     l46 = t87;
                     float t88 = as_type<float>(l27);
                     l48 = t88;
-                    float t89 = shader_43(s, l28, l29, s.r10, l32, l33, l34, l35, l36, l37, l49, l46, l48, l4, l4);
+                    float t89 = shader_43(s, l28, l29, s.r10, l32, l33, l34, l35, l36, l37, l49, l46, l48, int(0u), int(0u));
                     float t90 = as_type<float>(l26);
                     l50 = t90;
                     float t91 = t89 * l50;
@@ -6449,7 +6449,7 @@
                     float t93 = as_type<float>(l19);
                     float t94 = l47 * t93;
                     float t95 = t94 + as_type<float>(0u);
-                    float t96 = shader_43(s, l30, l31, s.r11, l38, l39, l40, l41, l42, l43, l49, l46, l48, l4, l4);
+                    float t96 = shader_43(s, l30, l31, s.r11, l38, l39, l40, l41, l42, l43, l49, l46, l48, int(0u), int(0u));
                     float t97 = t96 * l50;
                     float t98 = l45 + t97;
                     l45 = t98;
@@ -6466,7 +6466,7 @@
                     float t109 = t106 + t108;
                     float t110 = as_type<float>(l24);
                     float t111 = t109 + t110;
-                    shader_57(s, l4, s.r0, l5, l6, l7, l8, t103, t111, l4, l4);
+                    shader_57(s, l4, s.r0, l5, l6, l7, l8, t103, t111, int(0u), int(0u));
                     float t112 = as_type<float>(shader_load_stack(s, uint(l4)));
                     int t113 = int(uint(as_type<ushort>(half(t112))));
                     l44 = t113;
@@ -6501,7 +6501,7 @@
             }
 
             static __attribute__((always_inline)) void shader_80_1_3_4_5_6_7_8_9_12_13(thread Shader_State & s, int l0, int l1) {
-                shader_81_1_3_4_5_6_7_8_9_12_13(s, l0, l1, l1, l1);
+                shader_81_1_3_4_5_6_7_8_9_12_13(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_183(thread Shader_State & s, float l0, float l1, int l2, int l3) {
@@ -6698,7 +6698,7 @@
                 l39 = t105;
                 float t106 = as_type<float>(l20);
                 l42 = t106;
-                float t107 = shader_43(s, l21, l22, s.r7, l25, l26, l27, l28, l29, l30, l40, l39, l42, l4, l4);
+                float t107 = shader_43(s, l21, l22, s.r7, l25, l26, l27, l28, l29, l30, l40, l39, l42, int(0u), int(0u));
                 float t108 = as_type<float>(l19);
                 l43 = t108;
                 float t109 = t107 * l43;
@@ -6707,7 +6707,7 @@
                 float t111 = as_type<float>(l12);
                 float t112 = l38 * t111;
                 float t113 = t112 + as_type<float>(0u);
-                float t114 = shader_43(s, l23, l24, s.r8, l31, l32, l33, l34, l35, l36, l40, l39, l42, l4, l4);
+                float t114 = shader_43(s, l23, l24, s.r8, l31, l32, l33, l34, l35, l36, l40, l39, l42, int(0u), int(0u));
                 float t115 = t114 * l43;
                 float t116 = l41 + t115;
                 l39 = t116;
@@ -6734,7 +6734,7 @@
 
             static __attribute__((always_inline)) void shader_182(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_183(s, l0, l1, l2, l2);
+                shader_183(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_111_3(thread Shader_State & s, int l0, int l1, int l2) {
@@ -7019,7 +7019,7 @@
             }
 
             static __attribute__((always_inline)) void shader_110_3(thread Shader_State & s, int l0, int l1) {
-                shader_111_3(s, l0, l0, l0);
+                shader_111_3(s, l0, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_179_2(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -7305,7 +7305,7 @@
             }
 
             static __attribute__((always_inline)) void shader_178_2(thread Shader_State & s, int l0, int l1) {
-                shader_179_2(s, l0, l1, l1, l1);
+                shader_179_2(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_93_1_2(thread Shader_State & s, int l0, int l1, int l2) {
@@ -7356,7 +7356,7 @@
             }
 
             static __attribute__((always_inline)) void shader_92_1_2(thread Shader_State & s, int l0, int l1) {
-                shader_93_1_2(s, l0, l0, l0);
+                shader_93_1_2(s, l0, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_59(thread Shader_State & s, int l0, float l1, float l2, float l3, float l4, float l5, int l6, int l7) {
@@ -7830,7 +7830,7 @@
                                 long t122 = long(ulong(t120) ^ ulong(t121));
                                 float t123 = float(t122);
                                 float t124 = t117 + t123;
-                                shader_57(s, t80, s.r4, l22, l23, l24, l25, t109, t124, l4, l4);
+                                shader_57(s, t80, s.r4, l22, l23, l24, l25, t109, t124, int(0u), int(0u));
                                 float t125 = as_type<float>(shader_load_stack(s, uint(l4) + 152u));
                                 float t126 = t125 * l36;
                                 float t127 = as_type<float>(shader_load_stack(s, uint(l4) + 156u));
@@ -7966,7 +7966,7 @@
                         float t218 = t216 + t217;
                         l33 = t218;
                         float t219 = l33 / l34;
-                        shader_70(s, t186, t210, t219, l4, l4);
+                        shader_70(s, t186, t210, t219, int(0u), int(0u));
                         float t220 = as_type<float>(l26);
                         l32 = t220;
                         do {
@@ -7978,7 +7978,7 @@
                             int t223 = int(uint(l4) + 128u);
                             long t224 = long(ulong(shader_load_stack(s, uint(l4) + 160u)) | (ulong(shader_load_stack(s, uint(l4) + 164u)) << 32u));
                             long t225 = long(ulong(shader_load_stack(s, uint(l4) + 168u)) | (ulong(shader_load_stack(s, uint(l4) + 172u)) << 32u));
-                            shader_68(s, t223, l21, l38, t224, t225, l4, l4);
+                            shader_68(s, t223, l21, l38, t224, t225, int(0u), int(0u));
                             long t226 = long(ulong(shader_load_stack(s, uint(l4) + 128u)) | (ulong(shader_load_stack(s, uint(l4) + 132u)) << 32u));
                             long t227 = long(ulong(t226) >> 40u);
                             float t228 = float(ulong(t227));
@@ -7996,7 +7996,7 @@
                         }
                         int t236 = int(uint(l4) + 112u);
                         float t237 = l35 * l32;
-                        shader_59(s, t236, l17, l18, l19, l20, t237, l4, l4);
+                        shader_59(s, t236, l17, l18, l19, l20, t237, int(0u), int(0u));
                         float t238 = as_type<float>(shader_load_stack(s, uint(l4) + 124u));
                         l17 = t238;
                         float t239 = as_type<float>(shader_load_stack(s, uint(l4) + 120u));
@@ -8025,7 +8025,7 @@
                             l19 = t250;
                             float t251 = l36 / l19;
                             float t252 = l33 / l19;
-                            shader_70(s, t249, t251, t252, l4, l4);
+                            shader_70(s, t249, t251, t252, int(0u), int(0u));
                             float t253 = as_type<float>(l14);
                             l20 = t253;
                             l19 = as_type<float>(0u);
@@ -8038,7 +8038,7 @@
                                 int t256 = int(uint(l4) + 96u);
                                 long t257 = long(ulong(shader_load_stack(s, uint(l4) + 184u)) | (ulong(shader_load_stack(s, uint(l4) + 188u)) << 32u));
                                 long t258 = long(ulong(shader_load_stack(s, uint(l4) + 192u)) | (ulong(shader_load_stack(s, uint(l4) + 196u)) << 32u));
-                                shader_68(s, t256, l21, l38, t257, t258, l4, l4);
+                                shader_68(s, t256, l21, l38, t257, t258, int(0u), int(0u));
                                 long t259 = long(ulong(shader_load_stack(s, uint(l4) + 96u)) | (ulong(shader_load_stack(s, uint(l4) + 100u)) << 32u));
                                 long t260 = long(ulong(t259) >> 40u);
                                 float t261 = float(ulong(t260));
@@ -8056,7 +8056,7 @@
                             }
                             int t269 = int(uint(l4) + 80u);
                             float t270 = l19 * l20;
-                            shader_59(s, t269, l32, l35, l18, l17, t270, l4, l4);
+                            shader_59(s, t269, l32, l35, l18, l17, t270, int(0u), int(0u));
                             float t271 = as_type<float>(shader_load_stack(s, uint(l4) + 92u));
                             l17 = t271;
                             float t272 = as_type<float>(shader_load_stack(s, uint(l4) + 88u));
@@ -8084,7 +8084,7 @@
                             l19 = t283;
                             float t284 = l36 / l19;
                             float t285 = l33 / l19;
-                            shader_70(s, t282, t284, t285, l4, l4);
+                            shader_70(s, t282, t284, t285, int(0u), int(0u));
                             float t286 = as_type<float>(l14);
                             l20 = t286;
                             l19 = as_type<float>(0u);
@@ -8097,7 +8097,7 @@
                                 int t289 = int(uint(l4) + 64u);
                                 long t290 = long(ulong(shader_load_stack(s, uint(l4) + 208u)) | (ulong(shader_load_stack(s, uint(l4) + 212u)) << 32u));
                                 long t291 = long(ulong(shader_load_stack(s, uint(l4) + 216u)) | (ulong(shader_load_stack(s, uint(l4) + 220u)) << 32u));
-                                shader_68(s, t289, l21, l38, t290, t291, l4, l4);
+                                shader_68(s, t289, l21, l38, t290, t291, int(0u), int(0u));
                                 long t292 = long(ulong(shader_load_stack(s, uint(l4) + 64u)) | (ulong(shader_load_stack(s, uint(l4) + 68u)) << 32u));
                                 long t293 = long(ulong(t292) >> 40u);
                                 float t294 = float(ulong(t293));
@@ -8115,7 +8115,7 @@
                             }
                             int t302 = int(uint(l4) + 48u);
                             float t303 = l19 * l20;
-                            shader_59(s, t302, l32, l35, l18, l17, t303, l4, l4);
+                            shader_59(s, t302, l32, l35, l18, l17, t303, int(0u), int(0u));
                             float t304 = as_type<float>(shader_load_stack(s, uint(l4) + 60u));
                             l17 = t304;
                             float t305 = as_type<float>(shader_load_stack(s, uint(l4) + 56u));
@@ -8143,7 +8143,7 @@
                             l19 = t316;
                             float t317 = l36 / l19;
                             float t318 = l33 / l19;
-                            shader_70(s, t315, t317, t318, l4, l4);
+                            shader_70(s, t315, t317, t318, int(0u), int(0u));
                             float t319 = as_type<float>(l1);
                             l20 = t319;
                             l19 = as_type<float>(0u);
@@ -8156,7 +8156,7 @@
                                 int t322 = int(uint(l4) + 32u);
                                 long t323 = long(ulong(shader_load_stack(s, uint(l4) + 232u)) | (ulong(shader_load_stack(s, uint(l4) + 236u)) << 32u));
                                 long t324 = long(ulong(shader_load_stack(s, uint(l4) + 240u)) | (ulong(shader_load_stack(s, uint(l4) + 244u)) << 32u));
-                                shader_68(s, t322, l21, l38, t323, t324, l4, l4);
+                                shader_68(s, t322, l21, l38, t323, t324, int(0u), int(0u));
                                 long t325 = long(ulong(shader_load_stack(s, uint(l4) + 32u)) | (ulong(shader_load_stack(s, uint(l4) + 36u)) << 32u));
                                 long t326 = long(ulong(t325) >> 40u);
                                 float t327 = float(ulong(t326));
@@ -8174,7 +8174,7 @@
                             }
                             int t335 = int(uint(l4) + 16u);
                             float t336 = l19 * l20;
-                            shader_59(s, t335, l32, l35, l18, l17, t336, l4, l4);
+                            shader_59(s, t335, l32, l35, l18, l17, t336, int(0u), int(0u));
                             float t337 = as_type<float>(shader_load_stack(s, uint(l4) + 28u));
                             l17 = t337;
                             float t338 = as_type<float>(shader_load_stack(s, uint(l4) + 24u));
@@ -8278,7 +8278,7 @@
                     l36 = t386;
                     int t387 = int(uint(l15) << 8u);
                     int t388 = int(uint(t387) | uint(l16));
-                    shader_48(s, l4, l17, l18, l19, l20, l32, l33, l34, l36, t388, l35, l4, l4);
+                    shader_48(s, l4, l17, l18, l19, l20, l32, l33, l34, l36, t388, l35, int(0u), int(0u));
                     float t389 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                     l17 = t389;
                     float t390 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -8404,7 +8404,7 @@
             }
 
             static __attribute__((always_inline)) void shader_98_1_2_7_8_9(thread Shader_State & s, int l0, int l1) {
-                shader_99_1_2_7_8_9(s, l0, l1, l1, l1);
+                shader_99_1_2_7_8_9(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_134_1_3(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -8602,7 +8602,7 @@
             }
 
             static __attribute__((always_inline)) void shader_133_1_3(thread Shader_State & s, int l0, int l1) {
-                shader_134_1_3(s, l0, l1, l1, l1);
+                shader_134_1_3(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) float shader_137(thread Shader_State & s, float l0, float l1, float l2, int l3, int l4) {
@@ -9011,7 +9011,7 @@
                 int t3 = int(uint(l14) + 24u);
                 float t4 = l7 * l11;
                 l15 = t4;
-                shader_46(s, t3, l15, l4, l5, l14, l14);
+                shader_46(s, t3, l15, l4, l5, int(0u), int(0u));
                 float t5 = as_type<float>(shader_load_stack(s, uint(l14) + 28u));
                 l16 = t5;
                 float t6 = as_type<float>(shader_load_stack(s, uint(l14) + 24u));
@@ -9071,7 +9071,7 @@
                         break;
                     }
                     int t19 = int(uint(l14) + 8u);
-                    shader_47(s, t19, l18, l19, l20, l4, l7, l21, l22, l6, l14, l14);
+                    shader_47(s, t19, l18, l19, l20, l4, l7, l21, l22, l6, int(0u), int(0u));
                     float t20 = as_type<float>(shader_load_stack(s, uint(l14) + 16u));
                     float t21 = l15 * t20;
                     l11 = t21;
@@ -9858,7 +9858,7 @@
                         float t119 = t118 * as_type<float>(3053453312u);
                         float t120 = t114 + t119;
                         shader_store_stack(s, uint(l4) + 76u, as_type<uint>(t120));
-                        shader_63(s, l4);
+                        shader_63(s, int(0u));
                         int t121 = int(int(96u) == 0u);
                         if (t121 != 0u) {
                             target = 1u;
@@ -10872,7 +10872,7 @@
                     l17 = t28;
                     int t29 = int(s.c1[18u]);
                     int t30 = int(s.c1[19u]);
-                    int t31 = shader_35(s, l17, int(1u), l4, l4);
+                    int t31 = shader_35(s, l17, int(1u), int(0u), int(0u));
                     l17 = t31;
                     int t32 = int(s.c1[4u]);
                     int t33 = int(s.c1[5u]);
@@ -11037,15 +11037,15 @@
                                 l37 = t96;
                                 float t97 = as_type<float>(l18);
                                 l38 = t97;
-                                float t98 = shader_37(s, l37, l38, l4, l4);
-                                float t99 = shader_37(s, l36, t98, l4, l4);
+                                float t98 = shader_37(s, l37, l38, int(0u), int(0u));
+                                float t99 = shader_37(s, l36, t98, int(0u), int(0u));
                                 int t100 = int(t99 <= l27);
                                 int t101 = int(t100 == 0u);
                                 if (t101 != 0u) {
                                     break;
                                 }
-                                float t102 = shader_34(s, l37, l38, l4, l4);
-                                float t103 = shader_34(s, l36, t102, l4, l4);
+                                float t102 = shader_34(s, l37, l38, int(0u), int(0u));
+                                float t103 = shader_34(s, l36, t102, int(0u), int(0u));
                                 int t104 = int(t103 >= l26);
                                 int t105 = int(t104 == 0u);
                                 if (t105 != 0u) {
@@ -11057,15 +11057,15 @@
                                 l37 = t107;
                                 float t108 = as_type<float>(l34);
                                 l38 = t108;
-                                float t109 = shader_37(s, l37, l38, l4, l4);
-                                float t110 = shader_37(s, l36, t109, l4, l4);
+                                float t109 = shader_37(s, l37, l38, int(0u), int(0u));
+                                float t110 = shader_37(s, l36, t109, int(0u), int(0u));
                                 int t111 = int(t110 <= l25);
                                 int t112 = int(t111 == 0u);
                                 if (t112 != 0u) {
                                     break;
                                 }
-                                float t113 = shader_34(s, l37, l38, l4, l4);
-                                float t114 = shader_34(s, l36, t113, l4, l4);
+                                float t113 = shader_34(s, l37, l38, int(0u), int(0u));
+                                float t114 = shader_34(s, l36, t113, int(0u), int(0u));
                                 int t115 = int(t114 >= l24);
                                 int t116 = int(t115 == 0u);
                                 if (t116 != 0u) {
@@ -11082,7 +11082,7 @@
                                 shader_store_stack(s, uint(l4) + 3164u, uint(l17));
                                 int t117 = int(uint(l4) + 2936u);
                                 int t118 = int(uint(l4) + 3164u);
-                                shader_62(s, t117, t118, l4, l4);
+                                shader_62(s, t117, t118, int(0u), int(0u));
                                 do {
                                     int t119 = int(int(96u) == 0u);
                                     l0 = t119;
@@ -11273,7 +11273,7 @@
                                     float t213 = t212 * as_type<float>(1048576000u);
                                     float t214 = t213 + l24;
                                     int t215 = int(uint(l4) + 3068u);
-                                    shader_65(s, t204, t209, t214, t215, l4);
+                                    shader_65(s, t204, t209, t214, t215, int(0u));
                                     do {
                                         int t216 = int(shader_load_byte(s, uint(l4) + 2016u));
                                         int t217 = int(t216 == int(1u));
@@ -11443,15 +11443,15 @@
                                 l37 = t260;
                                 float t261 = as_type<float>(l18);
                                 l38 = t261;
-                                float t262 = shader_37(s, l37, l38, l4, l4);
-                                float t263 = shader_37(s, l36, t262, l4, l4);
+                                float t262 = shader_37(s, l37, l38, int(0u), int(0u));
+                                float t263 = shader_37(s, l36, t262, int(0u), int(0u));
                                 int t264 = int(t263 <= l27);
                                 int t265 = int(t264 == 0u);
                                 if (t265 != 0u) {
                                     break;
                                 }
-                                float t266 = shader_34(s, l37, l38, l4, l4);
-                                float t267 = shader_34(s, l36, t266, l4, l4);
+                                float t266 = shader_34(s, l37, l38, int(0u), int(0u));
+                                float t267 = shader_34(s, l36, t266, int(0u), int(0u));
                                 int t268 = int(t267 >= l26);
                                 int t269 = int(t268 == 0u);
                                 if (t269 != 0u) {
@@ -11463,15 +11463,15 @@
                                 l37 = t271;
                                 float t272 = as_type<float>(l34);
                                 l38 = t272;
-                                float t273 = shader_37(s, l37, l38, l4, l4);
-                                float t274 = shader_37(s, l36, t273, l4, l4);
+                                float t273 = shader_37(s, l37, l38, int(0u), int(0u));
+                                float t274 = shader_37(s, l36, t273, int(0u), int(0u));
                                 int t275 = int(t274 <= l25);
                                 int t276 = int(t275 == 0u);
                                 if (t276 != 0u) {
                                     break;
                                 }
-                                float t277 = shader_34(s, l37, l38, l4, l4);
-                                float t278 = shader_34(s, l36, t277, l4, l4);
+                                float t277 = shader_34(s, l37, l38, int(0u), int(0u));
+                                float t278 = shader_34(s, l36, t277, int(0u), int(0u));
                                 int t279 = int(t278 >= l24);
                                 int t280 = int(t279 == 0u);
                                 if (t280 != 0u) {
@@ -11488,7 +11488,7 @@
                                 shader_store_stack(s, uint(l4) + 3032u, uint(l17));
                                 int t281 = int(uint(l4) + 2804u);
                                 int t282 = int(uint(l4) + 3032u);
-                                shader_62(s, t281, t282, l4, l4);
+                                shader_62(s, t281, t282, int(0u), int(0u));
                                 do {
                                     int t283 = int(int(96u) == 0u);
                                     l0 = t283;
@@ -11679,7 +11679,7 @@
                                     float t377 = t376 * as_type<float>(1048576000u);
                                     float t378 = t377 + l24;
                                     int t379 = int(uint(l4) + 2936u);
-                                    shader_65(s, t368, t373, t378, t379, l4);
+                                    shader_65(s, t368, t373, t378, t379, int(0u));
                                     do {
                                         int t380 = int(shader_load_byte(s, uint(l4) + 2036u));
                                         int t381 = int(t380 == int(1u));
@@ -11852,7 +11852,7 @@
                             shader_store_stack(s, uint(l4) + 2900u, uint(l17));
                             int t451 = int(uint(l4) + 2672u);
                             int t452 = int(uint(l4) + 2900u);
-                            shader_62(s, t451, t452, l4, l4);
+                            shader_62(s, t451, t452, int(0u), int(0u));
                             do {
                                 int t453 = int(int(96u) == 0u);
                                 l17 = t453;
@@ -12045,7 +12045,7 @@
                                                 float t546 = t545 * as_type<float>(1048576000u);
                                                 float t547 = t546 + l24;
                                                 int t548 = int(uint(l4) + 2804u);
-                                                shader_65(s, t538, t542, t547, t548, l4);
+                                                shader_65(s, t538, t542, t547, t548, int(0u));
                                                 do {
                                                     int t549 = int(shader_load_byte(s, uint(l4) + 2056u));
                                                     int t550 = int(t549 == int(1u));
@@ -12361,7 +12361,7 @@
                     long t676 = long(ulong(l55) >> 32u);
                     int t677 = int(uint(ulong(t676)));
                     float t678 = float(as_type<half>(ushort(t677)));
-                    shader_49(s, t664, t673, t675, t678, l4, l4);
+                    shader_49(s, t664, t673, t675, t678, int(0u), int(0u));
                     int t679 = int(uint(l4) + 1216u);
                     float t680 = as_type<float>(shader_load_stack(s, uint(l4) + 1232u));
                     float t681 = as_type<float>(shader_load_stack(s, uint(l4) + 1236u));
@@ -12369,7 +12369,7 @@
                     long t683 = long(ulong(l55) >> 48u);
                     int t684 = int(uint(ulong(t683)));
                     float t685 = float(as_type<half>(ushort(t684)));
-                    shader_44(s, t679, t680, t681, t682, t685, l4, l4);
+                    shader_44(s, t679, t680, t681, t682, t685, int(0u), int(0u));
                     int t686 = (l40 != 0u) ? int(10u) : int(0u);
                     l56 = t686;
                     int t687 = (l40 != 0u) ? int(11u) : int(16u);
@@ -12507,7 +12507,7 @@
                             shader_store_stack(s, uint(l4) + 2768u, uint(l1));
                             int t750 = int(uint(l4) + 1500u);
                             int t751 = int(uint(l4) + 2768u);
-                            shader_62(s, t750, t751, l4, l4);
+                            shader_62(s, t750, t751, int(0u), int(0u));
                             do {
                                 int t752 = int(int(96u) == 0u);
                                 l1 = t752;
@@ -12718,7 +12718,7 @@
                                 }
                                 int t847 = int(uint(l4) + 2060u);
                                 int t848 = int(uint(l4) + 2672u);
-                                shader_65(s, t847, l25, l38, t848, l4);
+                                shader_65(s, t847, l25, l38, t848, int(0u));
                                 do {
                                     int t849 = int(shader_load_byte(s, uint(l4) + 2076u));
                                     int t850 = int(t849 != int(1u));
@@ -12925,7 +12925,7 @@
                                 break;
                             }
                             float t947 = as_type<float>(as_type<uint>(l81) & 2147483647u);
-                            float t948 = shader_37(s, t947, as_type<float>(1065353216u), l4, l4);
+                            float t948 = shader_37(s, t947, as_type<float>(1065353216u), int(0u), int(0u));
                             l25 = t948;
                             int t949 = int(s.r2[uint(l1) >> 2u]);
                             int t950 = int(s.r2[uint(l19) >> 2u]);
@@ -13270,7 +13270,7 @@
                                                 long t1152 = long(ulong(t1150) ^ ulong(t1151));
                                                 float t1153 = float(t1152);
                                                 float t1154 = t1153 + as_type<float>(1056964608u);
-                                                float t1155 = shader_34(s, l43, t1154, l4, l4);
+                                                float t1155 = shader_34(s, l43, t1154, int(0u), int(0u));
                                                 int t1156 = int(int(l18) >> 31u);
                                                 l0 = t1156;
                                                 int t1157 = int(uint(l18) ^ uint(l0));
@@ -13279,7 +13279,7 @@
                                                 long t1160 = long(ulong(t1158) ^ ulong(t1159));
                                                 float t1161 = float(t1160);
                                                 float t1162 = t1161 + as_type<float>(3204448256u);
-                                                float t1163 = shader_37(s, t1155, t1162, l4, l4);
+                                                float t1163 = shader_37(s, t1155, t1162, int(0u), int(0u));
                                                 l42 = t1163;
                                                 int t1164 = int(int(l19) >> 31u);
                                                 l0 = t1164;
@@ -13289,7 +13289,7 @@
                                                 long t1168 = long(ulong(t1166) ^ ulong(t1167));
                                                 float t1169 = float(t1168);
                                                 float t1170 = t1169 + as_type<float>(1056964608u);
-                                                float t1171 = shader_34(s, l25, t1170, l4, l4);
+                                                float t1171 = shader_34(s, l25, t1170, int(0u), int(0u));
                                                 int t1172 = int(int(l20) >> 31u);
                                                 l0 = t1172;
                                                 int t1173 = int(uint(l20) ^ uint(l0));
@@ -13298,7 +13298,7 @@
                                                 long t1176 = long(ulong(t1174) ^ ulong(t1175));
                                                 float t1177 = float(t1176);
                                                 float t1178 = t1177 + as_type<float>(3204448256u);
-                                                float t1179 = shader_37(s, t1171, t1178, l4, l4);
+                                                float t1179 = shader_37(s, t1171, t1178, int(0u), int(0u));
                                                 l44 = t1179;
                                                 do {
                                                     do {
@@ -13340,9 +13340,9 @@
                                                     l36 = t1194;
                                                     float t1195 = t1188 / l36;
                                                     float t1196 = t1195 + as_type<float>(3204448256u);
-                                                    float t1197 = shader_34(s, t1196, as_type<float>(3212836864u), l4, l4);
+                                                    float t1197 = shader_34(s, t1196, as_type<float>(3212836864u), int(0u), int(0u));
                                                     float t1198 = float(uint(l1));
-                                                    float t1199 = shader_37(s, t1197, t1198, l4, l4);
+                                                    float t1199 = shader_37(s, t1197, t1198, int(0u), int(0u));
                                                     l27 = t1199;
                                                     int t1200 = int(int(l34) >> 31u);
                                                     l0 = t1200;
@@ -13354,9 +13354,9 @@
                                                     float t1206 = l44 - t1205;
                                                     float t1207 = t1206 / l36;
                                                     float t1208 = t1207 + as_type<float>(3204448256u);
-                                                    float t1209 = shader_34(s, t1208, as_type<float>(3212836864u), l4, l4);
+                                                    float t1209 = shader_34(s, t1208, as_type<float>(3212836864u), int(0u), int(0u));
                                                     float t1210 = float(uint(l23));
-                                                    float t1211 = shader_37(s, t1209, t1210, l4, l4);
+                                                    float t1211 = shader_37(s, t1209, t1210, int(0u), int(0u));
                                                     l37 = t1211;
                                                     int t1212 = int(uint(l4) + 1500u);
                                                     float t1213 = floor(l27);
@@ -13366,7 +13366,7 @@
                                                     l38 = t1215;
                                                     int t1216 = int(l38 >= as_type<float>(3464495104u));
                                                     float t1217 = (t1216 != 0u) ? l38 : as_type<float>(3464495104u);
-                                                    int t1218 = shader_118(s, t1212, t1217, l4, l4);
+                                                    int t1218 = shader_118(s, t1212, t1217, int(0u), int(0u));
                                                     do {
                                                         do {
                                                             do {
@@ -13390,7 +13390,7 @@
                                                                                     l42 = t1225;
                                                                                     int t1226 = int(l42 >= as_type<float>(3464495104u));
                                                                                     float t1227 = (t1226 != 0u) ? l42 : as_type<float>(3464495104u);
-                                                                                    int t1228 = shader_118(s, t1222, t1227, l4, l4);
+                                                                                    int t1228 = shader_118(s, t1222, t1227, int(0u), int(0u));
                                                                                     do {
                                                                                         int t1229 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                         int t1230 = int(t1229 == int(1u));
@@ -14362,13 +14362,13 @@
                                                     }
                                                     float t1422 = l43 - l60;
                                                     float t1423 = t1422 + as_type<float>(3204448256u);
-                                                    float t1424 = shader_34(s, t1423, as_type<float>(3212836864u), l4, l4);
-                                                    float t1425 = shader_37(s, t1424, l67, l4, l4);
+                                                    float t1424 = shader_34(s, t1423, as_type<float>(3212836864u), int(0u), int(0u));
+                                                    float t1425 = shader_37(s, t1424, l67, int(0u), int(0u));
                                                     l42 = t1425;
                                                     float t1426 = l25 - l61;
                                                     float t1427 = t1426 + as_type<float>(3204448256u);
-                                                    float t1428 = shader_34(s, t1427, as_type<float>(3212836864u), l4, l4);
-                                                    float t1429 = shader_37(s, t1428, l66, l4, l4);
+                                                    float t1428 = shader_34(s, t1427, as_type<float>(3212836864u), int(0u), int(0u));
+                                                    float t1429 = shader_37(s, t1428, l66, int(0u), int(0u));
                                                     l43 = t1429;
                                                     int t1430 = int(uint(l4) + 1500u);
                                                     float t1431 = floor(l42);
@@ -14378,7 +14378,7 @@
                                                     l44 = t1433;
                                                     int t1434 = int(l44 >= as_type<float>(3464495104u));
                                                     float t1435 = (t1434 != 0u) ? l44 : as_type<float>(3464495104u);
-                                                    int t1436 = shader_118(s, t1430, t1435, l4, l4);
+                                                    int t1436 = shader_118(s, t1430, t1435, int(0u), int(0u));
                                                     int t1437 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                     int t1438 = int(t1437 == int(1u));
                                                     if (t1438 != 0u) {
@@ -14395,7 +14395,7 @@
                                                     l78 = t1443;
                                                     int t1444 = int(l78 >= as_type<float>(3464495104u));
                                                     float t1445 = (t1444 != 0u) ? l78 : as_type<float>(3464495104u);
-                                                    int t1446 = shader_118(s, t1440, t1445, l4, l4);
+                                                    int t1446 = shader_118(s, t1440, t1445, int(0u), int(0u));
                                                     int t1447 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                     int t1448 = int(t1447 == int(1u));
                                                     if (t1448 != 0u) {
@@ -14696,7 +14696,7 @@
                                                 if (target != 0u) {
                                                     break;
                                                 }
-                                                float t1587 = shader_34(s, l85, as_type<float>(0u), l4, l4);
+                                                float t1587 = shader_34(s, l85, as_type<float>(0u), int(0u), int(0u));
                                                 l25 = t1587;
                                                 float t1588 = l27 - l97;
                                                 float t1589 = l25 * t1588;
@@ -14736,13 +14736,13 @@
                                             float t1608 = as_type<float>(l0);
                                             float t1609 = as_type<float>(l1);
                                             float t1610 = as_type<float>(l17);
-                                            shader_49(s, t1607, t1608, t1609, t1610, l4, l4);
+                                            shader_49(s, t1607, t1608, t1609, t1610, int(0u), int(0u));
                                             int t1611 = int(uint(l4) + 1184u);
                                             float t1612 = as_type<float>(shader_load_stack(s, uint(l4) + 1200u));
                                             float t1613 = as_type<float>(shader_load_stack(s, uint(l4) + 1204u));
                                             float t1614 = as_type<float>(shader_load_stack(s, uint(l4) + 1208u));
                                             float t1615 = as_type<float>(l19);
-                                            shader_44(s, t1611, t1612, t1613, t1614, t1615, l4, l4);
+                                            shader_44(s, t1611, t1612, t1613, t1614, t1615, int(0u), int(0u));
                                             float t1616 = as_type<float>(shader_load_stack(s, uint(l4) + 1196u));
                                             l43 = t1616;
                                             float t1617 = as_type<float>(shader_load_stack(s, uint(l4) + 1192u));
@@ -14796,9 +14796,9 @@
                                                 float t1637 = t1635 + t1636;
                                                 float t1638 = l38 * as_type<float>(1033100696u);
                                                 float t1639 = t1637 + t1638;
-                                                float t1640 = shader_34(s, l27, as_type<float>(0u), l4, l4);
+                                                float t1640 = shader_34(s, l27, as_type<float>(0u), int(0u), int(0u));
                                                 int t1641 = int(uint(l4) + 1804u);
-                                                shader_61(s, t1634, l36, l37, l38, l99, l42, l25, l98, t1639, t1640, l4, t1641);
+                                                shader_61(s, t1634, l36, l37, l38, l99, l42, as_type<float>(0u), as_type<float>(0u), t1639, t1640, int(0u), int(0u));
                                                 float t1642 = as_type<float>(shader_load_stack(s, uint(l4) + 1176u));
                                                 l38 = t1642;
                                                 shader_store_stack(s, uint(l4) + 1508u, as_type<uint>(l38));
@@ -14865,7 +14865,7 @@
                                                     l100 = t1665;
                                                     float t1666 = l100 * as_type<float>(1028831497u);
                                                     float t1667 = t1660 + t1666;
-                                                    float t1668 = shader_34(s, t1667, as_type<float>(0u), l4, l4);
+                                                    float t1668 = shader_34(s, t1667, as_type<float>(0u), int(0u), int(0u));
                                                     float t1669 = pow(t1668, as_type<float>(1051372203u));
                                                     l101 = t1669;
                                                     float t1670 = l101 * as_type<float>(1020540084u);
@@ -14874,7 +14874,7 @@
                                                     float t1673 = t1671 + t1672;
                                                     float t1674 = l100 * as_type<float>(1037824752u);
                                                     float t1675 = t1673 + t1674;
-                                                    float t1676 = shader_34(s, t1675, as_type<float>(0u), l4, l4);
+                                                    float t1676 = shader_34(s, t1675, as_type<float>(0u), int(0u), int(0u));
                                                     float t1677 = pow(t1676, as_type<float>(1051372203u));
                                                     l102 = t1677;
                                                     float t1678 = l102 * as_type<float>(1061708731u);
@@ -14884,7 +14884,7 @@
                                                     float t1682 = t1680 + t1681;
                                                     float t1683 = l100 * as_type<float>(1059145289u);
                                                     float t1684 = t1682 + t1683;
-                                                    float t1685 = shader_34(s, t1684, as_type<float>(0u), l4, l4);
+                                                    float t1685 = shader_34(s, t1684, as_type<float>(0u), int(0u), int(0u));
                                                     float t1686 = pow(t1685, as_type<float>(1051372203u));
                                                     l42 = t1686;
                                                     float t1687 = l42 * as_type<float>(3209626976u);
@@ -14924,22 +14924,22 @@
                                                 int t1706 = int(uint(l4) + 1800u);
                                                 float t1707 = l98 * l25;
                                                 float t1708 = l42 + t1707;
-                                                float t1709 = shader_75(s, t1705, t1706, t1708, l99, l100, l4, l4);
+                                                float t1709 = shader_75(s, t1705, t1706, t1708, l99, l100, int(0u), int(0u));
                                                 float t1710 = as_type<float>(shader_load_stack(s, uint(l4) + 1244u));
                                                 float t1711 = as_type<float>(shader_load_stack(s, uint(l4) + 1800u));
-                                                shader_49(s, t1704, t1709, t1710, t1711, l4, l4);
+                                                shader_49(s, t1704, t1709, t1710, t1711, int(0u), int(0u));
                                                 int t1712 = int(uint(l4) + 1136u);
                                                 float t1713 = as_type<float>(shader_load_stack(s, uint(l4) + 1152u));
                                                 float t1714 = as_type<float>(shader_load_stack(s, uint(l4) + 1156u));
                                                 float t1715 = as_type<float>(shader_load_stack(s, uint(l4) + 1160u));
                                                 int t1716 = int(uint(l4) + 1500u);
                                                 int t1717 = int(uint(l4) + 1804u);
-                                                shader_60(s, t1712, t1713, t1714, t1715, t1716, l4, t1717);
+                                                shader_60(s, t1712, t1713, t1714, t1715, t1716, int(0u), int(0u));
                                                 int t1718 = int(uint(l4) + 1120u);
                                                 float t1719 = as_type<float>(shader_load_stack(s, uint(l4) + 1136u));
                                                 float t1720 = as_type<float>(shader_load_stack(s, uint(l4) + 1140u));
                                                 float t1721 = as_type<float>(shader_load_stack(s, uint(l4) + 1144u));
-                                                shader_44(s, t1718, t1719, t1720, t1721, l27, l4, l4);
+                                                shader_44(s, t1718, t1719, t1720, t1721, l27, int(0u), int(0u));
                                                 float t1722 = as_type<float>(shader_load_stack(s, uint(l4) + 1132u));
                                                 l27 = t1722;
                                                 float t1723 = as_type<float>(shader_load_stack(s, uint(l4) + 1128u));
@@ -14953,7 +14953,7 @@
                                                 break;
                                             }
                                             int t1726 = int(uint(l4) + 1104u);
-                                            shader_45(s, t1726, l36, l37, l38, l27, int(3u), int(0u), as_type<float>(1065353216u), l97, l78, l44, l43, l4, l4);
+                                            shader_45(s, t1726, l36, l37, l38, l27, int(3u), int(0u), as_type<float>(1065353216u), l97, l78, l44, l43, int(0u), int(0u));
                                             float t1727 = as_type<float>(shader_load_stack(s, uint(l4) + 1116u));
                                             l27 = t1727;
                                             float t1728 = as_type<float>(shader_load_stack(s, uint(l4) + 1112u));
@@ -15118,7 +15118,7 @@
                                 int t1805 = int(s.r8[uint(l123) >> 2u]);
                                 l19 = t1805;
                                 int t1806 = int(uint(l4) + 2080u);
-                                shader_41(s, t1806, l4, l4);
+                                shader_41(s, t1806, int(0u), int(0u));
                                 float t1807 = as_type<float>(shader_load_stack(s, uint(l4) + 2108u));
                                 l124 = t1807;
                                 float t1808 = as_type<float>(shader_load_stack(s, uint(l4) + 2104u));
@@ -15162,7 +15162,7 @@
                                 int t1827 = int(shader_load_byte(s, uint(l4) + 2160u));
                                 l18 = t1827;
                                 int t1828 = int(uint(l4) + 2176u);
-                                shader_41(s, t1828, l4, l4);
+                                shader_41(s, t1828, int(0u), int(0u));
                                 shader_store_byte(s, uint(l4) + 1792u, uint(l18));
                                 int t1829 = int(shader_load_byte(s, uint(l4) + 2256u));
                                 shader_store_byte(s, uint(l4) + 1776u, uint(t1829));
@@ -15338,7 +15338,7 @@
                                         break;
                                     }
                                     int t1900 = int(uint(l4) + 2272u);
-                                    shader_41(s, t1900, l4, l4);
+                                    shader_41(s, t1900, int(0u), int(0u));
                                     int t1901 = int(shader_load_byte(s, uint(l4) + 2352u));
                                     shader_store_byte(s, uint(l4) + 1760u, uint(t1901));
                                     float t1902 = as_type<float>(shader_load_stack(s, uint(l4) + 2300u));
@@ -15382,7 +15382,7 @@
                                     float t1921 = as_type<float>(shader_load_stack(s, uint(l4) + 2304u));
                                     l213 = t1921;
                                     l44 = as_type<float>(1065353216u);
-                                    float t1922 = shader_36(s, l27, as_type<float>(1065353216u), l4, l4);
+                                    float t1922 = shader_36(s, l27, as_type<float>(1065353216u), int(0u), int(0u));
                                     l214 = t1922;
                                     s.local6[0u] = 0u;
                                     s.local6[1u] = 0u;
@@ -15618,15 +15618,15 @@
                                                                                             break;
                                                                                         }
                                                                                         float t1937 = as_type<float>(as_type<uint>(l43) ^ 2147483648u);
-                                                                                        float t1938 = shader_34(s, t1937, as_type<float>(0u), l4, l4);
-                                                                                        float t1939 = shader_37(s, t1938, as_type<float>(1065353216u), l4, l4);
+                                                                                        float t1938 = shader_34(s, t1937, as_type<float>(0u), int(0u), int(0u));
+                                                                                        float t1939 = shader_37(s, t1938, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                         int t1940 = int(uint(l0) & 1u);
                                                                                         l1 = t1940;
                                                                                         float t1941 = (l1 != 0u) ? l214 : as_type<float>(1065353216u);
                                                                                         l99 = t1941;
                                                                                         float t1942 = (l1 != 0u) ? as_type<float>(1065353216u) : l214;
                                                                                         l100 = t1942;
-                                                                                        float t1943 = shader_137(s, t1939, l99, l100, l4, l4);
+                                                                                        float t1943 = shader_137(s, t1939, l99, l100, int(0u), int(0u));
                                                                                         l78 = t1943;
                                                                                         shader_store_byte(s, uint(l4) + 1756u, uint(l0));
                                                                                         int t1944 = int(uint(l51) + 1u);
@@ -15644,7 +15644,7 @@
                                                                                                 break;
                                                                                             }
                                                                                             int t1951 = int(uint(l4) + 1088u);
-                                                                                            shader_138(s, t1951, l37, l36, l27, l25, l42, l38, l99, l100, l4, l4);
+                                                                                            shader_138(s, t1951, l37, l36, l27, l25, l42, l38, l99, l100, int(0u), int(0u));
                                                                                             int t1952 = int(shader_load_byte(s, uint(l4) + 1100u));
                                                                                             int t1953 = int(t1952 == int(1u));
                                                                                             if (t1953 != 0u) {
@@ -17141,7 +17141,7 @@
                                                                                                         float t3163 = as_type<float>(t3162);
                                                                                                         float t3164 = t3163 - l98;
                                                                                                         float t3165 = t3164 / l38;
-                                                                                                        float t3166 = shader_34(s, t3165, as_type<float>(0u), l4, l4);
+                                                                                                        float t3166 = shader_34(s, t3165, as_type<float>(0u), int(0u), int(0u));
                                                                                                         l27 = t3166;
                                                                                                         float t3167 = l27 * l37;
                                                                                                         float t3168 = t3167 + l101;
@@ -17255,8 +17255,8 @@
                                                                                                     l99 = as_type<float>(0u);
                                                                                                     l101 = as_type<float>(0u);
                                                                                                     float t3228 = l38 / as_type<float>(3189348762u);
-                                                                                                    float t3229 = shader_34(s, t3228, as_type<float>(0u), l4, l4);
-                                                                                                    float t3230 = shader_37(s, t3229, as_type<float>(1065353216u), l4, l4);
+                                                                                                    float t3229 = shader_34(s, t3228, as_type<float>(0u), int(0u), int(0u));
+                                                                                                    float t3230 = shader_37(s, t3229, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                     l27 = t3230;
                                                                                                     float t3231 = l27 * l27;
                                                                                                     float t3232 = l27 + l27;
@@ -17311,7 +17311,7 @@
                                                                                                 shader_store_stack(s, uint(l4) + 2632u, uint(l0));
                                                                                                 int t3249 = int(uint(l4) + 1072u);
                                                                                                 int t3250 = int(uint(l4) + 2632u);
-                                                                                                shader_71(s, t3249, l37, l36, l38, as_type<float>(0u), t3250, l4);
+                                                                                                shader_71(s, t3249, l37, l36, l38, as_type<float>(0u), t3250, int(0u));
                                                                                                 float t3251 = as_type<float>(shader_load_stack(s, uint(l4) + 1080u));
                                                                                                 l43 = t3251;
                                                                                                 float t3252 = as_type<float>(shader_load_stack(s, uint(l4) + 1076u));
@@ -17437,7 +17437,7 @@
                                                                                                         shader_store_byte(s, uint(l4) + 2628u, uint(int(1u)));
                                                                                                         int t3301 = int(uint(l4) + 1056u);
                                                                                                         int t3302 = int(uint(l4) + 2556u);
-                                                                                                        shader_72(s, t3301, l37, l36, l38, t3302, l4);
+                                                                                                        shader_72(s, t3301, l37, l36, l38, t3302, int(0u));
                                                                                                         do {
                                                                                                             int t3303 = int(shader_load_byte(s, uint(l4) + 1064u));
                                                                                                             int t3304 = int(t3303 == int(1u));
@@ -17451,7 +17451,7 @@
                                                                                                             float t3308 = as_type<float>(t3307);
                                                                                                             l42 = t3308;
                                                                                                             int t3309 = int(uint(l4) + 2556u);
-                                                                                                            float t3310 = shader_73(s, l25, l42, as_type<float>(0u), t3309, l4);
+                                                                                                            float t3310 = shader_73(s, l25, l42, as_type<float>(0u), t3309, int(0u));
                                                                                                             l27 = t3310;
                                                                                                             int t3311 = int(l27 > as_type<float>(0u));
                                                                                                             int t3312 = int(t3311 == 0u);
@@ -17470,10 +17470,10 @@
                                                                                                                 l98 = t3317;
                                                                                                                 float t3318 = as_type<float>(shader_load_stack(s, uint(l4) + 2612u));
                                                                                                                 l99 = t3318;
-                                                                                                                float t3319 = shader_74(s, l25, t3315, t3316, l98, l99, l4, l4);
+                                                                                                                float t3319 = shader_74(s, l25, t3315, t3316, l98, l99, int(0u), int(0u));
                                                                                                                 float t3320 = as_type<float>(shader_load_stack(s, uint(l4) + 2608u));
                                                                                                                 float t3321 = as_type<float>(l49);
-                                                                                                                float t3322 = shader_74(s, l42, t3320, t3321, l98, l99, l4, l4);
+                                                                                                                float t3322 = shader_74(s, l42, t3320, t3321, l98, l99, int(0u), int(0u));
                                                                                                                 float t3323 = t3319 * t3322;
                                                                                                                 float t3324 = l27 * t3323;
                                                                                                                 l27 = t3324;
@@ -17527,12 +17527,12 @@
                                                                                                     break;
                                                                                                 }
                                                                                                 int t3342 = int(uint(l4) + 1040u);
-                                                                                                shader_49(s, t3342, l97, l78, l43, l4, l4);
+                                                                                                shader_49(s, t3342, l97, l78, l43, int(0u), int(0u));
                                                                                                 int t3343 = int(uint(l4) + 1024u);
                                                                                                 float t3344 = as_type<float>(shader_load_stack(s, uint(l4) + 1040u));
                                                                                                 float t3345 = as_type<float>(shader_load_stack(s, uint(l4) + 1044u));
                                                                                                 float t3346 = as_type<float>(shader_load_stack(s, uint(l4) + 1048u));
-                                                                                                shader_44(s, t3343, t3344, t3345, t3346, as_type<float>(1065353216u), l4, l4);
+                                                                                                shader_44(s, t3343, t3344, t3345, t3346, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                 l0 = int(1u);
                                                                                                 float t3347 = as_type<float>(shader_load_stack(s, uint(l4) + 1036u));
                                                                                                 l101 = t3347;
@@ -17665,7 +17665,7 @@
                                                                                                             long t3391 = long(ulong(t3389) ^ ulong(t3390));
                                                                                                             float t3392 = float(t3391);
                                                                                                             float t3393 = t3392 + as_type<float>(1056964608u);
-                                                                                                            float t3394 = shader_34(s, l102, t3393, l4, l4);
+                                                                                                            float t3394 = shader_34(s, l102, t3393, int(0u), int(0u));
                                                                                                             int t3395 = int(int(l18) >> 31u);
                                                                                                             l17 = t3395;
                                                                                                             int t3396 = int(uint(l18) ^ uint(l17));
@@ -17674,7 +17674,7 @@
                                                                                                             long t3399 = long(ulong(t3397) ^ ulong(t3398));
                                                                                                             float t3400 = float(t3399);
                                                                                                             float t3401 = t3400 + as_type<float>(3204448256u);
-                                                                                                            float t3402 = shader_37(s, t3394, t3401, l4, l4);
+                                                                                                            float t3402 = shader_37(s, t3394, t3401, int(0u), int(0u));
                                                                                                             l216 = t3402;
                                                                                                             int t3403 = int(int(l19) >> 31u);
                                                                                                             l17 = t3403;
@@ -17684,7 +17684,7 @@
                                                                                                             long t3407 = long(ulong(t3405) ^ ulong(t3406));
                                                                                                             float t3408 = float(t3407);
                                                                                                             float t3409 = t3408 + as_type<float>(1056964608u);
-                                                                                                            float t3410 = shader_34(s, l217, t3409, l4, l4);
+                                                                                                            float t3410 = shader_34(s, l217, t3409, int(0u), int(0u));
                                                                                                             int t3411 = int(int(l20) >> 31u);
                                                                                                             l17 = t3411;
                                                                                                             int t3412 = int(uint(l20) ^ uint(l17));
@@ -17693,7 +17693,7 @@
                                                                                                             long t3415 = long(ulong(t3413) ^ ulong(t3414));
                                                                                                             float t3416 = float(t3415);
                                                                                                             float t3417 = t3416 + as_type<float>(3204448256u);
-                                                                                                            float t3418 = shader_37(s, t3410, t3417, l4, l4);
+                                                                                                            float t3418 = shader_37(s, t3410, t3417, int(0u), int(0u));
                                                                                                             l218 = t3418;
                                                                                                             do {
                                                                                                                 do {
@@ -17735,9 +17735,9 @@
                                                                                                                 l25 = t3433;
                                                                                                                 float t3434 = t3427 / l25;
                                                                                                                 float t3435 = t3434 + as_type<float>(3204448256u);
-                                                                                                                float t3436 = shader_34(s, t3435, as_type<float>(3212836864u), l4, l4);
+                                                                                                                float t3436 = shader_34(s, t3435, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                                                 float t3437 = float(uint(l1));
-                                                                                                                float t3438 = shader_37(s, t3436, t3437, l4, l4);
+                                                                                                                float t3438 = shader_37(s, t3436, t3437, int(0u), int(0u));
                                                                                                                 l27 = t3438;
                                                                                                                 int t3439 = int(int(l34) >> 31u);
                                                                                                                 l17 = t3439;
@@ -17749,9 +17749,9 @@
                                                                                                                 float t3445 = l218 - t3444;
                                                                                                                 float t3446 = t3445 / l25;
                                                                                                                 float t3447 = t3446 + as_type<float>(3204448256u);
-                                                                                                                float t3448 = shader_34(s, t3447, as_type<float>(3212836864u), l4, l4);
+                                                                                                                float t3448 = shader_34(s, t3447, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                                                 float t3449 = float(uint(l23));
-                                                                                                                float t3450 = shader_37(s, t3448, t3449, l4, l4);
+                                                                                                                float t3450 = shader_37(s, t3448, t3449, int(0u), int(0u));
                                                                                                                 l42 = t3450;
                                                                                                                 int t3451 = int(uint(l4) + 1500u);
                                                                                                                 float t3452 = floor(l27);
@@ -17761,7 +17761,7 @@
                                                                                                                 l43 = t3454;
                                                                                                                 int t3455 = int(l43 >= as_type<float>(3464495104u));
                                                                                                                 float t3456 = (t3455 != 0u) ? l43 : as_type<float>(3464495104u);
-                                                                                                                int t3457 = shader_118(s, t3451, t3456, l4, l4);
+                                                                                                                int t3457 = shader_118(s, t3451, t3456, int(0u), int(0u));
                                                                                                                 do {
                                                                                                                     do {
                                                                                                                         do {
@@ -17785,7 +17785,7 @@
                                                                                                                                                 l216 = t3464;
                                                                                                                                                 int t3465 = int(l216 >= as_type<float>(3464495104u));
                                                                                                                                                 float t3466 = (t3465 != 0u) ? l216 : as_type<float>(3464495104u);
-                                                                                                                                                int t3467 = shader_118(s, t3461, t3466, l4, l4);
+                                                                                                                                                int t3467 = shader_118(s, t3461, t3466, int(0u), int(0u));
                                                                                                                                                 do {
                                                                                                                                                     int t3468 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                                                                                     int t3469 = int(t3468 == int(1u));
@@ -18757,13 +18757,13 @@
                                                                                                                 }
                                                                                                                 float t3661 = l102 - l60;
                                                                                                                 float t3662 = t3661 + as_type<float>(3204448256u);
-                                                                                                                float t3663 = shader_34(s, t3662, as_type<float>(3212836864u), l4, l4);
-                                                                                                                float t3664 = shader_37(s, t3663, l67, l4, l4);
+                                                                                                                float t3663 = shader_34(s, t3662, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                                                float t3664 = shader_37(s, t3663, l67, int(0u), int(0u));
                                                                                                                 l216 = t3664;
                                                                                                                 float t3665 = l217 - l61;
                                                                                                                 float t3666 = t3665 + as_type<float>(3204448256u);
-                                                                                                                float t3667 = shader_34(s, t3666, as_type<float>(3212836864u), l4, l4);
-                                                                                                                float t3668 = shader_37(s, t3667, l66, l4, l4);
+                                                                                                                float t3667 = shader_34(s, t3666, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                                                float t3668 = shader_37(s, t3667, l66, int(0u), int(0u));
                                                                                                                 l219 = t3668;
                                                                                                                 int t3669 = int(uint(l4) + 1500u);
                                                                                                                 float t3670 = floor(l216);
@@ -18773,7 +18773,7 @@
                                                                                                                 l220 = t3672;
                                                                                                                 int t3673 = int(l220 >= as_type<float>(3464495104u));
                                                                                                                 float t3674 = (t3673 != 0u) ? l220 : as_type<float>(3464495104u);
-                                                                                                                int t3675 = shader_118(s, t3669, t3674, l4, l4);
+                                                                                                                int t3675 = shader_118(s, t3669, t3674, int(0u), int(0u));
                                                                                                                 int t3676 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                                                 int t3677 = int(t3676 == int(1u));
                                                                                                                 if (t3677 != 0u) {
@@ -18790,7 +18790,7 @@
                                                                                                                 l221 = t3682;
                                                                                                                 int t3683 = int(l221 >= as_type<float>(3464495104u));
                                                                                                                 float t3684 = (t3683 != 0u) ? l221 : as_type<float>(3464495104u);
-                                                                                                                int t3685 = shader_118(s, t3679, t3684, l4, l4);
+                                                                                                                int t3685 = shader_118(s, t3679, t3684, int(0u), int(0u));
                                                                                                                 int t3686 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                                                 int t3687 = int(t3686 == int(1u));
                                                                                                                 if (t3687 != 0u) {
@@ -19091,7 +19091,7 @@
                                                                                                             if (target != 0u) {
                                                                                                                 break;
                                                                                                             }
-                                                                                                            float t3826 = shader_34(s, l85, as_type<float>(0u), l4, l4);
+                                                                                                            float t3826 = shader_34(s, l85, as_type<float>(0u), int(0u), int(0u));
                                                                                                             l221 = t3826;
                                                                                                             float t3827 = l27 - l220;
                                                                                                             float t3828 = l221 * t3827;
@@ -19157,9 +19157,9 @@
                                                                                                             float t3852 = t3850 + t3851;
                                                                                                             float t3853 = l43 * as_type<float>(1033100696u);
                                                                                                             float t3854 = t3852 + t3853;
-                                                                                                            float t3855 = shader_34(s, l27, as_type<float>(0u), l4, l4);
+                                                                                                            float t3855 = shader_34(s, l27, as_type<float>(0u), int(0u), int(0u));
                                                                                                             int t3856 = int(uint(l4) + 1804u);
-                                                                                                            shader_61(s, t3849, l25, l42, l43, l220, l218, l216, l219, t3854, t3855, l4, t3856);
+                                                                                                            shader_61(s, t3849, l25, l42, l43, l220, l218, as_type<float>(0u), as_type<float>(0u), t3854, t3855, int(0u), int(0u));
                                                                                                             float t3857 = as_type<float>(shader_load_stack(s, uint(l4) + 1016u));
                                                                                                             l43 = t3857;
                                                                                                             float t3858 = as_type<float>(shader_load_stack(s, uint(l4) + 1012u));
@@ -19223,7 +19223,7 @@
                                                                                                                 l221 = t3880;
                                                                                                                 float t3881 = l221 * as_type<float>(1028831497u);
                                                                                                                 float t3882 = t3875 + t3881;
-                                                                                                                float t3883 = shader_34(s, t3882, as_type<float>(0u), l4, l4);
+                                                                                                                float t3883 = shader_34(s, t3882, as_type<float>(0u), int(0u), int(0u));
                                                                                                                 float t3884 = pow(t3883, as_type<float>(1051372203u));
                                                                                                                 l222 = t3884;
                                                                                                                 float t3885 = l222 * as_type<float>(1020540084u);
@@ -19232,7 +19232,7 @@
                                                                                                                 float t3888 = t3886 + t3887;
                                                                                                                 float t3889 = l221 * as_type<float>(1037824752u);
                                                                                                                 float t3890 = t3888 + t3889;
-                                                                                                                float t3891 = shader_34(s, t3890, as_type<float>(0u), l4, l4);
+                                                                                                                float t3891 = shader_34(s, t3890, as_type<float>(0u), int(0u), int(0u));
                                                                                                                 float t3892 = pow(t3891, as_type<float>(1051372203u));
                                                                                                                 l223 = t3892;
                                                                                                                 float t3893 = l223 * as_type<float>(1061708731u);
@@ -19242,7 +19242,7 @@
                                                                                                                 float t3897 = t3895 + t3896;
                                                                                                                 float t3898 = l221 * as_type<float>(1059145289u);
                                                                                                                 float t3899 = t3897 + t3898;
-                                                                                                                float t3900 = shader_34(s, t3899, as_type<float>(0u), l4, l4);
+                                                                                                                float t3900 = shader_34(s, t3899, as_type<float>(0u), int(0u), int(0u));
                                                                                                                 float t3901 = pow(t3900, as_type<float>(1051372203u));
                                                                                                                 l218 = t3901;
                                                                                                                 float t3902 = l218 * as_type<float>(3209626976u);
@@ -19282,22 +19282,22 @@
                                                                                                             int t3921 = int(uint(l4) + 1800u);
                                                                                                             float t3922 = l219 * l216;
                                                                                                             float t3923 = l218 + t3922;
-                                                                                                            float t3924 = shader_75(s, t3920, t3921, t3923, l220, l221, l4, l4);
+                                                                                                            float t3924 = shader_75(s, t3920, t3921, t3923, l220, l221, int(0u), int(0u));
                                                                                                             float t3925 = as_type<float>(shader_load_stack(s, uint(l4) + 1244u));
                                                                                                             float t3926 = as_type<float>(shader_load_stack(s, uint(l4) + 1800u));
-                                                                                                            shader_49(s, t3919, t3924, t3925, t3926, l4, l4);
+                                                                                                            shader_49(s, t3919, t3924, t3925, t3926, int(0u), int(0u));
                                                                                                             int t3927 = int(uint(l4) + 976u);
                                                                                                             float t3928 = as_type<float>(shader_load_stack(s, uint(l4) + 992u));
                                                                                                             float t3929 = as_type<float>(shader_load_stack(s, uint(l4) + 996u));
                                                                                                             float t3930 = as_type<float>(shader_load_stack(s, uint(l4) + 1000u));
                                                                                                             int t3931 = int(uint(l4) + 1500u);
                                                                                                             int t3932 = int(uint(l4) + 1804u);
-                                                                                                            shader_60(s, t3927, t3928, t3929, t3930, t3931, l4, t3932);
+                                                                                                            shader_60(s, t3927, t3928, t3929, t3930, t3931, int(0u), int(0u));
                                                                                                             int t3933 = int(uint(l4) + 960u);
                                                                                                             float t3934 = as_type<float>(shader_load_stack(s, uint(l4) + 976u));
                                                                                                             float t3935 = as_type<float>(shader_load_stack(s, uint(l4) + 980u));
                                                                                                             float t3936 = as_type<float>(shader_load_stack(s, uint(l4) + 984u));
-                                                                                                            shader_44(s, t3933, t3934, t3935, t3936, l27, l4, l4);
+                                                                                                            shader_44(s, t3933, t3934, t3935, t3936, l27, int(0u), int(0u));
                                                                                                             float t3937 = as_type<float>(shader_load_stack(s, uint(l4) + 972u));
                                                                                                             l27 = t3937;
                                                                                                             float t3938 = as_type<float>(shader_load_stack(s, uint(l4) + 968u));
@@ -19414,20 +19414,20 @@
                                                                                                         float t3981 = as_type<float>(l0);
                                                                                                         float t3982 = as_type<float>(l1);
                                                                                                         float t3983 = as_type<float>(l17);
-                                                                                                        shader_49(s, t3980, t3981, t3982, t3983, l4, l4);
+                                                                                                        shader_49(s, t3980, t3981, t3982, t3983, int(0u), int(0u));
                                                                                                         int t3984 = int(uint(l4) + 928u);
                                                                                                         float t3985 = as_type<float>(shader_load_stack(s, uint(l4) + 944u));
                                                                                                         float t3986 = as_type<float>(shader_load_stack(s, uint(l4) + 948u));
                                                                                                         float t3987 = as_type<float>(shader_load_stack(s, uint(l4) + 952u));
                                                                                                         float t3988 = as_type<float>(l19);
-                                                                                                        shader_44(s, t3984, t3985, t3986, t3987, t3988, l4, l4);
+                                                                                                        shader_44(s, t3984, t3985, t3986, t3987, t3988, int(0u), int(0u));
                                                                                                         int t3989 = int(uint(l4) + 912u);
                                                                                                         float t3990 = l37 / l36;
                                                                                                         float t3991 = as_type<float>(shader_load_stack(s, uint(l4) + 928u));
                                                                                                         float t3992 = as_type<float>(shader_load_stack(s, uint(l4) + 932u));
                                                                                                         float t3993 = as_type<float>(shader_load_stack(s, uint(l4) + 936u));
                                                                                                         float t3994 = as_type<float>(shader_load_stack(s, uint(l4) + 940u));
-                                                                                                        shader_45(s, t3989, l25, l42, l43, l27, int(3u), int(0u), t3990, t3991, t3992, t3993, t3994, l4, l4);
+                                                                                                        shader_45(s, t3989, l25, l42, l43, l27, int(3u), int(0u), t3990, t3991, t3992, t3993, t3994, int(0u), int(0u));
                                                                                                         float t3995 = as_type<float>(shader_load_stack(s, uint(l4) + 924u));
                                                                                                         l27 = t3995;
                                                                                                         float t3996 = as_type<float>(shader_load_stack(s, uint(l4) + 920u));
@@ -19573,7 +19573,7 @@
                                                                                                                     float t4051 = as_type<float>(1065353216u) / l27;
                                                                                                                     l224 = t4051;
                                                                                                                     int t4052 = int(uint(l4) + 2532u);
-                                                                                                                    shader_139(s, t4048, l220, l221, l219, l222, l223, l224, t4052, l4);
+                                                                                                                    shader_139(s, t4048, l220, l221, l219, l222, l223, l224, t4052, int(0u));
                                                                                                                     int t4053 = int(shader_load_byte(s, uint(l4) + 908u));
                                                                                                                     int t4054 = int(t4053 == int(1u));
                                                                                                                     if (t4054 != 0u) {
@@ -20072,7 +20072,7 @@
                                                                                                                             shader_store_stack(s, uint(l4) + 2508u, uint(l32));
                                                                                                                             int t4226 = int(uint(l4) + 896u);
                                                                                                                             int t4227 = int(uint(l4) + 2508u);
-                                                                                                                            shader_139(s, t4226, l220, l221, l219, l222, l223, l224, t4227, l4);
+                                                                                                                            shader_139(s, t4226, l220, l221, l219, l222, l223, l224, t4227, int(0u));
                                                                                                                             float t4228 = as_type<float>(shader_load_stack(s, uint(l4) + 896u));
                                                                                                                             l38 = t4228;
                                                                                                                             int t4229 = int(shader_load_byte(s, uint(l4) + 900u));
@@ -20108,7 +20108,7 @@
                                                                                                                             shader_store_stack(s, uint(l4) + 2484u, uint(l34));
                                                                                                                             int t4246 = int(uint(l4) + 888u);
                                                                                                                             int t4247 = int(uint(l4) + 2484u);
-                                                                                                                            shader_139(s, t4246, l220, l221, l219, l222, l223, l224, t4247, l4);
+                                                                                                                            shader_139(s, t4246, l220, l221, l219, l222, l223, l224, t4247, int(0u));
                                                                                                                             int t4248 = int(l32 == int(1u));
                                                                                                                             float t4249 = (t4248 != 0u) ? as_type<float>(2139095040u) : l38;
                                                                                                                             l38 = t4249;
@@ -20410,7 +20410,7 @@
                                                                                                             float t4350 = as_type<float>(t4349);
                                                                                                             float t4351 = t4350 - l219;
                                                                                                             float t4352 = t4351 / l27;
-                                                                                                            float t4353 = shader_34(s, t4352, as_type<float>(0u), l4, l4);
+                                                                                                            float t4353 = shader_34(s, t4352, as_type<float>(0u), int(0u), int(0u));
                                                                                                             l38 = t4353;
                                                                                                             float t4354 = l38 * l37;
                                                                                                             float t4355 = t4354 + l220;
@@ -20524,8 +20524,8 @@
                                                                                                         l101 = as_type<float>(0u);
                                                                                                         l102 = as_type<float>(0u);
                                                                                                         float t4415 = l27 / as_type<float>(3189348762u);
-                                                                                                        float t4416 = shader_34(s, t4415, as_type<float>(0u), l4, l4);
-                                                                                                        float t4417 = shader_37(s, t4416, as_type<float>(1065353216u), l4, l4);
+                                                                                                        float t4416 = shader_34(s, t4415, as_type<float>(0u), int(0u), int(0u));
+                                                                                                        float t4417 = shader_37(s, t4416, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                         l38 = t4417;
                                                                                                         float t4418 = l38 * l38;
                                                                                                         float t4419 = l38 + l38;
@@ -20580,7 +20580,7 @@
                                                                                                     shader_store_stack(s, uint(l4) + 2444u, uint(l0));
                                                                                                     int t4436 = int(uint(l4) + 872u);
                                                                                                     int t4437 = int(uint(l4) + 2444u);
-                                                                                                    shader_71(s, t4436, l37, l36, l27, as_type<float>(0u), t4437, l4);
+                                                                                                    shader_71(s, t4436, l37, l36, l27, as_type<float>(0u), t4437, int(0u));
                                                                                                     float t4438 = as_type<float>(shader_load_stack(s, uint(l4) + 880u));
                                                                                                     l43 = t4438;
                                                                                                     float t4439 = as_type<float>(shader_load_stack(s, uint(l4) + 876u));
@@ -20706,7 +20706,7 @@
                                                                                                             shader_store_byte(s, uint(l4) + 2440u, uint(int(1u)));
                                                                                                             int t4488 = int(uint(l4) + 856u);
                                                                                                             int t4489 = int(uint(l4) + 2368u);
-                                                                                                            shader_72(s, t4488, l37, l36, l27, t4489, l4);
+                                                                                                            shader_72(s, t4488, l37, l36, l27, t4489, int(0u));
                                                                                                             do {
                                                                                                                 int t4490 = int(shader_load_byte(s, uint(l4) + 864u));
                                                                                                                 int t4491 = int(t4490 == int(1u));
@@ -20720,7 +20720,7 @@
                                                                                                                 float t4495 = as_type<float>(t4494);
                                                                                                                 l42 = t4495;
                                                                                                                 int t4496 = int(uint(l4) + 2368u);
-                                                                                                                float t4497 = shader_73(s, l25, l42, as_type<float>(0u), t4496, l4);
+                                                                                                                float t4497 = shader_73(s, l25, l42, as_type<float>(0u), t4496, int(0u));
                                                                                                                 l38 = t4497;
                                                                                                                 int t4498 = int(l38 > as_type<float>(0u));
                                                                                                                 int t4499 = int(t4498 == 0u);
@@ -20739,10 +20739,10 @@
                                                                                                                     l97 = t4504;
                                                                                                                     float t4505 = as_type<float>(shader_load_stack(s, uint(l4) + 2424u));
                                                                                                                     l98 = t4505;
-                                                                                                                    float t4506 = shader_74(s, l25, t4502, t4503, l97, l98, l4, l4);
+                                                                                                                    float t4506 = shader_74(s, l25, t4502, t4503, l97, l98, int(0u), int(0u));
                                                                                                                     float t4507 = as_type<float>(shader_load_stack(s, uint(l4) + 2420u));
                                                                                                                     float t4508 = as_type<float>(l49);
-                                                                                                                    float t4509 = shader_74(s, l42, t4507, t4508, l97, l98, l4, l4);
+                                                                                                                    float t4509 = shader_74(s, l42, t4507, t4508, l97, l98, int(0u), int(0u));
                                                                                                                     float t4510 = t4506 * t4509;
                                                                                                                     float t4511 = l38 * t4510;
                                                                                                                     l38 = t4511;
@@ -20796,12 +20796,12 @@
                                                                                                         break;
                                                                                                     }
                                                                                                     int t4529 = int(uint(l4) + 840u);
-                                                                                                    shader_49(s, t4529, l78, l44, l43, l4, l4);
+                                                                                                    shader_49(s, t4529, l78, l44, l43, int(0u), int(0u));
                                                                                                     int t4530 = int(uint(l4) + 824u);
                                                                                                     float t4531 = as_type<float>(shader_load_stack(s, uint(l4) + 840u));
                                                                                                     float t4532 = as_type<float>(shader_load_stack(s, uint(l4) + 844u));
                                                                                                     float t4533 = as_type<float>(shader_load_stack(s, uint(l4) + 848u));
-                                                                                                    shader_44(s, t4530, t4531, t4532, t4533, as_type<float>(1065353216u), l4, l4);
+                                                                                                    shader_44(s, t4530, t4531, t4532, t4533, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                     l0 = int(1u);
                                                                                                     float t4534 = as_type<float>(shader_load_stack(s, uint(l4) + 836u));
                                                                                                     l102 = t4534;
@@ -20935,7 +20935,7 @@
                                                                                                         long t4580 = long(ulong(t4578) ^ ulong(t4579));
                                                                                                         float t4581 = float(t4580);
                                                                                                         float t4582 = t4581 + as_type<float>(1056964608u);
-                                                                                                        float t4583 = shader_34(s, l216, t4582, l4, l4);
+                                                                                                        float t4583 = shader_34(s, l216, t4582, int(0u), int(0u));
                                                                                                         int t4584 = int(int(l18) >> 31u);
                                                                                                         l17 = t4584;
                                                                                                         int t4585 = int(uint(l18) ^ uint(l17));
@@ -20944,7 +20944,7 @@
                                                                                                         long t4588 = long(ulong(t4586) ^ ulong(t4587));
                                                                                                         float t4589 = float(t4588);
                                                                                                         float t4590 = t4589 + as_type<float>(3204448256u);
-                                                                                                        float t4591 = shader_37(s, t4583, t4590, l4, l4);
+                                                                                                        float t4591 = shader_37(s, t4583, t4590, int(0u), int(0u));
                                                                                                         l217 = t4591;
                                                                                                         int t4592 = int(int(l19) >> 31u);
                                                                                                         l17 = t4592;
@@ -20954,7 +20954,7 @@
                                                                                                         long t4596 = long(ulong(t4594) ^ ulong(t4595));
                                                                                                         float t4597 = float(t4596);
                                                                                                         float t4598 = t4597 + as_type<float>(1056964608u);
-                                                                                                        float t4599 = shader_34(s, l100, t4598, l4, l4);
+                                                                                                        float t4599 = shader_34(s, l100, t4598, int(0u), int(0u));
                                                                                                         int t4600 = int(int(l20) >> 31u);
                                                                                                         l17 = t4600;
                                                                                                         int t4601 = int(uint(l20) ^ uint(l17));
@@ -20963,7 +20963,7 @@
                                                                                                         long t4604 = long(ulong(t4602) ^ ulong(t4603));
                                                                                                         float t4605 = float(t4604);
                                                                                                         float t4606 = t4605 + as_type<float>(3204448256u);
-                                                                                                        float t4607 = shader_37(s, t4599, t4606, l4, l4);
+                                                                                                        float t4607 = shader_37(s, t4599, t4606, int(0u), int(0u));
                                                                                                         l218 = t4607;
                                                                                                         do {
                                                                                                             do {
@@ -21005,9 +21005,9 @@
                                                                                                             l42 = t4622;
                                                                                                             float t4623 = t4616 / l42;
                                                                                                             float t4624 = t4623 + as_type<float>(3204448256u);
-                                                                                                            float t4625 = shader_34(s, t4624, as_type<float>(3212836864u), l4, l4);
+                                                                                                            float t4625 = shader_34(s, t4624, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                                             float t4626 = float(uint(l1));
-                                                                                                            float t4627 = shader_37(s, t4625, t4626, l4, l4);
+                                                                                                            float t4627 = shader_37(s, t4625, t4626, int(0u), int(0u));
                                                                                                             l25 = t4627;
                                                                                                             int t4628 = int(int(l34) >> 31u);
                                                                                                             l17 = t4628;
@@ -21019,9 +21019,9 @@
                                                                                                             float t4634 = l218 - t4633;
                                                                                                             float t4635 = t4634 / l42;
                                                                                                             float t4636 = t4635 + as_type<float>(3204448256u);
-                                                                                                            float t4637 = shader_34(s, t4636, as_type<float>(3212836864u), l4, l4);
+                                                                                                            float t4637 = shader_34(s, t4636, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                                             float t4638 = float(uint(l23));
-                                                                                                            float t4639 = shader_37(s, t4637, t4638, l4, l4);
+                                                                                                            float t4639 = shader_37(s, t4637, t4638, int(0u), int(0u));
                                                                                                             l43 = t4639;
                                                                                                             int t4640 = int(uint(l4) + 1500u);
                                                                                                             float t4641 = floor(l25);
@@ -21031,7 +21031,7 @@
                                                                                                             l44 = t4643;
                                                                                                             int t4644 = int(l44 >= as_type<float>(3464495104u));
                                                                                                             float t4645 = (t4644 != 0u) ? l44 : as_type<float>(3464495104u);
-                                                                                                            int t4646 = shader_118(s, t4640, t4645, l4, l4);
+                                                                                                            int t4646 = shader_118(s, t4640, t4645, int(0u), int(0u));
                                                                                                             do {
                                                                                                                 do {
                                                                                                                     do {
@@ -21055,7 +21055,7 @@
                                                                                                                                             l217 = t4653;
                                                                                                                                             int t4654 = int(l217 >= as_type<float>(3464495104u));
                                                                                                                                             float t4655 = (t4654 != 0u) ? l217 : as_type<float>(3464495104u);
-                                                                                                                                            int t4656 = shader_118(s, t4650, t4655, l4, l4);
+                                                                                                                                            int t4656 = shader_118(s, t4650, t4655, int(0u), int(0u));
                                                                                                                                             do {
                                                                                                                                                 int t4657 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                                                                                 int t4658 = int(t4657 == int(1u));
@@ -22027,13 +22027,13 @@
                                                                                                             }
                                                                                                             float t4850 = l216 - l60;
                                                                                                             float t4851 = t4850 + as_type<float>(3204448256u);
-                                                                                                            float t4852 = shader_34(s, t4851, as_type<float>(3212836864u), l4, l4);
-                                                                                                            float t4853 = shader_37(s, t4852, l67, l4, l4);
+                                                                                                            float t4852 = shader_34(s, t4851, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                                            float t4853 = shader_37(s, t4852, l67, int(0u), int(0u));
                                                                                                             l217 = t4853;
                                                                                                             float t4854 = l100 - l61;
                                                                                                             float t4855 = t4854 + as_type<float>(3204448256u);
-                                                                                                            float t4856 = shader_34(s, t4855, as_type<float>(3212836864u), l4, l4);
-                                                                                                            float t4857 = shader_37(s, t4856, l66, l4, l4);
+                                                                                                            float t4856 = shader_34(s, t4855, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                                            float t4857 = shader_37(s, t4856, l66, int(0u), int(0u));
                                                                                                             l219 = t4857;
                                                                                                             int t4858 = int(uint(l4) + 1500u);
                                                                                                             float t4859 = floor(l217);
@@ -22043,7 +22043,7 @@
                                                                                                             l220 = t4861;
                                                                                                             int t4862 = int(l220 >= as_type<float>(3464495104u));
                                                                                                             float t4863 = (t4862 != 0u) ? l220 : as_type<float>(3464495104u);
-                                                                                                            int t4864 = shader_118(s, t4858, t4863, l4, l4);
+                                                                                                            int t4864 = shader_118(s, t4858, t4863, int(0u), int(0u));
                                                                                                             int t4865 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                                             int t4866 = int(t4865 == int(1u));
                                                                                                             if (t4866 != 0u) {
@@ -22060,7 +22060,7 @@
                                                                                                             l221 = t4871;
                                                                                                             int t4872 = int(l221 >= as_type<float>(3464495104u));
                                                                                                             float t4873 = (t4872 != 0u) ? l221 : as_type<float>(3464495104u);
-                                                                                                            int t4874 = shader_118(s, t4868, t4873, l4, l4);
+                                                                                                            int t4874 = shader_118(s, t4868, t4873, int(0u), int(0u));
                                                                                                             int t4875 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                                             int t4876 = int(t4875 == int(1u));
                                                                                                             if (t4876 != 0u) {
@@ -22361,7 +22361,7 @@
                                                                                                         if (target != 0u) {
                                                                                                             break;
                                                                                                         }
-                                                                                                        float t5015 = shader_34(s, l85, as_type<float>(0u), l4, l4);
+                                                                                                        float t5015 = shader_34(s, l85, as_type<float>(0u), int(0u), int(0u));
                                                                                                         l221 = t5015;
                                                                                                         float t5016 = l25 - l220;
                                                                                                         float t5017 = l221 * t5016;
@@ -22427,9 +22427,9 @@
                                                                                                         float t5041 = t5039 + t5040;
                                                                                                         float t5042 = l44 * as_type<float>(1033100696u);
                                                                                                         float t5043 = t5041 + t5042;
-                                                                                                        float t5044 = shader_34(s, l25, as_type<float>(0u), l4, l4);
+                                                                                                        float t5044 = shader_34(s, l25, as_type<float>(0u), int(0u), int(0u));
                                                                                                         int t5045 = int(uint(l4) + 1804u);
-                                                                                                        shader_61(s, t5038, l42, l43, l44, l220, l218, l217, l219, t5043, t5044, l4, t5045);
+                                                                                                        shader_61(s, t5038, l42, l43, l44, l220, l218, as_type<float>(0u), as_type<float>(0u), t5043, t5044, int(0u), int(0u));
                                                                                                         float t5046 = as_type<float>(shader_load_stack(s, uint(l4) + 816u));
                                                                                                         l44 = t5046;
                                                                                                         float t5047 = as_type<float>(shader_load_stack(s, uint(l4) + 812u));
@@ -22493,7 +22493,7 @@
                                                                                                             l221 = t5069;
                                                                                                             float t5070 = l221 * as_type<float>(1028831497u);
                                                                                                             float t5071 = t5064 + t5070;
-                                                                                                            float t5072 = shader_34(s, t5071, as_type<float>(0u), l4, l4);
+                                                                                                            float t5072 = shader_34(s, t5071, as_type<float>(0u), int(0u), int(0u));
                                                                                                             float t5073 = pow(t5072, as_type<float>(1051372203u));
                                                                                                             l222 = t5073;
                                                                                                             float t5074 = l222 * as_type<float>(1020540084u);
@@ -22502,7 +22502,7 @@
                                                                                                             float t5077 = t5075 + t5076;
                                                                                                             float t5078 = l221 * as_type<float>(1037824752u);
                                                                                                             float t5079 = t5077 + t5078;
-                                                                                                            float t5080 = shader_34(s, t5079, as_type<float>(0u), l4, l4);
+                                                                                                            float t5080 = shader_34(s, t5079, as_type<float>(0u), int(0u), int(0u));
                                                                                                             float t5081 = pow(t5080, as_type<float>(1051372203u));
                                                                                                             l223 = t5081;
                                                                                                             float t5082 = l223 * as_type<float>(1061708731u);
@@ -22512,7 +22512,7 @@
                                                                                                             float t5086 = t5084 + t5085;
                                                                                                             float t5087 = l221 * as_type<float>(1059145289u);
                                                                                                             float t5088 = t5086 + t5087;
-                                                                                                            float t5089 = shader_34(s, t5088, as_type<float>(0u), l4, l4);
+                                                                                                            float t5089 = shader_34(s, t5088, as_type<float>(0u), int(0u), int(0u));
                                                                                                             float t5090 = pow(t5089, as_type<float>(1051372203u));
                                                                                                             l218 = t5090;
                                                                                                             float t5091 = l218 * as_type<float>(3209626976u);
@@ -22552,22 +22552,22 @@
                                                                                                         int t5110 = int(uint(l4) + 1800u);
                                                                                                         float t5111 = l219 * l217;
                                                                                                         float t5112 = l218 + t5111;
-                                                                                                        float t5113 = shader_75(s, t5109, t5110, t5112, l220, l221, l4, l4);
+                                                                                                        float t5113 = shader_75(s, t5109, t5110, t5112, l220, l221, int(0u), int(0u));
                                                                                                         float t5114 = as_type<float>(shader_load_stack(s, uint(l4) + 1244u));
                                                                                                         float t5115 = as_type<float>(shader_load_stack(s, uint(l4) + 1800u));
-                                                                                                        shader_49(s, t5108, t5113, t5114, t5115, l4, l4);
+                                                                                                        shader_49(s, t5108, t5113, t5114, t5115, int(0u), int(0u));
                                                                                                         int t5116 = int(uint(l4) + 776u);
                                                                                                         float t5117 = as_type<float>(shader_load_stack(s, uint(l4) + 792u));
                                                                                                         float t5118 = as_type<float>(shader_load_stack(s, uint(l4) + 796u));
                                                                                                         float t5119 = as_type<float>(shader_load_stack(s, uint(l4) + 800u));
                                                                                                         int t5120 = int(uint(l4) + 1500u);
                                                                                                         int t5121 = int(uint(l4) + 1804u);
-                                                                                                        shader_60(s, t5116, t5117, t5118, t5119, t5120, l4, t5121);
+                                                                                                        shader_60(s, t5116, t5117, t5118, t5119, t5120, int(0u), int(0u));
                                                                                                         int t5122 = int(uint(l4) + 760u);
                                                                                                         float t5123 = as_type<float>(shader_load_stack(s, uint(l4) + 776u));
                                                                                                         float t5124 = as_type<float>(shader_load_stack(s, uint(l4) + 780u));
                                                                                                         float t5125 = as_type<float>(shader_load_stack(s, uint(l4) + 784u));
-                                                                                                        shader_44(s, t5122, t5123, t5124, t5125, l25, l4, l4);
+                                                                                                        shader_44(s, t5122, t5123, t5124, t5125, l25, int(0u), int(0u));
                                                                                                         float t5126 = as_type<float>(shader_load_stack(s, uint(l4) + 772u));
                                                                                                         l25 = t5126;
                                                                                                         float t5127 = as_type<float>(shader_load_stack(s, uint(l4) + 768u));
@@ -22684,20 +22684,20 @@
                                                                                                     float t5170 = as_type<float>(l0);
                                                                                                     float t5171 = as_type<float>(l1);
                                                                                                     float t5172 = as_type<float>(l17);
-                                                                                                    shader_49(s, t5169, t5170, t5171, t5172, l4, l4);
+                                                                                                    shader_49(s, t5169, t5170, t5171, t5172, int(0u), int(0u));
                                                                                                     int t5173 = int(uint(l4) + 728u);
                                                                                                     float t5174 = as_type<float>(shader_load_stack(s, uint(l4) + 744u));
                                                                                                     float t5175 = as_type<float>(shader_load_stack(s, uint(l4) + 748u));
                                                                                                     float t5176 = as_type<float>(shader_load_stack(s, uint(l4) + 752u));
                                                                                                     float t5177 = as_type<float>(l19);
-                                                                                                    shader_44(s, t5173, t5174, t5175, t5176, t5177, l4, l4);
+                                                                                                    shader_44(s, t5173, t5174, t5175, t5176, t5177, int(0u), int(0u));
                                                                                                     int t5178 = int(uint(l4) + 712u);
                                                                                                     float t5179 = l36 / l27;
                                                                                                     float t5180 = as_type<float>(shader_load_stack(s, uint(l4) + 728u));
                                                                                                     float t5181 = as_type<float>(shader_load_stack(s, uint(l4) + 732u));
                                                                                                     float t5182 = as_type<float>(shader_load_stack(s, uint(l4) + 736u));
                                                                                                     float t5183 = as_type<float>(shader_load_stack(s, uint(l4) + 740u));
-                                                                                                    shader_45(s, t5178, l42, l43, l44, l25, int(3u), int(0u), t5179, t5180, t5181, t5182, t5183, l4, l4);
+                                                                                                    shader_45(s, t5178, l42, l43, l44, l25, int(3u), int(0u), t5179, t5180, t5181, t5182, t5183, int(0u), int(0u));
                                                                                                     float t5184 = as_type<float>(shader_load_stack(s, uint(l4) + 724u));
                                                                                                     l25 = t5184;
                                                                                                     float t5185 = as_type<float>(shader_load_stack(s, uint(l4) + 720u));
@@ -22849,16 +22849,16 @@
                                                                                                     if (target != 0u) {
                                                                                                         break;
                                                                                                     }
-                                                                                                    float t5223 = shader_34(s, l199, as_type<float>(0u), l4, l4);
-                                                                                                    float t5224 = shader_37(s, t5223, as_type<float>(1065353216u), l4, l4);
+                                                                                                    float t5223 = shader_34(s, l199, as_type<float>(0u), int(0u), int(0u));
+                                                                                                    float t5224 = shader_37(s, t5223, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                     l27 = t5224;
                                                                                                     int t5225 = int(uint(l4) + 88u);
-                                                                                                    shader_49(s, t5225, l202, l201, l200, l4, l4);
+                                                                                                    shader_49(s, t5225, l202, l201, l200, int(0u), int(0u));
                                                                                                     int t5226 = int(uint(l4) + 72u);
                                                                                                     float t5227 = as_type<float>(shader_load_stack(s, uint(l4) + 88u));
                                                                                                     float t5228 = as_type<float>(shader_load_stack(s, uint(l4) + 92u));
                                                                                                     float t5229 = as_type<float>(shader_load_stack(s, uint(l4) + 96u));
-                                                                                                    shader_44(s, t5226, t5227, t5228, t5229, l199, l4, l4);
+                                                                                                    shader_44(s, t5226, t5227, t5228, t5229, l199, int(0u), int(0u));
                                                                                                     int t5230 = int(uint(l4) + 56u);
                                                                                                     float t5231 = as_type<float>(shader_load_stack(s, uint(l4) + 72u));
                                                                                                     l36 = t5231;
@@ -22881,7 +22881,7 @@
                                                                                                     l36 = t5243;
                                                                                                     int t5244 = int(l27 < l36);
                                                                                                     float t5245 = (t5244 != 0u) ? l27 : l36;
-                                                                                                    shader_44(s, t5230, t5235, t5240, t5245, l27, l4, l4);
+                                                                                                    shader_44(s, t5230, t5235, t5240, t5245, l27, int(0u), int(0u));
                                                                                                     float t5246 = as_type<float>(shader_load_stack(s, uint(l4) + 68u));
                                                                                                     l27 = t5246;
                                                                                                     float t5247 = as_type<float>(shader_load_stack(s, uint(l4) + 64u));
@@ -22914,16 +22914,16 @@
                                                                                                 if (target != 0u) {
                                                                                                     break;
                                                                                                 }
-                                                                                                float t5256 = shader_34(s, l199, as_type<float>(0u), l4, l4);
-                                                                                                float t5257 = shader_37(s, t5256, as_type<float>(1065353216u), l4, l4);
+                                                                                                float t5256 = shader_34(s, l199, as_type<float>(0u), int(0u), int(0u));
+                                                                                                float t5257 = shader_37(s, t5256, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                 l27 = t5257;
                                                                                                 int t5258 = int(uint(l4) + 136u);
-                                                                                                shader_49(s, t5258, l202, l201, l200, l4, l4);
+                                                                                                shader_49(s, t5258, l202, l201, l200, int(0u), int(0u));
                                                                                                 int t5259 = int(uint(l4) + 120u);
                                                                                                 float t5260 = as_type<float>(shader_load_stack(s, uint(l4) + 136u));
                                                                                                 float t5261 = as_type<float>(shader_load_stack(s, uint(l4) + 140u));
                                                                                                 float t5262 = as_type<float>(shader_load_stack(s, uint(l4) + 144u));
-                                                                                                shader_44(s, t5259, t5260, t5261, t5262, l199, l4, l4);
+                                                                                                shader_44(s, t5259, t5260, t5261, t5262, l199, int(0u), int(0u));
                                                                                                 int t5263 = int(uint(l4) + 104u);
                                                                                                 float t5264 = as_type<float>(shader_load_stack(s, uint(l4) + 120u));
                                                                                                 l36 = t5264;
@@ -22946,7 +22946,7 @@
                                                                                                 l36 = t5276;
                                                                                                 int t5277 = int(l27 < l36);
                                                                                                 float t5278 = (t5277 != 0u) ? l27 : l36;
-                                                                                                shader_44(s, t5263, t5268, t5273, t5278, l27, l4, l4);
+                                                                                                shader_44(s, t5263, t5268, t5273, t5278, l27, int(0u), int(0u));
                                                                                                 float t5279 = as_type<float>(shader_load_stack(s, uint(l4) + 116u));
                                                                                                 l27 = t5279;
                                                                                                 float t5280 = as_type<float>(shader_load_stack(s, uint(l4) + 112u));
@@ -22989,16 +22989,16 @@
                                                                                             if (target != 0u) {
                                                                                                 break;
                                                                                             }
-                                                                                            float t5291 = shader_34(s, l128, as_type<float>(0u), l4, l4);
-                                                                                            float t5292 = shader_37(s, t5291, as_type<float>(1065353216u), l4, l4);
+                                                                                            float t5291 = shader_34(s, l128, as_type<float>(0u), int(0u), int(0u));
+                                                                                            float t5292 = shader_37(s, t5291, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                             l27 = t5292;
                                                                                             int t5293 = int(uint(l4) + 264u);
-                                                                                            shader_49(s, t5293, l131, l130, l129, l4, l4);
+                                                                                            shader_49(s, t5293, l131, l130, l129, int(0u), int(0u));
                                                                                             int t5294 = int(uint(l4) + 248u);
                                                                                             float t5295 = as_type<float>(shader_load_stack(s, uint(l4) + 264u));
                                                                                             float t5296 = as_type<float>(shader_load_stack(s, uint(l4) + 268u));
                                                                                             float t5297 = as_type<float>(shader_load_stack(s, uint(l4) + 272u));
-                                                                                            shader_44(s, t5294, t5295, t5296, t5297, l128, l4, l4);
+                                                                                            shader_44(s, t5294, t5295, t5296, t5297, l128, int(0u), int(0u));
                                                                                             int t5298 = int(uint(l4) + 232u);
                                                                                             float t5299 = as_type<float>(shader_load_stack(s, uint(l4) + 248u));
                                                                                             l36 = t5299;
@@ -23021,7 +23021,7 @@
                                                                                             l36 = t5311;
                                                                                             int t5312 = int(l27 < l36);
                                                                                             float t5313 = (t5312 != 0u) ? l27 : l36;
-                                                                                            shader_44(s, t5298, t5303, t5308, t5313, l27, l4, l4);
+                                                                                            shader_44(s, t5298, t5303, t5308, t5313, l27, int(0u), int(0u));
                                                                                             float t5314 = as_type<float>(shader_load_stack(s, uint(l4) + 244u));
                                                                                             l27 = t5314;
                                                                                             float t5315 = as_type<float>(shader_load_stack(s, uint(l4) + 240u));
@@ -23059,16 +23059,16 @@
                                                                                         if (target != 0u) {
                                                                                             break;
                                                                                         }
-                                                                                        float t5325 = shader_34(s, l199, as_type<float>(0u), l4, l4);
-                                                                                        float t5326 = shader_37(s, t5325, as_type<float>(1065353216u), l4, l4);
+                                                                                        float t5325 = shader_34(s, l199, as_type<float>(0u), int(0u), int(0u));
+                                                                                        float t5326 = shader_37(s, t5325, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                         l27 = t5326;
                                                                                         int t5327 = int(uint(l4) + 216u);
-                                                                                        shader_49(s, t5327, l202, l201, l200, l4, l4);
+                                                                                        shader_49(s, t5327, l202, l201, l200, int(0u), int(0u));
                                                                                         int t5328 = int(uint(l4) + 200u);
                                                                                         float t5329 = as_type<float>(shader_load_stack(s, uint(l4) + 216u));
                                                                                         float t5330 = as_type<float>(shader_load_stack(s, uint(l4) + 220u));
                                                                                         float t5331 = as_type<float>(shader_load_stack(s, uint(l4) + 224u));
-                                                                                        shader_44(s, t5328, t5329, t5330, t5331, l199, l4, l4);
+                                                                                        shader_44(s, t5328, t5329, t5330, t5331, l199, int(0u), int(0u));
                                                                                         int t5332 = int(uint(l4) + 184u);
                                                                                         float t5333 = as_type<float>(shader_load_stack(s, uint(l4) + 200u));
                                                                                         l36 = t5333;
@@ -23091,7 +23091,7 @@
                                                                                         l36 = t5345;
                                                                                         int t5346 = int(l27 < l36);
                                                                                         float t5347 = (t5346 != 0u) ? l27 : l36;
-                                                                                        shader_44(s, t5332, t5337, t5342, t5347, l27, l4, l4);
+                                                                                        shader_44(s, t5332, t5337, t5342, t5347, l27, int(0u), int(0u));
                                                                                         float t5348 = as_type<float>(shader_load_stack(s, uint(l4) + 192u));
                                                                                         l27 = t5348;
                                                                                         float t5349 = as_type<float>(shader_load_stack(s, uint(l4) + 188u));
@@ -23169,16 +23169,16 @@
                                                                                         if (target != 0u) {
                                                                                             break;
                                                                                         }
-                                                                                        float t5382 = shader_34(s, l128, as_type<float>(0u), l4, l4);
-                                                                                        float t5383 = shader_37(s, t5382, as_type<float>(1065353216u), l4, l4);
+                                                                                        float t5382 = shader_34(s, l128, as_type<float>(0u), int(0u), int(0u));
+                                                                                        float t5383 = shader_37(s, t5382, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                         l27 = t5383;
                                                                                         int t5384 = int(uint(l4) + 696u);
-                                                                                        shader_49(s, t5384, l131, l130, l129, l4, l4);
+                                                                                        shader_49(s, t5384, l131, l130, l129, int(0u), int(0u));
                                                                                         int t5385 = int(uint(l4) + 680u);
                                                                                         float t5386 = as_type<float>(shader_load_stack(s, uint(l4) + 696u));
                                                                                         float t5387 = as_type<float>(shader_load_stack(s, uint(l4) + 700u));
                                                                                         float t5388 = as_type<float>(shader_load_stack(s, uint(l4) + 704u));
-                                                                                        shader_44(s, t5385, t5386, t5387, t5388, l128, l4, l4);
+                                                                                        shader_44(s, t5385, t5386, t5387, t5388, l128, int(0u), int(0u));
                                                                                         int t5389 = int(uint(l4) + 664u);
                                                                                         float t5390 = as_type<float>(shader_load_stack(s, uint(l4) + 680u));
                                                                                         l36 = t5390;
@@ -23201,7 +23201,7 @@
                                                                                         l36 = t5402;
                                                                                         int t5403 = int(l27 < l36);
                                                                                         float t5404 = (t5403 != 0u) ? l27 : l36;
-                                                                                        shader_44(s, t5389, t5394, t5399, t5404, l27, l4, l4);
+                                                                                        shader_44(s, t5389, t5394, t5399, t5404, l27, int(0u), int(0u));
                                                                                         float t5405 = as_type<float>(shader_load_stack(s, uint(l4) + 676u));
                                                                                         l27 = t5405;
                                                                                         float t5406 = as_type<float>(shader_load_stack(s, uint(l4) + 672u));
@@ -23239,7 +23239,7 @@
                                                                                             target = 131u;
                                                                                             break;
                                                                                         }
-                                                                                        float t5420 = shader_37(s, l27, as_type<float>(1115684864u), l4, l4);
+                                                                                        float t5420 = shader_37(s, l27, as_type<float>(1115684864u), int(0u), int(0u));
                                                                                         float t5421 = ceil(t5420);
                                                                                         l27 = t5421;
                                                                                         int t5422 = int(l27);
@@ -23249,8 +23249,8 @@
                                                                                         int t5426 = int(t5425 < as_type<float>(1317011456u));
                                                                                         int t5427 = (t5426 != 0u) ? t5422 : t5424;
                                                                                         int t5428 = int(uint(t5427) + 2u);
-                                                                                        int t5429 = shader_35(s, t5428, int(3u), l4, l4);
-                                                                                        int t5430 = shader_38(s, t5429, int(32u), l4, l4);
+                                                                                        int t5429 = shader_35(s, t5428, int(3u), int(0u), int(0u));
+                                                                                        int t5430 = shader_38(s, t5429, int(32u), int(0u), int(0u));
                                                                                         l0 = t5430;
                                                                                         int t5431 = int(l0 <= int(1u));
                                                                                         if (t5431 != 0u) {
@@ -23362,8 +23362,8 @@
                                                                                                 break;
                                                                                             }
                                                                                             do {
-                                                                                                float t5447 = shader_34(s, l185, l207, l4, l4);
-                                                                                                float t5448 = shader_34(s, l137, t5447, l4, l4);
+                                                                                                float t5447 = shader_34(s, l185, l207, int(0u), int(0u));
+                                                                                                float t5448 = shader_34(s, l137, t5447, int(0u), int(0u));
                                                                                                 l27 = t5448;
                                                                                                 int t5449 = int(l27 > as_type<float>(0u));
                                                                                                 int t5450 = int(t5449 == 0u);
@@ -23751,7 +23751,7 @@
                                                                                                                 long t5578 = long(ulong(t5576) ^ ulong(t5577));
                                                                                                                 float t5579 = float(t5578);
                                                                                                                 float t5580 = t5579 + as_type<float>(1056964608u);
-                                                                                                                float t5581 = shader_34(s, l140, t5580, l4, l4);
+                                                                                                                float t5581 = shader_34(s, l140, t5580, int(0u), int(0u));
                                                                                                                 int t5582 = int(int(l19) >> 31u);
                                                                                                                 l1 = t5582;
                                                                                                                 int t5583 = int(uint(l19) ^ uint(l1));
@@ -23760,7 +23760,7 @@
                                                                                                                 long t5586 = long(ulong(t5584) ^ ulong(t5585));
                                                                                                                 float t5587 = float(t5586);
                                                                                                                 float t5588 = t5587 + as_type<float>(3204448256u);
-                                                                                                                float t5589 = shader_37(s, t5581, t5588, l4, l4);
+                                                                                                                float t5589 = shader_37(s, t5581, t5588, int(0u), int(0u));
                                                                                                                 l25 = t5589;
                                                                                                                 int t5590 = int(int(l17) >> 31u);
                                                                                                                 l1 = t5590;
@@ -23770,7 +23770,7 @@
                                                                                                                 long t5594 = long(ulong(t5592) ^ ulong(t5593));
                                                                                                                 float t5595 = float(t5594);
                                                                                                                 float t5596 = t5595 + as_type<float>(1056964608u);
-                                                                                                                float t5597 = shader_34(s, l139, t5596, l4, l4);
+                                                                                                                float t5597 = shader_34(s, l139, t5596, int(0u), int(0u));
                                                                                                                 int t5598 = int(int(l32) >> 31u);
                                                                                                                 l1 = t5598;
                                                                                                                 int t5599 = int(uint(l32) ^ uint(l1));
@@ -23779,7 +23779,7 @@
                                                                                                                 long t5602 = long(ulong(t5600) ^ ulong(t5601));
                                                                                                                 float t5603 = float(t5602);
                                                                                                                 float t5604 = t5603 + as_type<float>(3204448256u);
-                                                                                                                float t5605 = shader_37(s, t5597, t5604, l4, l4);
+                                                                                                                float t5605 = shader_37(s, t5597, t5604, int(0u), int(0u));
                                                                                                                 l42 = t5605;
                                                                                                                 do {
                                                                                                                     int t5606 = int(l0 >= int(1u));
@@ -23821,9 +23821,9 @@
                                                                                                                 l36 = t5620;
                                                                                                                 float t5621 = t5614 / l36;
                                                                                                                 float t5622 = t5621 + as_type<float>(3204448256u);
-                                                                                                                float t5623 = shader_34(s, t5622, as_type<float>(3212836864u), l4, l4);
+                                                                                                                float t5623 = shader_34(s, t5622, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                                                 float t5624 = float(uint(l0));
-                                                                                                                float t5625 = shader_37(s, t5623, t5624, l4, l4);
+                                                                                                                float t5625 = shader_37(s, t5623, t5624, int(0u), int(0u));
                                                                                                                 l27 = t5625;
                                                                                                                 int t5626 = int(int(l33) >> 31u);
                                                                                                                 l1 = t5626;
@@ -23835,9 +23835,9 @@
                                                                                                                 float t5632 = l42 - t5631;
                                                                                                                 float t5633 = t5632 / l36;
                                                                                                                 float t5634 = t5633 + as_type<float>(3204448256u);
-                                                                                                                float t5635 = shader_34(s, t5634, as_type<float>(3212836864u), l4, l4);
+                                                                                                                float t5635 = shader_34(s, t5634, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                                                 float t5636 = float(uint(l30));
-                                                                                                                float t5637 = shader_37(s, t5635, t5636, l4, l4);
+                                                                                                                float t5637 = shader_37(s, t5635, t5636, int(0u), int(0u));
                                                                                                                 l37 = t5637;
                                                                                                                 int t5638 = int(uint(l4) + 1500u);
                                                                                                                 float t5639 = floor(l27);
@@ -23847,7 +23847,7 @@
                                                                                                                 l38 = t5641;
                                                                                                                 int t5642 = int(l38 >= as_type<float>(3464495104u));
                                                                                                                 float t5643 = (t5642 != 0u) ? l38 : as_type<float>(3464495104u);
-                                                                                                                int t5644 = shader_118(s, t5638, t5643, l4, l4);
+                                                                                                                int t5644 = shader_118(s, t5638, t5643, int(0u), int(0u));
                                                                                                                 int t5645 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                                                 int t5646 = int(t5645 == int(1u));
                                                                                                                 if (t5646 != 0u) {
@@ -23864,7 +23864,7 @@
                                                                                                                 l25 = t5651;
                                                                                                                 int t5652 = int(l25 >= as_type<float>(3464495104u));
                                                                                                                 float t5653 = (t5652 != 0u) ? l25 : as_type<float>(3464495104u);
-                                                                                                                int t5654 = shader_118(s, t5648, t5653, l4, l4);
+                                                                                                                int t5654 = shader_118(s, t5648, t5653, int(0u), int(0u));
                                                                                                                 do {
                                                                                                                     int t5655 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                                                     int t5656 = int(t5655 == int(1u));
@@ -24854,13 +24854,13 @@
                                                                             }
                                                                             float t5850 = l140 - l60;
                                                                             float t5851 = t5850 + as_type<float>(3204448256u);
-                                                                            float t5852 = shader_34(s, t5851, as_type<float>(3212836864u), l4, l4);
-                                                                            float t5853 = shader_37(s, t5852, l67, l4, l4);
+                                                                            float t5852 = shader_34(s, t5851, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                            float t5853 = shader_37(s, t5852, l67, int(0u), int(0u));
                                                                             l25 = t5853;
                                                                             float t5854 = l139 - l61;
                                                                             float t5855 = t5854 + as_type<float>(3204448256u);
-                                                                            float t5856 = shader_34(s, t5855, as_type<float>(3212836864u), l4, l4);
-                                                                            float t5857 = shader_37(s, t5856, l66, l4, l4);
+                                                                            float t5856 = shader_34(s, t5855, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                            float t5857 = shader_37(s, t5856, l66, int(0u), int(0u));
                                                                             l43 = t5857;
                                                                             int t5858 = int(uint(l4) + 1500u);
                                                                             float t5859 = floor(l25);
@@ -24870,7 +24870,7 @@
                                                                             l44 = t5861;
                                                                             int t5862 = int(l44 >= as_type<float>(3464495104u));
                                                                             float t5863 = (t5862 != 0u) ? l44 : as_type<float>(3464495104u);
-                                                                            int t5864 = shader_118(s, t5858, t5863, l4, l4);
+                                                                            int t5864 = shader_118(s, t5858, t5863, int(0u), int(0u));
                                                                             int t5865 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                             int t5866 = int(t5865 == int(1u));
                                                                             if (t5866 != 0u) {
@@ -24887,7 +24887,7 @@
                                                                             l78 = t5871;
                                                                             int t5872 = int(l78 >= as_type<float>(3464495104u));
                                                                             float t5873 = (t5872 != 0u) ? l78 : as_type<float>(3464495104u);
-                                                                            int t5874 = shader_118(s, t5868, t5873, l4, l4);
+                                                                            int t5874 = shader_118(s, t5868, t5873, int(0u), int(0u));
                                                                             int t5875 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                             int t5876 = int(t5875 == int(1u));
                                                                             if (t5876 != 0u) {
@@ -25188,7 +25188,7 @@
                                                                         if (target != 0u) {
                                                                             break;
                                                                         }
-                                                                        float t6015 = shader_34(s, l85, as_type<float>(0u), l4, l4);
+                                                                        float t6015 = shader_34(s, l85, as_type<float>(0u), int(0u), int(0u));
                                                                         l78 = t6015;
                                                                         float t6016 = l27 - l44;
                                                                         float t6017 = l78 * t6016;
@@ -25254,9 +25254,9 @@
                                                                         float t6041 = t6039 + t6040;
                                                                         float t6042 = l38 * as_type<float>(1033100696u);
                                                                         float t6043 = t6041 + t6042;
-                                                                        float t6044 = shader_34(s, l27, as_type<float>(0u), l4, l4);
+                                                                        float t6044 = shader_34(s, l27, as_type<float>(0u), int(0u), int(0u));
                                                                         int t6045 = int(uint(l4) + 1804u);
-                                                                        shader_61(s, t6038, l36, l37, l38, l44, l42, l25, l43, t6043, t6044, l4, t6045);
+                                                                        shader_61(s, t6038, l36, l37, l38, l44, l42, as_type<float>(0u), as_type<float>(0u), t6043, t6044, int(0u), int(0u));
                                                                         float t6046 = as_type<float>(shader_load_stack(s, uint(l4) + 608u));
                                                                         l38 = t6046;
                                                                         float t6047 = as_type<float>(shader_load_stack(s, uint(l4) + 604u));
@@ -25320,7 +25320,7 @@
                                                                             l78 = t6069;
                                                                             float t6070 = l78 * as_type<float>(1028831497u);
                                                                             float t6071 = t6064 + t6070;
-                                                                            float t6072 = shader_34(s, t6071, as_type<float>(0u), l4, l4);
+                                                                            float t6072 = shader_34(s, t6071, as_type<float>(0u), int(0u), int(0u));
                                                                             float t6073 = pow(t6072, as_type<float>(1051372203u));
                                                                             l97 = t6073;
                                                                             float t6074 = l97 * as_type<float>(1020540084u);
@@ -25329,7 +25329,7 @@
                                                                             float t6077 = t6075 + t6076;
                                                                             float t6078 = l78 * as_type<float>(1037824752u);
                                                                             float t6079 = t6077 + t6078;
-                                                                            float t6080 = shader_34(s, t6079, as_type<float>(0u), l4, l4);
+                                                                            float t6080 = shader_34(s, t6079, as_type<float>(0u), int(0u), int(0u));
                                                                             float t6081 = pow(t6080, as_type<float>(1051372203u));
                                                                             l98 = t6081;
                                                                             float t6082 = l98 * as_type<float>(1061708731u);
@@ -25339,7 +25339,7 @@
                                                                             float t6086 = t6084 + t6085;
                                                                             float t6087 = l78 * as_type<float>(1059145289u);
                                                                             float t6088 = t6086 + t6087;
-                                                                            float t6089 = shader_34(s, t6088, as_type<float>(0u), l4, l4);
+                                                                            float t6089 = shader_34(s, t6088, as_type<float>(0u), int(0u), int(0u));
                                                                             float t6090 = pow(t6089, as_type<float>(1051372203u));
                                                                             l42 = t6090;
                                                                             float t6091 = l42 * as_type<float>(3209626976u);
@@ -25379,22 +25379,22 @@
                                                                         int t6110 = int(uint(l4) + 1800u);
                                                                         float t6111 = l43 * l25;
                                                                         float t6112 = l42 + t6111;
-                                                                        float t6113 = shader_75(s, t6109, t6110, t6112, l44, l78, l4, l4);
+                                                                        float t6113 = shader_75(s, t6109, t6110, t6112, l44, l78, int(0u), int(0u));
                                                                         float t6114 = as_type<float>(shader_load_stack(s, uint(l4) + 1244u));
                                                                         float t6115 = as_type<float>(shader_load_stack(s, uint(l4) + 1800u));
-                                                                        shader_49(s, t6108, t6113, t6114, t6115, l4, l4);
+                                                                        shader_49(s, t6108, t6113, t6114, t6115, int(0u), int(0u));
                                                                         int t6116 = int(uint(l4) + 568u);
                                                                         float t6117 = as_type<float>(shader_load_stack(s, uint(l4) + 584u));
                                                                         float t6118 = as_type<float>(shader_load_stack(s, uint(l4) + 588u));
                                                                         float t6119 = as_type<float>(shader_load_stack(s, uint(l4) + 592u));
                                                                         int t6120 = int(uint(l4) + 1500u);
                                                                         int t6121 = int(uint(l4) + 1804u);
-                                                                        shader_60(s, t6116, t6117, t6118, t6119, t6120, l4, t6121);
+                                                                        shader_60(s, t6116, t6117, t6118, t6119, t6120, int(0u), int(0u));
                                                                         int t6122 = int(uint(l4) + 552u);
                                                                         float t6123 = as_type<float>(shader_load_stack(s, uint(l4) + 568u));
                                                                         float t6124 = as_type<float>(shader_load_stack(s, uint(l4) + 572u));
                                                                         float t6125 = as_type<float>(shader_load_stack(s, uint(l4) + 576u));
-                                                                        shader_44(s, t6122, t6123, t6124, t6125, l27, l4, l4);
+                                                                        shader_44(s, t6122, t6123, t6124, t6125, l27, int(0u), int(0u));
                                                                         float t6126 = as_type<float>(shader_load_stack(s, uint(l4) + 564u));
                                                                         l27 = t6126;
                                                                         float t6127 = as_type<float>(shader_load_stack(s, uint(l4) + 560u));
@@ -25415,12 +25415,12 @@
                                                                             break;
                                                                         }
                                                                         int t6132 = int(uint(l4) + 536u);
-                                                                        shader_49(s, t6132, l127, l126, l125, l4, l4);
+                                                                        shader_49(s, t6132, l127, l126, l125, int(0u), int(0u));
                                                                         int t6133 = int(uint(l4) + 520u);
                                                                         float t6134 = as_type<float>(shader_load_stack(s, uint(l4) + 536u));
                                                                         float t6135 = as_type<float>(shader_load_stack(s, uint(l4) + 540u));
                                                                         float t6136 = as_type<float>(shader_load_stack(s, uint(l4) + 544u));
-                                                                        shader_44(s, t6133, t6134, t6135, t6136, l124, l4, l4);
+                                                                        shader_44(s, t6133, t6134, t6135, t6136, l124, int(0u), int(0u));
                                                                         float t6137 = as_type<float>(shader_load_stack(s, uint(l4) + 532u));
                                                                         l25 = t6137;
                                                                         float t6138 = l27 - l25;
@@ -25499,20 +25499,20 @@
                                                                         float t6177 = as_type<float>(l0);
                                                                         float t6178 = as_type<float>(l1);
                                                                         float t6179 = as_type<float>(l17);
-                                                                        shader_49(s, t6176, t6177, t6178, t6179, l4, l4);
+                                                                        shader_49(s, t6176, t6177, t6178, t6179, int(0u), int(0u));
                                                                         int t6180 = int(uint(l4) + 488u);
                                                                         float t6181 = as_type<float>(shader_load_stack(s, uint(l4) + 504u));
                                                                         float t6182 = as_type<float>(shader_load_stack(s, uint(l4) + 508u));
                                                                         float t6183 = as_type<float>(shader_load_stack(s, uint(l4) + 512u));
                                                                         float t6184 = as_type<float>(l19);
-                                                                        shader_44(s, t6180, t6181, t6182, t6183, t6184, l4, l4);
+                                                                        shader_44(s, t6180, t6181, t6182, t6183, t6184, int(0u), int(0u));
                                                                         int t6185 = int(uint(l4) + 472u);
                                                                         float t6186 = l42 / l25;
                                                                         float t6187 = as_type<float>(shader_load_stack(s, uint(l4) + 488u));
                                                                         float t6188 = as_type<float>(shader_load_stack(s, uint(l4) + 492u));
                                                                         float t6189 = as_type<float>(shader_load_stack(s, uint(l4) + 496u));
                                                                         float t6190 = as_type<float>(shader_load_stack(s, uint(l4) + 500u));
-                                                                        shader_45(s, t6185, l36, l37, l38, l27, int(3u), int(0u), t6186, t6187, t6188, t6189, t6190, l4, l4);
+                                                                        shader_45(s, t6185, l36, l37, l38, l27, int(3u), int(0u), t6186, t6187, t6188, t6189, t6190, int(0u), int(0u));
                                                                         float t6191 = as_type<float>(shader_load_stack(s, uint(l4) + 484u));
                                                                         l27 = t6191;
                                                                         float t6192 = as_type<float>(shader_load_stack(s, uint(l4) + 480u));
@@ -25682,7 +25682,7 @@
                                                                             long t6272 = long(ulong(t6270) ^ ulong(t6271));
                                                                             float t6273 = float(t6272);
                                                                             float t6274 = t6273 + as_type<float>(1056964608u);
-                                                                            float t6275 = shader_34(s, l42, t6274, l4, l4);
+                                                                            float t6275 = shader_34(s, l42, t6274, int(0u), int(0u));
                                                                             int t6276 = int(int(l20) >> 31u);
                                                                             l19 = t6276;
                                                                             int t6277 = int(uint(l20) ^ uint(l19));
@@ -25691,7 +25691,7 @@
                                                                             long t6280 = long(ulong(t6278) ^ ulong(t6279));
                                                                             float t6281 = float(t6280);
                                                                             float t6282 = t6281 + as_type<float>(3204448256u);
-                                                                            float t6283 = shader_37(s, t6275, t6282, l4, l4);
+                                                                            float t6283 = shader_37(s, t6275, t6282, int(0u), int(0u));
                                                                             l43 = t6283;
                                                                             int t6284 = int(int(l18) >> 31u);
                                                                             l19 = t6284;
@@ -25701,7 +25701,7 @@
                                                                             long t6288 = long(ulong(t6286) ^ ulong(t6287));
                                                                             float t6289 = float(t6288);
                                                                             float t6290 = t6289 + as_type<float>(1056964608u);
-                                                                            float t6291 = shader_34(s, l25, t6290, l4, l4);
+                                                                            float t6291 = shader_34(s, l25, t6290, int(0u), int(0u));
                                                                             int t6292 = int(int(l23) >> 31u);
                                                                             l19 = t6292;
                                                                             int t6293 = int(uint(l23) ^ uint(l19));
@@ -25710,7 +25710,7 @@
                                                                             long t6296 = long(ulong(t6294) ^ ulong(t6295));
                                                                             float t6297 = float(t6296);
                                                                             float t6298 = t6297 + as_type<float>(3204448256u);
-                                                                            float t6299 = shader_37(s, t6291, t6298, l4, l4);
+                                                                            float t6299 = shader_37(s, t6291, t6298, int(0u), int(0u));
                                                                             l44 = t6299;
                                                                             do {
                                                                                 do {
@@ -25752,9 +25752,9 @@
                                                                                 l36 = t6314;
                                                                                 float t6315 = t6308 / l36;
                                                                                 float t6316 = t6315 + as_type<float>(3204448256u);
-                                                                                float t6317 = shader_34(s, t6316, as_type<float>(3212836864u), l4, l4);
+                                                                                float t6317 = shader_34(s, t6316, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                 float t6318 = float(uint(l17));
-                                                                                float t6319 = shader_37(s, t6317, t6318, l4, l4);
+                                                                                float t6319 = shader_37(s, t6317, t6318, int(0u), int(0u));
                                                                                 l27 = t6319;
                                                                                 int t6320 = int(int(l33) >> 31u);
                                                                                 l19 = t6320;
@@ -25766,9 +25766,9 @@
                                                                                 float t6326 = l44 - t6325;
                                                                                 float t6327 = t6326 / l36;
                                                                                 float t6328 = t6327 + as_type<float>(3204448256u);
-                                                                                float t6329 = shader_34(s, t6328, as_type<float>(3212836864u), l4, l4);
+                                                                                float t6329 = shader_34(s, t6328, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                 float t6330 = float(uint(l32));
-                                                                                float t6331 = shader_37(s, t6329, t6330, l4, l4);
+                                                                                float t6331 = shader_37(s, t6329, t6330, int(0u), int(0u));
                                                                                 l37 = t6331;
                                                                                 int t6332 = int(uint(l4) + 1500u);
                                                                                 float t6333 = floor(l27);
@@ -25778,7 +25778,7 @@
                                                                                 l38 = t6335;
                                                                                 int t6336 = int(l38 >= as_type<float>(3464495104u));
                                                                                 float t6337 = (t6336 != 0u) ? l38 : as_type<float>(3464495104u);
-                                                                                int t6338 = shader_118(s, t6332, t6337, l4, l4);
+                                                                                int t6338 = shader_118(s, t6332, t6337, int(0u), int(0u));
                                                                                 do {
                                                                                     do {
                                                                                         do {
@@ -25802,7 +25802,7 @@
                                                                                                                 l43 = t6345;
                                                                                                                 int t6346 = int(l43 >= as_type<float>(3464495104u));
                                                                                                                 float t6347 = (t6346 != 0u) ? l43 : as_type<float>(3464495104u);
-                                                                                                                int t6348 = shader_118(s, t6342, t6347, l4, l4);
+                                                                                                                int t6348 = shader_118(s, t6342, t6347, int(0u), int(0u));
                                                                                                                 do {
                                                                                                                     int t6349 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                                                     int t6350 = int(t6349 == int(1u));
@@ -26774,13 +26774,13 @@
                                                                                 }
                                                                                 float t6542 = l42 - l60;
                                                                                 float t6543 = t6542 + as_type<float>(3204448256u);
-                                                                                float t6544 = shader_34(s, t6543, as_type<float>(3212836864u), l4, l4);
-                                                                                float t6545 = shader_37(s, t6544, l67, l4, l4);
+                                                                                float t6544 = shader_34(s, t6543, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                float t6545 = shader_37(s, t6544, l67, int(0u), int(0u));
                                                                                 l42 = t6545;
                                                                                 float t6546 = l25 - l61;
                                                                                 float t6547 = t6546 + as_type<float>(3204448256u);
-                                                                                float t6548 = shader_34(s, t6547, as_type<float>(3212836864u), l4, l4);
-                                                                                float t6549 = shader_37(s, t6548, l66, l4, l4);
+                                                                                float t6548 = shader_34(s, t6547, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                float t6549 = shader_37(s, t6548, l66, int(0u), int(0u));
                                                                                 l43 = t6549;
                                                                                 int t6550 = int(uint(l4) + 1500u);
                                                                                 float t6551 = floor(l42);
@@ -26790,7 +26790,7 @@
                                                                                 l44 = t6553;
                                                                                 int t6554 = int(l44 >= as_type<float>(3464495104u));
                                                                                 float t6555 = (t6554 != 0u) ? l44 : as_type<float>(3464495104u);
-                                                                                int t6556 = shader_118(s, t6550, t6555, l4, l4);
+                                                                                int t6556 = shader_118(s, t6550, t6555, int(0u), int(0u));
                                                                                 int t6557 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                 int t6558 = int(t6557 == int(1u));
                                                                                 if (t6558 != 0u) {
@@ -26807,7 +26807,7 @@
                                                                                 l78 = t6563;
                                                                                 int t6564 = int(l78 >= as_type<float>(3464495104u));
                                                                                 float t6565 = (t6564 != 0u) ? l78 : as_type<float>(3464495104u);
-                                                                                int t6566 = shader_118(s, t6560, t6565, l4, l4);
+                                                                                int t6566 = shader_118(s, t6560, t6565, int(0u), int(0u));
                                                                                 int t6567 = int(shader_load_byte(s, uint(l4) + 1504u));
                                                                                 int t6568 = int(t6567 == int(1u));
                                                                                 if (t6568 != 0u) {
@@ -27108,7 +27108,7 @@
                                                                             if (target != 0u) {
                                                                                 break;
                                                                             }
-                                                                            float t6707 = shader_34(s, l85, as_type<float>(0u), l4, l4);
+                                                                            float t6707 = shader_34(s, l85, as_type<float>(0u), int(0u), int(0u));
                                                                             l25 = t6707;
                                                                             float t6708 = l27 - l97;
                                                                             float t6709 = l25 * t6708;
@@ -27171,9 +27171,9 @@
                                                                             float t6733 = t6731 + t6732;
                                                                             float t6734 = l38 * as_type<float>(1033100696u);
                                                                             float t6735 = t6733 + t6734;
-                                                                            float t6736 = shader_34(s, l27, as_type<float>(0u), l4, l4);
+                                                                            float t6736 = shader_34(s, l27, as_type<float>(0u), int(0u), int(0u));
                                                                             int t6737 = int(uint(l4) + 1804u);
-                                                                            shader_61(s, t6730, l36, l37, l38, l44, l42, l25, l43, t6735, t6736, l4, t6737);
+                                                                            shader_61(s, t6730, l36, l37, l38, l44, l42, as_type<float>(0u), as_type<float>(0u), t6735, t6736, int(0u), int(0u));
                                                                             float t6738 = as_type<float>(shader_load_stack(s, uint(l4) + 464u));
                                                                             l38 = t6738;
                                                                             float t6739 = as_type<float>(shader_load_stack(s, uint(l4) + 460u));
@@ -27237,7 +27237,7 @@
                                                                                 l78 = t6761;
                                                                                 float t6762 = l78 * as_type<float>(1028831497u);
                                                                                 float t6763 = t6756 + t6762;
-                                                                                float t6764 = shader_34(s, t6763, as_type<float>(0u), l4, l4);
+                                                                                float t6764 = shader_34(s, t6763, as_type<float>(0u), int(0u), int(0u));
                                                                                 float t6765 = pow(t6764, as_type<float>(1051372203u));
                                                                                 l97 = t6765;
                                                                                 float t6766 = l97 * as_type<float>(1020540084u);
@@ -27246,7 +27246,7 @@
                                                                                 float t6769 = t6767 + t6768;
                                                                                 float t6770 = l78 * as_type<float>(1037824752u);
                                                                                 float t6771 = t6769 + t6770;
-                                                                                float t6772 = shader_34(s, t6771, as_type<float>(0u), l4, l4);
+                                                                                float t6772 = shader_34(s, t6771, as_type<float>(0u), int(0u), int(0u));
                                                                                 float t6773 = pow(t6772, as_type<float>(1051372203u));
                                                                                 l221 = t6773;
                                                                                 float t6774 = l221 * as_type<float>(1061708731u);
@@ -27256,7 +27256,7 @@
                                                                                 float t6778 = t6776 + t6777;
                                                                                 float t6779 = l78 * as_type<float>(1059145289u);
                                                                                 float t6780 = t6778 + t6779;
-                                                                                float t6781 = shader_34(s, t6780, as_type<float>(0u), l4, l4);
+                                                                                float t6781 = shader_34(s, t6780, as_type<float>(0u), int(0u), int(0u));
                                                                                 float t6782 = pow(t6781, as_type<float>(1051372203u));
                                                                                 l42 = t6782;
                                                                                 float t6783 = l42 * as_type<float>(3209626976u);
@@ -27296,22 +27296,22 @@
                                                                             int t6802 = int(uint(l4) + 1800u);
                                                                             float t6803 = l43 * l25;
                                                                             float t6804 = l42 + t6803;
-                                                                            float t6805 = shader_75(s, t6801, t6802, t6804, l44, l78, l4, l4);
+                                                                            float t6805 = shader_75(s, t6801, t6802, t6804, l44, l78, int(0u), int(0u));
                                                                             float t6806 = as_type<float>(shader_load_stack(s, uint(l4) + 1244u));
                                                                             float t6807 = as_type<float>(shader_load_stack(s, uint(l4) + 1800u));
-                                                                            shader_49(s, t6800, t6805, t6806, t6807, l4, l4);
+                                                                            shader_49(s, t6800, t6805, t6806, t6807, int(0u), int(0u));
                                                                             int t6808 = int(uint(l4) + 424u);
                                                                             float t6809 = as_type<float>(shader_load_stack(s, uint(l4) + 440u));
                                                                             float t6810 = as_type<float>(shader_load_stack(s, uint(l4) + 444u));
                                                                             float t6811 = as_type<float>(shader_load_stack(s, uint(l4) + 448u));
                                                                             int t6812 = int(uint(l4) + 1500u);
                                                                             int t6813 = int(uint(l4) + 1804u);
-                                                                            shader_60(s, t6808, t6809, t6810, t6811, t6812, l4, t6813);
+                                                                            shader_60(s, t6808, t6809, t6810, t6811, t6812, int(0u), int(0u));
                                                                             int t6814 = int(uint(l4) + 408u);
                                                                             float t6815 = as_type<float>(shader_load_stack(s, uint(l4) + 424u));
                                                                             float t6816 = as_type<float>(shader_load_stack(s, uint(l4) + 428u));
                                                                             float t6817 = as_type<float>(shader_load_stack(s, uint(l4) + 432u));
-                                                                            shader_44(s, t6814, t6815, t6816, t6817, l27, l4, l4);
+                                                                            shader_44(s, t6814, t6815, t6816, t6817, l27, int(0u), int(0u));
                                                                             float t6818 = as_type<float>(shader_load_stack(s, uint(l4) + 420u));
                                                                             l27 = t6818;
                                                                             float t6819 = as_type<float>(shader_load_stack(s, uint(l4) + 416u));
@@ -27330,12 +27330,12 @@
                                                                                 break;
                                                                             }
                                                                             int t6823 = int(uint(l4) + 392u);
-                                                                            shader_49(s, t6823, l127, l126, l125, l4, l4);
+                                                                            shader_49(s, t6823, l127, l126, l125, int(0u), int(0u));
                                                                             int t6824 = int(uint(l4) + 376u);
                                                                             float t6825 = as_type<float>(shader_load_stack(s, uint(l4) + 392u));
                                                                             float t6826 = as_type<float>(shader_load_stack(s, uint(l4) + 396u));
                                                                             float t6827 = as_type<float>(shader_load_stack(s, uint(l4) + 400u));
-                                                                            shader_44(s, t6824, t6825, t6826, t6827, l124, l4, l4);
+                                                                            shader_44(s, t6824, t6825, t6826, t6827, l124, int(0u), int(0u));
                                                                             float t6828 = as_type<float>(shader_load_stack(s, uint(l4) + 388u));
                                                                             l25 = t6828;
                                                                             float t6829 = l27 - l25;
@@ -27414,20 +27414,20 @@
                                                                             float t6868 = as_type<float>(l17);
                                                                             float t6869 = as_type<float>(l19);
                                                                             float t6870 = as_type<float>(l18);
-                                                                            shader_49(s, t6867, t6868, t6869, t6870, l4, l4);
+                                                                            shader_49(s, t6867, t6868, t6869, t6870, int(0u), int(0u));
                                                                             int t6871 = int(uint(l4) + 344u);
                                                                             float t6872 = as_type<float>(shader_load_stack(s, uint(l4) + 360u));
                                                                             float t6873 = as_type<float>(shader_load_stack(s, uint(l4) + 364u));
                                                                             float t6874 = as_type<float>(shader_load_stack(s, uint(l4) + 368u));
                                                                             float t6875 = as_type<float>(l20);
-                                                                            shader_44(s, t6871, t6872, t6873, t6874, t6875, l4, l4);
+                                                                            shader_44(s, t6871, t6872, t6873, t6874, t6875, int(0u), int(0u));
                                                                             int t6876 = int(uint(l4) + 328u);
                                                                             float t6877 = l42 / l25;
                                                                             float t6878 = as_type<float>(shader_load_stack(s, uint(l4) + 344u));
                                                                             float t6879 = as_type<float>(shader_load_stack(s, uint(l4) + 348u));
                                                                             float t6880 = as_type<float>(shader_load_stack(s, uint(l4) + 352u));
                                                                             float t6881 = as_type<float>(shader_load_stack(s, uint(l4) + 356u));
-                                                                            shader_45(s, t6876, l36, l37, l38, l27, int(3u), int(0u), t6877, t6878, t6879, t6880, t6881, l4, l4);
+                                                                            shader_45(s, t6876, l36, l37, l38, l27, int(3u), int(0u), t6877, t6878, t6879, t6880, t6881, int(0u), int(0u));
                                                                             float t6882 = as_type<float>(shader_load_stack(s, uint(l4) + 340u));
                                                                             l27 = t6882;
                                                                             float t6883 = as_type<float>(shader_load_stack(s, uint(l4) + 336u));
@@ -27444,8 +27444,8 @@
                                                                         float t6887 = l101 + t6886;
                                                                         float t6888 = t6887 / l138;
                                                                         l25 = t6888;
-                                                                        float t6889 = shader_34(s, l25, as_type<float>(0u), l4, l4);
-                                                                        float t6890 = shader_37(s, t6889, as_type<float>(1065353216u), l4, l4);
+                                                                        float t6889 = shader_34(s, l25, as_type<float>(0u), int(0u), int(0u));
+                                                                        float t6890 = shader_37(s, t6889, as_type<float>(1065353216u), int(0u), int(0u));
                                                                         l27 = t6890;
                                                                         int t6891 = int(uint(l4) + 312u);
                                                                         float t6892 = l136 * l36;
@@ -27457,12 +27457,12 @@
                                                                         float t6898 = l136 * l38;
                                                                         float t6899 = l100 + t6898;
                                                                         float t6900 = t6899 / l138;
-                                                                        shader_49(s, t6891, t6894, t6897, t6900, l4, l4);
+                                                                        shader_49(s, t6891, t6894, t6897, t6900, int(0u), int(0u));
                                                                         int t6901 = int(uint(l4) + 296u);
                                                                         float t6902 = as_type<float>(shader_load_stack(s, uint(l4) + 312u));
                                                                         float t6903 = as_type<float>(shader_load_stack(s, uint(l4) + 316u));
                                                                         float t6904 = as_type<float>(shader_load_stack(s, uint(l4) + 320u));
-                                                                        shader_44(s, t6901, t6902, t6903, t6904, l25, l4, l4);
+                                                                        shader_44(s, t6901, t6902, t6903, t6904, l25, int(0u), int(0u));
                                                                         int t6905 = int(uint(l4) + 280u);
                                                                         float t6906 = as_type<float>(shader_load_stack(s, uint(l4) + 296u));
                                                                         l36 = t6906;
@@ -27485,7 +27485,7 @@
                                                                         l36 = t6918;
                                                                         int t6919 = int(l27 < l36);
                                                                         float t6920 = (t6919 != 0u) ? l27 : l36;
-                                                                        shader_44(s, t6905, t6910, t6915, t6920, l27, l4, l4);
+                                                                        shader_44(s, t6905, t6910, t6915, t6920, l27, int(0u), int(0u));
                                                                         float t6921 = as_type<float>(shader_load_stack(s, uint(l4) + 288u));
                                                                         l27 = t6921;
                                                                         float t6922 = as_type<float>(shader_load_stack(s, uint(l4) + 284u));
@@ -27539,7 +27539,7 @@
                                                                     break;
                                                                 }
                                                                 int t6945 = int(uint(l4) + 168u);
-                                                                shader_49(s, t6945, l144, l191, l192, l4, l4);
+                                                                shader_49(s, t6945, l144, l191, l192, int(0u), int(0u));
                                                                 int t6946 = int(uint(l4) + 152u);
                                                                 float t6947 = as_type<float>(shader_load_stack(s, uint(l4) + 168u));
                                                                 float t6948 = as_type<float>(shader_load_stack(s, uint(l4) + 172u));
@@ -27552,7 +27552,7 @@
                                                                 long t6954 = long(ulong(t6952) ^ ulong(t6953));
                                                                 float t6955 = float(t6954);
                                                                 float t6956 = l193 / t6955;
-                                                                shader_44(s, t6946, t6947, t6948, t6949, t6956, l4, l4);
+                                                                shader_44(s, t6946, t6947, t6948, t6949, t6956, int(0u), int(0u));
                                                                 float t6957 = as_type<float>(shader_load_stack(s, uint(l4) + 164u));
                                                                 l27 = t6957;
                                                                 float t6958 = as_type<float>(shader_load_stack(s, uint(l4) + 160u));
@@ -27655,16 +27655,16 @@
                                 if (target != 0u) {
                                     break;
                                 }
-                                float t6970 = shader_34(s, l128, as_type<float>(0u), l4, l4);
-                                float t6971 = shader_37(s, t6970, as_type<float>(1065353216u), l4, l4);
+                                float t6970 = shader_34(s, l128, as_type<float>(0u), int(0u), int(0u));
+                                float t6971 = shader_37(s, t6970, as_type<float>(1065353216u), int(0u), int(0u));
                                 l27 = t6971;
                                 int t6972 = int(uint(l4) + 648u);
-                                shader_49(s, t6972, l131, l130, l129, l4, l4);
+                                shader_49(s, t6972, l131, l130, l129, int(0u), int(0u));
                                 int t6973 = int(uint(l4) + 632u);
                                 float t6974 = as_type<float>(shader_load_stack(s, uint(l4) + 648u));
                                 float t6975 = as_type<float>(shader_load_stack(s, uint(l4) + 652u));
                                 float t6976 = as_type<float>(shader_load_stack(s, uint(l4) + 656u));
-                                shader_44(s, t6973, t6974, t6975, t6976, l128, l4, l4);
+                                shader_44(s, t6973, t6974, t6975, t6976, l128, int(0u), int(0u));
                                 int t6977 = int(uint(l4) + 616u);
                                 float t6978 = as_type<float>(shader_load_stack(s, uint(l4) + 632u));
                                 l36 = t6978;
@@ -27687,7 +27687,7 @@
                                 l36 = t6990;
                                 int t6991 = int(l27 < l36);
                                 float t6992 = (t6991 != 0u) ? l27 : l36;
-                                shader_44(s, t6977, t6982, t6987, t6992, l27, l4, l4);
+                                shader_44(s, t6977, t6982, t6987, t6992, l27, int(0u), int(0u));
                                 float t6993 = as_type<float>(shader_load_stack(s, uint(l4) + 628u));
                                 l27 = t6993;
                                 float t6994 = as_type<float>(shader_load_stack(s, uint(l4) + 624u));
@@ -27737,12 +27737,12 @@
                         l77 = t7006;
                     } while (false);
                     int t7007 = int(uint(l4) + 40u);
-                    shader_49(s, t7007, l74, l75, l76, l4, l4);
+                    shader_49(s, t7007, l74, l75, l76, int(0u), int(0u));
                     int t7008 = int(uint(l4) + 24u);
                     float t7009 = as_type<float>(shader_load_stack(s, uint(l4) + 40u));
                     float t7010 = as_type<float>(shader_load_stack(s, uint(l4) + 44u));
                     float t7011 = as_type<float>(shader_load_stack(s, uint(l4) + 48u));
-                    shader_44(s, t7008, t7009, t7010, t7011, l77, l4, l4);
+                    shader_44(s, t7008, t7009, t7010, t7011, l77, int(0u), int(0u));
                     float t7012 = as_type<float>(shader_load_stack(s, uint(l4) + 36u));
                     l27 = t7012;
                     float t7013 = as_type<float>(shader_load_stack(s, uint(l4) + 32u));
@@ -27814,7 +27814,7 @@
                             target = 0u;
                         }
                         int t7042 = int(uint(l4) + 16u);
-                        shader_66(s, t7042, l38, l37, l36, l27, l4, l4);
+                        shader_66(s, t7042, l38, l37, l36, l27, int(0u), int(0u));
                         long t7043 = long(ulong(shader_load_stack(s, uint(l4) + 16u)) | (ulong(shader_load_stack(s, uint(l4) + 20u)) << 32u));
                         ((device uint2 *)s.w0)[uint(l54) >> 3u] = as_type<uint2>(ulong(t7043));
                         target = 1u;
@@ -27824,7 +27824,7 @@
                         break;
                     }
                     int t7044 = int(uint(l4) + 8u);
-                    shader_66(s, t7044, l38, l37, l36, l27, l4, l4);
+                    shader_66(s, t7044, l38, l37, l36, l27, int(0u), int(0u));
                     long t7045 = long(ulong(shader_load_stack(s, uint(l4) + 8u)) | (ulong(shader_load_stack(s, uint(l4) + 12u)) << 32u));
                     ((device uint2 *)s.w0)[uint(l54) >> 3u] = as_type<uint2>(ulong(t7045));
                 } while (false);
@@ -27836,7 +27836,7 @@
             }
 
             static __attribute__((always_inline)) void shader_135_1(thread Shader_State & s, int l0, int l1) {
-                shader_136_1(s, l0, l1, l1, l1);
+                shader_136_1(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_79_1_2_3(thread Shader_State & s, int l0, int l1, int l2) {
@@ -27901,7 +27901,7 @@
                     int t25 = int(uint(l11) - uint(t24));
                     int t26 = int(uint(t25) + uint(l7));
                     int t27 = int(uint(l9) + uint(l8));
-                    shader_67(s, l3, t22, t26, t27, l4, l5, l3, l3);
+                    shader_67(s, l3, t22, t26, t27, l4, l5, int(0u), int(0u));
                     int t28 = int(shader_load_stack(s, uint(l3) + 8u));
                     l10 = t28;
                     int t29 = int(shader_load_stack(s, uint(l3) + 4u));
@@ -27922,7 +27922,7 @@
             }
 
             static __attribute__((always_inline)) void shader_78_1_2_3(thread Shader_State & s, int l0, int l1) {
-                shader_79_1_2_3(s, l0, l0, l0);
+                shader_79_1_2_3(s, l0, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_77_1_2_3_4_5_6(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -28070,7 +28070,7 @@
                         float t74 = t72 + t73;
                         l25 = t74;
                         float t75 = l25 / l27;
-                        shader_70(s, t42, t66, t75, l4, l4);
+                        shader_70(s, t42, t66, t75, int(0u), int(0u));
                         float t76 = as_type<float>(l7);
                         l24 = t76;
                         do {
@@ -28082,7 +28082,7 @@
                             int t79 = int(uint(l4) + 112u);
                             long t80 = long(ulong(shader_load_stack(s, uint(l4) + 128u)) | (ulong(shader_load_stack(s, uint(l4) + 132u)) << 32u));
                             long t81 = long(ulong(shader_load_stack(s, uint(l4) + 136u)) | (ulong(shader_load_stack(s, uint(l4) + 140u)) << 32u));
-                            shader_68(s, t79, l17, l23, t80, t81, l4, l4);
+                            shader_68(s, t79, l17, l23, t80, t81, int(0u), int(0u));
                             long t82 = long(ulong(shader_load_stack(s, uint(l4) + 112u)) | (ulong(shader_load_stack(s, uint(l4) + 116u)) << 32u));
                             long t83 = long(ulong(t82) >> 40u);
                             float t84 = float(ulong(t83));
@@ -28097,7 +28097,7 @@
                         } while (false);
                         int t92 = int(uint(l4) + 96u);
                         float t93 = l22 * l24;
-                        shader_59(s, t92, l18, l21, l20, l19, t93, l4, l4);
+                        shader_59(s, t92, l18, l21, l20, l19, t93, int(0u), int(0u));
                         float t94 = as_type<float>(shader_load_stack(s, uint(l4) + 108u));
                         l19 = t94;
                         float t95 = as_type<float>(shader_load_stack(s, uint(l4) + 104u));
@@ -28125,7 +28125,7 @@
                         l22 = t106;
                         float t107 = l26 / l22;
                         float t108 = l25 / l22;
-                        shader_70(s, t105, t107, t108, l4, l4);
+                        shader_70(s, t105, t107, t108, int(0u), int(0u));
                         float t109 = as_type<float>(l7);
                         l24 = t109;
                         l22 = as_type<float>(0u);
@@ -28138,7 +28138,7 @@
                             int t112 = int(uint(l4) + 80u);
                             long t113 = long(ulong(shader_load_stack(s, uint(l4) + 152u)) | (ulong(shader_load_stack(s, uint(l4) + 156u)) << 32u));
                             long t114 = long(ulong(shader_load_stack(s, uint(l4) + 160u)) | (ulong(shader_load_stack(s, uint(l4) + 164u)) << 32u));
-                            shader_68(s, t112, l17, l23, t113, t114, l4, l4);
+                            shader_68(s, t112, l17, l23, t113, t114, int(0u), int(0u));
                             long t115 = long(ulong(shader_load_stack(s, uint(l4) + 80u)) | (ulong(shader_load_stack(s, uint(l4) + 84u)) << 32u));
                             long t116 = long(ulong(t115) >> 40u);
                             float t117 = float(ulong(t116));
@@ -28153,7 +28153,7 @@
                         } while (false);
                         int t125 = int(uint(l4) + 64u);
                         float t126 = l22 * l24;
-                        shader_59(s, t125, l18, l21, l20, l19, t126, l4, l4);
+                        shader_59(s, t125, l18, l21, l20, l19, t126, int(0u), int(0u));
                         float t127 = as_type<float>(shader_load_stack(s, uint(l4) + 76u));
                         l19 = t127;
                         float t128 = as_type<float>(shader_load_stack(s, uint(l4) + 72u));
@@ -28181,7 +28181,7 @@
                         l22 = t139;
                         float t140 = l26 / l22;
                         float t141 = l25 / l22;
-                        shader_70(s, t138, t140, t141, l4, l4);
+                        shader_70(s, t138, t140, t141, int(0u), int(0u));
                         float t142 = as_type<float>(l7);
                         l24 = t142;
                         l22 = as_type<float>(0u);
@@ -28194,7 +28194,7 @@
                             int t145 = int(uint(l4) + 48u);
                             long t146 = long(ulong(shader_load_stack(s, uint(l4) + 176u)) | (ulong(shader_load_stack(s, uint(l4) + 180u)) << 32u));
                             long t147 = long(ulong(shader_load_stack(s, uint(l4) + 184u)) | (ulong(shader_load_stack(s, uint(l4) + 188u)) << 32u));
-                            shader_68(s, t145, l17, l23, t146, t147, l4, l4);
+                            shader_68(s, t145, l17, l23, t146, t147, int(0u), int(0u));
                             long t148 = long(ulong(shader_load_stack(s, uint(l4) + 48u)) | (ulong(shader_load_stack(s, uint(l4) + 52u)) << 32u));
                             long t149 = long(ulong(t148) >> 40u);
                             float t150 = float(ulong(t149));
@@ -28209,7 +28209,7 @@
                         } while (false);
                         int t158 = int(uint(l4) + 32u);
                         float t159 = l22 * l24;
-                        shader_59(s, t158, l18, l21, l20, l19, t159, l4, l4);
+                        shader_59(s, t158, l18, l21, l20, l19, t159, int(0u), int(0u));
                         float t160 = as_type<float>(shader_load_stack(s, uint(l4) + 44u));
                         l19 = t160;
                         float t161 = as_type<float>(shader_load_stack(s, uint(l4) + 40u));
@@ -28237,7 +28237,7 @@
                         l22 = t172;
                         float t173 = l26 / l22;
                         float t174 = l25 / l22;
-                        shader_70(s, t171, t173, t174, l4, l4);
+                        shader_70(s, t171, t173, t174, int(0u), int(0u));
                         float t175 = as_type<float>(l7);
                         l24 = t175;
                         l22 = as_type<float>(0u);
@@ -28250,7 +28250,7 @@
                             int t178 = int(uint(l4) + 16u);
                             long t179 = long(ulong(shader_load_stack(s, uint(l4) + 200u)) | (ulong(shader_load_stack(s, uint(l4) + 204u)) << 32u));
                             long t180 = long(ulong(shader_load_stack(s, uint(l4) + 208u)) | (ulong(shader_load_stack(s, uint(l4) + 212u)) << 32u));
-                            shader_68(s, t178, l17, l23, t179, t180, l4, l4);
+                            shader_68(s, t178, l17, l23, t179, t180, int(0u), int(0u));
                             long t181 = long(ulong(shader_load_stack(s, uint(l4) + 16u)) | (ulong(shader_load_stack(s, uint(l4) + 20u)) << 32u));
                             long t182 = long(ulong(t181) >> 40u);
                             float t183 = float(ulong(t182));
@@ -28264,7 +28264,7 @@
                             l22 = t190;
                         } while (false);
                         float t191 = l22 * l24;
-                        shader_59(s, l4, l18, l21, l20, l19, t191, l4, l4);
+                        shader_59(s, l4, l18, l21, l20, l19, t191, int(0u), int(0u));
                         float t192 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                         l19 = t192;
                         float t193 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -28300,7 +28300,7 @@
             }
 
             static __attribute__((always_inline)) void shader_76_1_2_3_4_5_6(thread Shader_State & s, int l0, int l1) {
-                shader_77_1_2_3_4_5_6(s, l0, l1, l1, l1);
+                shader_77_1_2_3_4_5_6(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_175(thread Shader_State & s, float l0, float l1, int l2, int l3) {
@@ -28456,7 +28456,7 @@
                         break;
                     }
                     int t55 = int(uint(l4) + 48u);
-                    shader_59(s, t55, l12, l1, l0, l15, l16, l4, l4);
+                    shader_59(s, t55, l12, l1, l0, l15, l16, int(0u), int(0u));
                     float t56 = as_type<float>(shader_load_stack(s, uint(l4) + 60u));
                     l15 = t56;
                     float t57 = as_type<float>(shader_load_stack(s, uint(l4) + 56u));
@@ -28470,7 +28470,7 @@
                         break;
                     }
                     int t61 = int(uint(l4) + 32u);
-                    shader_59(s, t61, l12, l1, l0, l15, l17, l4, l4);
+                    shader_59(s, t61, l12, l1, l0, l15, l17, int(0u), int(0u));
                     float t62 = as_type<float>(shader_load_stack(s, uint(l4) + 44u));
                     l15 = t62;
                     float t63 = as_type<float>(shader_load_stack(s, uint(l4) + 40u));
@@ -28484,7 +28484,7 @@
                         break;
                     }
                     int t67 = int(uint(l4) + 16u);
-                    shader_59(s, t67, l12, l1, l0, l15, l18, l4, l4);
+                    shader_59(s, t67, l12, l1, l0, l15, l18, int(0u), int(0u));
                     float t68 = as_type<float>(shader_load_stack(s, uint(l4) + 28u));
                     l15 = t68;
                     float t69 = as_type<float>(shader_load_stack(s, uint(l4) + 24u));
@@ -28497,7 +28497,7 @@
                     if (t72 != 0u) {
                         break;
                     }
-                    shader_59(s, l4, l12, l1, l0, l15, l19, l4, l4);
+                    shader_59(s, l4, l12, l1, l0, l15, l19, int(0u), int(0u));
                     float t73 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                     l15 = t73;
                     float t74 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -28517,7 +28517,7 @@
 
             static __attribute__((always_inline)) void shader_174(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_175(s, l0, l1, l2, l2);
+                shader_175(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_181(thread Shader_State & s, float l0, float l1, int l2, int l3) {
@@ -28667,7 +28667,7 @@
                     float t83 = t81 + t82;
                     l22 = t83;
                     float t84 = l22 / l1;
-                    shader_70(s, t35, t75, t84, l4, l4);
+                    shader_70(s, t35, t75, t84, int(0u), int(0u));
                     float t85 = as_type<float>(l17);
                     l0 = t85;
                     l14 = as_type<float>(0u);
@@ -28681,7 +28681,7 @@
                         int t88 = int(uint(l4) + 48u);
                         long t89 = long(ulong(shader_load_stack(s, uint(l4) + 64u)) | (ulong(shader_load_stack(s, uint(l4) + 68u)) << 32u));
                         long t90 = long(ulong(shader_load_stack(s, uint(l4) + 72u)) | (ulong(shader_load_stack(s, uint(l4) + 76u)) << 32u));
-                        shader_68(s, t88, l18, l19, t89, t90, l4, l4);
+                        shader_68(s, t88, l18, l19, t89, t90, int(0u), int(0u));
                         long t91 = long(ulong(shader_load_stack(s, uint(l4) + 48u)) | (ulong(shader_load_stack(s, uint(l4) + 52u)) << 32u));
                         long t92 = long(ulong(t91) >> 40u);
                         float t93 = float(ulong(t92));
@@ -28727,7 +28727,7 @@
                     l14 = t110;
                     float t111 = l21 / l14;
                     float t112 = l22 / l14;
-                    shader_70(s, t109, t111, t112, l4, l4);
+                    shader_70(s, t109, t111, t112, int(0u), int(0u));
                     float t113 = as_type<float>(l6);
                     l0 = t113;
                     l14 = as_type<float>(0u);
@@ -28741,7 +28741,7 @@
                         int t116 = int(uint(l4) + 32u);
                         long t117 = long(ulong(shader_load_stack(s, uint(l4) + 88u)) | (ulong(shader_load_stack(s, uint(l4) + 92u)) << 32u));
                         long t118 = long(ulong(shader_load_stack(s, uint(l4) + 96u)) | (ulong(shader_load_stack(s, uint(l4) + 100u)) << 32u));
-                        shader_68(s, t116, l18, l19, t117, t118, l4, l4);
+                        shader_68(s, t116, l18, l19, t117, t118, int(0u), int(0u));
                         long t119 = long(ulong(shader_load_stack(s, uint(l4) + 32u)) | (ulong(shader_load_stack(s, uint(l4) + 36u)) << 32u));
                         long t120 = long(ulong(t119) >> 40u);
                         float t121 = float(ulong(t120));
@@ -28786,7 +28786,7 @@
                     l14 = t138;
                     float t139 = l21 / l14;
                     float t140 = l22 / l14;
-                    shader_70(s, t137, t139, t140, l4, l4);
+                    shader_70(s, t137, t139, t140, int(0u), int(0u));
                     float t141 = as_type<float>(l6);
                     l23 = t141;
                     l14 = as_type<float>(0u);
@@ -28800,7 +28800,7 @@
                         int t144 = int(uint(l4) + 16u);
                         long t145 = long(ulong(shader_load_stack(s, uint(l4) + 112u)) | (ulong(shader_load_stack(s, uint(l4) + 116u)) << 32u));
                         long t146 = long(ulong(shader_load_stack(s, uint(l4) + 120u)) | (ulong(shader_load_stack(s, uint(l4) + 124u)) << 32u));
-                        shader_68(s, t144, l18, l19, t145, t146, l4, l4);
+                        shader_68(s, t144, l18, l19, t145, t146, int(0u), int(0u));
                         long t147 = long(ulong(shader_load_stack(s, uint(l4) + 16u)) | (ulong(shader_load_stack(s, uint(l4) + 20u)) << 32u));
                         long t148 = long(ulong(t147) >> 40u);
                         float t149 = float(ulong(t148));
@@ -28837,7 +28837,7 @@
                     l14 = t166;
                     float t167 = l21 / l14;
                     float t168 = l22 / l14;
-                    shader_70(s, t165, t167, t168, l4, l4);
+                    shader_70(s, t165, t167, t168, int(0u), int(0u));
                     float t169 = as_type<float>(l5);
                     l21 = t169;
                     l14 = as_type<float>(0u);
@@ -28849,7 +28849,7 @@
                         }
                         long t172 = long(ulong(shader_load_stack(s, uint(l4) + 136u)) | (ulong(shader_load_stack(s, uint(l4) + 140u)) << 32u));
                         long t173 = long(ulong(shader_load_stack(s, uint(l4) + 144u)) | (ulong(shader_load_stack(s, uint(l4) + 148u)) << 32u));
-                        shader_68(s, l4, l18, l19, t172, t173, l4, l4);
+                        shader_68(s, l4, l18, l19, t172, t173, int(0u), int(0u));
                         long t174 = long(ulong(shader_load_stack(s, uint(l4))) | (ulong(shader_load_stack(s, uint(l4) + 4u)) << 32u));
                         long t175 = long(ulong(t174) >> 40u);
                         float t176 = float(ulong(t175));
@@ -28881,7 +28881,7 @@
 
             static __attribute__((always_inline)) void shader_180(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_181(s, l0, l1, l2, l2);
+                shader_181(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_109_1_2_4(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -29355,7 +29355,7 @@
             }
 
             static __attribute__((always_inline)) void shader_108_1_2_4(thread Shader_State & s, int l0, int l1) {
-                shader_109_1_2_4(s, l0, l1, l1, l1);
+                shader_109_1_2_4(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_165_1_2_5_6_8_9_10_11_12(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -29639,7 +29639,7 @@
                     long t128 = long(ulong(t126) ^ ulong(t127));
                     float t129 = float(t128);
                     float t130 = t123 + t129;
-                    shader_57(s, l4, s.r7, l17, l18, l19, l20, t115, t130, l4, l4);
+                    shader_57(s, l4, s.r7, l17, l18, l19, l20, t115, t130, int(0u), int(0u));
                     float t131 = as_type<float>(shader_load_stack(s, uint(l4) + 4u));
                     l39 = t131;
                     float t132 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -29808,7 +29808,7 @@
             }
 
             static __attribute__((always_inline)) void shader_164_1_2_5_6_8_9_10_11_12(thread Shader_State & s, int l0, int l1) {
-                shader_165_1_2_5_6_8_9_10_11_12(s, l0, l1, l1, l1);
+                shader_165_1_2_5_6_8_9_10_11_12(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_167(thread Shader_State & s, float l0, float l1, int l2, int l3) {
@@ -30094,7 +30094,7 @@
 
             static __attribute__((always_inline)) void shader_166(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_167(s, l0, l1, l2, l2);
+                shader_167(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_124_1(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -30538,7 +30538,7 @@
             }
 
             static __attribute__((always_inline)) void shader_123_1(thread Shader_State & s, int l0, int l1) {
-                shader_124_1(s, l0, l1, l1, l1);
+                shader_124_1(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_147_1(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -30600,7 +30600,7 @@
             }
 
             static __attribute__((always_inline)) void shader_146_1(thread Shader_State & s, int l0, int l1) {
-                shader_147_1(s, l0, l1, l1, l1);
+                shader_147_1(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_95_1_2_5_6_7_8(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -30770,7 +30770,7 @@
                         float t73 = sqrt(t72);
                         int t74 = int(l5 == int(1u));
                         float t75 = (t74 != 0u) ? l31 : t73;
-                        shader_58(s, l4, s.r9, s.r10, s.r11, int(0u), l7, t75, l4, l4);
+                        shader_58(s, l4, s.r9, s.r10, s.r11, int(0u), l7, t75, int(0u), int(0u));
                         float t76 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                         l31 = t76;
                         float t77 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -30943,7 +30943,7 @@
             }
 
             static __attribute__((always_inline)) void shader_94_1_2_5_6_7_8(thread Shader_State & s, int l0, int l1) {
-                shader_95_1_2_5_6_7_8(s, l0, l1, l1, l1);
+                shader_95_1_2_5_6_7_8(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_55(thread Shader_State & s, int l0, float l1, float l2, float l3, float l4, float l5, float l6, float l7, int l8, int l9) {
@@ -31206,7 +31206,7 @@
                                                                         float t49 = as_type<float>(l18);
                                                                         float t50 = as_type<float>(l23);
                                                                         float t51 = as_type<float>(l25);
-                                                                        shader_55(s, l7, t42, t45, t48, l10, t49, t50, t51, l1, l1);
+                                                                        shader_55(s, l7, t42, t45, t48, l10, t49, t50, t51, int(0u), int(0u));
                                                                         int t52 = int(shader_load_stack(s, uint(l7) + 8u));
                                                                         l15 = t52;
                                                                         int t53 = int(shader_load_stack(s, uint(l7) + 4u));
@@ -32429,7 +32429,7 @@
                     float t82 = as_type<float>(l18);
                     l43 = t82;
                     float t83 = t81 + l43;
-                    shader_56(s, t51, s.r2, l19, t75, t83, l4, l4);
+                    shader_56(s, t51, s.r2, l19, t75, t83, int(0u), int(0u));
                     float t84 = as_type<float>(l23);
                     l38 = t84;
                     float t85 = as_type<float>(shader_load_stack(s, uint(l4) + 1264u));
@@ -32465,7 +32465,7 @@
                     long t104 = long(ulong(l49) >> 32u);
                     int t105 = int(uint(ulong(t104)));
                     float t106 = float(as_type<half>(ushort(t105)));
-                    shader_49(s, t92, t101, t103, t106, l4, l4);
+                    shader_49(s, t92, t101, t103, t106, int(0u), int(0u));
                     int t107 = int(uint(l4) + 1232u);
                     float t108 = as_type<float>(shader_load_stack(s, uint(l4) + 1248u));
                     float t109 = as_type<float>(shader_load_stack(s, uint(l4) + 1252u));
@@ -32473,7 +32473,7 @@
                     long t111 = long(ulong(l49) >> 48u);
                     int t112 = int(uint(ulong(t111)));
                     float t113 = float(as_type<half>(ushort(t112)));
-                    shader_44(s, t107, t108, t109, t110, t113, l4, l4);
+                    shader_44(s, t107, t108, t109, t110, t113, int(0u), int(0u));
                     float t114 = as_type<float>(l22);
                     l50 = t114;
                     int t115 = int(uint(l22) & 8388607u);
@@ -32615,7 +32615,7 @@
                                                 break;
                                             }
                                             int t197 = int(uint(l4) + 1216u);
-                                            shader_56(s, t197, s.r2, l19, l83, l35, l4, l4);
+                                            shader_56(s, t197, s.r2, l19, l83, l35, int(0u), int(0u));
                                             float t198 = as_type<float>(shader_load_stack(s, uint(l4) + 1216u));
                                             l38 = t198;
                                             int t199 = int(l38 > as_type<float>(0u));
@@ -32770,7 +32770,7 @@
                             float t250 = l81 + l63;
                             l92 = t250;
                             float t251 = as_type<float>(as_type<uint>(l88) & 2147483647u);
-                            float t252 = shader_37(s, t251, as_type<float>(1065353216u), l4, l4);
+                            float t252 = shader_37(s, t251, as_type<float>(1065353216u), int(0u), int(0u));
                             l50 = t252;
                             int t253 = int(s.c4[8u]);
                             int t254 = int(s.c4[9u]);
@@ -32878,7 +32878,7 @@
                                     int t295 = int(s.c4[35u]);
                                     l15 = t295;
                                     int t296 = int(uint(l4) + 1360u);
-                                    shader_41(s, t296, l4, l4);
+                                    shader_41(s, t296, int(0u), int(0u));
                                     float t297 = as_type<float>(shader_load_stack(s, uint(l4) + 1388u));
                                     l98 = t297;
                                     float t298 = as_type<float>(shader_load_stack(s, uint(l4) + 1384u));
@@ -32922,7 +32922,7 @@
                                     int t317 = int(shader_load_byte(s, uint(l4) + 1440u));
                                     l16 = t317;
                                     int t318 = int(uint(l4) + 1456u);
-                                    shader_41(s, t318, l4, l4);
+                                    shader_41(s, t318, int(0u), int(0u));
                                     shader_store_byte(s, uint(l4) + 1344u, uint(l16));
                                     int t319 = int(shader_load_byte(s, uint(l4) + 1536u));
                                     shader_store_byte(s, uint(l4) + 1328u, uint(t319));
@@ -33049,7 +33049,7 @@
                                             break;
                                         }
                                         int t372 = int(uint(l4) + 1552u);
-                                        shader_41(s, t372, l4, l4);
+                                        shader_41(s, t372, int(0u), int(0u));
                                         int t373 = int(shader_load_byte(s, uint(l4) + 1632u));
                                         shader_store_byte(s, uint(l4) + 1312u, uint(t373));
                                         float t374 = as_type<float>(shader_load_stack(s, uint(l4) + 1580u));
@@ -33093,7 +33093,7 @@
                                         float t393 = as_type<float>(shader_load_stack(s, uint(l4) + 1584u));
                                         l158 = t393;
                                         l86 = as_type<float>(1065353216u);
-                                        float t394 = shader_36(s, l35, as_type<float>(1065353216u), l4, l4);
+                                        float t394 = shader_36(s, l35, as_type<float>(1065353216u), int(0u), int(0u));
                                         l159 = t394;
                                         s.local6[0u] = 0u;
                                         s.local6[1u] = 0u;
@@ -33338,13 +33338,13 @@
                                                                                             l164 = t413;
                                                                                             do {
                                                                                                 float t414 = as_type<float>(as_type<uint>(l35) ^ 2147483648u);
-                                                                                                float t415 = shader_34(s, t414, as_type<float>(0u), l4, l4);
-                                                                                                float t416 = shader_37(s, t415, as_type<float>(1065353216u), l4, l4);
+                                                                                                float t415 = shader_34(s, t414, as_type<float>(0u), int(0u), int(0u));
+                                                                                                float t416 = shader_37(s, t415, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                 float t417 = (l0 != 0u) ? l159 : as_type<float>(1065353216u);
                                                                                                 l160 = t417;
                                                                                                 float t418 = (l0 != 0u) ? as_type<float>(1065353216u) : l159;
                                                                                                 l165 = t418;
-                                                                                                float t419 = shader_137(s, t416, l160, l165, l4, l4);
+                                                                                                float t419 = shader_137(s, t416, l160, l165, int(0u), int(0u));
                                                                                                 l87 = t419;
                                                                                                 float t420 = as_type<float>(1065353216u) - l87;
                                                                                                 float t421 = l86 * t420;
@@ -33355,7 +33355,7 @@
                                                                                                     break;
                                                                                                 }
                                                                                                 int t424 = int(uint(l4) + 1200u);
-                                                                                                shader_138(s, t424, l85, l50, l38, l84, l82, l81, l160, l165, l4, l4);
+                                                                                                shader_138(s, t424, l85, l50, l38, l84, l82, l81, l160, l165, int(0u), int(0u));
                                                                                                 int t425 = int(shader_load_byte(s, uint(l4) + 1212u));
                                                                                                 int t426 = int(t425 == int(1u));
                                                                                                 if (t426 != 0u) {
@@ -34791,7 +34791,7 @@
                                                                                                                         float t1613 = as_type<float>(t1612);
                                                                                                                         float t1614 = t1613 - l163;
                                                                                                                         float t1615 = t1614 / l38;
-                                                                                                                        float t1616 = shader_34(s, t1615, as_type<float>(0u), l4, l4);
+                                                                                                                        float t1616 = shader_34(s, t1615, as_type<float>(0u), int(0u), int(0u));
                                                                                                                         l35 = t1616;
                                                                                                                         float t1617 = l35 * l85;
                                                                                                                         float t1618 = t1617 + l161;
@@ -34905,8 +34905,8 @@
                                                                                                                     l161 = as_type<float>(0u);
                                                                                                                     l166 = as_type<float>(0u);
                                                                                                                     float t1678 = l38 / as_type<float>(3189348762u);
-                                                                                                                    float t1679 = shader_34(s, t1678, as_type<float>(0u), l4, l4);
-                                                                                                                    float t1680 = shader_37(s, t1679, as_type<float>(1065353216u), l4, l4);
+                                                                                                                    float t1679 = shader_34(s, t1678, as_type<float>(0u), int(0u), int(0u));
+                                                                                                                    float t1680 = shader_37(s, t1679, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                                     l35 = t1680;
                                                                                                                     float t1681 = l35 * l35;
                                                                                                                     float t1682 = l35 + l35;
@@ -34961,7 +34961,7 @@
                                                                                                                 shader_store_stack(s, uint(l4) + 1832u, uint(l0));
                                                                                                                 int t1699 = int(uint(l4) + 1184u);
                                                                                                                 int t1700 = int(uint(l4) + 1832u);
-                                                                                                                shader_71(s, t1699, l85, l50, l38, as_type<float>(0u), t1700, l4);
+                                                                                                                shader_71(s, t1699, l85, l50, l38, as_type<float>(0u), t1700, int(0u));
                                                                                                                 float t1701 = as_type<float>(shader_load_stack(s, uint(l4) + 1192u));
                                                                                                                 l82 = t1701;
                                                                                                                 float t1702 = as_type<float>(shader_load_stack(s, uint(l4) + 1188u));
@@ -35128,7 +35128,7 @@
                                                                                                             shader_store_byte(s, uint(l4) + 1828u, uint(int(1u)));
                                                                                                             int t1770 = int(uint(l4) + 1168u);
                                                                                                             int t1771 = int(uint(l4) + 1756u);
-                                                                                                            shader_72(s, t1770, l85, l50, l38, t1771, l4);
+                                                                                                            shader_72(s, t1770, l85, l50, l38, t1771, int(0u));
                                                                                                             do {
                                                                                                                 int t1772 = int(shader_load_byte(s, uint(l4) + 1176u));
                                                                                                                 int t1773 = int(t1772 == int(1u));
@@ -35142,7 +35142,7 @@
                                                                                                                 float t1777 = as_type<float>(t1776);
                                                                                                                 l81 = t1777;
                                                                                                                 int t1778 = int(uint(l4) + 1756u);
-                                                                                                                float t1779 = shader_73(s, l84, l81, as_type<float>(0u), t1778, l4);
+                                                                                                                float t1779 = shader_73(s, l84, l81, as_type<float>(0u), t1778, int(0u));
                                                                                                                 l35 = t1779;
                                                                                                                 int t1780 = int(l35 > as_type<float>(0u));
                                                                                                                 int t1781 = int(t1780 == 0u);
@@ -35161,10 +35161,10 @@
                                                                                                                     l163 = t1786;
                                                                                                                     float t1787 = as_type<float>(shader_load_stack(s, uint(l4) + 1812u));
                                                                                                                     l161 = t1787;
-                                                                                                                    float t1788 = shader_74(s, l84, t1784, t1785, l163, l161, l4, l4);
+                                                                                                                    float t1788 = shader_74(s, l84, t1784, t1785, l163, l161, int(0u), int(0u));
                                                                                                                     float t1789 = as_type<float>(shader_load_stack(s, uint(l4) + 1808u));
                                                                                                                     float t1790 = as_type<float>(l20);
-                                                                                                                    float t1791 = shader_74(s, l81, t1789, t1790, l163, l161, l4, l4);
+                                                                                                                    float t1791 = shader_74(s, l81, t1789, t1790, l163, l161, int(0u), int(0u));
                                                                                                                     float t1792 = t1788 * t1791;
                                                                                                                     float t1793 = l35 * t1792;
                                                                                                                     l35 = t1793;
@@ -35218,12 +35218,12 @@
                                                                                                         break;
                                                                                                     }
                                                                                                     int t1811 = int(uint(l4) + 1152u);
-                                                                                                    shader_49(s, t1811, l160, l87, l82, l4, l4);
+                                                                                                    shader_49(s, t1811, l160, l87, l82, int(0u), int(0u));
                                                                                                     int t1812 = int(uint(l4) + 1136u);
                                                                                                     float t1813 = as_type<float>(shader_load_stack(s, uint(l4) + 1152u));
                                                                                                     float t1814 = as_type<float>(shader_load_stack(s, uint(l4) + 1156u));
                                                                                                     float t1815 = as_type<float>(shader_load_stack(s, uint(l4) + 1160u));
-                                                                                                    shader_44(s, t1812, t1813, t1814, t1815, as_type<float>(1065353216u), l4, l4);
+                                                                                                    shader_44(s, t1812, t1813, t1814, t1815, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                     l0 = int(1u);
                                                                                                     float t1816 = as_type<float>(shader_load_stack(s, uint(l4) + 1148u));
                                                                                                     l166 = t1816;
@@ -35342,7 +35342,7 @@
                                                                                                                 long t1859 = long(ulong(t1857) ^ ulong(t1858));
                                                                                                                 float t1860 = float(t1859);
                                                                                                                 float t1861 = t1860 + as_type<float>(1056964608u);
-                                                                                                                float t1862 = shader_34(s, l168, t1861, l4, l4);
+                                                                                                                float t1862 = shader_34(s, l168, t1861, int(0u), int(0u));
                                                                                                                 int t1863 = int(int(l22) >> 31u);
                                                                                                                 l30 = t1863;
                                                                                                                 int t1864 = int(uint(l22) ^ uint(l30));
@@ -35351,7 +35351,7 @@
                                                                                                                 long t1867 = long(ulong(t1865) ^ ulong(t1866));
                                                                                                                 float t1868 = float(t1867);
                                                                                                                 float t1869 = t1868 + as_type<float>(3204448256u);
-                                                                                                                float t1870 = shader_37(s, t1862, t1869, l4, l4);
+                                                                                                                float t1870 = shader_37(s, t1862, t1869, int(0u), int(0u));
                                                                                                                 l164 = t1870;
                                                                                                                 int t1871 = int(int(l1) >> 31u);
                                                                                                                 l30 = t1871;
@@ -35361,7 +35361,7 @@
                                                                                                                 long t1875 = long(ulong(t1873) ^ ulong(t1874));
                                                                                                                 float t1876 = float(t1875);
                                                                                                                 float t1877 = t1876 + as_type<float>(1056964608u);
-                                                                                                                float t1878 = shader_34(s, l165, t1877, l4, l4);
+                                                                                                                float t1878 = shader_34(s, l165, t1877, int(0u), int(0u));
                                                                                                                 int t1879 = int(int(l24) >> 31u);
                                                                                                                 l30 = t1879;
                                                                                                                 int t1880 = int(uint(l24) ^ uint(l30));
@@ -35370,7 +35370,7 @@
                                                                                                                 long t1883 = long(ulong(t1881) ^ ulong(t1882));
                                                                                                                 float t1884 = float(t1883);
                                                                                                                 float t1885 = t1884 + as_type<float>(3204448256u);
-                                                                                                                float t1886 = shader_37(s, t1878, t1885, l4, l4);
+                                                                                                                float t1886 = shader_37(s, t1878, t1885, int(0u), int(0u));
                                                                                                                 l169 = t1886;
                                                                                                                 do {
                                                                                                                     do {
@@ -35412,9 +35412,9 @@
                                                                                                                     l84 = t1901;
                                                                                                                     float t1902 = t1895 / l84;
                                                                                                                     float t1903 = t1902 + as_type<float>(3204448256u);
-                                                                                                                    float t1904 = shader_34(s, t1903, as_type<float>(3212836864u), l4, l4);
+                                                                                                                    float t1904 = shader_34(s, t1903, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                                                     float t1905 = float(uint(l28));
-                                                                                                                    float t1906 = shader_37(s, t1904, t1905, l4, l4);
+                                                                                                                    float t1906 = shader_37(s, t1904, t1905, int(0u), int(0u));
                                                                                                                     l35 = t1906;
                                                                                                                     int t1907 = int(int(l31) >> 31u);
                                                                                                                     l30 = t1907;
@@ -35426,9 +35426,9 @@
                                                                                                                     float t1913 = l169 - t1912;
                                                                                                                     float t1914 = t1913 / l84;
                                                                                                                     float t1915 = t1914 + as_type<float>(3204448256u);
-                                                                                                                    float t1916 = shader_34(s, t1915, as_type<float>(3212836864u), l4, l4);
+                                                                                                                    float t1916 = shader_34(s, t1915, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                                                     float t1917 = float(uint(l25));
-                                                                                                                    float t1918 = shader_37(s, t1916, t1917, l4, l4);
+                                                                                                                    float t1918 = shader_37(s, t1916, t1917, int(0u), int(0u));
                                                                                                                     l81 = t1918;
                                                                                                                     int t1919 = int(uint(l4) + 1292u);
                                                                                                                     float t1920 = floor(l35);
@@ -35438,7 +35438,7 @@
                                                                                                                     l82 = t1922;
                                                                                                                     int t1923 = int(l82 >= as_type<float>(3464495104u));
                                                                                                                     float t1924 = (t1923 != 0u) ? l82 : as_type<float>(3464495104u);
-                                                                                                                    int t1925 = shader_118(s, t1919, t1924, l4, l4);
+                                                                                                                    int t1925 = shader_118(s, t1919, t1924, int(0u), int(0u));
                                                                                                                     do {
                                                                                                                         do {
                                                                                                                             int t1926 = int(shader_load_byte(s, uint(l4) + 1296u));
@@ -35456,7 +35456,7 @@
                                                                                                                             l164 = t1932;
                                                                                                                             int t1933 = int(l164 >= as_type<float>(3464495104u));
                                                                                                                             float t1934 = (t1933 != 0u) ? l164 : as_type<float>(3464495104u);
-                                                                                                                            int t1935 = shader_118(s, t1929, t1934, l4, l4);
+                                                                                                                            int t1935 = shader_118(s, t1929, t1934, int(0u), int(0u));
                                                                                                                             do {
                                                                                                                                 int t1936 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                                                                 int t1937 = int(t1936 == int(1u));
@@ -35853,13 +35853,13 @@
                                                                                                                     }
                                                                                                                     float t2088 = l168 - l60;
                                                                                                                     float t2089 = t2088 + as_type<float>(3204448256u);
-                                                                                                                    float t2090 = shader_34(s, t2089, as_type<float>(3212836864u), l4, l4);
-                                                                                                                    float t2091 = shader_37(s, t2090, l71, l4, l4);
+                                                                                                                    float t2090 = shader_34(s, t2089, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                                                    float t2091 = shader_37(s, t2090, l71, int(0u), int(0u));
                                                                                                                     l164 = t2091;
                                                                                                                     float t2092 = l165 - l61;
                                                                                                                     float t2093 = t2092 + as_type<float>(3204448256u);
-                                                                                                                    float t2094 = shader_34(s, t2093, as_type<float>(3212836864u), l4, l4);
-                                                                                                                    float t2095 = shader_37(s, t2094, l70, l4, l4);
+                                                                                                                    float t2094 = shader_34(s, t2093, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                                                    float t2095 = shader_37(s, t2094, l70, int(0u), int(0u));
                                                                                                                     l170 = t2095;
                                                                                                                     int t2096 = int(uint(l4) + 1292u);
                                                                                                                     float t2097 = floor(l164);
@@ -35869,7 +35869,7 @@
                                                                                                                     l171 = t2099;
                                                                                                                     int t2100 = int(l171 >= as_type<float>(3464495104u));
                                                                                                                     float t2101 = (t2100 != 0u) ? l171 : as_type<float>(3464495104u);
-                                                                                                                    int t2102 = shader_118(s, t2096, t2101, l4, l4);
+                                                                                                                    int t2102 = shader_118(s, t2096, t2101, int(0u), int(0u));
                                                                                                                     int t2103 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                                                     int t2104 = int(t2103 == int(1u));
                                                                                                                     if (t2104 != 0u) {
@@ -35886,7 +35886,7 @@
                                                                                                                     l172 = t2109;
                                                                                                                     int t2110 = int(l172 >= as_type<float>(3464495104u));
                                                                                                                     float t2111 = (t2110 != 0u) ? l172 : as_type<float>(3464495104u);
-                                                                                                                    int t2112 = shader_118(s, t2106, t2111, l4, l4);
+                                                                                                                    int t2112 = shader_118(s, t2106, t2111, int(0u), int(0u));
                                                                                                                     int t2113 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                                                     int t2114 = int(t2113 == int(1u));
                                                                                                                     if (t2114 != 0u) {
@@ -36187,7 +36187,7 @@
                                                                                                                 if (target != 0u) {
                                                                                                                     break;
                                                                                                                 }
-                                                                                                                float t2253 = shader_34(s, l93, as_type<float>(0u), l4, l4);
+                                                                                                                float t2253 = shader_34(s, l93, as_type<float>(0u), int(0u), int(0u));
                                                                                                                 l172 = t2253;
                                                                                                                 float t2254 = l35 - l171;
                                                                                                                 float t2255 = l172 * t2254;
@@ -36253,9 +36253,9 @@
                                                                                                                 float t2279 = t2277 + t2278;
                                                                                                                 float t2280 = l82 * as_type<float>(1033100696u);
                                                                                                                 float t2281 = t2279 + t2280;
-                                                                                                                float t2282 = shader_34(s, l35, as_type<float>(0u), l4, l4);
+                                                                                                                float t2282 = shader_34(s, l35, as_type<float>(0u), int(0u), int(0u));
                                                                                                                 int t2283 = int(uint(l4) + 1308u);
-                                                                                                                shader_61(s, t2276, l84, l81, l82, l171, l169, l164, l170, t2281, t2282, l4, t2283);
+                                                                                                                shader_61(s, t2276, l84, l81, l82, l171, l169, as_type<float>(0u), as_type<float>(0u), t2281, t2282, int(0u), int(0u));
                                                                                                                 float t2284 = as_type<float>(shader_load_stack(s, uint(l4) + 1128u));
                                                                                                                 l82 = t2284;
                                                                                                                 shader_store_stack(s, uint(l4) + 1300u, as_type<uint>(l82));
@@ -36322,7 +36322,7 @@
                                                                                                                     l172 = t2307;
                                                                                                                     float t2308 = l172 * as_type<float>(1028831497u);
                                                                                                                     float t2309 = t2302 + t2308;
-                                                                                                                    float t2310 = shader_34(s, t2309, as_type<float>(0u), l4, l4);
+                                                                                                                    float t2310 = shader_34(s, t2309, as_type<float>(0u), int(0u), int(0u));
                                                                                                                     float t2311 = pow(t2310, as_type<float>(1051372203u));
                                                                                                                     l173 = t2311;
                                                                                                                     float t2312 = l173 * as_type<float>(1020540084u);
@@ -36331,7 +36331,7 @@
                                                                                                                     float t2315 = t2313 + t2314;
                                                                                                                     float t2316 = l172 * as_type<float>(1037824752u);
                                                                                                                     float t2317 = t2315 + t2316;
-                                                                                                                    float t2318 = shader_34(s, t2317, as_type<float>(0u), l4, l4);
+                                                                                                                    float t2318 = shader_34(s, t2317, as_type<float>(0u), int(0u), int(0u));
                                                                                                                     float t2319 = pow(t2318, as_type<float>(1051372203u));
                                                                                                                     l174 = t2319;
                                                                                                                     float t2320 = l174 * as_type<float>(1061708731u);
@@ -36341,7 +36341,7 @@
                                                                                                                     float t2324 = t2322 + t2323;
                                                                                                                     float t2325 = l172 * as_type<float>(1059145289u);
                                                                                                                     float t2326 = t2324 + t2325;
-                                                                                                                    float t2327 = shader_34(s, t2326, as_type<float>(0u), l4, l4);
+                                                                                                                    float t2327 = shader_34(s, t2326, as_type<float>(0u), int(0u), int(0u));
                                                                                                                     float t2328 = pow(t2327, as_type<float>(1051372203u));
                                                                                                                     l169 = t2328;
                                                                                                                     float t2329 = l169 * as_type<float>(3209626976u);
@@ -36381,22 +36381,22 @@
                                                                                                                 int t2348 = int(uint(l4) + 1284u);
                                                                                                                 float t2349 = l170 * l164;
                                                                                                                 float t2350 = l169 + t2349;
-                                                                                                                float t2351 = shader_75(s, t2347, t2348, t2350, l171, l172, l4, l4);
+                                                                                                                float t2351 = shader_75(s, t2347, t2348, t2350, l171, l172, int(0u), int(0u));
                                                                                                                 float t2352 = as_type<float>(shader_load_stack(s, uint(l4) + 1288u));
                                                                                                                 float t2353 = as_type<float>(shader_load_stack(s, uint(l4) + 1284u));
-                                                                                                                shader_49(s, t2346, t2351, t2352, t2353, l4, l4);
+                                                                                                                shader_49(s, t2346, t2351, t2352, t2353, int(0u), int(0u));
                                                                                                                 int t2354 = int(uint(l4) + 1088u);
                                                                                                                 float t2355 = as_type<float>(shader_load_stack(s, uint(l4) + 1104u));
                                                                                                                 float t2356 = as_type<float>(shader_load_stack(s, uint(l4) + 1108u));
                                                                                                                 float t2357 = as_type<float>(shader_load_stack(s, uint(l4) + 1112u));
                                                                                                                 int t2358 = int(uint(l4) + 1292u);
                                                                                                                 int t2359 = int(uint(l4) + 1308u);
-                                                                                                                shader_60(s, t2354, t2355, t2356, t2357, t2358, l4, t2359);
+                                                                                                                shader_60(s, t2354, t2355, t2356, t2357, t2358, int(0u), int(0u));
                                                                                                                 int t2360 = int(uint(l4) + 1072u);
                                                                                                                 float t2361 = as_type<float>(shader_load_stack(s, uint(l4) + 1088u));
                                                                                                                 float t2362 = as_type<float>(shader_load_stack(s, uint(l4) + 1092u));
                                                                                                                 float t2363 = as_type<float>(shader_load_stack(s, uint(l4) + 1096u));
-                                                                                                                shader_44(s, t2360, t2361, t2362, t2363, l35, l4, l4);
+                                                                                                                shader_44(s, t2360, t2361, t2362, t2363, l35, int(0u), int(0u));
                                                                                                                 float t2364 = as_type<float>(shader_load_stack(s, uint(l4) + 1084u));
                                                                                                                 l35 = t2364;
                                                                                                                 float t2365 = as_type<float>(shader_load_stack(s, uint(l4) + 1080u));
@@ -36513,20 +36513,20 @@
                                                                                                             float t2408 = as_type<float>(l0);
                                                                                                             float t2409 = as_type<float>(l28);
                                                                                                             float t2410 = as_type<float>(l30);
-                                                                                                            shader_49(s, t2407, t2408, t2409, t2410, l4, l4);
+                                                                                                            shader_49(s, t2407, t2408, t2409, t2410, int(0u), int(0u));
                                                                                                             int t2411 = int(uint(l4) + 1040u);
                                                                                                             float t2412 = as_type<float>(shader_load_stack(s, uint(l4) + 1056u));
                                                                                                             float t2413 = as_type<float>(shader_load_stack(s, uint(l4) + 1060u));
                                                                                                             float t2414 = as_type<float>(shader_load_stack(s, uint(l4) + 1064u));
                                                                                                             float t2415 = as_type<float>(l1);
-                                                                                                            shader_44(s, t2411, t2412, t2413, t2414, t2415, l4, l4);
+                                                                                                            shader_44(s, t2411, t2412, t2413, t2414, t2415, int(0u), int(0u));
                                                                                                             int t2416 = int(uint(l4) + 1024u);
                                                                                                             float t2417 = l50 / l38;
                                                                                                             float t2418 = as_type<float>(shader_load_stack(s, uint(l4) + 1040u));
                                                                                                             float t2419 = as_type<float>(shader_load_stack(s, uint(l4) + 1044u));
                                                                                                             float t2420 = as_type<float>(shader_load_stack(s, uint(l4) + 1048u));
                                                                                                             float t2421 = as_type<float>(shader_load_stack(s, uint(l4) + 1052u));
-                                                                                                            shader_45(s, t2416, l84, l81, l82, l35, int(3u), int(0u), t2417, t2418, t2419, t2420, t2421, l4, l4);
+                                                                                                            shader_45(s, t2416, l84, l81, l82, l35, int(3u), int(0u), t2417, t2418, t2419, t2420, t2421, int(0u), int(0u));
                                                                                                             float t2422 = as_type<float>(shader_load_stack(s, uint(l4) + 1036u));
                                                                                                             l35 = t2422;
                                                                                                             float t2423 = as_type<float>(shader_load_stack(s, uint(l4) + 1032u));
@@ -36675,7 +36675,7 @@
                                                                                                         }
                                                                                                         int t2477 = int(uint(l4) + 1008u);
                                                                                                         float t2478 = as_type<float>(as_type<uint>(l81) ^ 2147483648u);
-                                                                                                        shader_56(s, t2477, s.r2, l19, l84, t2478, l4, l4);
+                                                                                                        shader_56(s, t2477, s.r2, l19, l84, t2478, int(0u), int(0u));
                                                                                                         l163 = as_type<float>(2139095040u);
                                                                                                         float t2479 = as_type<float>(shader_load_stack(s, uint(l4) + 1008u));
                                                                                                         l161 = t2479;
@@ -36698,8 +36698,8 @@
                                                                                                         if (target != 0u) {
                                                                                                             break;
                                                                                                         }
-                                                                                                        float t2489 = shader_37(s, l160, l163, l4, l4);
-                                                                                                        float t2490 = shader_37(s, l87, t2489, l4, l4);
+                                                                                                        float t2489 = shader_37(s, l160, l163, int(0u), int(0u));
+                                                                                                        float t2490 = shader_37(s, l87, t2489, int(0u), int(0u));
                                                                                                         l162 = t2490;
                                                                                                         int t2491 = as_type<int>(l162);
                                                                                                         l0 = t2491;
@@ -36918,7 +36918,7 @@
                                                                                                             if (target != 0u) {
                                                                                                                 break;
                                                                                                             }
-                                                                                                            float t2568 = shader_37(s, l87, l163, l4, l4);
+                                                                                                            float t2568 = shader_37(s, l87, l163, int(0u), int(0u));
                                                                                                             int t2569 = int(l160 <= t2568);
                                                                                                             float t2570 = (t2569 != 0u) ? l160 : l165;
                                                                                                             l165 = t2570;
@@ -36935,7 +36935,7 @@
                                                                                                             if (t2572 != 0u) {
                                                                                                                 break;
                                                                                                             }
-                                                                                                            float t2573 = shader_37(s, l87, l160, l4, l4);
+                                                                                                            float t2573 = shader_37(s, l87, l160, int(0u), int(0u));
                                                                                                             int t2574 = int(l163 < t2573);
                                                                                                             float t2575 = (t2574 != 0u) ? l163 : l165;
                                                                                                             l165 = t2575;
@@ -36986,7 +36986,7 @@
                                                                                                             float t2587 = t2586 + l81;
                                                                                                             l162 = t2587;
                                                                                                             float t2588 = as_type<float>(as_type<uint>(l162) ^ 2147483648u);
-                                                                                                            shader_56(s, t2583, s.r2, l19, l161, t2588, l4, l4);
+                                                                                                            shader_56(s, t2583, s.r2, l19, l161, t2588, int(0u), int(0u));
                                                                                                             float t2589 = as_type<float>(shader_load_stack(s, uint(l4) + 168u));
                                                                                                             l82 = t2589;
                                                                                                             float t2590 = as_type<float>(shader_load_stack(s, uint(l4) + 164u));
@@ -37156,7 +37156,7 @@
                                                                                                                 float t2643 = as_type<float>(t2642);
                                                                                                                 float t2644 = t2643 - l35;
                                                                                                                 float t2645 = t2644 / l38;
-                                                                                                                float t2646 = shader_34(s, t2645, as_type<float>(0u), l4, l4);
+                                                                                                                float t2646 = shader_34(s, t2645, as_type<float>(0u), int(0u), int(0u));
                                                                                                                 l82 = t2646;
                                                                                                                 float t2647 = l82 * l85;
                                                                                                                 float t2648 = t2647 + l84;
@@ -37270,8 +37270,8 @@
                                                                                                             l164 = as_type<float>(0u);
                                                                                                             l165 = as_type<float>(0u);
                                                                                                             float t2708 = l38 / as_type<float>(3189348762u);
-                                                                                                            float t2709 = shader_34(s, t2708, as_type<float>(0u), l4, l4);
-                                                                                                            float t2710 = shader_37(s, t2709, as_type<float>(1065353216u), l4, l4);
+                                                                                                            float t2709 = shader_34(s, t2708, as_type<float>(0u), int(0u), int(0u));
+                                                                                                            float t2710 = shader_37(s, t2709, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                             l35 = t2710;
                                                                                                             float t2711 = l35 * l35;
                                                                                                             float t2712 = l35 + l35;
@@ -37326,7 +37326,7 @@
                                                                                                         shader_store_stack(s, uint(l4) + 1716u, uint(l0));
                                                                                                         int t2729 = int(uint(l4) + 992u);
                                                                                                         int t2730 = int(uint(l4) + 1716u);
-                                                                                                        shader_71(s, t2729, l85, l50, l38, as_type<float>(0u), t2730, l4);
+                                                                                                        shader_71(s, t2729, l85, l50, l38, as_type<float>(0u), t2730, int(0u));
                                                                                                         float t2731 = as_type<float>(shader_load_stack(s, uint(l4) + 1000u));
                                                                                                         l82 = t2731;
                                                                                                         float t2732 = as_type<float>(shader_load_stack(s, uint(l4) + 996u));
@@ -37452,7 +37452,7 @@
                                                                                                                 shader_store_byte(s, uint(l4) + 1712u, uint(int(1u)));
                                                                                                                 int t2781 = int(uint(l4) + 976u);
                                                                                                                 int t2782 = int(uint(l4) + 1640u);
-                                                                                                                shader_72(s, t2781, l85, l50, l38, t2782, l4);
+                                                                                                                shader_72(s, t2781, l85, l50, l38, t2782, int(0u));
                                                                                                                 do {
                                                                                                                     int t2783 = int(shader_load_byte(s, uint(l4) + 984u));
                                                                                                                     int t2784 = int(t2783 == int(1u));
@@ -37466,7 +37466,7 @@
                                                                                                                     float t2788 = as_type<float>(t2787);
                                                                                                                     l81 = t2788;
                                                                                                                     int t2789 = int(uint(l4) + 1640u);
-                                                                                                                    float t2790 = shader_73(s, l84, l81, as_type<float>(0u), t2789, l4);
+                                                                                                                    float t2790 = shader_73(s, l84, l81, as_type<float>(0u), t2789, int(0u));
                                                                                                                     l35 = t2790;
                                                                                                                     int t2791 = int(l35 > as_type<float>(0u));
                                                                                                                     int t2792 = int(t2791 == 0u);
@@ -37485,10 +37485,10 @@
                                                                                                                         l160 = t2797;
                                                                                                                         float t2798 = as_type<float>(shader_load_stack(s, uint(l4) + 1696u));
                                                                                                                         l163 = t2798;
-                                                                                                                        float t2799 = shader_74(s, l84, t2795, t2796, l160, l163, l4, l4);
+                                                                                                                        float t2799 = shader_74(s, l84, t2795, t2796, l160, l163, int(0u), int(0u));
                                                                                                                         float t2800 = as_type<float>(shader_load_stack(s, uint(l4) + 1692u));
                                                                                                                         float t2801 = as_type<float>(l20);
-                                                                                                                        float t2802 = shader_74(s, l81, t2800, t2801, l160, l163, l4, l4);
+                                                                                                                        float t2802 = shader_74(s, l81, t2800, t2801, l160, l163, int(0u), int(0u));
                                                                                                                         float t2803 = t2799 * t2802;
                                                                                                                         float t2804 = l35 * t2803;
                                                                                                                         l35 = t2804;
@@ -37542,12 +37542,12 @@
                                                                                                             break;
                                                                                                         }
                                                                                                         int t2822 = int(uint(l4) + 960u);
-                                                                                                        shader_49(s, t2822, l87, l86, l82, l4, l4);
+                                                                                                        shader_49(s, t2822, l87, l86, l82, int(0u), int(0u));
                                                                                                         int t2823 = int(uint(l4) + 944u);
                                                                                                         float t2824 = as_type<float>(shader_load_stack(s, uint(l4) + 960u));
                                                                                                         float t2825 = as_type<float>(shader_load_stack(s, uint(l4) + 964u));
                                                                                                         float t2826 = as_type<float>(shader_load_stack(s, uint(l4) + 968u));
-                                                                                                        shader_44(s, t2823, t2824, t2825, t2826, as_type<float>(1065353216u), l4, l4);
+                                                                                                        shader_44(s, t2823, t2824, t2825, t2826, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                         l0 = int(1u);
                                                                                                         float t2827 = as_type<float>(shader_load_stack(s, uint(l4) + 956u));
                                                                                                         l165 = t2827;
@@ -37667,7 +37667,7 @@
                                                                                                             long t2872 = long(ulong(t2870) ^ ulong(t2871));
                                                                                                             float t2873 = float(t2872);
                                                                                                             float t2874 = t2873 + as_type<float>(1056964608u);
-                                                                                                            float t2875 = shader_34(s, l166, t2874, l4, l4);
+                                                                                                            float t2875 = shader_34(s, l166, t2874, int(0u), int(0u));
                                                                                                             int t2876 = int(int(l22) >> 31u);
                                                                                                             l30 = t2876;
                                                                                                             int t2877 = int(uint(l22) ^ uint(l30));
@@ -37676,7 +37676,7 @@
                                                                                                             long t2880 = long(ulong(t2878) ^ ulong(t2879));
                                                                                                             float t2881 = float(t2880);
                                                                                                             float t2882 = t2881 + as_type<float>(3204448256u);
-                                                                                                            float t2883 = shader_37(s, t2875, t2882, l4, l4);
+                                                                                                            float t2883 = shader_37(s, t2875, t2882, int(0u), int(0u));
                                                                                                             l168 = t2883;
                                                                                                             int t2884 = int(int(l1) >> 31u);
                                                                                                             l30 = t2884;
@@ -37686,7 +37686,7 @@
                                                                                                             long t2888 = long(ulong(t2886) ^ ulong(t2887));
                                                                                                             float t2889 = float(t2888);
                                                                                                             float t2890 = t2889 + as_type<float>(1056964608u);
-                                                                                                            float t2891 = shader_34(s, l162, t2890, l4, l4);
+                                                                                                            float t2891 = shader_34(s, l162, t2890, int(0u), int(0u));
                                                                                                             int t2892 = int(int(l24) >> 31u);
                                                                                                             l30 = t2892;
                                                                                                             int t2893 = int(uint(l24) ^ uint(l30));
@@ -37695,7 +37695,7 @@
                                                                                                             long t2896 = long(ulong(t2894) ^ ulong(t2895));
                                                                                                             float t2897 = float(t2896);
                                                                                                             float t2898 = t2897 + as_type<float>(3204448256u);
-                                                                                                            float t2899 = shader_37(s, t2891, t2898, l4, l4);
+                                                                                                            float t2899 = shader_37(s, t2891, t2898, int(0u), int(0u));
                                                                                                             l169 = t2899;
                                                                                                             do {
                                                                                                                 do {
@@ -37737,9 +37737,9 @@
                                                                                                                 l81 = t2914;
                                                                                                                 float t2915 = t2908 / l81;
                                                                                                                 float t2916 = t2915 + as_type<float>(3204448256u);
-                                                                                                                float t2917 = shader_34(s, t2916, as_type<float>(3212836864u), l4, l4);
+                                                                                                                float t2917 = shader_34(s, t2916, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                                                 float t2918 = float(uint(l28));
-                                                                                                                float t2919 = shader_37(s, t2917, t2918, l4, l4);
+                                                                                                                float t2919 = shader_37(s, t2917, t2918, int(0u), int(0u));
                                                                                                                 l84 = t2919;
                                                                                                                 int t2920 = int(int(l31) >> 31u);
                                                                                                                 l30 = t2920;
@@ -37751,9 +37751,9 @@
                                                                                                                 float t2926 = l169 - t2925;
                                                                                                                 float t2927 = t2926 / l81;
                                                                                                                 float t2928 = t2927 + as_type<float>(3204448256u);
-                                                                                                                float t2929 = shader_34(s, t2928, as_type<float>(3212836864u), l4, l4);
+                                                                                                                float t2929 = shader_34(s, t2928, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                                                 float t2930 = float(uint(l25));
-                                                                                                                float t2931 = shader_37(s, t2929, t2930, l4, l4);
+                                                                                                                float t2931 = shader_37(s, t2929, t2930, int(0u), int(0u));
                                                                                                                 l82 = t2931;
                                                                                                                 int t2932 = int(uint(l4) + 1292u);
                                                                                                                 float t2933 = floor(l84);
@@ -37763,7 +37763,7 @@
                                                                                                                 l86 = t2935;
                                                                                                                 int t2936 = int(l86 >= as_type<float>(3464495104u));
                                                                                                                 float t2937 = (t2936 != 0u) ? l86 : as_type<float>(3464495104u);
-                                                                                                                int t2938 = shader_118(s, t2932, t2937, l4, l4);
+                                                                                                                int t2938 = shader_118(s, t2932, t2937, int(0u), int(0u));
                                                                                                                 do {
                                                                                                                     do {
                                                                                                                         int t2939 = int(shader_load_byte(s, uint(l4) + 1296u));
@@ -37781,7 +37781,7 @@
                                                                                                                         l168 = t2945;
                                                                                                                         int t2946 = int(l168 >= as_type<float>(3464495104u));
                                                                                                                         float t2947 = (t2946 != 0u) ? l168 : as_type<float>(3464495104u);
-                                                                                                                        int t2948 = shader_118(s, t2942, t2947, l4, l4);
+                                                                                                                        int t2948 = shader_118(s, t2942, t2947, int(0u), int(0u));
                                                                                                                         do {
                                                                                                                             int t2949 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                                                             int t2950 = int(t2949 == int(1u));
@@ -38180,13 +38180,13 @@
                                                                                                                 }
                                                                                                                 float t3101 = l166 - l60;
                                                                                                                 float t3102 = t3101 + as_type<float>(3204448256u);
-                                                                                                                float t3103 = shader_34(s, t3102, as_type<float>(3212836864u), l4, l4);
-                                                                                                                float t3104 = shader_37(s, t3103, l71, l4, l4);
+                                                                                                                float t3103 = shader_34(s, t3102, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                                                float t3104 = shader_37(s, t3103, l71, int(0u), int(0u));
                                                                                                                 l168 = t3104;
                                                                                                                 float t3105 = l162 - l61;
                                                                                                                 float t3106 = t3105 + as_type<float>(3204448256u);
-                                                                                                                float t3107 = shader_34(s, t3106, as_type<float>(3212836864u), l4, l4);
-                                                                                                                float t3108 = shader_37(s, t3107, l70, l4, l4);
+                                                                                                                float t3107 = shader_34(s, t3106, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                                                float t3108 = shader_37(s, t3107, l70, int(0u), int(0u));
                                                                                                                 l170 = t3108;
                                                                                                                 int t3109 = int(uint(l4) + 1292u);
                                                                                                                 float t3110 = floor(l168);
@@ -38196,7 +38196,7 @@
                                                                                                                 l171 = t3112;
                                                                                                                 int t3113 = int(l171 >= as_type<float>(3464495104u));
                                                                                                                 float t3114 = (t3113 != 0u) ? l171 : as_type<float>(3464495104u);
-                                                                                                                int t3115 = shader_118(s, t3109, t3114, l4, l4);
+                                                                                                                int t3115 = shader_118(s, t3109, t3114, int(0u), int(0u));
                                                                                                                 int t3116 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                                                 int t3117 = int(t3116 == int(1u));
                                                                                                                 if (t3117 != 0u) {
@@ -38213,7 +38213,7 @@
                                                                                                                 l172 = t3122;
                                                                                                                 int t3123 = int(l172 >= as_type<float>(3464495104u));
                                                                                                                 float t3124 = (t3123 != 0u) ? l172 : as_type<float>(3464495104u);
-                                                                                                                int t3125 = shader_118(s, t3119, t3124, l4, l4);
+                                                                                                                int t3125 = shader_118(s, t3119, t3124, int(0u), int(0u));
                                                                                                                 int t3126 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                                                 int t3127 = int(t3126 == int(1u));
                                                                                                                 if (t3127 != 0u) {
@@ -38514,7 +38514,7 @@
                                                                                                             if (target != 0u) {
                                                                                                                 break;
                                                                                                             }
-                                                                                                            float t3266 = shader_34(s, l93, as_type<float>(0u), l4, l4);
+                                                                                                            float t3266 = shader_34(s, l93, as_type<float>(0u), int(0u), int(0u));
                                                                                                             l172 = t3266;
                                                                                                             float t3267 = l84 - l171;
                                                                                                             float t3268 = l172 * t3267;
@@ -38580,9 +38580,9 @@
                                                                                                             float t3292 = t3290 + t3291;
                                                                                                             float t3293 = l86 * as_type<float>(1033100696u);
                                                                                                             float t3294 = t3292 + t3293;
-                                                                                                            float t3295 = shader_34(s, l84, as_type<float>(0u), l4, l4);
+                                                                                                            float t3295 = shader_34(s, l84, as_type<float>(0u), int(0u), int(0u));
                                                                                                             int t3296 = int(uint(l4) + 1308u);
-                                                                                                            shader_61(s, t3289, l81, l82, l86, l171, l169, l168, l170, t3294, t3295, l4, t3296);
+                                                                                                            shader_61(s, t3289, l81, l82, l86, l171, l169, as_type<float>(0u), as_type<float>(0u), t3294, t3295, int(0u), int(0u));
                                                                                                             float t3297 = as_type<float>(shader_load_stack(s, uint(l4) + 936u));
                                                                                                             l86 = t3297;
                                                                                                             shader_store_stack(s, uint(l4) + 1300u, as_type<uint>(l86));
@@ -38649,7 +38649,7 @@
                                                                                                                 l172 = t3320;
                                                                                                                 float t3321 = l172 * as_type<float>(1028831497u);
                                                                                                                 float t3322 = t3315 + t3321;
-                                                                                                                float t3323 = shader_34(s, t3322, as_type<float>(0u), l4, l4);
+                                                                                                                float t3323 = shader_34(s, t3322, as_type<float>(0u), int(0u), int(0u));
                                                                                                                 float t3324 = pow(t3323, as_type<float>(1051372203u));
                                                                                                                 l173 = t3324;
                                                                                                                 float t3325 = l173 * as_type<float>(1020540084u);
@@ -38658,7 +38658,7 @@
                                                                                                                 float t3328 = t3326 + t3327;
                                                                                                                 float t3329 = l172 * as_type<float>(1037824752u);
                                                                                                                 float t3330 = t3328 + t3329;
-                                                                                                                float t3331 = shader_34(s, t3330, as_type<float>(0u), l4, l4);
+                                                                                                                float t3331 = shader_34(s, t3330, as_type<float>(0u), int(0u), int(0u));
                                                                                                                 float t3332 = pow(t3331, as_type<float>(1051372203u));
                                                                                                                 l174 = t3332;
                                                                                                                 float t3333 = l174 * as_type<float>(1061708731u);
@@ -38668,7 +38668,7 @@
                                                                                                                 float t3337 = t3335 + t3336;
                                                                                                                 float t3338 = l172 * as_type<float>(1059145289u);
                                                                                                                 float t3339 = t3337 + t3338;
-                                                                                                                float t3340 = shader_34(s, t3339, as_type<float>(0u), l4, l4);
+                                                                                                                float t3340 = shader_34(s, t3339, as_type<float>(0u), int(0u), int(0u));
                                                                                                                 float t3341 = pow(t3340, as_type<float>(1051372203u));
                                                                                                                 l169 = t3341;
                                                                                                                 float t3342 = l169 * as_type<float>(3209626976u);
@@ -38708,22 +38708,22 @@
                                                                                                             int t3361 = int(uint(l4) + 1284u);
                                                                                                             float t3362 = l170 * l168;
                                                                                                             float t3363 = l169 + t3362;
-                                                                                                            float t3364 = shader_75(s, t3360, t3361, t3363, l171, l172, l4, l4);
+                                                                                                            float t3364 = shader_75(s, t3360, t3361, t3363, l171, l172, int(0u), int(0u));
                                                                                                             float t3365 = as_type<float>(shader_load_stack(s, uint(l4) + 1288u));
                                                                                                             float t3366 = as_type<float>(shader_load_stack(s, uint(l4) + 1284u));
-                                                                                                            shader_49(s, t3359, t3364, t3365, t3366, l4, l4);
+                                                                                                            shader_49(s, t3359, t3364, t3365, t3366, int(0u), int(0u));
                                                                                                             int t3367 = int(uint(l4) + 896u);
                                                                                                             float t3368 = as_type<float>(shader_load_stack(s, uint(l4) + 912u));
                                                                                                             float t3369 = as_type<float>(shader_load_stack(s, uint(l4) + 916u));
                                                                                                             float t3370 = as_type<float>(shader_load_stack(s, uint(l4) + 920u));
                                                                                                             int t3371 = int(uint(l4) + 1292u);
                                                                                                             int t3372 = int(uint(l4) + 1308u);
-                                                                                                            shader_60(s, t3367, t3368, t3369, t3370, t3371, l4, t3372);
+                                                                                                            shader_60(s, t3367, t3368, t3369, t3370, t3371, int(0u), int(0u));
                                                                                                             int t3373 = int(uint(l4) + 880u);
                                                                                                             float t3374 = as_type<float>(shader_load_stack(s, uint(l4) + 896u));
                                                                                                             float t3375 = as_type<float>(shader_load_stack(s, uint(l4) + 900u));
                                                                                                             float t3376 = as_type<float>(shader_load_stack(s, uint(l4) + 904u));
-                                                                                                            shader_44(s, t3373, t3374, t3375, t3376, l84, l4, l4);
+                                                                                                            shader_44(s, t3373, t3374, t3375, t3376, l84, int(0u), int(0u));
                                                                                                             float t3377 = as_type<float>(shader_load_stack(s, uint(l4) + 892u));
                                                                                                             l84 = t3377;
                                                                                                             float t3378 = as_type<float>(shader_load_stack(s, uint(l4) + 888u));
@@ -38840,20 +38840,20 @@
                                                                                                         float t3421 = as_type<float>(l0);
                                                                                                         float t3422 = as_type<float>(l28);
                                                                                                         float t3423 = as_type<float>(l30);
-                                                                                                        shader_49(s, t3420, t3421, t3422, t3423, l4, l4);
+                                                                                                        shader_49(s, t3420, t3421, t3422, t3423, int(0u), int(0u));
                                                                                                         int t3424 = int(uint(l4) + 848u);
                                                                                                         float t3425 = as_type<float>(shader_load_stack(s, uint(l4) + 864u));
                                                                                                         float t3426 = as_type<float>(shader_load_stack(s, uint(l4) + 868u));
                                                                                                         float t3427 = as_type<float>(shader_load_stack(s, uint(l4) + 872u));
                                                                                                         float t3428 = as_type<float>(l1);
-                                                                                                        shader_44(s, t3424, t3425, t3426, t3427, t3428, l4, l4);
+                                                                                                        shader_44(s, t3424, t3425, t3426, t3427, t3428, int(0u), int(0u));
                                                                                                         int t3429 = int(uint(l4) + 832u);
                                                                                                         float t3430 = l50 / l38;
                                                                                                         float t3431 = as_type<float>(shader_load_stack(s, uint(l4) + 848u));
                                                                                                         float t3432 = as_type<float>(shader_load_stack(s, uint(l4) + 852u));
                                                                                                         float t3433 = as_type<float>(shader_load_stack(s, uint(l4) + 856u));
                                                                                                         float t3434 = as_type<float>(shader_load_stack(s, uint(l4) + 860u));
-                                                                                                        shader_45(s, t3429, l81, l82, l86, l84, int(3u), int(0u), t3430, t3431, t3432, t3433, t3434, l4, l4);
+                                                                                                        shader_45(s, t3429, l81, l82, l86, l84, int(3u), int(0u), t3430, t3431, t3432, t3433, t3434, int(0u), int(0u));
                                                                                                         float t3435 = as_type<float>(shader_load_stack(s, uint(l4) + 844u));
                                                                                                         l84 = t3435;
                                                                                                         float t3436 = as_type<float>(shader_load_stack(s, uint(l4) + 840u));
@@ -39006,16 +39006,16 @@
                                                                                                         if (target != 0u) {
                                                                                                             break;
                                                                                                         }
-                                                                                                        float t3474 = shader_34(s, l143, as_type<float>(0u), l4, l4);
-                                                                                                        float t3475 = shader_37(s, t3474, as_type<float>(1065353216u), l4, l4);
+                                                                                                        float t3474 = shader_34(s, l143, as_type<float>(0u), int(0u), int(0u));
+                                                                                                        float t3475 = shader_37(s, t3474, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                         l35 = t3475;
                                                                                                         int t3476 = int(uint(l4) + 208u);
-                                                                                                        shader_49(s, t3476, l146, l145, l144, l4, l4);
+                                                                                                        shader_49(s, t3476, l146, l145, l144, int(0u), int(0u));
                                                                                                         int t3477 = int(uint(l4) + 192u);
                                                                                                         float t3478 = as_type<float>(shader_load_stack(s, uint(l4) + 208u));
                                                                                                         float t3479 = as_type<float>(shader_load_stack(s, uint(l4) + 212u));
                                                                                                         float t3480 = as_type<float>(shader_load_stack(s, uint(l4) + 216u));
-                                                                                                        shader_44(s, t3477, t3478, t3479, t3480, l143, l4, l4);
+                                                                                                        shader_44(s, t3477, t3478, t3479, t3480, l143, int(0u), int(0u));
                                                                                                         int t3481 = int(uint(l4) + 176u);
                                                                                                         float t3482 = as_type<float>(shader_load_stack(s, uint(l4) + 192u));
                                                                                                         l38 = t3482;
@@ -39038,7 +39038,7 @@
                                                                                                         l38 = t3494;
                                                                                                         int t3495 = int(l35 < l38);
                                                                                                         float t3496 = (t3495 != 0u) ? l35 : l38;
-                                                                                                        shader_44(s, t3481, t3486, t3491, t3496, l35, l4, l4);
+                                                                                                        shader_44(s, t3481, t3486, t3491, t3496, l35, int(0u), int(0u));
                                                                                                         float t3497 = as_type<float>(shader_load_stack(s, uint(l4) + 188u));
                                                                                                         l35 = t3497;
                                                                                                         float t3498 = as_type<float>(shader_load_stack(s, uint(l4) + 184u));
@@ -39071,16 +39071,16 @@
                                                                                                     if (target != 0u) {
                                                                                                         break;
                                                                                                     }
-                                                                                                    float t3507 = shader_34(s, l143, as_type<float>(0u), l4, l4);
-                                                                                                    float t3508 = shader_37(s, t3507, as_type<float>(1065353216u), l4, l4);
+                                                                                                    float t3507 = shader_34(s, l143, as_type<float>(0u), int(0u), int(0u));
+                                                                                                    float t3508 = shader_37(s, t3507, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                     l35 = t3508;
                                                                                                     int t3509 = int(uint(l4) + 256u);
-                                                                                                    shader_49(s, t3509, l146, l145, l144, l4, l4);
+                                                                                                    shader_49(s, t3509, l146, l145, l144, int(0u), int(0u));
                                                                                                     int t3510 = int(uint(l4) + 240u);
                                                                                                     float t3511 = as_type<float>(shader_load_stack(s, uint(l4) + 256u));
                                                                                                     float t3512 = as_type<float>(shader_load_stack(s, uint(l4) + 260u));
                                                                                                     float t3513 = as_type<float>(shader_load_stack(s, uint(l4) + 264u));
-                                                                                                    shader_44(s, t3510, t3511, t3512, t3513, l143, l4, l4);
+                                                                                                    shader_44(s, t3510, t3511, t3512, t3513, l143, int(0u), int(0u));
                                                                                                     int t3514 = int(uint(l4) + 224u);
                                                                                                     float t3515 = as_type<float>(shader_load_stack(s, uint(l4) + 240u));
                                                                                                     l38 = t3515;
@@ -39103,7 +39103,7 @@
                                                                                                     l38 = t3527;
                                                                                                     int t3528 = int(l35 < l38);
                                                                                                     float t3529 = (t3528 != 0u) ? l35 : l38;
-                                                                                                    shader_44(s, t3514, t3519, t3524, t3529, l35, l4, l4);
+                                                                                                    shader_44(s, t3514, t3519, t3524, t3529, l35, int(0u), int(0u));
                                                                                                     float t3530 = as_type<float>(shader_load_stack(s, uint(l4) + 236u));
                                                                                                     l35 = t3530;
                                                                                                     float t3531 = as_type<float>(shader_load_stack(s, uint(l4) + 232u));
@@ -39146,16 +39146,16 @@
                                                                                                 if (target != 0u) {
                                                                                                     break;
                                                                                                 }
-                                                                                                float t3542 = shader_34(s, l102, as_type<float>(0u), l4, l4);
-                                                                                                float t3543 = shader_37(s, t3542, as_type<float>(1065353216u), l4, l4);
+                                                                                                float t3542 = shader_34(s, l102, as_type<float>(0u), int(0u), int(0u));
+                                                                                                float t3543 = shader_37(s, t3542, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                                 l35 = t3543;
                                                                                                 int t3544 = int(uint(l4) + 384u);
-                                                                                                shader_49(s, t3544, l105, l104, l103, l4, l4);
+                                                                                                shader_49(s, t3544, l105, l104, l103, int(0u), int(0u));
                                                                                                 int t3545 = int(uint(l4) + 368u);
                                                                                                 float t3546 = as_type<float>(shader_load_stack(s, uint(l4) + 384u));
                                                                                                 float t3547 = as_type<float>(shader_load_stack(s, uint(l4) + 388u));
                                                                                                 float t3548 = as_type<float>(shader_load_stack(s, uint(l4) + 392u));
-                                                                                                shader_44(s, t3545, t3546, t3547, t3548, l102, l4, l4);
+                                                                                                shader_44(s, t3545, t3546, t3547, t3548, l102, int(0u), int(0u));
                                                                                                 int t3549 = int(uint(l4) + 352u);
                                                                                                 float t3550 = as_type<float>(shader_load_stack(s, uint(l4) + 368u));
                                                                                                 l38 = t3550;
@@ -39178,7 +39178,7 @@
                                                                                                 l38 = t3562;
                                                                                                 int t3563 = int(l35 < l38);
                                                                                                 float t3564 = (t3563 != 0u) ? l35 : l38;
-                                                                                                shader_44(s, t3549, t3554, t3559, t3564, l35, l4, l4);
+                                                                                                shader_44(s, t3549, t3554, t3559, t3564, l35, int(0u), int(0u));
                                                                                                 float t3565 = as_type<float>(shader_load_stack(s, uint(l4) + 364u));
                                                                                                 l35 = t3565;
                                                                                                 float t3566 = as_type<float>(shader_load_stack(s, uint(l4) + 360u));
@@ -39216,16 +39216,16 @@
                                                                                             if (target != 0u) {
                                                                                                 break;
                                                                                             }
-                                                                                            float t3576 = shader_34(s, l143, as_type<float>(0u), l4, l4);
-                                                                                            float t3577 = shader_37(s, t3576, as_type<float>(1065353216u), l4, l4);
+                                                                                            float t3576 = shader_34(s, l143, as_type<float>(0u), int(0u), int(0u));
+                                                                                            float t3577 = shader_37(s, t3576, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                             l35 = t3577;
                                                                                             int t3578 = int(uint(l4) + 336u);
-                                                                                            shader_49(s, t3578, l146, l145, l144, l4, l4);
+                                                                                            shader_49(s, t3578, l146, l145, l144, int(0u), int(0u));
                                                                                             int t3579 = int(uint(l4) + 320u);
                                                                                             float t3580 = as_type<float>(shader_load_stack(s, uint(l4) + 336u));
                                                                                             float t3581 = as_type<float>(shader_load_stack(s, uint(l4) + 340u));
                                                                                             float t3582 = as_type<float>(shader_load_stack(s, uint(l4) + 344u));
-                                                                                            shader_44(s, t3579, t3580, t3581, t3582, l143, l4, l4);
+                                                                                            shader_44(s, t3579, t3580, t3581, t3582, l143, int(0u), int(0u));
                                                                                             int t3583 = int(uint(l4) + 304u);
                                                                                             float t3584 = as_type<float>(shader_load_stack(s, uint(l4) + 320u));
                                                                                             l38 = t3584;
@@ -39248,7 +39248,7 @@
                                                                                             l38 = t3596;
                                                                                             int t3597 = int(l35 < l38);
                                                                                             float t3598 = (t3597 != 0u) ? l35 : l38;
-                                                                                            shader_44(s, t3583, t3588, t3593, t3598, l35, l4, l4);
+                                                                                            shader_44(s, t3583, t3588, t3593, t3598, l35, int(0u), int(0u));
                                                                                             float t3599 = as_type<float>(shader_load_stack(s, uint(l4) + 312u));
                                                                                             l35 = t3599;
                                                                                             float t3600 = as_type<float>(shader_load_stack(s, uint(l4) + 308u));
@@ -39326,16 +39326,16 @@
                                                                                             if (target != 0u) {
                                                                                                 break;
                                                                                             }
-                                                                                            float t3633 = shader_34(s, l102, as_type<float>(0u), l4, l4);
-                                                                                            float t3634 = shader_37(s, t3633, as_type<float>(1065353216u), l4, l4);
+                                                                                            float t3633 = shader_34(s, l102, as_type<float>(0u), int(0u), int(0u));
+                                                                                            float t3634 = shader_37(s, t3633, as_type<float>(1065353216u), int(0u), int(0u));
                                                                                             l35 = t3634;
                                                                                             int t3635 = int(uint(l4) + 816u);
-                                                                                            shader_49(s, t3635, l105, l104, l103, l4, l4);
+                                                                                            shader_49(s, t3635, l105, l104, l103, int(0u), int(0u));
                                                                                             int t3636 = int(uint(l4) + 800u);
                                                                                             float t3637 = as_type<float>(shader_load_stack(s, uint(l4) + 816u));
                                                                                             float t3638 = as_type<float>(shader_load_stack(s, uint(l4) + 820u));
                                                                                             float t3639 = as_type<float>(shader_load_stack(s, uint(l4) + 824u));
-                                                                                            shader_44(s, t3636, t3637, t3638, t3639, l102, l4, l4);
+                                                                                            shader_44(s, t3636, t3637, t3638, t3639, l102, int(0u), int(0u));
                                                                                             int t3640 = int(uint(l4) + 784u);
                                                                                             float t3641 = as_type<float>(shader_load_stack(s, uint(l4) + 800u));
                                                                                             l38 = t3641;
@@ -39358,7 +39358,7 @@
                                                                                             l38 = t3653;
                                                                                             int t3654 = int(l35 < l38);
                                                                                             float t3655 = (t3654 != 0u) ? l35 : l38;
-                                                                                            shader_44(s, t3640, t3645, t3650, t3655, l35, l4, l4);
+                                                                                            shader_44(s, t3640, t3645, t3650, t3655, l35, int(0u), int(0u));
                                                                                             float t3656 = as_type<float>(shader_load_stack(s, uint(l4) + 796u));
                                                                                             l35 = t3656;
                                                                                             float t3657 = as_type<float>(shader_load_stack(s, uint(l4) + 792u));
@@ -39396,7 +39396,7 @@
                                                                                                 target = 20u;
                                                                                                 break;
                                                                                             }
-                                                                                            float t3671 = shader_37(s, l35, as_type<float>(1115684864u), l4, l4);
+                                                                                            float t3671 = shader_37(s, l35, as_type<float>(1115684864u), int(0u), int(0u));
                                                                                             float t3672 = ceil(t3671);
                                                                                             l35 = t3672;
                                                                                             int t3673 = int(l35);
@@ -39406,8 +39406,8 @@
                                                                                             int t3677 = int(t3676 < as_type<float>(1317011456u));
                                                                                             int t3678 = (t3677 != 0u) ? t3673 : t3675;
                                                                                             int t3679 = int(uint(t3678) + 2u);
-                                                                                            int t3680 = shader_35(s, t3679, int(3u), l4, l4);
-                                                                                            int t3681 = shader_38(s, t3680, int(32u), l4, l4);
+                                                                                            int t3680 = shader_35(s, t3679, int(3u), int(0u), int(0u));
+                                                                                            int t3681 = shader_38(s, t3680, int(32u), int(0u), int(0u));
                                                                                             l0 = t3681;
                                                                                             int t3682 = int(l0 <= int(1u));
                                                                                             if (t3682 != 0u) {
@@ -39521,8 +39521,8 @@
                                                                                                     break;
                                                                                                 }
                                                                                                 do {
-                                                                                                    float t3698 = shader_34(s, l129, l152, l4, l4);
-                                                                                                    float t3699 = shader_34(s, l111, t3698, l4, l4);
+                                                                                                    float t3698 = shader_34(s, l129, l152, int(0u), int(0u));
+                                                                                                    float t3699 = shader_34(s, l111, t3698, int(0u), int(0u));
                                                                                                     l35 = t3699;
                                                                                                     int t3700 = int(l35 > as_type<float>(0u));
                                                                                                     int t3701 = int(t3700 == 0u);
@@ -39888,7 +39888,7 @@
                                                                                             long t3827 = long(ulong(t3825) ^ ulong(t3826));
                                                                                             float t3828 = float(t3827);
                                                                                             float t3829 = t3828 + as_type<float>(1056964608u);
-                                                                                            float t3830 = shader_34(s, l114, t3829, l4, l4);
+                                                                                            float t3830 = shader_34(s, l114, t3829, int(0u), int(0u));
                                                                                             int t3831 = int(int(l1) >> 31u);
                                                                                             l28 = t3831;
                                                                                             int t3832 = int(uint(l1) ^ uint(l28));
@@ -39897,7 +39897,7 @@
                                                                                             long t3835 = long(ulong(t3833) ^ ulong(t3834));
                                                                                             float t3836 = float(t3835);
                                                                                             float t3837 = t3836 + as_type<float>(3204448256u);
-                                                                                            float t3838 = shader_37(s, t3830, t3837, l4, l4);
+                                                                                            float t3838 = shader_37(s, t3830, t3837, int(0u), int(0u));
                                                                                             l84 = t3838;
                                                                                             int t3839 = int(int(l30) >> 31u);
                                                                                             l28 = t3839;
@@ -39907,7 +39907,7 @@
                                                                                             long t3843 = long(ulong(t3841) ^ ulong(t3842));
                                                                                             float t3844 = float(t3843);
                                                                                             float t3845 = t3844 + as_type<float>(1056964608u);
-                                                                                            float t3846 = shader_34(s, l113, t3845, l4, l4);
+                                                                                            float t3846 = shader_34(s, l113, t3845, int(0u), int(0u));
                                                                                             int t3847 = int(int(l29) >> 31u);
                                                                                             l28 = t3847;
                                                                                             int t3848 = int(uint(l29) ^ uint(l28));
@@ -39916,7 +39916,7 @@
                                                                                             long t3851 = long(ulong(t3849) ^ ulong(t3850));
                                                                                             float t3852 = float(t3851);
                                                                                             float t3853 = t3852 + as_type<float>(3204448256u);
-                                                                                            float t3854 = shader_37(s, t3846, t3853, l4, l4);
+                                                                                            float t3854 = shader_37(s, t3846, t3853, int(0u), int(0u));
                                                                                             l81 = t3854;
                                                                                             do {
                                                                                                 int t3855 = int(l0 >= int(1u));
@@ -39958,9 +39958,9 @@
                                                                                             l38 = t3869;
                                                                                             float t3870 = t3863 / l38;
                                                                                             float t3871 = t3870 + as_type<float>(3204448256u);
-                                                                                            float t3872 = shader_34(s, t3871, as_type<float>(3212836864u), l4, l4);
+                                                                                            float t3872 = shader_34(s, t3871, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                             float t3873 = float(uint(l0));
-                                                                                            float t3874 = shader_37(s, t3872, t3873, l4, l4);
+                                                                                            float t3874 = shader_37(s, t3872, t3873, int(0u), int(0u));
                                                                                             l35 = t3874;
                                                                                             int t3875 = int(int(l14) >> 31u);
                                                                                             l28 = t3875;
@@ -39972,9 +39972,9 @@
                                                                                             float t3881 = l81 - t3880;
                                                                                             float t3882 = t3881 / l38;
                                                                                             float t3883 = t3882 + as_type<float>(3204448256u);
-                                                                                            float t3884 = shader_34(s, t3883, as_type<float>(3212836864u), l4, l4);
+                                                                                            float t3884 = shader_34(s, t3883, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                             float t3885 = float(uint(l31));
-                                                                                            float t3886 = shader_37(s, t3884, t3885, l4, l4);
+                                                                                            float t3886 = shader_37(s, t3884, t3885, int(0u), int(0u));
                                                                                             l50 = t3886;
                                                                                             int t3887 = int(uint(l4) + 1292u);
                                                                                             float t3888 = floor(l35);
@@ -39984,7 +39984,7 @@
                                                                                             l85 = t3890;
                                                                                             int t3891 = int(l85 >= as_type<float>(3464495104u));
                                                                                             float t3892 = (t3891 != 0u) ? l85 : as_type<float>(3464495104u);
-                                                                                            int t3893 = shader_118(s, t3887, t3892, l4, l4);
+                                                                                            int t3893 = shader_118(s, t3887, t3892, int(0u), int(0u));
                                                                                             int t3894 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                             int t3895 = int(t3894 == int(1u));
                                                                                             if (t3895 != 0u) {
@@ -40001,7 +40001,7 @@
                                                                                             l84 = t3900;
                                                                                             int t3901 = int(l84 >= as_type<float>(3464495104u));
                                                                                             float t3902 = (t3901 != 0u) ? l84 : as_type<float>(3464495104u);
-                                                                                            int t3903 = shader_118(s, t3897, t3902, l4, l4);
+                                                                                            int t3903 = shader_118(s, t3897, t3902, int(0u), int(0u));
                                                                                             do {
                                                                                                 int t3904 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                                 int t3905 = int(t3904 == int(1u));
@@ -40416,13 +40416,13 @@
                                                                                 }
                                                                                 float t4058 = l114 - l60;
                                                                                 float t4059 = t4058 + as_type<float>(3204448256u);
-                                                                                float t4060 = shader_34(s, t4059, as_type<float>(3212836864u), l4, l4);
-                                                                                float t4061 = shader_37(s, t4060, l71, l4, l4);
+                                                                                float t4060 = shader_34(s, t4059, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                float t4061 = shader_37(s, t4060, l71, int(0u), int(0u));
                                                                                 l84 = t4061;
                                                                                 float t4062 = l113 - l61;
                                                                                 float t4063 = t4062 + as_type<float>(3204448256u);
-                                                                                float t4064 = shader_34(s, t4063, as_type<float>(3212836864u), l4, l4);
-                                                                                float t4065 = shader_37(s, t4064, l70, l4, l4);
+                                                                                float t4064 = shader_34(s, t4063, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                float t4065 = shader_37(s, t4064, l70, int(0u), int(0u));
                                                                                 l82 = t4065;
                                                                                 int t4066 = int(uint(l4) + 1292u);
                                                                                 float t4067 = floor(l84);
@@ -40432,7 +40432,7 @@
                                                                                 l86 = t4069;
                                                                                 int t4070 = int(l86 >= as_type<float>(3464495104u));
                                                                                 float t4071 = (t4070 != 0u) ? l86 : as_type<float>(3464495104u);
-                                                                                int t4072 = shader_118(s, t4066, t4071, l4, l4);
+                                                                                int t4072 = shader_118(s, t4066, t4071, int(0u), int(0u));
                                                                                 int t4073 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                 int t4074 = int(t4073 == int(1u));
                                                                                 if (t4074 != 0u) {
@@ -40449,7 +40449,7 @@
                                                                                 l87 = t4079;
                                                                                 int t4080 = int(l87 >= as_type<float>(3464495104u));
                                                                                 float t4081 = (t4080 != 0u) ? l87 : as_type<float>(3464495104u);
-                                                                                int t4082 = shader_118(s, t4076, t4081, l4, l4);
+                                                                                int t4082 = shader_118(s, t4076, t4081, int(0u), int(0u));
                                                                                 int t4083 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                 int t4084 = int(t4083 == int(1u));
                                                                                 if (t4084 != 0u) {
@@ -40750,7 +40750,7 @@
                                                                             if (target != 0u) {
                                                                                 break;
                                                                             }
-                                                                            float t4223 = shader_34(s, l93, as_type<float>(0u), l4, l4);
+                                                                            float t4223 = shader_34(s, l93, as_type<float>(0u), int(0u), int(0u));
                                                                             l87 = t4223;
                                                                             float t4224 = l35 - l86;
                                                                             float t4225 = l87 * t4224;
@@ -40816,9 +40816,9 @@
                                                                             float t4249 = t4247 + t4248;
                                                                             float t4250 = l85 * as_type<float>(1033100696u);
                                                                             float t4251 = t4249 + t4250;
-                                                                            float t4252 = shader_34(s, l35, as_type<float>(0u), l4, l4);
+                                                                            float t4252 = shader_34(s, l35, as_type<float>(0u), int(0u), int(0u));
                                                                             int t4253 = int(uint(l4) + 1308u);
-                                                                            shader_61(s, t4246, l38, l50, l85, l86, l81, l84, l82, t4251, t4252, l4, t4253);
+                                                                            shader_61(s, t4246, l38, l50, l85, l86, l81, as_type<float>(0u), as_type<float>(0u), t4251, t4252, int(0u), int(0u));
                                                                             float t4254 = as_type<float>(shader_load_stack(s, uint(l4) + 728u));
                                                                             l85 = t4254;
                                                                             shader_store_stack(s, uint(l4) + 1300u, as_type<uint>(l85));
@@ -40885,7 +40885,7 @@
                                                                                 l87 = t4277;
                                                                                 float t4278 = l87 * as_type<float>(1028831497u);
                                                                                 float t4279 = t4272 + t4278;
-                                                                                float t4280 = shader_34(s, t4279, as_type<float>(0u), l4, l4);
+                                                                                float t4280 = shader_34(s, t4279, as_type<float>(0u), int(0u), int(0u));
                                                                                 float t4281 = pow(t4280, as_type<float>(1051372203u));
                                                                                 l160 = t4281;
                                                                                 float t4282 = l160 * as_type<float>(1020540084u);
@@ -40894,7 +40894,7 @@
                                                                                 float t4285 = t4283 + t4284;
                                                                                 float t4286 = l87 * as_type<float>(1037824752u);
                                                                                 float t4287 = t4285 + t4286;
-                                                                                float t4288 = shader_34(s, t4287, as_type<float>(0u), l4, l4);
+                                                                                float t4288 = shader_34(s, t4287, as_type<float>(0u), int(0u), int(0u));
                                                                                 float t4289 = pow(t4288, as_type<float>(1051372203u));
                                                                                 l163 = t4289;
                                                                                 float t4290 = l163 * as_type<float>(1061708731u);
@@ -40904,7 +40904,7 @@
                                                                                 float t4294 = t4292 + t4293;
                                                                                 float t4295 = l87 * as_type<float>(1059145289u);
                                                                                 float t4296 = t4294 + t4295;
-                                                                                float t4297 = shader_34(s, t4296, as_type<float>(0u), l4, l4);
+                                                                                float t4297 = shader_34(s, t4296, as_type<float>(0u), int(0u), int(0u));
                                                                                 float t4298 = pow(t4297, as_type<float>(1051372203u));
                                                                                 l81 = t4298;
                                                                                 float t4299 = l81 * as_type<float>(3209626976u);
@@ -40944,22 +40944,22 @@
                                                                             int t4318 = int(uint(l4) + 1284u);
                                                                             float t4319 = l82 * l84;
                                                                             float t4320 = l81 + t4319;
-                                                                            float t4321 = shader_75(s, t4317, t4318, t4320, l86, l87, l4, l4);
+                                                                            float t4321 = shader_75(s, t4317, t4318, t4320, l86, l87, int(0u), int(0u));
                                                                             float t4322 = as_type<float>(shader_load_stack(s, uint(l4) + 1288u));
                                                                             float t4323 = as_type<float>(shader_load_stack(s, uint(l4) + 1284u));
-                                                                            shader_49(s, t4316, t4321, t4322, t4323, l4, l4);
+                                                                            shader_49(s, t4316, t4321, t4322, t4323, int(0u), int(0u));
                                                                             int t4324 = int(uint(l4) + 688u);
                                                                             float t4325 = as_type<float>(shader_load_stack(s, uint(l4) + 704u));
                                                                             float t4326 = as_type<float>(shader_load_stack(s, uint(l4) + 708u));
                                                                             float t4327 = as_type<float>(shader_load_stack(s, uint(l4) + 712u));
                                                                             int t4328 = int(uint(l4) + 1292u);
                                                                             int t4329 = int(uint(l4) + 1308u);
-                                                                            shader_60(s, t4324, t4325, t4326, t4327, t4328, l4, t4329);
+                                                                            shader_60(s, t4324, t4325, t4326, t4327, t4328, int(0u), int(0u));
                                                                             int t4330 = int(uint(l4) + 672u);
                                                                             float t4331 = as_type<float>(shader_load_stack(s, uint(l4) + 688u));
                                                                             float t4332 = as_type<float>(shader_load_stack(s, uint(l4) + 692u));
                                                                             float t4333 = as_type<float>(shader_load_stack(s, uint(l4) + 696u));
-                                                                            shader_44(s, t4330, t4331, t4332, t4333, l35, l4, l4);
+                                                                            shader_44(s, t4330, t4331, t4332, t4333, l35, int(0u), int(0u));
                                                                             float t4334 = as_type<float>(shader_load_stack(s, uint(l4) + 684u));
                                                                             l35 = t4334;
                                                                             float t4335 = as_type<float>(shader_load_stack(s, uint(l4) + 680u));
@@ -40980,12 +40980,12 @@
                                                                                 break;
                                                                             }
                                                                             int t4340 = int(uint(l4) + 656u);
-                                                                            shader_49(s, t4340, l101, l100, l99, l4, l4);
+                                                                            shader_49(s, t4340, l101, l100, l99, int(0u), int(0u));
                                                                             int t4341 = int(uint(l4) + 640u);
                                                                             float t4342 = as_type<float>(shader_load_stack(s, uint(l4) + 656u));
                                                                             float t4343 = as_type<float>(shader_load_stack(s, uint(l4) + 660u));
                                                                             float t4344 = as_type<float>(shader_load_stack(s, uint(l4) + 664u));
-                                                                            shader_44(s, t4341, t4342, t4343, t4344, l98, l4, l4);
+                                                                            shader_44(s, t4341, t4342, t4343, t4344, l98, int(0u), int(0u));
                                                                             float t4345 = as_type<float>(shader_load_stack(s, uint(l4) + 652u));
                                                                             l84 = t4345;
                                                                             float t4346 = l35 - l84;
@@ -41064,20 +41064,20 @@
                                                                             float t4385 = as_type<float>(l0);
                                                                             float t4386 = as_type<float>(l28);
                                                                             float t4387 = as_type<float>(l30);
-                                                                            shader_49(s, t4384, t4385, t4386, t4387, l4, l4);
+                                                                            shader_49(s, t4384, t4385, t4386, t4387, int(0u), int(0u));
                                                                             int t4388 = int(uint(l4) + 608u);
                                                                             float t4389 = as_type<float>(shader_load_stack(s, uint(l4) + 624u));
                                                                             float t4390 = as_type<float>(shader_load_stack(s, uint(l4) + 628u));
                                                                             float t4391 = as_type<float>(shader_load_stack(s, uint(l4) + 632u));
                                                                             float t4392 = as_type<float>(l1);
-                                                                            shader_44(s, t4388, t4389, t4390, t4391, t4392, l4, l4);
+                                                                            shader_44(s, t4388, t4389, t4390, t4391, t4392, int(0u), int(0u));
                                                                             int t4393 = int(uint(l4) + 592u);
                                                                             float t4394 = l81 / l84;
                                                                             float t4395 = as_type<float>(shader_load_stack(s, uint(l4) + 608u));
                                                                             float t4396 = as_type<float>(shader_load_stack(s, uint(l4) + 612u));
                                                                             float t4397 = as_type<float>(shader_load_stack(s, uint(l4) + 616u));
                                                                             float t4398 = as_type<float>(shader_load_stack(s, uint(l4) + 620u));
-                                                                            shader_45(s, t4393, l38, l50, l85, l35, int(3u), int(0u), t4394, t4395, t4396, t4397, t4398, l4, l4);
+                                                                            shader_45(s, t4393, l38, l50, l85, l35, int(3u), int(0u), t4394, t4395, t4396, t4397, t4398, int(0u), int(0u));
                                                                             float t4399 = as_type<float>(shader_load_stack(s, uint(l4) + 604u));
                                                                             l35 = t4399;
                                                                             float t4400 = as_type<float>(shader_load_stack(s, uint(l4) + 600u));
@@ -41239,7 +41239,7 @@
                                                                                 long t4480 = long(ulong(t4478) ^ ulong(t4479));
                                                                                 float t4481 = float(t4480);
                                                                                 float t4482 = t4481 + as_type<float>(1056964608u);
-                                                                                float t4483 = shader_34(s, l81, t4482, l4, l4);
+                                                                                float t4483 = shader_34(s, l81, t4482, int(0u), int(0u));
                                                                                 int t4484 = int(int(l24) >> 31u);
                                                                                 l1 = t4484;
                                                                                 int t4485 = int(uint(l24) ^ uint(l1));
@@ -41248,7 +41248,7 @@
                                                                                 long t4488 = long(ulong(t4486) ^ ulong(t4487));
                                                                                 float t4489 = float(t4488);
                                                                                 float t4490 = t4489 + as_type<float>(3204448256u);
-                                                                                float t4491 = shader_37(s, t4483, t4490, l4, l4);
+                                                                                float t4491 = shader_37(s, t4483, t4490, int(0u), int(0u));
                                                                                 l82 = t4491;
                                                                                 int t4492 = int(int(l22) >> 31u);
                                                                                 l1 = t4492;
@@ -41258,7 +41258,7 @@
                                                                                 long t4496 = long(ulong(t4494) ^ ulong(t4495));
                                                                                 float t4497 = float(t4496);
                                                                                 float t4498 = t4497 + as_type<float>(1056964608u);
-                                                                                float t4499 = shader_34(s, l84, t4498, l4, l4);
+                                                                                float t4499 = shader_34(s, l84, t4498, int(0u), int(0u));
                                                                                 int t4500 = int(int(l25) >> 31u);
                                                                                 l1 = t4500;
                                                                                 int t4501 = int(uint(l25) ^ uint(l1));
@@ -41267,7 +41267,7 @@
                                                                                 long t4504 = long(ulong(t4502) ^ ulong(t4503));
                                                                                 float t4505 = float(t4504);
                                                                                 float t4506 = t4505 + as_type<float>(3204448256u);
-                                                                                float t4507 = shader_37(s, t4499, t4506, l4, l4);
+                                                                                float t4507 = shader_37(s, t4499, t4506, int(0u), int(0u));
                                                                                 l86 = t4507;
                                                                                 do {
                                                                                     do {
@@ -41309,9 +41309,9 @@
                                                                                     l38 = t4522;
                                                                                     float t4523 = t4516 / l38;
                                                                                     float t4524 = t4523 + as_type<float>(3204448256u);
-                                                                                    float t4525 = shader_34(s, t4524, as_type<float>(3212836864u), l4, l4);
+                                                                                    float t4525 = shader_34(s, t4524, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                     float t4526 = float(uint(l30));
-                                                                                    float t4527 = shader_37(s, t4525, t4526, l4, l4);
+                                                                                    float t4527 = shader_37(s, t4525, t4526, int(0u), int(0u));
                                                                                     l35 = t4527;
                                                                                     int t4528 = int(int(l13) >> 31u);
                                                                                     l1 = t4528;
@@ -41323,9 +41323,9 @@
                                                                                     float t4534 = l86 - t4533;
                                                                                     float t4535 = t4534 / l38;
                                                                                     float t4536 = t4535 + as_type<float>(3204448256u);
-                                                                                    float t4537 = shader_34(s, t4536, as_type<float>(3212836864u), l4, l4);
+                                                                                    float t4537 = shader_34(s, t4536, as_type<float>(3212836864u), int(0u), int(0u));
                                                                                     float t4538 = float(uint(l29));
-                                                                                    float t4539 = shader_37(s, t4537, t4538, l4, l4);
+                                                                                    float t4539 = shader_37(s, t4537, t4538, int(0u), int(0u));
                                                                                     l50 = t4539;
                                                                                     int t4540 = int(uint(l4) + 1292u);
                                                                                     float t4541 = floor(l35);
@@ -41335,7 +41335,7 @@
                                                                                     l85 = t4543;
                                                                                     int t4544 = int(l85 >= as_type<float>(3464495104u));
                                                                                     float t4545 = (t4544 != 0u) ? l85 : as_type<float>(3464495104u);
-                                                                                    int t4546 = shader_118(s, t4540, t4545, l4, l4);
+                                                                                    int t4546 = shader_118(s, t4540, t4545, int(0u), int(0u));
                                                                                     do {
                                                                                         do {
                                                                                             int t4547 = int(shader_load_byte(s, uint(l4) + 1296u));
@@ -41353,7 +41353,7 @@
                                                                                             l82 = t4553;
                                                                                             int t4554 = int(l82 >= as_type<float>(3464495104u));
                                                                                             float t4555 = (t4554 != 0u) ? l82 : as_type<float>(3464495104u);
-                                                                                            int t4556 = shader_118(s, t4550, t4555, l4, l4);
+                                                                                            int t4556 = shader_118(s, t4550, t4555, int(0u), int(0u));
                                                                                             do {
                                                                                                 int t4557 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                                 int t4558 = int(t4557 == int(1u));
@@ -41750,13 +41750,13 @@
                                                                                     }
                                                                                     float t4709 = l81 - l60;
                                                                                     float t4710 = t4709 + as_type<float>(3204448256u);
-                                                                                    float t4711 = shader_34(s, t4710, as_type<float>(3212836864u), l4, l4);
-                                                                                    float t4712 = shader_37(s, t4711, l71, l4, l4);
+                                                                                    float t4711 = shader_34(s, t4710, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                    float t4712 = shader_37(s, t4711, l71, int(0u), int(0u));
                                                                                     l81 = t4712;
                                                                                     float t4713 = l84 - l61;
                                                                                     float t4714 = t4713 + as_type<float>(3204448256u);
-                                                                                    float t4715 = shader_34(s, t4714, as_type<float>(3212836864u), l4, l4);
-                                                                                    float t4716 = shader_37(s, t4715, l70, l4, l4);
+                                                                                    float t4715 = shader_34(s, t4714, as_type<float>(3212836864u), int(0u), int(0u));
+                                                                                    float t4716 = shader_37(s, t4715, l70, int(0u), int(0u));
                                                                                     l82 = t4716;
                                                                                     int t4717 = int(uint(l4) + 1292u);
                                                                                     float t4718 = floor(l81);
@@ -41766,7 +41766,7 @@
                                                                                     l86 = t4720;
                                                                                     int t4721 = int(l86 >= as_type<float>(3464495104u));
                                                                                     float t4722 = (t4721 != 0u) ? l86 : as_type<float>(3464495104u);
-                                                                                    int t4723 = shader_118(s, t4717, t4722, l4, l4);
+                                                                                    int t4723 = shader_118(s, t4717, t4722, int(0u), int(0u));
                                                                                     int t4724 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                     int t4725 = int(t4724 == int(1u));
                                                                                     if (t4725 != 0u) {
@@ -41783,7 +41783,7 @@
                                                                                     l87 = t4730;
                                                                                     int t4731 = int(l87 >= as_type<float>(3464495104u));
                                                                                     float t4732 = (t4731 != 0u) ? l87 : as_type<float>(3464495104u);
-                                                                                    int t4733 = shader_118(s, t4727, t4732, l4, l4);
+                                                                                    int t4733 = shader_118(s, t4727, t4732, int(0u), int(0u));
                                                                                     int t4734 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                                                     int t4735 = int(t4734 == int(1u));
                                                                                     if (t4735 != 0u) {
@@ -42084,7 +42084,7 @@
                                                                                 if (target != 0u) {
                                                                                     break;
                                                                                 }
-                                                                                float t4874 = shader_34(s, l93, as_type<float>(0u), l4, l4);
+                                                                                float t4874 = shader_34(s, l93, as_type<float>(0u), int(0u), int(0u));
                                                                                 l84 = t4874;
                                                                                 float t4875 = l35 - l160;
                                                                                 float t4876 = l84 * t4875;
@@ -42147,9 +42147,9 @@
                                                                                 float t4900 = t4898 + t4899;
                                                                                 float t4901 = l85 * as_type<float>(1033100696u);
                                                                                 float t4902 = t4900 + t4901;
-                                                                                float t4903 = shader_34(s, l35, as_type<float>(0u), l4, l4);
+                                                                                float t4903 = shader_34(s, l35, as_type<float>(0u), int(0u), int(0u));
                                                                                 int t4904 = int(uint(l4) + 1308u);
-                                                                                shader_61(s, t4897, l38, l50, l85, l86, l81, l84, l82, t4902, t4903, l4, t4904);
+                                                                                shader_61(s, t4897, l38, l50, l85, l86, l81, as_type<float>(0u), as_type<float>(0u), t4902, t4903, int(0u), int(0u));
                                                                                 float t4905 = as_type<float>(shader_load_stack(s, uint(l4) + 584u));
                                                                                 l85 = t4905;
                                                                                 shader_store_stack(s, uint(l4) + 1300u, as_type<uint>(l85));
@@ -42216,7 +42216,7 @@
                                                                                     l87 = t4928;
                                                                                     float t4929 = l87 * as_type<float>(1028831497u);
                                                                                     float t4930 = t4923 + t4929;
-                                                                                    float t4931 = shader_34(s, t4930, as_type<float>(0u), l4, l4);
+                                                                                    float t4931 = shader_34(s, t4930, as_type<float>(0u), int(0u), int(0u));
                                                                                     float t4932 = pow(t4931, as_type<float>(1051372203u));
                                                                                     l160 = t4932;
                                                                                     float t4933 = l160 * as_type<float>(1020540084u);
@@ -42225,7 +42225,7 @@
                                                                                     float t4936 = t4934 + t4935;
                                                                                     float t4937 = l87 * as_type<float>(1037824752u);
                                                                                     float t4938 = t4936 + t4937;
-                                                                                    float t4939 = shader_34(s, t4938, as_type<float>(0u), l4, l4);
+                                                                                    float t4939 = shader_34(s, t4938, as_type<float>(0u), int(0u), int(0u));
                                                                                     float t4940 = pow(t4939, as_type<float>(1051372203u));
                                                                                     l146 = t4940;
                                                                                     float t4941 = l146 * as_type<float>(1061708731u);
@@ -42235,7 +42235,7 @@
                                                                                     float t4945 = t4943 + t4944;
                                                                                     float t4946 = l87 * as_type<float>(1059145289u);
                                                                                     float t4947 = t4945 + t4946;
-                                                                                    float t4948 = shader_34(s, t4947, as_type<float>(0u), l4, l4);
+                                                                                    float t4948 = shader_34(s, t4947, as_type<float>(0u), int(0u), int(0u));
                                                                                     float t4949 = pow(t4948, as_type<float>(1051372203u));
                                                                                     l81 = t4949;
                                                                                     float t4950 = l81 * as_type<float>(3209626976u);
@@ -42275,22 +42275,22 @@
                                                                                 int t4969 = int(uint(l4) + 1284u);
                                                                                 float t4970 = l82 * l84;
                                                                                 float t4971 = l81 + t4970;
-                                                                                float t4972 = shader_75(s, t4968, t4969, t4971, l86, l87, l4, l4);
+                                                                                float t4972 = shader_75(s, t4968, t4969, t4971, l86, l87, int(0u), int(0u));
                                                                                 float t4973 = as_type<float>(shader_load_stack(s, uint(l4) + 1288u));
                                                                                 float t4974 = as_type<float>(shader_load_stack(s, uint(l4) + 1284u));
-                                                                                shader_49(s, t4967, t4972, t4973, t4974, l4, l4);
+                                                                                shader_49(s, t4967, t4972, t4973, t4974, int(0u), int(0u));
                                                                                 int t4975 = int(uint(l4) + 544u);
                                                                                 float t4976 = as_type<float>(shader_load_stack(s, uint(l4) + 560u));
                                                                                 float t4977 = as_type<float>(shader_load_stack(s, uint(l4) + 564u));
                                                                                 float t4978 = as_type<float>(shader_load_stack(s, uint(l4) + 568u));
                                                                                 int t4979 = int(uint(l4) + 1292u);
                                                                                 int t4980 = int(uint(l4) + 1308u);
-                                                                                shader_60(s, t4975, t4976, t4977, t4978, t4979, l4, t4980);
+                                                                                shader_60(s, t4975, t4976, t4977, t4978, t4979, int(0u), int(0u));
                                                                                 int t4981 = int(uint(l4) + 528u);
                                                                                 float t4982 = as_type<float>(shader_load_stack(s, uint(l4) + 544u));
                                                                                 float t4983 = as_type<float>(shader_load_stack(s, uint(l4) + 548u));
                                                                                 float t4984 = as_type<float>(shader_load_stack(s, uint(l4) + 552u));
-                                                                                shader_44(s, t4981, t4982, t4983, t4984, l35, l4, l4);
+                                                                                shader_44(s, t4981, t4982, t4983, t4984, l35, int(0u), int(0u));
                                                                                 float t4985 = as_type<float>(shader_load_stack(s, uint(l4) + 540u));
                                                                                 l35 = t4985;
                                                                                 float t4986 = as_type<float>(shader_load_stack(s, uint(l4) + 536u));
@@ -42309,12 +42309,12 @@
                                                                                     break;
                                                                                 }
                                                                                 int t4990 = int(uint(l4) + 512u);
-                                                                                shader_49(s, t4990, l101, l100, l99, l4, l4);
+                                                                                shader_49(s, t4990, l101, l100, l99, int(0u), int(0u));
                                                                                 int t4991 = int(uint(l4) + 496u);
                                                                                 float t4992 = as_type<float>(shader_load_stack(s, uint(l4) + 512u));
                                                                                 float t4993 = as_type<float>(shader_load_stack(s, uint(l4) + 516u));
                                                                                 float t4994 = as_type<float>(shader_load_stack(s, uint(l4) + 520u));
-                                                                                shader_44(s, t4991, t4992, t4993, t4994, l98, l4, l4);
+                                                                                shader_44(s, t4991, t4992, t4993, t4994, l98, int(0u), int(0u));
                                                                                 float t4995 = as_type<float>(shader_load_stack(s, uint(l4) + 508u));
                                                                                 l84 = t4995;
                                                                                 float t4996 = l35 - l84;
@@ -42393,20 +42393,20 @@
                                                                                 float t5035 = as_type<float>(l30);
                                                                                 float t5036 = as_type<float>(l1);
                                                                                 float t5037 = as_type<float>(l22);
-                                                                                shader_49(s, t5034, t5035, t5036, t5037, l4, l4);
+                                                                                shader_49(s, t5034, t5035, t5036, t5037, int(0u), int(0u));
                                                                                 int t5038 = int(uint(l4) + 464u);
                                                                                 float t5039 = as_type<float>(shader_load_stack(s, uint(l4) + 480u));
                                                                                 float t5040 = as_type<float>(shader_load_stack(s, uint(l4) + 484u));
                                                                                 float t5041 = as_type<float>(shader_load_stack(s, uint(l4) + 488u));
                                                                                 float t5042 = as_type<float>(l24);
-                                                                                shader_44(s, t5038, t5039, t5040, t5041, t5042, l4, l4);
+                                                                                shader_44(s, t5038, t5039, t5040, t5041, t5042, int(0u), int(0u));
                                                                                 int t5043 = int(uint(l4) + 448u);
                                                                                 float t5044 = l81 / l84;
                                                                                 float t5045 = as_type<float>(shader_load_stack(s, uint(l4) + 464u));
                                                                                 float t5046 = as_type<float>(shader_load_stack(s, uint(l4) + 468u));
                                                                                 float t5047 = as_type<float>(shader_load_stack(s, uint(l4) + 472u));
                                                                                 float t5048 = as_type<float>(shader_load_stack(s, uint(l4) + 476u));
-                                                                                shader_45(s, t5043, l38, l50, l85, l35, int(3u), int(0u), t5044, t5045, t5046, t5047, t5048, l4, l4);
+                                                                                shader_45(s, t5043, l38, l50, l85, l35, int(3u), int(0u), t5044, t5045, t5046, t5047, t5048, int(0u), int(0u));
                                                                                 float t5049 = as_type<float>(shader_load_stack(s, uint(l4) + 460u));
                                                                                 l35 = t5049;
                                                                                 float t5050 = as_type<float>(shader_load_stack(s, uint(l4) + 456u));
@@ -42423,8 +42423,8 @@
                                                                             float t5054 = l145 + t5053;
                                                                             float t5055 = t5054 / l112;
                                                                             l84 = t5055;
-                                                                            float t5056 = shader_34(s, l84, as_type<float>(0u), l4, l4);
-                                                                            float t5057 = shader_37(s, t5056, as_type<float>(1065353216u), l4, l4);
+                                                                            float t5056 = shader_34(s, l84, as_type<float>(0u), int(0u), int(0u));
+                                                                            float t5057 = shader_37(s, t5056, as_type<float>(1065353216u), int(0u), int(0u));
                                                                             l35 = t5057;
                                                                             int t5058 = int(uint(l4) + 432u);
                                                                             float t5059 = l110 * l38;
@@ -42436,12 +42436,12 @@
                                                                             float t5065 = l110 * l85;
                                                                             float t5066 = l144 + t5065;
                                                                             float t5067 = t5066 / l112;
-                                                                            shader_49(s, t5058, t5061, t5064, t5067, l4, l4);
+                                                                            shader_49(s, t5058, t5061, t5064, t5067, int(0u), int(0u));
                                                                             int t5068 = int(uint(l4) + 416u);
                                                                             float t5069 = as_type<float>(shader_load_stack(s, uint(l4) + 432u));
                                                                             float t5070 = as_type<float>(shader_load_stack(s, uint(l4) + 436u));
                                                                             float t5071 = as_type<float>(shader_load_stack(s, uint(l4) + 440u));
-                                                                            shader_44(s, t5068, t5069, t5070, t5071, l84, l4, l4);
+                                                                            shader_44(s, t5068, t5069, t5070, t5071, l84, int(0u), int(0u));
                                                                             int t5072 = int(uint(l4) + 400u);
                                                                             float t5073 = as_type<float>(shader_load_stack(s, uint(l4) + 416u));
                                                                             l38 = t5073;
@@ -42464,7 +42464,7 @@
                                                                             l38 = t5085;
                                                                             int t5086 = int(l35 < l38);
                                                                             float t5087 = (t5086 != 0u) ? l35 : l38;
-                                                                            shader_44(s, t5072, t5077, t5082, t5087, l35, l4, l4);
+                                                                            shader_44(s, t5072, t5077, t5082, t5087, l35, int(0u), int(0u));
                                                                             float t5088 = as_type<float>(shader_load_stack(s, uint(l4) + 408u));
                                                                             l35 = t5088;
                                                                             float t5089 = as_type<float>(shader_load_stack(s, uint(l4) + 404u));
@@ -42518,7 +42518,7 @@
                                                                         break;
                                                                     }
                                                                     int t5112 = int(uint(l4) + 288u);
-                                                                    shader_49(s, t5112, l94, l135, l136, l4, l4);
+                                                                    shader_49(s, t5112, l94, l135, l136, int(0u), int(0u));
                                                                     int t5113 = int(uint(l4) + 272u);
                                                                     float t5114 = as_type<float>(shader_load_stack(s, uint(l4) + 288u));
                                                                     float t5115 = as_type<float>(shader_load_stack(s, uint(l4) + 292u));
@@ -42531,7 +42531,7 @@
                                                                     long t5121 = long(ulong(t5119) ^ ulong(t5120));
                                                                     float t5122 = float(t5121);
                                                                     float t5123 = l137 / t5122;
-                                                                    shader_44(s, t5113, t5114, t5115, t5116, t5123, l4, l4);
+                                                                    shader_44(s, t5113, t5114, t5115, t5116, t5123, int(0u), int(0u));
                                                                     float t5124 = as_type<float>(shader_load_stack(s, uint(l4) + 284u));
                                                                     l35 = t5124;
                                                                     float t5125 = as_type<float>(shader_load_stack(s, uint(l4) + 280u));
@@ -42634,16 +42634,16 @@
                                     if (target != 0u) {
                                         break;
                                     }
-                                    float t5137 = shader_34(s, l102, as_type<float>(0u), l4, l4);
-                                    float t5138 = shader_37(s, t5137, as_type<float>(1065353216u), l4, l4);
+                                    float t5137 = shader_34(s, l102, as_type<float>(0u), int(0u), int(0u));
+                                    float t5138 = shader_37(s, t5137, as_type<float>(1065353216u), int(0u), int(0u));
                                     l35 = t5138;
                                     int t5139 = int(uint(l4) + 768u);
-                                    shader_49(s, t5139, l105, l104, l103, l4, l4);
+                                    shader_49(s, t5139, l105, l104, l103, int(0u), int(0u));
                                     int t5140 = int(uint(l4) + 752u);
                                     float t5141 = as_type<float>(shader_load_stack(s, uint(l4) + 768u));
                                     float t5142 = as_type<float>(shader_load_stack(s, uint(l4) + 772u));
                                     float t5143 = as_type<float>(shader_load_stack(s, uint(l4) + 776u));
-                                    shader_44(s, t5140, t5141, t5142, t5143, l102, l4, l4);
+                                    shader_44(s, t5140, t5141, t5142, t5143, l102, int(0u), int(0u));
                                     int t5144 = int(uint(l4) + 736u);
                                     float t5145 = as_type<float>(shader_load_stack(s, uint(l4) + 752u));
                                     l38 = t5145;
@@ -42666,7 +42666,7 @@
                                     l38 = t5157;
                                     int t5158 = int(l35 < l38);
                                     float t5159 = (t5158 != 0u) ? l35 : l38;
-                                    shader_44(s, t5144, t5149, t5154, t5159, l35, l4, l4);
+                                    shader_44(s, t5144, t5149, t5154, t5159, l35, int(0u), int(0u));
                                     float t5160 = as_type<float>(shader_load_stack(s, uint(l4) + 748u));
                                     l35 = t5160;
                                     float t5161 = as_type<float>(shader_load_stack(s, uint(l4) + 744u));
@@ -42775,7 +42775,7 @@
                                             long t5210 = long(ulong(t5208) ^ ulong(t5209));
                                             float t5211 = float(t5210);
                                             float t5212 = t5211 + as_type<float>(1056964608u);
-                                            float t5213 = shader_34(s, l82, t5212, l4, l4);
+                                            float t5213 = shader_34(s, l82, t5212, int(0u), int(0u));
                                             int t5214 = int(int(l1) >> 31u);
                                             l28 = t5214;
                                             int t5215 = int(uint(l1) ^ uint(l28));
@@ -42784,7 +42784,7 @@
                                             long t5218 = long(ulong(t5216) ^ ulong(t5217));
                                             float t5219 = float(t5218);
                                             float t5220 = t5219 + as_type<float>(3204448256u);
-                                            float t5221 = shader_37(s, t5213, t5220, l4, l4);
+                                            float t5221 = shader_37(s, t5213, t5220, int(0u), int(0u));
                                             l81 = t5221;
                                             int t5222 = int(int(l30) >> 31u);
                                             l28 = t5222;
@@ -42794,7 +42794,7 @@
                                             long t5226 = long(ulong(t5224) ^ ulong(t5225));
                                             float t5227 = float(t5226);
                                             float t5228 = t5227 + as_type<float>(1056964608u);
-                                            float t5229 = shader_34(s, l84, t5228, l4, l4);
+                                            float t5229 = shader_34(s, l84, t5228, int(0u), int(0u));
                                             int t5230 = int(int(l22) >> 31u);
                                             l28 = t5230;
                                             int t5231 = int(uint(l22) ^ uint(l28));
@@ -42803,7 +42803,7 @@
                                             long t5234 = long(ulong(t5232) ^ ulong(t5233));
                                             float t5235 = float(t5234);
                                             float t5236 = t5235 + as_type<float>(3204448256u);
-                                            float t5237 = shader_37(s, t5229, t5236, l4, l4);
+                                            float t5237 = shader_37(s, t5229, t5236, int(0u), int(0u));
                                             l86 = t5237;
                                             do {
                                                 do {
@@ -42845,9 +42845,9 @@
                                                 l38 = t5252;
                                                 float t5253 = t5246 / l38;
                                                 float t5254 = t5253 + as_type<float>(3204448256u);
-                                                float t5255 = shader_34(s, t5254, as_type<float>(3212836864u), l4, l4);
+                                                float t5255 = shader_34(s, t5254, as_type<float>(3212836864u), int(0u), int(0u));
                                                 float t5256 = float(uint(l0));
-                                                float t5257 = shader_37(s, t5255, t5256, l4, l4);
+                                                float t5257 = shader_37(s, t5255, t5256, int(0u), int(0u));
                                                 l35 = t5257;
                                                 int t5258 = int(int(l29) >> 31u);
                                                 l28 = t5258;
@@ -42859,9 +42859,9 @@
                                                 float t5264 = l86 - t5263;
                                                 float t5265 = t5264 / l38;
                                                 float t5266 = t5265 + as_type<float>(3204448256u);
-                                                float t5267 = shader_34(s, t5266, as_type<float>(3212836864u), l4, l4);
+                                                float t5267 = shader_34(s, t5266, as_type<float>(3212836864u), int(0u), int(0u));
                                                 float t5268 = float(uint(l24));
-                                                float t5269 = shader_37(s, t5267, t5268, l4, l4);
+                                                float t5269 = shader_37(s, t5267, t5268, int(0u), int(0u));
                                                 l50 = t5269;
                                                 int t5270 = int(uint(l4) + 1292u);
                                                 float t5271 = floor(l35);
@@ -42871,7 +42871,7 @@
                                                 l85 = t5273;
                                                 int t5274 = int(l85 >= as_type<float>(3464495104u));
                                                 float t5275 = (t5274 != 0u) ? l85 : as_type<float>(3464495104u);
-                                                int t5276 = shader_118(s, t5270, t5275, l4, l4);
+                                                int t5276 = shader_118(s, t5270, t5275, int(0u), int(0u));
                                                 do {
                                                     do {
                                                         int t5277 = int(shader_load_byte(s, uint(l4) + 1296u));
@@ -42889,7 +42889,7 @@
                                                         l81 = t5283;
                                                         int t5284 = int(l81 >= as_type<float>(3464495104u));
                                                         float t5285 = (t5284 != 0u) ? l81 : as_type<float>(3464495104u);
-                                                        int t5286 = shader_118(s, t5280, t5285, l4, l4);
+                                                        int t5286 = shader_118(s, t5280, t5285, int(0u), int(0u));
                                                         do {
                                                             int t5287 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                             int t5288 = int(t5287 == int(1u));
@@ -43286,13 +43286,13 @@
                                                 }
                                                 float t5439 = l82 - l60;
                                                 float t5440 = t5439 + as_type<float>(3204448256u);
-                                                float t5441 = shader_34(s, t5440, as_type<float>(3212836864u), l4, l4);
-                                                float t5442 = shader_37(s, t5441, l71, l4, l4);
+                                                float t5441 = shader_34(s, t5440, as_type<float>(3212836864u), int(0u), int(0u));
+                                                float t5442 = shader_37(s, t5441, l71, int(0u), int(0u));
                                                 l81 = t5442;
                                                 float t5443 = l84 - l61;
                                                 float t5444 = t5443 + as_type<float>(3204448256u);
-                                                float t5445 = shader_34(s, t5444, as_type<float>(3212836864u), l4, l4);
-                                                float t5446 = shader_37(s, t5445, l70, l4, l4);
+                                                float t5445 = shader_34(s, t5444, as_type<float>(3212836864u), int(0u), int(0u));
+                                                float t5446 = shader_37(s, t5445, l70, int(0u), int(0u));
                                                 l82 = t5446;
                                                 int t5447 = int(uint(l4) + 1292u);
                                                 float t5448 = floor(l81);
@@ -43302,7 +43302,7 @@
                                                 l86 = t5450;
                                                 int t5451 = int(l86 >= as_type<float>(3464495104u));
                                                 float t5452 = (t5451 != 0u) ? l86 : as_type<float>(3464495104u);
-                                                int t5453 = shader_118(s, t5447, t5452, l4, l4);
+                                                int t5453 = shader_118(s, t5447, t5452, int(0u), int(0u));
                                                 int t5454 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                 int t5455 = int(t5454 == int(1u));
                                                 if (t5455 != 0u) {
@@ -43319,7 +43319,7 @@
                                                 l87 = t5460;
                                                 int t5461 = int(l87 >= as_type<float>(3464495104u));
                                                 float t5462 = (t5461 != 0u) ? l87 : as_type<float>(3464495104u);
-                                                int t5463 = shader_118(s, t5457, t5462, l4, l4);
+                                                int t5463 = shader_118(s, t5457, t5462, int(0u), int(0u));
                                                 int t5464 = int(shader_load_byte(s, uint(l4) + 1296u));
                                                 int t5465 = int(t5464 == int(1u));
                                                 if (t5465 != 0u) {
@@ -43620,7 +43620,7 @@
                                             if (target != 0u) {
                                                 break;
                                             }
-                                            float t5604 = shader_34(s, l93, as_type<float>(0u), l4, l4);
+                                            float t5604 = shader_34(s, l93, as_type<float>(0u), int(0u), int(0u));
                                             l84 = t5604;
                                             float t5605 = l35 - l160;
                                             float t5606 = l84 * t5605;
@@ -43657,13 +43657,13 @@
                                         float t5622 = as_type<float>(l0);
                                         float t5623 = as_type<float>(l28);
                                         float t5624 = as_type<float>(l30);
-                                        shader_49(s, t5621, t5622, t5623, t5624, l4, l4);
+                                        shader_49(s, t5621, t5622, t5623, t5624, int(0u), int(0u));
                                         int t5625 = int(uint(l4) + 128u);
                                         float t5626 = as_type<float>(shader_load_stack(s, uint(l4) + 144u));
                                         float t5627 = as_type<float>(shader_load_stack(s, uint(l4) + 148u));
                                         float t5628 = as_type<float>(shader_load_stack(s, uint(l4) + 152u));
                                         float t5629 = as_type<float>(l1);
-                                        shader_44(s, t5625, t5626, t5627, t5628, t5629, l4, l4);
+                                        shader_44(s, t5625, t5626, t5627, t5628, t5629, int(0u), int(0u));
                                         float t5630 = as_type<float>(shader_load_stack(s, uint(l4) + 140u));
                                         l82 = t5630;
                                         float t5631 = as_type<float>(shader_load_stack(s, uint(l4) + 136u));
@@ -43713,9 +43713,9 @@
                                             float t5647 = t5645 + t5646;
                                             float t5648 = l50 * as_type<float>(1033100696u);
                                             float t5649 = t5647 + t5648;
-                                            float t5650 = shader_34(s, l35, as_type<float>(0u), l4, l4);
+                                            float t5650 = shader_34(s, l35, as_type<float>(0u), int(0u), int(0u));
                                             int t5651 = int(uint(l4) + 1308u);
-                                            shader_61(s, t5644, l85, l38, l50, l161, l81, l84, l163, t5649, t5650, l4, t5651);
+                                            shader_61(s, t5644, l85, l38, l50, l161, l81, as_type<float>(0u), as_type<float>(0u), t5649, t5650, int(0u), int(0u));
                                             float t5652 = as_type<float>(shader_load_stack(s, uint(l4) + 120u));
                                             l50 = t5652;
                                             shader_store_stack(s, uint(l4) + 1300u, as_type<uint>(l50));
@@ -43782,7 +43782,7 @@
                                                 l162 = t5675;
                                                 float t5676 = l162 * as_type<float>(1028831497u);
                                                 float t5677 = t5670 + t5676;
-                                                float t5678 = shader_34(s, t5677, as_type<float>(0u), l4, l4);
+                                                float t5678 = shader_34(s, t5677, as_type<float>(0u), int(0u), int(0u));
                                                 float t5679 = pow(t5678, as_type<float>(1051372203u));
                                                 l164 = t5679;
                                                 float t5680 = l164 * as_type<float>(1020540084u);
@@ -43791,7 +43791,7 @@
                                                 float t5683 = t5681 + t5682;
                                                 float t5684 = l162 * as_type<float>(1037824752u);
                                                 float t5685 = t5683 + t5684;
-                                                float t5686 = shader_34(s, t5685, as_type<float>(0u), l4, l4);
+                                                float t5686 = shader_34(s, t5685, as_type<float>(0u), int(0u), int(0u));
                                                 float t5687 = pow(t5686, as_type<float>(1051372203u));
                                                 l165 = t5687;
                                                 float t5688 = l165 * as_type<float>(1061708731u);
@@ -43801,7 +43801,7 @@
                                                 float t5692 = t5690 + t5691;
                                                 float t5693 = l162 * as_type<float>(1059145289u);
                                                 float t5694 = t5692 + t5693;
-                                                float t5695 = shader_34(s, t5694, as_type<float>(0u), l4, l4);
+                                                float t5695 = shader_34(s, t5694, as_type<float>(0u), int(0u), int(0u));
                                                 float t5696 = pow(t5695, as_type<float>(1051372203u));
                                                 l81 = t5696;
                                                 float t5697 = l81 * as_type<float>(3209626976u);
@@ -43841,22 +43841,22 @@
                                             int t5716 = int(uint(l4) + 1284u);
                                             float t5717 = l163 * l84;
                                             float t5718 = l81 + t5717;
-                                            float t5719 = shader_75(s, t5715, t5716, t5718, l161, l162, l4, l4);
+                                            float t5719 = shader_75(s, t5715, t5716, t5718, l161, l162, int(0u), int(0u));
                                             float t5720 = as_type<float>(shader_load_stack(s, uint(l4) + 1288u));
                                             float t5721 = as_type<float>(shader_load_stack(s, uint(l4) + 1284u));
-                                            shader_49(s, t5714, t5719, t5720, t5721, l4, l4);
+                                            shader_49(s, t5714, t5719, t5720, t5721, int(0u), int(0u));
                                             int t5722 = int(uint(l4) + 80u);
                                             float t5723 = as_type<float>(shader_load_stack(s, uint(l4) + 96u));
                                             float t5724 = as_type<float>(shader_load_stack(s, uint(l4) + 100u));
                                             float t5725 = as_type<float>(shader_load_stack(s, uint(l4) + 104u));
                                             int t5726 = int(uint(l4) + 1292u);
                                             int t5727 = int(uint(l4) + 1308u);
-                                            shader_60(s, t5722, t5723, t5724, t5725, t5726, l4, t5727);
+                                            shader_60(s, t5722, t5723, t5724, t5725, t5726, int(0u), int(0u));
                                             int t5728 = int(uint(l4) + 64u);
                                             float t5729 = as_type<float>(shader_load_stack(s, uint(l4) + 80u));
                                             float t5730 = as_type<float>(shader_load_stack(s, uint(l4) + 84u));
                                             float t5731 = as_type<float>(shader_load_stack(s, uint(l4) + 88u));
-                                            shader_44(s, t5728, t5729, t5730, t5731, l35, l4, l4);
+                                            shader_44(s, t5728, t5729, t5730, t5731, l35, int(0u), int(0u));
                                             float t5732 = as_type<float>(shader_load_stack(s, uint(l4) + 76u));
                                             l35 = t5732;
                                             float t5733 = as_type<float>(shader_load_stack(s, uint(l4) + 72u));
@@ -43870,7 +43870,7 @@
                                             break;
                                         }
                                         int t5736 = int(uint(l4) + 48u);
-                                        shader_45(s, t5736, l85, l38, l50, l35, int(3u), int(0u), as_type<float>(1065353216u), l160, l87, l86, l82, l4, l4);
+                                        shader_45(s, t5736, l85, l38, l50, l35, int(3u), int(0u), as_type<float>(1065353216u), l160, l87, l86, l82, int(0u), int(0u));
                                         float t5737 = as_type<float>(shader_load_stack(s, uint(l4) + 60u));
                                         l35 = t5737;
                                         float t5738 = as_type<float>(shader_load_stack(s, uint(l4) + 56u));
@@ -43930,13 +43930,13 @@
                     float t5749 = l77 / l35;
                     float t5750 = l78 / l35;
                     float t5751 = l79 / l35;
-                    shader_49(s, t5747, t5749, t5750, t5751, l4, l4);
+                    shader_49(s, t5747, t5749, t5750, t5751, int(0u), int(0u));
                     int t5752 = int(uint(l4) + 16u);
                     float t5753 = as_type<float>(shader_load_stack(s, uint(l4) + 32u));
                     float t5754 = as_type<float>(shader_load_stack(s, uint(l4) + 36u));
                     float t5755 = as_type<float>(shader_load_stack(s, uint(l4) + 40u));
                     float t5756 = l80 / l35;
-                    shader_44(s, t5752, t5753, t5754, t5755, t5756, l4, l4);
+                    shader_44(s, t5752, t5753, t5754, t5755, t5756, int(0u), int(0u));
                     float t5757 = as_type<float>(shader_load_stack(s, uint(l4) + 28u));
                     l35 = t5757;
                     float t5758 = as_type<float>(shader_load_stack(s, uint(l4) + 24u));
@@ -44008,7 +44008,7 @@
                             target = 0u;
                         }
                         int t5787 = int(uint(l4) + 8u);
-                        shader_66(s, t5787, l85, l50, l38, l35, l4, l4);
+                        shader_66(s, t5787, l85, l50, l38, l35, int(0u), int(0u));
                         long t5788 = long(ulong(shader_load_stack(s, uint(l4) + 8u)) | (ulong(shader_load_stack(s, uint(l4) + 12u)) << 32u));
                         ((device uint2 *)s.w0)[uint(l48) >> 3u] = as_type<uint2>(ulong(t5788));
                         target = 1u;
@@ -44017,7 +44017,7 @@
                     if (target != 0u) {
                         break;
                     }
-                    shader_66(s, l4, l85, l50, l38, l35, l4, l4);
+                    shader_66(s, l4, l85, l50, l38, l35, int(0u), int(0u));
                     long t5789 = long(ulong(shader_load_stack(s, uint(l4))) | (ulong(shader_load_stack(s, uint(l4) + 4u)) << 32u));
                     ((device uint2 *)s.w0)[uint(l48) >> 3u] = as_type<uint2>(ulong(t5789));
                 } while (false);
@@ -44029,7 +44029,7 @@
             }
 
             static __attribute__((always_inline)) void shader_142_1_3_4_12_13(thread Shader_State & s, int l0, int l1) {
-                shader_143_1_3_4_12_13(s, l0, l1, l1, l1);
+                shader_143_1_3_4_12_13(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_141_1_3_4_5(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -44196,7 +44196,7 @@
                     float t79 = t77 + t78;
                     float t80 = as_type<float>(l27);
                     float t81 = t79 - t80;
-                    shader_56(s, l4, s.r2, l19, t71, t81, l0, l0);
+                    shader_56(s, l4, s.r2, l19, t71, t81, int(0u), int(0u));
                     float t82 = as_type<float>(shader_load_stack(s, uint(l4)));
                     l33 = t82;
                     do {
@@ -44401,7 +44401,7 @@
             }
 
             static __attribute__((always_inline)) void shader_140_1_3_4_5(thread Shader_State & s, int l0, int l1) {
-                shader_141_1_3_4_5(s, l0, l1, l1, l1);
+                shader_141_1_3_4_5(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_157(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -44522,7 +44522,7 @@
             }
 
             static __attribute__((always_inline)) void shader_156(thread Shader_State & s, int l0, int l1) {
-                shader_157(s, l0, l1, l1, l1);
+                shader_157(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_161(thread Shader_State & s, float l0, float l1, int l2, int l3) {
@@ -44574,7 +44574,7 @@
 
             static __attribute__((always_inline)) void shader_160(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_161(s, l0, l1, l2, l2);
+                shader_161(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_97_1_2_5_6_8_9_10(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -44739,7 +44739,7 @@
                     long t81 = long(ulong(t79) ^ ulong(t80));
                     float t82 = float(t81);
                     float t83 = t76 + t82;
-                    shader_57(s, l4, s.r7, l17, l18, l19, l20, t68, t83, l4, l4);
+                    shader_57(s, l4, s.r7, l17, l18, l19, l20, t68, t83, int(0u), int(0u));
                     float t84 = as_type<float>(shader_load_stack(s, uint(l4) + 4u));
                     l31 = t84;
                     float t85 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -44906,7 +44906,7 @@
             }
 
             static __attribute__((always_inline)) void shader_96_1_2_5_6_8_9_10(thread Shader_State & s, int l0, int l1) {
-                shader_97_1_2_5_6_8_9_10(s, l0, l1, l1, l1);
+                shader_97_1_2_5_6_8_9_10(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_89_1_2_4_7_8_9_10_11_12(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -45186,7 +45186,7 @@
                         long t105 = long(ulong(t103) ^ ulong(t104));
                         float t106 = float(t105);
                         float t107 = t100 + t106;
-                        shader_57(s, t63, s.r5, l24, l25, l26, l27, t92, t107, l4, l4);
+                        shader_57(s, t63, s.r5, l24, l25, l26, l27, t92, t107, int(0u), int(0u));
                         float t108 = as_type<float>(shader_load_stack(s, uint(l4) + 16u));
                         l42 = t108;
                         float t109 = as_type<float>(shader_load_stack(s, uint(l4) + 20u));
@@ -45249,7 +45249,7 @@
                     l45 = t147;
                     int t148 = int(uint(l5) << 8u);
                     int t149 = int(uint(t148) | uint(l6));
-                    shader_48(s, l4, l37, l38, l39, l40, l41, l42, l44, l45, t149, l36, l4, l4);
+                    shader_48(s, l4, l37, l38, l39, l40, l41, l42, l44, l45, t149, l36, int(0u), int(0u));
                     float t150 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                     l37 = t150;
                     float t151 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -45375,7 +45375,7 @@
             }
 
             static __attribute__((always_inline)) void shader_88_1_2_4_7_8_9_10_11_12(thread Shader_State & s, int l0, int l1) {
-                shader_89_1_2_4_7_8_9_10_11_12(s, l0, l1, l1, l1);
+                shader_89_1_2_4_7_8_9_10_11_12(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_113_2(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -45672,7 +45672,7 @@
             }
 
             static __attribute__((always_inline)) void shader_112_2(thread Shader_State & s, int l0, int l1) {
-                shader_113_2(s, l0, l1, l1, l1);
+                shader_113_2(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_153(thread Shader_State & s, float l0, float l1, int l2, int l3) {
@@ -45973,7 +45973,7 @@
 
             static __attribute__((always_inline)) void shader_152(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_153(s, l0, l1, l2, l2);
+                shader_153(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_171(thread Shader_State & s, float l0, float l1, int l2, int l3) {
@@ -46479,7 +46479,7 @@
                             l32 = t179;
                             int t180 = int(l32 >= as_type<float>(3464495104u));
                             float t181 = (t180 != 0u) ? l32 : as_type<float>(3464495104u);
-                            int t182 = shader_118(s, t175, t181, l6, l6);
+                            int t182 = shader_118(s, t175, t181, int(0u), int(0u));
                             int t183 = int(shader_load_byte(s, uint(l4) + 12u));
                             int t184 = int(t183 == int(1u));
                             if (t184 != 0u) {
@@ -46497,7 +46497,7 @@
                             l32 = t189;
                             int t190 = int(l32 >= as_type<float>(3464495104u));
                             float t191 = (t190 != 0u) ? l32 : as_type<float>(3464495104u);
-                            int t192 = shader_118(s, l4, t191, l6, l6);
+                            int t192 = shader_118(s, l4, t191, int(0u), int(0u));
                             int t193 = int(shader_load_byte(s, uint(l4) + 4u));
                             int t194 = int(t193 == int(1u));
                             if (t194 != 0u) {
@@ -46855,7 +46855,7 @@
 
             static __attribute__((always_inline)) void shader_170(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_171(s, l0, l1, l2, l2);
+                shader_171(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) int shader_54(thread Shader_State & s, int l0, int l1, int l2, int l3, int l4) {
@@ -47390,9 +47390,9 @@
                                     if (target != 0u) {
                                         break;
                                     }
-                                    int t135 = shader_54(s, l16, l15, l5, l0, l0);
+                                    int t135 = shader_54(s, l16, l15, l5, int(0u), int(0u));
                                     int t136 = int(uint(t135) * uint(l0));
-                                    int t137 = shader_54(s, l24, l0, l5, l0, l0);
+                                    int t137 = shader_54(s, l24, l0, l5, int(0u), int(0u));
                                     int t138 = int(uint(t136) + uint(t137));
                                     int t139 = int(uint(t138) << 3u);
                                     long t140 = long(as_type<ulong>(((device const uint2 *)s.r7)[uint(t139) >> 3u]));
@@ -47849,9 +47849,9 @@
                                 if (target != 0u) {
                                     break;
                                 }
-                                int t227 = shader_54(s, l17, l15, l5, l0, l0);
+                                int t227 = shader_54(s, l17, l15, l5, int(0u), int(0u));
                                 int t228 = int(uint(t227) * uint(l0));
-                                int t229 = shader_54(s, l16, l0, l5, l0, l0);
+                                int t229 = shader_54(s, l16, l0, l5, int(0u), int(0u));
                                 int t230 = int(uint(t228) + uint(t229));
                                 int t231 = int(uint(t230) << 3u);
                                 long t232 = long(as_type<ulong>(((device const uint2 *)s.r7)[uint(t231) >> 3u]));
@@ -48023,9 +48023,9 @@
                                         if (target != 0u) {
                                             break;
                                         }
-                                        int t274 = shader_54(s, l17, l15, l5, l0, l0);
+                                        int t274 = shader_54(s, l17, l15, l5, int(0u), int(0u));
                                         int t275 = int(uint(t274) * uint(l0));
-                                        int t276 = shader_54(s, l16, l0, l5, l0, l0);
+                                        int t276 = shader_54(s, l16, l0, l5, int(0u), int(0u));
                                         int t277 = int(uint(t275) + uint(t276));
                                         int t278 = int(uint(t277) << 3u);
                                         long t279 = long(as_type<ulong>(((device const uint2 *)s.r7)[uint(t278) >> 3u]));
@@ -48517,9 +48517,9 @@
                                 if (target != 0u) {
                                     break;
                                 }
-                                int t381 = shader_54(s, l1, l15, l5, l0, l0);
+                                int t381 = shader_54(s, l1, l15, l5, int(0u), int(0u));
                                 int t382 = int(uint(t381) * uint(l0));
-                                int t383 = shader_54(s, l16, l0, l5, l0, l0);
+                                int t383 = shader_54(s, l16, l0, l5, int(0u), int(0u));
                                 int t384 = int(uint(t382) + uint(t383));
                                 int t385 = int(uint(t384) << 3u);
                                 long t386 = long(as_type<ulong>(((device const uint2 *)s.r7)[uint(t385) >> 3u]));
@@ -48740,7 +48740,7 @@
             }
 
             static __attribute__((always_inline)) void shader_119_1_2_5_6_8_9(thread Shader_State & s, int l0, int l1) {
-                shader_120_1_2_5_6_8_9(s, l0, l1, l1, l1);
+                shader_120_1_2_5_6_8_9(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_145_1(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -48790,7 +48790,7 @@
             }
 
             static __attribute__((always_inline)) void shader_144_1(thread Shader_State & s, int l0, int l1) {
-                shader_145_1(s, l0, l1, l1, l1);
+                shader_145_1(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) float shader_69(thread Shader_State & s, float l0, float l1, long l2, long l3, int l4, int l5) {
@@ -48800,7 +48800,7 @@
                 l6 = t2;
                 s.g0 = l6;
                 int t3 = int(uint(l6) + 24u);
-                shader_70(s, t3, l0, l1, l6, l6);
+                shader_70(s, t3, l0, l1, int(0u), int(0u));
                 l1 = as_type<float>(0u);
                 do {
                     int t4 = int(shader_load_byte(s, uint(l6) + 40u));
@@ -48811,7 +48811,7 @@
                     int t6 = int(uint(l6) + 8u);
                     long t7 = long(ulong(shader_load_stack(s, uint(l6) + 24u)) | (ulong(shader_load_stack(s, uint(l6) + 28u)) << 32u));
                     long t8 = long(ulong(shader_load_stack(s, uint(l6) + 32u)) | (ulong(shader_load_stack(s, uint(l6) + 36u)) << 32u));
-                    shader_68(s, t6, l2, l3, t7, t8, l6, l6);
+                    shader_68(s, t6, l2, l3, t7, t8, int(0u), int(0u));
                     long t9 = long(ulong(shader_load_stack(s, uint(l6) + 8u)) | (ulong(shader_load_stack(s, uint(l6) + 12u)) << 32u));
                     long t10 = long(ulong(t9) >> 40u);
                     float t11 = float(ulong(t10));
@@ -49156,31 +49156,31 @@
                                     long t109 = long(ulong(t107) ^ ulong(t108));
                                     float t110 = float(t109);
                                     float t111 = t104 + t110;
-                                    shader_57(s, t67, s.r5, l22, l23, l24, l25, t96, t111, l4, l4);
+                                    shader_57(s, t67, s.r5, l22, l23, l24, l25, t96, t111, int(0u), int(0u));
                                     float t112 = as_type<float>(shader_load_stack(s, uint(l4) + 3516u));
                                     l18 = t112;
                                     int t113 = int(uint(l4) + 3488u);
                                     float t114 = as_type<float>(shader_load_stack(s, uint(l4) + 3504u));
                                     float t115 = as_type<float>(shader_load_stack(s, uint(l4) + 3508u));
                                     float t116 = as_type<float>(shader_load_stack(s, uint(l4) + 3512u));
-                                    shader_49(s, t113, t114, t115, t116, l4, l4);
+                                    shader_49(s, t113, t114, t115, t116, int(0u), int(0u));
                                     int t117 = int(uint(l4) + 3472u);
                                     float t118 = as_type<float>(shader_load_stack(s, uint(l4) + 3488u));
                                     float t119 = as_type<float>(shader_load_stack(s, uint(l4) + 3492u));
                                     float t120 = as_type<float>(shader_load_stack(s, uint(l4) + 3496u));
-                                    shader_44(s, t117, t118, t119, t120, l18, l4, l4);
+                                    shader_44(s, t117, t118, t119, t120, l18, int(0u), int(0u));
                                     int t121 = int(uint(l4) + 3456u);
                                     float t122 = as_type<float>(shader_load_stack(s, uint(l4) + 3472u));
                                     float t123 = as_type<float>(shader_load_stack(s, uint(l4) + 3476u));
                                     float t124 = as_type<float>(shader_load_stack(s, uint(l4) + 3480u));
                                     float t125 = as_type<float>(shader_load_stack(s, uint(l4) + 3484u));
-                                    shader_45(s, t121, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l32, t122, t123, t124, t125, l4, l4);
+                                    shader_45(s, t121, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l32, t122, t123, t124, t125, int(0u), int(0u));
                                     int t126 = int(uint(l4) + 3448u);
                                     float t127 = as_type<float>(shader_load_stack(s, uint(l4) + 3456u));
                                     float t128 = as_type<float>(shader_load_stack(s, uint(l4) + 3460u));
                                     float t129 = as_type<float>(shader_load_stack(s, uint(l4) + 3464u));
                                     float t130 = as_type<float>(shader_load_stack(s, uint(l4) + 3468u));
-                                    shader_66(s, t126, t127, t128, t129, t130, l4, l4);
+                                    shader_66(s, t126, t127, t128, t129, t130, int(0u), int(0u));
                                     int t131 = int(shader_load_byte(s, uint(l4) + 3454u) | (shader_load_byte(s, uint(l4) + 3455u) << 8u));
                                     l16 = t131;
                                     int t132 = int(shader_load_byte(s, uint(l4) + 3448u) | (shader_load_byte(s, uint(l4) + 3449u) << 8u));
@@ -49194,13 +49194,13 @@
                                     l19 = t136;
                                     int t137 = int(uint(l4) + 3432u);
                                     float t138 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t137, t138, l19, l18, l4, l4);
+                                    shader_49(s, t137, t138, l19, l18, int(0u), int(0u));
                                     int t139 = int(uint(l4) + 3416u);
                                     float t140 = as_type<float>(shader_load_stack(s, uint(l4) + 3432u));
                                     float t141 = as_type<float>(shader_load_stack(s, uint(l4) + 3436u));
                                     float t142 = as_type<float>(shader_load_stack(s, uint(l4) + 3440u));
                                     float t143 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t139, t140, t141, t142, t143, l4, l4);
+                                    shader_44(s, t139, t140, t141, t142, t143, int(0u), int(0u));
                                     float t144 = as_type<float>(shader_load_stack(s, uint(l4) + 3428u));
                                     l21 = t144;
                                     float t145 = as_type<float>(shader_load_stack(s, uint(l4) + 3424u));
@@ -49394,7 +49394,7 @@
                                     long t198 = long(ulong(l33) >> 32u);
                                     int t199 = int(uint(ulong(t198)));
                                     float t200 = float(as_type<half>(ushort(t199)));
-                                    shader_49(s, t186, t195, t197, t200, l4, l4);
+                                    shader_49(s, t186, t195, t197, t200, int(0u), int(0u));
                                     int t201 = int(uint(l4) + 3840u);
                                     float t202 = as_type<float>(shader_load_stack(s, uint(l4) + 3856u));
                                     float t203 = as_type<float>(shader_load_stack(s, uint(l4) + 3860u));
@@ -49402,7 +49402,7 @@
                                     long t205 = long(ulong(l33) >> 48u);
                                     int t206 = int(uint(ulong(t205)));
                                     float t207 = float(as_type<half>(ushort(t206)));
-                                    shader_44(s, t201, t202, t203, t204, t207, l4, l4);
+                                    shader_44(s, t201, t202, t203, t204, t207, int(0u), int(0u));
                                     float t208 = as_type<float>(shader_load_stack(s, uint(l4) + 3852u));
                                     l21 = t208;
                                     float t209 = as_type<float>(shader_load_stack(s, uint(l4) + 3848u));
@@ -49571,31 +49571,31 @@
                                             long t289 = long(ulong(t287) ^ ulong(t288));
                                             float t290 = float(t289);
                                             float t291 = t284 + t290;
-                                            shader_57(s, t247, s.r13, l24, l25, l26, l27, t276, t291, l4, l4);
+                                            shader_57(s, t247, s.r13, l24, l25, l26, l27, t276, t291, int(0u), int(0u));
                                             float t292 = as_type<float>(shader_load_stack(s, uint(l4) + 3836u));
                                             l36 = t292;
                                             int t293 = int(uint(l4) + 3808u);
                                             float t294 = as_type<float>(shader_load_stack(s, uint(l4) + 3824u));
                                             float t295 = as_type<float>(shader_load_stack(s, uint(l4) + 3828u));
                                             float t296 = as_type<float>(shader_load_stack(s, uint(l4) + 3832u));
-                                            shader_49(s, t293, t294, t295, t296, l4, l4);
+                                            shader_49(s, t293, t294, t295, t296, int(0u), int(0u));
                                             int t297 = int(uint(l4) + 3792u);
                                             float t298 = as_type<float>(shader_load_stack(s, uint(l4) + 3808u));
                                             float t299 = as_type<float>(shader_load_stack(s, uint(l4) + 3812u));
                                             float t300 = as_type<float>(shader_load_stack(s, uint(l4) + 3816u));
-                                            shader_44(s, t297, t298, t299, t300, l36, l4, l4);
+                                            shader_44(s, t297, t298, t299, t300, l36, int(0u), int(0u));
                                             int t301 = int(uint(l4) + 3776u);
                                             float t302 = as_type<float>(shader_load_stack(s, uint(l4) + 3792u));
                                             float t303 = as_type<float>(shader_load_stack(s, uint(l4) + 3796u));
                                             float t304 = as_type<float>(shader_load_stack(s, uint(l4) + 3800u));
                                             float t305 = as_type<float>(shader_load_stack(s, uint(l4) + 3804u));
-                                            shader_45(s, t301, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l40, t302, t303, t304, t305, l4, l4);
+                                            shader_45(s, t301, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l40, t302, t303, t304, t305, int(0u), int(0u));
                                             int t306 = int(uint(l4) + 3768u);
                                             float t307 = as_type<float>(shader_load_stack(s, uint(l4) + 3776u));
                                             float t308 = as_type<float>(shader_load_stack(s, uint(l4) + 3780u));
                                             float t309 = as_type<float>(shader_load_stack(s, uint(l4) + 3784u));
                                             float t310 = as_type<float>(shader_load_stack(s, uint(l4) + 3788u));
-                                            shader_66(s, t306, t307, t308, t309, t310, l4, l4);
+                                            shader_66(s, t306, t307, t308, t309, t310, int(0u), int(0u));
                                             int t311 = int(shader_load_byte(s, uint(l4) + 3774u) | (shader_load_byte(s, uint(l4) + 3775u) << 8u));
                                             l16 = t311;
                                             int t312 = int(shader_load_byte(s, uint(l4) + 3768u) | (shader_load_byte(s, uint(l4) + 3769u) << 8u));
@@ -49609,13 +49609,13 @@
                                             l37 = t316;
                                             int t317 = int(uint(l4) + 3752u);
                                             float t318 = float(as_type<half>(ushort(l1)));
-                                            shader_49(s, t317, t318, l37, l36, l4, l4);
+                                            shader_49(s, t317, t318, l37, l36, int(0u), int(0u));
                                             int t319 = int(uint(l4) + 3736u);
                                             float t320 = as_type<float>(shader_load_stack(s, uint(l4) + 3752u));
                                             float t321 = as_type<float>(shader_load_stack(s, uint(l4) + 3756u));
                                             float t322 = as_type<float>(shader_load_stack(s, uint(l4) + 3760u));
                                             float t323 = float(as_type<half>(ushort(l16)));
-                                            shader_44(s, t319, t320, t321, t322, t323, l4, l4);
+                                            shader_44(s, t319, t320, t321, t322, t323, int(0u), int(0u));
                                             float t324 = as_type<float>(shader_load_stack(s, uint(l4) + 3748u));
                                             l39 = t324;
                                             float t325 = as_type<float>(shader_load_stack(s, uint(l4) + 3744u));
@@ -49632,13 +49632,13 @@
                                             break;
                                         }
                                         int t328 = int(uint(l4) + 3720u);
-                                        shader_45(s, t328, l18, l19, l20, l21, int(6u), int(0u), as_type<float>(1065353216u), l36, l37, l38, l39, l4, l4);
+                                        shader_45(s, t328, l18, l19, l20, l21, int(6u), int(0u), as_type<float>(1065353216u), l36, l37, l38, l39, int(0u), int(0u));
                                         int t329 = int(uint(l4) + 3712u);
                                         float t330 = as_type<float>(shader_load_stack(s, uint(l4) + 3720u));
                                         float t331 = as_type<float>(shader_load_stack(s, uint(l4) + 3724u));
                                         float t332 = as_type<float>(shader_load_stack(s, uint(l4) + 3728u));
                                         float t333 = as_type<float>(shader_load_stack(s, uint(l4) + 3732u));
-                                        shader_66(s, t329, t330, t331, t332, t333, l4, l4);
+                                        shader_66(s, t329, t330, t331, t332, t333, int(0u), int(0u));
                                         int t334 = int(shader_load_byte(s, uint(l4) + 3718u) | (shader_load_byte(s, uint(l4) + 3719u) << 8u));
                                         l16 = t334;
                                         int t335 = int(shader_load_byte(s, uint(l4) + 3712u) | (shader_load_byte(s, uint(l4) + 3713u) << 8u));
@@ -49652,13 +49652,13 @@
                                         l19 = t339;
                                         int t340 = int(uint(l4) + 3696u);
                                         float t341 = float(as_type<half>(ushort(l1)));
-                                        shader_49(s, t340, t341, l19, l18, l4, l4);
+                                        shader_49(s, t340, t341, l19, l18, int(0u), int(0u));
                                         int t342 = int(uint(l4) + 3680u);
                                         float t343 = as_type<float>(shader_load_stack(s, uint(l4) + 3696u));
                                         float t344 = as_type<float>(shader_load_stack(s, uint(l4) + 3700u));
                                         float t345 = as_type<float>(shader_load_stack(s, uint(l4) + 3704u));
                                         float t346 = float(as_type<half>(ushort(l16)));
-                                        shader_44(s, t342, t343, t344, t345, t346, l4, l4);
+                                        shader_44(s, t342, t343, t344, t345, t346, int(0u), int(0u));
                                         float t347 = as_type<float>(shader_load_stack(s, uint(l4) + 3692u));
                                         l21 = t347;
                                         float t348 = as_type<float>(shader_load_stack(s, uint(l4) + 3688u));
@@ -49743,10 +49743,10 @@
                                     float t401 = l36 / l38;
                                     long t402 = long(as_type<ulong>(((constant uint2 *)s.c4)[28u]));
                                     long t403 = long(as_type<ulong>(((constant uint2 *)s.c4)[29u]));
-                                    float t404 = shader_69(s, t392, t401, t402, t403, l4, l4);
+                                    float t404 = shader_69(s, t392, t401, t402, t403, int(0u), int(0u));
                                     float t405 = as_type<float>(l28);
                                     float t406 = t404 * t405;
-                                    shader_59(s, t368, l18, l19, l20, l21, t406, l4, l4);
+                                    shader_59(s, t368, l18, l19, l20, l21, t406, int(0u), int(0u));
                                     float t407 = as_type<float>(shader_load_stack(s, uint(l4) + 3676u));
                                     l18 = t407;
                                     float t408 = as_type<float>(shader_load_stack(s, uint(l4) + 3672u));
@@ -49773,10 +49773,10 @@
                                         float t419 = l36 / l37;
                                         long t420 = long(as_type<ulong>(((constant uint2 *)s.c4)[30u]));
                                         long t421 = long(as_type<ulong>(((constant uint2 *)s.c4)[31u]));
-                                        float t422 = shader_69(s, t418, t419, t420, t421, l4, l4);
+                                        float t422 = shader_69(s, t418, t419, t420, t421, int(0u), int(0u));
                                         float t423 = as_type<float>(l15);
                                         float t424 = t422 * t423;
-                                        shader_59(s, t416, l21, l20, l19, l18, t424, l4, l4);
+                                        shader_59(s, t416, l21, l20, l19, l18, t424, int(0u), int(0u));
                                         float t425 = as_type<float>(shader_load_stack(s, uint(l4) + 3660u));
                                         l18 = t425;
                                         float t426 = as_type<float>(shader_load_stack(s, uint(l4) + 3656u));
@@ -49802,10 +49802,10 @@
                                         float t437 = l36 / l37;
                                         long t438 = long(as_type<ulong>(((constant uint2 *)s.c4)[32u]));
                                         long t439 = long(as_type<ulong>(((constant uint2 *)s.c4)[33u]));
-                                        float t440 = shader_69(s, t436, t437, t438, t439, l4, l4);
+                                        float t440 = shader_69(s, t436, t437, t438, t439, int(0u), int(0u));
                                         float t441 = as_type<float>(l15);
                                         float t442 = t440 * t441;
-                                        shader_59(s, t434, l21, l20, l19, l18, t442, l4, l4);
+                                        shader_59(s, t434, l21, l20, l19, l18, t442, int(0u), int(0u));
                                         float t443 = as_type<float>(shader_load_stack(s, uint(l4) + 3644u));
                                         l18 = t443;
                                         float t444 = as_type<float>(shader_load_stack(s, uint(l4) + 3640u));
@@ -49831,10 +49831,10 @@
                                         float t455 = l36 / l37;
                                         long t456 = long(as_type<ulong>(((constant uint2 *)s.c4)[34u]));
                                         long t457 = long(as_type<ulong>(((constant uint2 *)s.c4)[35u]));
-                                        float t458 = shader_69(s, t454, t455, t456, t457, l4, l4);
+                                        float t458 = shader_69(s, t454, t455, t456, t457, int(0u), int(0u));
                                         float t459 = as_type<float>(l1);
                                         float t460 = t458 * t459;
-                                        shader_59(s, t452, l21, l20, l19, l18, t460, l4, l4);
+                                        shader_59(s, t452, l21, l20, l19, l18, t460, int(0u), int(0u));
                                         float t461 = as_type<float>(shader_load_stack(s, uint(l4) + 3628u));
                                         l18 = t461;
                                         float t462 = as_type<float>(shader_load_stack(s, uint(l4) + 3624u));
@@ -49848,7 +49848,7 @@
                                         break;
                                     }
                                     int t465 = int(uint(l4) + 3608u);
-                                    shader_66(s, t465, l21, l20, l19, l18, l4, l4);
+                                    shader_66(s, t465, l21, l20, l19, l18, int(0u), int(0u));
                                     int t466 = int(shader_load_byte(s, uint(l4) + 3614u) | (shader_load_byte(s, uint(l4) + 3615u) << 8u));
                                     l16 = t466;
                                     int t467 = int(shader_load_byte(s, uint(l4) + 3608u) | (shader_load_byte(s, uint(l4) + 3609u) << 8u));
@@ -49862,13 +49862,13 @@
                                     l19 = t471;
                                     int t472 = int(uint(l4) + 3592u);
                                     float t473 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t472, t473, l19, l18, l4, l4);
+                                    shader_49(s, t472, t473, l19, l18, int(0u), int(0u));
                                     int t474 = int(uint(l4) + 3576u);
                                     float t475 = as_type<float>(shader_load_stack(s, uint(l4) + 3592u));
                                     float t476 = as_type<float>(shader_load_stack(s, uint(l4) + 3596u));
                                     float t477 = as_type<float>(shader_load_stack(s, uint(l4) + 3600u));
                                     float t478 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t474, t475, t476, t477, t478, l4, l4);
+                                    shader_44(s, t474, t475, t476, t477, t478, int(0u), int(0u));
                                     float t479 = as_type<float>(shader_load_stack(s, uint(l4) + 3588u));
                                     l21 = t479;
                                     float t480 = as_type<float>(shader_load_stack(s, uint(l4) + 3584u));
@@ -49884,13 +49884,13 @@
                                 int t483 = int(uint(l4) + 3560u);
                                 int t484 = int(uint(l17) << 8u);
                                 int t485 = int(uint(t484) | uint(l22));
-                                shader_48(s, t483, l18, l19, l20, l21, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), t485, l32, l4, l4);
+                                shader_48(s, t483, l18, l19, l20, l21, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), t485, l32, int(0u), int(0u));
                                 int t486 = int(uint(l4) + 3552u);
                                 float t487 = as_type<float>(shader_load_stack(s, uint(l4) + 3560u));
                                 float t488 = as_type<float>(shader_load_stack(s, uint(l4) + 3564u));
                                 float t489 = as_type<float>(shader_load_stack(s, uint(l4) + 3568u));
                                 float t490 = as_type<float>(shader_load_stack(s, uint(l4) + 3572u));
-                                shader_66(s, t486, t487, t488, t489, t490, l4, l4);
+                                shader_66(s, t486, t487, t488, t489, t490, int(0u), int(0u));
                                 int t491 = int(shader_load_byte(s, uint(l4) + 3558u) | (shader_load_byte(s, uint(l4) + 3559u) << 8u));
                                 l16 = t491;
                                 int t492 = int(shader_load_byte(s, uint(l4) + 3552u) | (shader_load_byte(s, uint(l4) + 3553u) << 8u));
@@ -49904,13 +49904,13 @@
                                 l19 = t496;
                                 int t497 = int(uint(l4) + 3536u);
                                 float t498 = float(as_type<half>(ushort(l1)));
-                                shader_49(s, t497, t498, l19, l18, l4, l4);
+                                shader_49(s, t497, t498, l19, l18, int(0u), int(0u));
                                 int t499 = int(uint(l4) + 3520u);
                                 float t500 = as_type<float>(shader_load_stack(s, uint(l4) + 3536u));
                                 float t501 = as_type<float>(shader_load_stack(s, uint(l4) + 3540u));
                                 float t502 = as_type<float>(shader_load_stack(s, uint(l4) + 3544u));
                                 float t503 = float(as_type<half>(ushort(l16)));
-                                shader_44(s, t499, t500, t501, t502, t503, l4, l4);
+                                shader_44(s, t499, t500, t501, t502, t503, int(0u), int(0u));
                                 float t504 = as_type<float>(shader_load_stack(s, uint(l4) + 3532u));
                                 l21 = t504;
                                 float t505 = as_type<float>(shader_load_stack(s, uint(l4) + 3528u));
@@ -50058,31 +50058,31 @@
                                     long t586 = long(ulong(t584) ^ ulong(t585));
                                     float t587 = float(t586);
                                     float t588 = t581 + t587;
-                                    shader_57(s, t544, s.r6, l22, l23, l24, l25, t573, t588, l4, l4);
+                                    shader_57(s, t544, s.r6, l22, l23, l24, l25, t573, t588, int(0u), int(0u));
                                     float t589 = as_type<float>(shader_load_stack(s, uint(l4) + 3052u));
                                     l36 = t589;
                                     int t590 = int(uint(l4) + 3024u);
                                     float t591 = as_type<float>(shader_load_stack(s, uint(l4) + 3040u));
                                     float t592 = as_type<float>(shader_load_stack(s, uint(l4) + 3044u));
                                     float t593 = as_type<float>(shader_load_stack(s, uint(l4) + 3048u));
-                                    shader_49(s, t590, t591, t592, t593, l4, l4);
+                                    shader_49(s, t590, t591, t592, t593, int(0u), int(0u));
                                     int t594 = int(uint(l4) + 3008u);
                                     float t595 = as_type<float>(shader_load_stack(s, uint(l4) + 3024u));
                                     float t596 = as_type<float>(shader_load_stack(s, uint(l4) + 3028u));
                                     float t597 = as_type<float>(shader_load_stack(s, uint(l4) + 3032u));
-                                    shader_44(s, t594, t595, t596, t597, l36, l4, l4);
+                                    shader_44(s, t594, t595, t596, t597, l36, int(0u), int(0u));
                                     int t598 = int(uint(l4) + 2992u);
                                     float t599 = as_type<float>(shader_load_stack(s, uint(l4) + 3008u));
                                     float t600 = as_type<float>(shader_load_stack(s, uint(l4) + 3012u));
                                     float t601 = as_type<float>(shader_load_stack(s, uint(l4) + 3016u));
                                     float t602 = as_type<float>(shader_load_stack(s, uint(l4) + 3020u));
-                                    shader_45(s, t598, l18, l19, l20, l21, int(3u), int(0u), l32, t599, t600, t601, t602, l4, l4);
+                                    shader_45(s, t598, l18, l19, l20, l21, int(3u), int(0u), l32, t599, t600, t601, t602, int(0u), int(0u));
                                     int t603 = int(uint(l4) + 2984u);
                                     float t604 = as_type<float>(shader_load_stack(s, uint(l4) + 2992u));
                                     float t605 = as_type<float>(shader_load_stack(s, uint(l4) + 2996u));
                                     float t606 = as_type<float>(shader_load_stack(s, uint(l4) + 3000u));
                                     float t607 = as_type<float>(shader_load_stack(s, uint(l4) + 3004u));
-                                    shader_66(s, t603, t604, t605, t606, t607, l4, l4);
+                                    shader_66(s, t603, t604, t605, t606, t607, int(0u), int(0u));
                                     int t608 = int(shader_load_byte(s, uint(l4) + 2990u) | (shader_load_byte(s, uint(l4) + 2991u) << 8u));
                                     l16 = t608;
                                     int t609 = int(shader_load_byte(s, uint(l4) + 2984u) | (shader_load_byte(s, uint(l4) + 2985u) << 8u));
@@ -50096,13 +50096,13 @@
                                     l19 = t613;
                                     int t614 = int(uint(l4) + 2968u);
                                     float t615 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t614, t615, l19, l18, l4, l4);
+                                    shader_49(s, t614, t615, l19, l18, int(0u), int(0u));
                                     int t616 = int(uint(l4) + 2952u);
                                     float t617 = as_type<float>(shader_load_stack(s, uint(l4) + 2968u));
                                     float t618 = as_type<float>(shader_load_stack(s, uint(l4) + 2972u));
                                     float t619 = as_type<float>(shader_load_stack(s, uint(l4) + 2976u));
                                     float t620 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t616, t617, t618, t619, t620, l4, l4);
+                                    shader_44(s, t616, t617, t618, t619, t620, int(0u), int(0u));
                                     float t621 = as_type<float>(shader_load_stack(s, uint(l4) + 2964u));
                                     l21 = t621;
                                     float t622 = as_type<float>(shader_load_stack(s, uint(l4) + 2960u));
@@ -50283,7 +50283,7 @@
                                     long t675 = long(ulong(l33) >> 32u);
                                     int t676 = int(uint(ulong(t675)));
                                     float t677 = float(as_type<half>(ushort(t676)));
-                                    shader_49(s, t663, t672, t674, t677, l4, l4);
+                                    shader_49(s, t663, t672, t674, t677, int(0u), int(0u));
                                     int t678 = int(uint(l4) + 3384u);
                                     float t679 = as_type<float>(shader_load_stack(s, uint(l4) + 3400u));
                                     float t680 = as_type<float>(shader_load_stack(s, uint(l4) + 3404u));
@@ -50291,7 +50291,7 @@
                                     long t682 = long(ulong(l33) >> 48u);
                                     int t683 = int(uint(ulong(t682)));
                                     float t684 = float(as_type<half>(ushort(t683)));
-                                    shader_44(s, t678, t679, t680, t681, t684, l4, l4);
+                                    shader_44(s, t678, t679, t680, t681, t684, int(0u), int(0u));
                                     float t685 = as_type<float>(shader_load_stack(s, uint(l4) + 3396u));
                                     l38 = t685;
                                     float t686 = as_type<float>(shader_load_stack(s, uint(l4) + 3392u));
@@ -50460,31 +50460,31 @@
                                             long t766 = long(ulong(t764) ^ ulong(t765));
                                             float t767 = float(t766);
                                             float t768 = t761 + t767;
-                                            shader_57(s, t724, s.r14, l24, l25, l26, l27, t753, t768, l4, l4);
+                                            shader_57(s, t724, s.r14, l24, l25, l26, l27, t753, t768, int(0u), int(0u));
                                             float t769 = as_type<float>(shader_load_stack(s, uint(l4) + 3372u));
                                             l40 = t769;
                                             int t770 = int(uint(l4) + 3344u);
                                             float t771 = as_type<float>(shader_load_stack(s, uint(l4) + 3360u));
                                             float t772 = as_type<float>(shader_load_stack(s, uint(l4) + 3364u));
                                             float t773 = as_type<float>(shader_load_stack(s, uint(l4) + 3368u));
-                                            shader_49(s, t770, t771, t772, t773, l4, l4);
+                                            shader_49(s, t770, t771, t772, t773, int(0u), int(0u));
                                             int t774 = int(uint(l4) + 3328u);
                                             float t775 = as_type<float>(shader_load_stack(s, uint(l4) + 3344u));
                                             float t776 = as_type<float>(shader_load_stack(s, uint(l4) + 3348u));
                                             float t777 = as_type<float>(shader_load_stack(s, uint(l4) + 3352u));
-                                            shader_44(s, t774, t775, t776, t777, l40, l4, l4);
+                                            shader_44(s, t774, t775, t776, t777, l40, int(0u), int(0u));
                                             int t778 = int(uint(l4) + 3312u);
                                             float t779 = as_type<float>(shader_load_stack(s, uint(l4) + 3328u));
                                             float t780 = as_type<float>(shader_load_stack(s, uint(l4) + 3332u));
                                             float t781 = as_type<float>(shader_load_stack(s, uint(l4) + 3336u));
                                             float t782 = as_type<float>(shader_load_stack(s, uint(l4) + 3340u));
-                                            shader_45(s, t778, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t779, t780, t781, t782, l4, l4);
+                                            shader_45(s, t778, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t779, t780, t781, t782, int(0u), int(0u));
                                             int t783 = int(uint(l4) + 3304u);
                                             float t784 = as_type<float>(shader_load_stack(s, uint(l4) + 3312u));
                                             float t785 = as_type<float>(shader_load_stack(s, uint(l4) + 3316u));
                                             float t786 = as_type<float>(shader_load_stack(s, uint(l4) + 3320u));
                                             float t787 = as_type<float>(shader_load_stack(s, uint(l4) + 3324u));
-                                            shader_66(s, t783, t784, t785, t786, t787, l4, l4);
+                                            shader_66(s, t783, t784, t785, t786, t787, int(0u), int(0u));
                                             int t788 = int(shader_load_byte(s, uint(l4) + 3310u) | (shader_load_byte(s, uint(l4) + 3311u) << 8u));
                                             l16 = t788;
                                             int t789 = int(shader_load_byte(s, uint(l4) + 3304u) | (shader_load_byte(s, uint(l4) + 3305u) << 8u));
@@ -50498,13 +50498,13 @@
                                             l41 = t793;
                                             int t794 = int(uint(l4) + 3288u);
                                             float t795 = float(as_type<half>(ushort(l1)));
-                                            shader_49(s, t794, t795, l41, l40, l4, l4);
+                                            shader_49(s, t794, t795, l41, l40, int(0u), int(0u));
                                             int t796 = int(uint(l4) + 3272u);
                                             float t797 = as_type<float>(shader_load_stack(s, uint(l4) + 3288u));
                                             float t798 = as_type<float>(shader_load_stack(s, uint(l4) + 3292u));
                                             float t799 = as_type<float>(shader_load_stack(s, uint(l4) + 3296u));
                                             float t800 = float(as_type<half>(ushort(l16)));
-                                            shader_44(s, t796, t797, t798, t799, t800, l4, l4);
+                                            shader_44(s, t796, t797, t798, t799, t800, int(0u), int(0u));
                                             float t801 = as_type<float>(shader_load_stack(s, uint(l4) + 3284u));
                                             l43 = t801;
                                             float t802 = as_type<float>(shader_load_stack(s, uint(l4) + 3280u));
@@ -50521,13 +50521,13 @@
                                             break;
                                         }
                                         int t805 = int(uint(l4) + 3256u);
-                                        shader_45(s, t805, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, l4, l4);
+                                        shader_45(s, t805, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, int(0u), int(0u));
                                         int t806 = int(uint(l4) + 3248u);
                                         float t807 = as_type<float>(shader_load_stack(s, uint(l4) + 3256u));
                                         float t808 = as_type<float>(shader_load_stack(s, uint(l4) + 3260u));
                                         float t809 = as_type<float>(shader_load_stack(s, uint(l4) + 3264u));
                                         float t810 = as_type<float>(shader_load_stack(s, uint(l4) + 3268u));
-                                        shader_66(s, t806, t807, t808, t809, t810, l4, l4);
+                                        shader_66(s, t806, t807, t808, t809, t810, int(0u), int(0u));
                                         int t811 = int(shader_load_byte(s, uint(l4) + 3254u) | (shader_load_byte(s, uint(l4) + 3255u) << 8u));
                                         l16 = t811;
                                         int t812 = int(shader_load_byte(s, uint(l4) + 3248u) | (shader_load_byte(s, uint(l4) + 3249u) << 8u));
@@ -50541,13 +50541,13 @@
                                         l36 = t816;
                                         int t817 = int(uint(l4) + 3232u);
                                         float t818 = float(as_type<half>(ushort(l1)));
-                                        shader_49(s, t817, t818, l36, l32, l4, l4);
+                                        shader_49(s, t817, t818, l36, l32, int(0u), int(0u));
                                         int t819 = int(uint(l4) + 3216u);
                                         float t820 = as_type<float>(shader_load_stack(s, uint(l4) + 3232u));
                                         float t821 = as_type<float>(shader_load_stack(s, uint(l4) + 3236u));
                                         float t822 = as_type<float>(shader_load_stack(s, uint(l4) + 3240u));
                                         float t823 = float(as_type<half>(ushort(l16)));
-                                        shader_44(s, t819, t820, t821, t822, t823, l4, l4);
+                                        shader_44(s, t819, t820, t821, t822, t823, int(0u), int(0u));
                                         float t824 = as_type<float>(shader_load_stack(s, uint(l4) + 3228u));
                                         l38 = t824;
                                         float t825 = as_type<float>(shader_load_stack(s, uint(l4) + 3224u));
@@ -50632,10 +50632,10 @@
                                     float t878 = l40 / l42;
                                     long t879 = long(as_type<ulong>(((constant uint2 *)s.c4)[68u]));
                                     long t880 = long(as_type<ulong>(((constant uint2 *)s.c4)[69u]));
-                                    float t881 = shader_69(s, t869, t878, t879, t880, l4, l4);
+                                    float t881 = shader_69(s, t869, t878, t879, t880, int(0u), int(0u));
                                     float t882 = as_type<float>(l28);
                                     float t883 = t881 * t882;
-                                    shader_59(s, t845, l32, l36, l37, l38, t883, l4, l4);
+                                    shader_59(s, t845, l32, l36, l37, l38, t883, int(0u), int(0u));
                                     float t884 = as_type<float>(shader_load_stack(s, uint(l4) + 3212u));
                                     l32 = t884;
                                     float t885 = as_type<float>(shader_load_stack(s, uint(l4) + 3208u));
@@ -50662,10 +50662,10 @@
                                         float t896 = l40 / l41;
                                         long t897 = long(as_type<ulong>(((constant uint2 *)s.c4)[70u]));
                                         long t898 = long(as_type<ulong>(((constant uint2 *)s.c4)[71u]));
-                                        float t899 = shader_69(s, t895, t896, t897, t898, l4, l4);
+                                        float t899 = shader_69(s, t895, t896, t897, t898, int(0u), int(0u));
                                         float t900 = as_type<float>(l15);
                                         float t901 = t899 * t900;
-                                        shader_59(s, t893, l38, l37, l36, l32, t901, l4, l4);
+                                        shader_59(s, t893, l38, l37, l36, l32, t901, int(0u), int(0u));
                                         float t902 = as_type<float>(shader_load_stack(s, uint(l4) + 3196u));
                                         l32 = t902;
                                         float t903 = as_type<float>(shader_load_stack(s, uint(l4) + 3192u));
@@ -50691,10 +50691,10 @@
                                         float t914 = l40 / l41;
                                         long t915 = long(as_type<ulong>(((constant uint2 *)s.c4)[72u]));
                                         long t916 = long(as_type<ulong>(((constant uint2 *)s.c4)[73u]));
-                                        float t917 = shader_69(s, t913, t914, t915, t916, l4, l4);
+                                        float t917 = shader_69(s, t913, t914, t915, t916, int(0u), int(0u));
                                         float t918 = as_type<float>(l15);
                                         float t919 = t917 * t918;
-                                        shader_59(s, t911, l38, l37, l36, l32, t919, l4, l4);
+                                        shader_59(s, t911, l38, l37, l36, l32, t919, int(0u), int(0u));
                                         float t920 = as_type<float>(shader_load_stack(s, uint(l4) + 3180u));
                                         l32 = t920;
                                         float t921 = as_type<float>(shader_load_stack(s, uint(l4) + 3176u));
@@ -50720,10 +50720,10 @@
                                         float t932 = l40 / l41;
                                         long t933 = long(as_type<ulong>(((constant uint2 *)s.c4)[74u]));
                                         long t934 = long(as_type<ulong>(((constant uint2 *)s.c4)[75u]));
-                                        float t935 = shader_69(s, t931, t932, t933, t934, l4, l4);
+                                        float t935 = shader_69(s, t931, t932, t933, t934, int(0u), int(0u));
                                         float t936 = as_type<float>(l1);
                                         float t937 = t935 * t936;
-                                        shader_59(s, t929, l38, l37, l36, l32, t937, l4, l4);
+                                        shader_59(s, t929, l38, l37, l36, l32, t937, int(0u), int(0u));
                                         float t938 = as_type<float>(shader_load_stack(s, uint(l4) + 3164u));
                                         l32 = t938;
                                         float t939 = as_type<float>(shader_load_stack(s, uint(l4) + 3160u));
@@ -50737,7 +50737,7 @@
                                         break;
                                     }
                                     int t942 = int(uint(l4) + 3144u);
-                                    shader_66(s, t942, l38, l37, l36, l32, l4, l4);
+                                    shader_66(s, t942, l38, l37, l36, l32, int(0u), int(0u));
                                     int t943 = int(shader_load_byte(s, uint(l4) + 3150u) | (shader_load_byte(s, uint(l4) + 3151u) << 8u));
                                     l16 = t943;
                                     int t944 = int(shader_load_byte(s, uint(l4) + 3144u) | (shader_load_byte(s, uint(l4) + 3145u) << 8u));
@@ -50751,13 +50751,13 @@
                                     l36 = t948;
                                     int t949 = int(uint(l4) + 3128u);
                                     float t950 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t949, t950, l36, l32, l4, l4);
+                                    shader_49(s, t949, t950, l36, l32, int(0u), int(0u));
                                     int t951 = int(uint(l4) + 3112u);
                                     float t952 = as_type<float>(shader_load_stack(s, uint(l4) + 3128u));
                                     float t953 = as_type<float>(shader_load_stack(s, uint(l4) + 3132u));
                                     float t954 = as_type<float>(shader_load_stack(s, uint(l4) + 3136u));
                                     float t955 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t951, t952, t953, t954, t955, l4, l4);
+                                    shader_44(s, t951, t952, t953, t954, t955, int(0u), int(0u));
                                     float t956 = as_type<float>(shader_load_stack(s, uint(l4) + 3124u));
                                     l38 = t956;
                                     float t957 = as_type<float>(shader_load_stack(s, uint(l4) + 3120u));
@@ -50776,13 +50776,13 @@
                                 int t960 = int(uint(l4) + 3096u);
                                 int t961 = int(uint(l17) << 8u);
                                 int t962 = int(uint(t961) | uint(l22));
-                                shader_48(s, t960, l32, l36, l37, l38, l18, l19, l20, l21, t962, l39, l4, l4);
+                                shader_48(s, t960, l32, l36, l37, l38, l18, l19, l20, l21, t962, l39, int(0u), int(0u));
                                 int t963 = int(uint(l4) + 3088u);
                                 float t964 = as_type<float>(shader_load_stack(s, uint(l4) + 3096u));
                                 float t965 = as_type<float>(shader_load_stack(s, uint(l4) + 3100u));
                                 float t966 = as_type<float>(shader_load_stack(s, uint(l4) + 3104u));
                                 float t967 = as_type<float>(shader_load_stack(s, uint(l4) + 3108u));
-                                shader_66(s, t963, t964, t965, t966, t967, l4, l4);
+                                shader_66(s, t963, t964, t965, t966, t967, int(0u), int(0u));
                                 int t968 = int(shader_load_byte(s, uint(l4) + 3094u) | (shader_load_byte(s, uint(l4) + 3095u) << 8u));
                                 l16 = t968;
                                 int t969 = int(shader_load_byte(s, uint(l4) + 3088u) | (shader_load_byte(s, uint(l4) + 3089u) << 8u));
@@ -50796,13 +50796,13 @@
                                 l19 = t973;
                                 int t974 = int(uint(l4) + 3072u);
                                 float t975 = float(as_type<half>(ushort(l1)));
-                                shader_49(s, t974, t975, l19, l18, l4, l4);
+                                shader_49(s, t974, t975, l19, l18, int(0u), int(0u));
                                 int t976 = int(uint(l4) + 3056u);
                                 float t977 = as_type<float>(shader_load_stack(s, uint(l4) + 3072u));
                                 float t978 = as_type<float>(shader_load_stack(s, uint(l4) + 3076u));
                                 float t979 = as_type<float>(shader_load_stack(s, uint(l4) + 3080u));
                                 float t980 = float(as_type<half>(ushort(l16)));
-                                shader_44(s, t976, t977, t978, t979, t980, l4, l4);
+                                shader_44(s, t976, t977, t978, t979, t980, int(0u), int(0u));
                                 float t981 = as_type<float>(shader_load_stack(s, uint(l4) + 3068u));
                                 l21 = t981;
                                 float t982 = as_type<float>(shader_load_stack(s, uint(l4) + 3064u));
@@ -50950,31 +50950,31 @@
                                     long t1063 = long(ulong(t1061) ^ ulong(t1062));
                                     float t1064 = float(t1063);
                                     float t1065 = t1058 + t1064;
-                                    shader_57(s, t1021, s.r7, l22, l23, l24, l25, t1050, t1065, l4, l4);
+                                    shader_57(s, t1021, s.r7, l22, l23, l24, l25, t1050, t1065, int(0u), int(0u));
                                     float t1066 = as_type<float>(shader_load_stack(s, uint(l4) + 2588u));
                                     l36 = t1066;
                                     int t1067 = int(uint(l4) + 2560u);
                                     float t1068 = as_type<float>(shader_load_stack(s, uint(l4) + 2576u));
                                     float t1069 = as_type<float>(shader_load_stack(s, uint(l4) + 2580u));
                                     float t1070 = as_type<float>(shader_load_stack(s, uint(l4) + 2584u));
-                                    shader_49(s, t1067, t1068, t1069, t1070, l4, l4);
+                                    shader_49(s, t1067, t1068, t1069, t1070, int(0u), int(0u));
                                     int t1071 = int(uint(l4) + 2544u);
                                     float t1072 = as_type<float>(shader_load_stack(s, uint(l4) + 2560u));
                                     float t1073 = as_type<float>(shader_load_stack(s, uint(l4) + 2564u));
                                     float t1074 = as_type<float>(shader_load_stack(s, uint(l4) + 2568u));
-                                    shader_44(s, t1071, t1072, t1073, t1074, l36, l4, l4);
+                                    shader_44(s, t1071, t1072, t1073, t1074, l36, int(0u), int(0u));
                                     int t1075 = int(uint(l4) + 2528u);
                                     float t1076 = as_type<float>(shader_load_stack(s, uint(l4) + 2544u));
                                     float t1077 = as_type<float>(shader_load_stack(s, uint(l4) + 2548u));
                                     float t1078 = as_type<float>(shader_load_stack(s, uint(l4) + 2552u));
                                     float t1079 = as_type<float>(shader_load_stack(s, uint(l4) + 2556u));
-                                    shader_45(s, t1075, l18, l19, l20, l21, int(3u), int(0u), l32, t1076, t1077, t1078, t1079, l4, l4);
+                                    shader_45(s, t1075, l18, l19, l20, l21, int(3u), int(0u), l32, t1076, t1077, t1078, t1079, int(0u), int(0u));
                                     int t1080 = int(uint(l4) + 2520u);
                                     float t1081 = as_type<float>(shader_load_stack(s, uint(l4) + 2528u));
                                     float t1082 = as_type<float>(shader_load_stack(s, uint(l4) + 2532u));
                                     float t1083 = as_type<float>(shader_load_stack(s, uint(l4) + 2536u));
                                     float t1084 = as_type<float>(shader_load_stack(s, uint(l4) + 2540u));
-                                    shader_66(s, t1080, t1081, t1082, t1083, t1084, l4, l4);
+                                    shader_66(s, t1080, t1081, t1082, t1083, t1084, int(0u), int(0u));
                                     int t1085 = int(shader_load_byte(s, uint(l4) + 2526u) | (shader_load_byte(s, uint(l4) + 2527u) << 8u));
                                     l16 = t1085;
                                     int t1086 = int(shader_load_byte(s, uint(l4) + 2520u) | (shader_load_byte(s, uint(l4) + 2521u) << 8u));
@@ -50988,13 +50988,13 @@
                                     l19 = t1090;
                                     int t1091 = int(uint(l4) + 2504u);
                                     float t1092 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t1091, t1092, l19, l18, l4, l4);
+                                    shader_49(s, t1091, t1092, l19, l18, int(0u), int(0u));
                                     int t1093 = int(uint(l4) + 2488u);
                                     float t1094 = as_type<float>(shader_load_stack(s, uint(l4) + 2504u));
                                     float t1095 = as_type<float>(shader_load_stack(s, uint(l4) + 2508u));
                                     float t1096 = as_type<float>(shader_load_stack(s, uint(l4) + 2512u));
                                     float t1097 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t1093, t1094, t1095, t1096, t1097, l4, l4);
+                                    shader_44(s, t1093, t1094, t1095, t1096, t1097, int(0u), int(0u));
                                     float t1098 = as_type<float>(shader_load_stack(s, uint(l4) + 2500u));
                                     l21 = t1098;
                                     float t1099 = as_type<float>(shader_load_stack(s, uint(l4) + 2496u));
@@ -51175,7 +51175,7 @@
                                     long t1152 = long(ulong(l33) >> 32u);
                                     int t1153 = int(uint(ulong(t1152)));
                                     float t1154 = float(as_type<half>(ushort(t1153)));
-                                    shader_49(s, t1140, t1149, t1151, t1154, l4, l4);
+                                    shader_49(s, t1140, t1149, t1151, t1154, int(0u), int(0u));
                                     int t1155 = int(uint(l4) + 2920u);
                                     float t1156 = as_type<float>(shader_load_stack(s, uint(l4) + 2936u));
                                     float t1157 = as_type<float>(shader_load_stack(s, uint(l4) + 2940u));
@@ -51183,7 +51183,7 @@
                                     long t1159 = long(ulong(l33) >> 48u);
                                     int t1160 = int(uint(ulong(t1159)));
                                     float t1161 = float(as_type<half>(ushort(t1160)));
-                                    shader_44(s, t1155, t1156, t1157, t1158, t1161, l4, l4);
+                                    shader_44(s, t1155, t1156, t1157, t1158, t1161, int(0u), int(0u));
                                     float t1162 = as_type<float>(shader_load_stack(s, uint(l4) + 2932u));
                                     l38 = t1162;
                                     float t1163 = as_type<float>(shader_load_stack(s, uint(l4) + 2928u));
@@ -51352,31 +51352,31 @@
                                             long t1243 = long(ulong(t1241) ^ ulong(t1242));
                                             float t1244 = float(t1243);
                                             float t1245 = t1238 + t1244;
-                                            shader_57(s, t1201, s.r15, l24, l25, l26, l27, t1230, t1245, l4, l4);
+                                            shader_57(s, t1201, s.r15, l24, l25, l26, l27, t1230, t1245, int(0u), int(0u));
                                             float t1246 = as_type<float>(shader_load_stack(s, uint(l4) + 2908u));
                                             l40 = t1246;
                                             int t1247 = int(uint(l4) + 2880u);
                                             float t1248 = as_type<float>(shader_load_stack(s, uint(l4) + 2896u));
                                             float t1249 = as_type<float>(shader_load_stack(s, uint(l4) + 2900u));
                                             float t1250 = as_type<float>(shader_load_stack(s, uint(l4) + 2904u));
-                                            shader_49(s, t1247, t1248, t1249, t1250, l4, l4);
+                                            shader_49(s, t1247, t1248, t1249, t1250, int(0u), int(0u));
                                             int t1251 = int(uint(l4) + 2864u);
                                             float t1252 = as_type<float>(shader_load_stack(s, uint(l4) + 2880u));
                                             float t1253 = as_type<float>(shader_load_stack(s, uint(l4) + 2884u));
                                             float t1254 = as_type<float>(shader_load_stack(s, uint(l4) + 2888u));
-                                            shader_44(s, t1251, t1252, t1253, t1254, l40, l4, l4);
+                                            shader_44(s, t1251, t1252, t1253, t1254, l40, int(0u), int(0u));
                                             int t1255 = int(uint(l4) + 2848u);
                                             float t1256 = as_type<float>(shader_load_stack(s, uint(l4) + 2864u));
                                             float t1257 = as_type<float>(shader_load_stack(s, uint(l4) + 2868u));
                                             float t1258 = as_type<float>(shader_load_stack(s, uint(l4) + 2872u));
                                             float t1259 = as_type<float>(shader_load_stack(s, uint(l4) + 2876u));
-                                            shader_45(s, t1255, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t1256, t1257, t1258, t1259, l4, l4);
+                                            shader_45(s, t1255, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t1256, t1257, t1258, t1259, int(0u), int(0u));
                                             int t1260 = int(uint(l4) + 2840u);
                                             float t1261 = as_type<float>(shader_load_stack(s, uint(l4) + 2848u));
                                             float t1262 = as_type<float>(shader_load_stack(s, uint(l4) + 2852u));
                                             float t1263 = as_type<float>(shader_load_stack(s, uint(l4) + 2856u));
                                             float t1264 = as_type<float>(shader_load_stack(s, uint(l4) + 2860u));
-                                            shader_66(s, t1260, t1261, t1262, t1263, t1264, l4, l4);
+                                            shader_66(s, t1260, t1261, t1262, t1263, t1264, int(0u), int(0u));
                                             int t1265 = int(shader_load_byte(s, uint(l4) + 2846u) | (shader_load_byte(s, uint(l4) + 2847u) << 8u));
                                             l16 = t1265;
                                             int t1266 = int(shader_load_byte(s, uint(l4) + 2840u) | (shader_load_byte(s, uint(l4) + 2841u) << 8u));
@@ -51390,13 +51390,13 @@
                                             l41 = t1270;
                                             int t1271 = int(uint(l4) + 2824u);
                                             float t1272 = float(as_type<half>(ushort(l1)));
-                                            shader_49(s, t1271, t1272, l41, l40, l4, l4);
+                                            shader_49(s, t1271, t1272, l41, l40, int(0u), int(0u));
                                             int t1273 = int(uint(l4) + 2808u);
                                             float t1274 = as_type<float>(shader_load_stack(s, uint(l4) + 2824u));
                                             float t1275 = as_type<float>(shader_load_stack(s, uint(l4) + 2828u));
                                             float t1276 = as_type<float>(shader_load_stack(s, uint(l4) + 2832u));
                                             float t1277 = float(as_type<half>(ushort(l16)));
-                                            shader_44(s, t1273, t1274, t1275, t1276, t1277, l4, l4);
+                                            shader_44(s, t1273, t1274, t1275, t1276, t1277, int(0u), int(0u));
                                             float t1278 = as_type<float>(shader_load_stack(s, uint(l4) + 2820u));
                                             l43 = t1278;
                                             float t1279 = as_type<float>(shader_load_stack(s, uint(l4) + 2816u));
@@ -51413,13 +51413,13 @@
                                             break;
                                         }
                                         int t1282 = int(uint(l4) + 2792u);
-                                        shader_45(s, t1282, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, l4, l4);
+                                        shader_45(s, t1282, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, int(0u), int(0u));
                                         int t1283 = int(uint(l4) + 2784u);
                                         float t1284 = as_type<float>(shader_load_stack(s, uint(l4) + 2792u));
                                         float t1285 = as_type<float>(shader_load_stack(s, uint(l4) + 2796u));
                                         float t1286 = as_type<float>(shader_load_stack(s, uint(l4) + 2800u));
                                         float t1287 = as_type<float>(shader_load_stack(s, uint(l4) + 2804u));
-                                        shader_66(s, t1283, t1284, t1285, t1286, t1287, l4, l4);
+                                        shader_66(s, t1283, t1284, t1285, t1286, t1287, int(0u), int(0u));
                                         int t1288 = int(shader_load_byte(s, uint(l4) + 2790u) | (shader_load_byte(s, uint(l4) + 2791u) << 8u));
                                         l16 = t1288;
                                         int t1289 = int(shader_load_byte(s, uint(l4) + 2784u) | (shader_load_byte(s, uint(l4) + 2785u) << 8u));
@@ -51433,13 +51433,13 @@
                                         l36 = t1293;
                                         int t1294 = int(uint(l4) + 2768u);
                                         float t1295 = float(as_type<half>(ushort(l1)));
-                                        shader_49(s, t1294, t1295, l36, l32, l4, l4);
+                                        shader_49(s, t1294, t1295, l36, l32, int(0u), int(0u));
                                         int t1296 = int(uint(l4) + 2752u);
                                         float t1297 = as_type<float>(shader_load_stack(s, uint(l4) + 2768u));
                                         float t1298 = as_type<float>(shader_load_stack(s, uint(l4) + 2772u));
                                         float t1299 = as_type<float>(shader_load_stack(s, uint(l4) + 2776u));
                                         float t1300 = float(as_type<half>(ushort(l16)));
-                                        shader_44(s, t1296, t1297, t1298, t1299, t1300, l4, l4);
+                                        shader_44(s, t1296, t1297, t1298, t1299, t1300, int(0u), int(0u));
                                         float t1301 = as_type<float>(shader_load_stack(s, uint(l4) + 2764u));
                                         l38 = t1301;
                                         float t1302 = as_type<float>(shader_load_stack(s, uint(l4) + 2760u));
@@ -51524,10 +51524,10 @@
                                     float t1355 = l40 / l42;
                                     long t1356 = long(as_type<ulong>(((constant uint2 *)s.c4)[108u]));
                                     long t1357 = long(as_type<ulong>(((constant uint2 *)s.c4)[109u]));
-                                    float t1358 = shader_69(s, t1346, t1355, t1356, t1357, l4, l4);
+                                    float t1358 = shader_69(s, t1346, t1355, t1356, t1357, int(0u), int(0u));
                                     float t1359 = as_type<float>(l28);
                                     float t1360 = t1358 * t1359;
-                                    shader_59(s, t1322, l32, l36, l37, l38, t1360, l4, l4);
+                                    shader_59(s, t1322, l32, l36, l37, l38, t1360, int(0u), int(0u));
                                     float t1361 = as_type<float>(shader_load_stack(s, uint(l4) + 2748u));
                                     l32 = t1361;
                                     float t1362 = as_type<float>(shader_load_stack(s, uint(l4) + 2744u));
@@ -51554,10 +51554,10 @@
                                         float t1373 = l40 / l41;
                                         long t1374 = long(as_type<ulong>(((constant uint2 *)s.c4)[110u]));
                                         long t1375 = long(as_type<ulong>(((constant uint2 *)s.c4)[111u]));
-                                        float t1376 = shader_69(s, t1372, t1373, t1374, t1375, l4, l4);
+                                        float t1376 = shader_69(s, t1372, t1373, t1374, t1375, int(0u), int(0u));
                                         float t1377 = as_type<float>(l15);
                                         float t1378 = t1376 * t1377;
-                                        shader_59(s, t1370, l38, l37, l36, l32, t1378, l4, l4);
+                                        shader_59(s, t1370, l38, l37, l36, l32, t1378, int(0u), int(0u));
                                         float t1379 = as_type<float>(shader_load_stack(s, uint(l4) + 2732u));
                                         l32 = t1379;
                                         float t1380 = as_type<float>(shader_load_stack(s, uint(l4) + 2728u));
@@ -51583,10 +51583,10 @@
                                         float t1391 = l40 / l41;
                                         long t1392 = long(as_type<ulong>(((constant uint2 *)s.c4)[112u]));
                                         long t1393 = long(as_type<ulong>(((constant uint2 *)s.c4)[113u]));
-                                        float t1394 = shader_69(s, t1390, t1391, t1392, t1393, l4, l4);
+                                        float t1394 = shader_69(s, t1390, t1391, t1392, t1393, int(0u), int(0u));
                                         float t1395 = as_type<float>(l15);
                                         float t1396 = t1394 * t1395;
-                                        shader_59(s, t1388, l38, l37, l36, l32, t1396, l4, l4);
+                                        shader_59(s, t1388, l38, l37, l36, l32, t1396, int(0u), int(0u));
                                         float t1397 = as_type<float>(shader_load_stack(s, uint(l4) + 2716u));
                                         l32 = t1397;
                                         float t1398 = as_type<float>(shader_load_stack(s, uint(l4) + 2712u));
@@ -51612,10 +51612,10 @@
                                         float t1409 = l40 / l41;
                                         long t1410 = long(as_type<ulong>(((constant uint2 *)s.c4)[114u]));
                                         long t1411 = long(as_type<ulong>(((constant uint2 *)s.c4)[115u]));
-                                        float t1412 = shader_69(s, t1408, t1409, t1410, t1411, l4, l4);
+                                        float t1412 = shader_69(s, t1408, t1409, t1410, t1411, int(0u), int(0u));
                                         float t1413 = as_type<float>(l1);
                                         float t1414 = t1412 * t1413;
-                                        shader_59(s, t1406, l38, l37, l36, l32, t1414, l4, l4);
+                                        shader_59(s, t1406, l38, l37, l36, l32, t1414, int(0u), int(0u));
                                         float t1415 = as_type<float>(shader_load_stack(s, uint(l4) + 2700u));
                                         l32 = t1415;
                                         float t1416 = as_type<float>(shader_load_stack(s, uint(l4) + 2696u));
@@ -51629,7 +51629,7 @@
                                         break;
                                     }
                                     int t1419 = int(uint(l4) + 2680u);
-                                    shader_66(s, t1419, l38, l37, l36, l32, l4, l4);
+                                    shader_66(s, t1419, l38, l37, l36, l32, int(0u), int(0u));
                                     int t1420 = int(shader_load_byte(s, uint(l4) + 2686u) | (shader_load_byte(s, uint(l4) + 2687u) << 8u));
                                     l16 = t1420;
                                     int t1421 = int(shader_load_byte(s, uint(l4) + 2680u) | (shader_load_byte(s, uint(l4) + 2681u) << 8u));
@@ -51643,13 +51643,13 @@
                                     l36 = t1425;
                                     int t1426 = int(uint(l4) + 2664u);
                                     float t1427 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t1426, t1427, l36, l32, l4, l4);
+                                    shader_49(s, t1426, t1427, l36, l32, int(0u), int(0u));
                                     int t1428 = int(uint(l4) + 2648u);
                                     float t1429 = as_type<float>(shader_load_stack(s, uint(l4) + 2664u));
                                     float t1430 = as_type<float>(shader_load_stack(s, uint(l4) + 2668u));
                                     float t1431 = as_type<float>(shader_load_stack(s, uint(l4) + 2672u));
                                     float t1432 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t1428, t1429, t1430, t1431, t1432, l4, l4);
+                                    shader_44(s, t1428, t1429, t1430, t1431, t1432, int(0u), int(0u));
                                     float t1433 = as_type<float>(shader_load_stack(s, uint(l4) + 2660u));
                                     l38 = t1433;
                                     float t1434 = as_type<float>(shader_load_stack(s, uint(l4) + 2656u));
@@ -51668,13 +51668,13 @@
                                 int t1437 = int(uint(l4) + 2632u);
                                 int t1438 = int(uint(l17) << 8u);
                                 int t1439 = int(uint(t1438) | uint(l22));
-                                shader_48(s, t1437, l32, l36, l37, l38, l18, l19, l20, l21, t1439, l39, l4, l4);
+                                shader_48(s, t1437, l32, l36, l37, l38, l18, l19, l20, l21, t1439, l39, int(0u), int(0u));
                                 int t1440 = int(uint(l4) + 2624u);
                                 float t1441 = as_type<float>(shader_load_stack(s, uint(l4) + 2632u));
                                 float t1442 = as_type<float>(shader_load_stack(s, uint(l4) + 2636u));
                                 float t1443 = as_type<float>(shader_load_stack(s, uint(l4) + 2640u));
                                 float t1444 = as_type<float>(shader_load_stack(s, uint(l4) + 2644u));
-                                shader_66(s, t1440, t1441, t1442, t1443, t1444, l4, l4);
+                                shader_66(s, t1440, t1441, t1442, t1443, t1444, int(0u), int(0u));
                                 int t1445 = int(shader_load_byte(s, uint(l4) + 2630u) | (shader_load_byte(s, uint(l4) + 2631u) << 8u));
                                 l16 = t1445;
                                 int t1446 = int(shader_load_byte(s, uint(l4) + 2624u) | (shader_load_byte(s, uint(l4) + 2625u) << 8u));
@@ -51688,13 +51688,13 @@
                                 l19 = t1450;
                                 int t1451 = int(uint(l4) + 2608u);
                                 float t1452 = float(as_type<half>(ushort(l1)));
-                                shader_49(s, t1451, t1452, l19, l18, l4, l4);
+                                shader_49(s, t1451, t1452, l19, l18, int(0u), int(0u));
                                 int t1453 = int(uint(l4) + 2592u);
                                 float t1454 = as_type<float>(shader_load_stack(s, uint(l4) + 2608u));
                                 float t1455 = as_type<float>(shader_load_stack(s, uint(l4) + 2612u));
                                 float t1456 = as_type<float>(shader_load_stack(s, uint(l4) + 2616u));
                                 float t1457 = float(as_type<half>(ushort(l16)));
-                                shader_44(s, t1453, t1454, t1455, t1456, t1457, l4, l4);
+                                shader_44(s, t1453, t1454, t1455, t1456, t1457, int(0u), int(0u));
                                 float t1458 = as_type<float>(shader_load_stack(s, uint(l4) + 2604u));
                                 l21 = t1458;
                                 float t1459 = as_type<float>(shader_load_stack(s, uint(l4) + 2600u));
@@ -51842,31 +51842,31 @@
                                     long t1540 = long(ulong(t1538) ^ ulong(t1539));
                                     float t1541 = float(t1540);
                                     float t1542 = t1535 + t1541;
-                                    shader_57(s, t1498, s.r8, l22, l23, l24, l25, t1527, t1542, l4, l4);
+                                    shader_57(s, t1498, s.r8, l22, l23, l24, l25, t1527, t1542, int(0u), int(0u));
                                     float t1543 = as_type<float>(shader_load_stack(s, uint(l4) + 2124u));
                                     l36 = t1543;
                                     int t1544 = int(uint(l4) + 2096u);
                                     float t1545 = as_type<float>(shader_load_stack(s, uint(l4) + 2112u));
                                     float t1546 = as_type<float>(shader_load_stack(s, uint(l4) + 2116u));
                                     float t1547 = as_type<float>(shader_load_stack(s, uint(l4) + 2120u));
-                                    shader_49(s, t1544, t1545, t1546, t1547, l4, l4);
+                                    shader_49(s, t1544, t1545, t1546, t1547, int(0u), int(0u));
                                     int t1548 = int(uint(l4) + 2080u);
                                     float t1549 = as_type<float>(shader_load_stack(s, uint(l4) + 2096u));
                                     float t1550 = as_type<float>(shader_load_stack(s, uint(l4) + 2100u));
                                     float t1551 = as_type<float>(shader_load_stack(s, uint(l4) + 2104u));
-                                    shader_44(s, t1548, t1549, t1550, t1551, l36, l4, l4);
+                                    shader_44(s, t1548, t1549, t1550, t1551, l36, int(0u), int(0u));
                                     int t1552 = int(uint(l4) + 2064u);
                                     float t1553 = as_type<float>(shader_load_stack(s, uint(l4) + 2080u));
                                     float t1554 = as_type<float>(shader_load_stack(s, uint(l4) + 2084u));
                                     float t1555 = as_type<float>(shader_load_stack(s, uint(l4) + 2088u));
                                     float t1556 = as_type<float>(shader_load_stack(s, uint(l4) + 2092u));
-                                    shader_45(s, t1552, l18, l19, l20, l21, int(3u), int(0u), l32, t1553, t1554, t1555, t1556, l4, l4);
+                                    shader_45(s, t1552, l18, l19, l20, l21, int(3u), int(0u), l32, t1553, t1554, t1555, t1556, int(0u), int(0u));
                                     int t1557 = int(uint(l4) + 2056u);
                                     float t1558 = as_type<float>(shader_load_stack(s, uint(l4) + 2064u));
                                     float t1559 = as_type<float>(shader_load_stack(s, uint(l4) + 2068u));
                                     float t1560 = as_type<float>(shader_load_stack(s, uint(l4) + 2072u));
                                     float t1561 = as_type<float>(shader_load_stack(s, uint(l4) + 2076u));
-                                    shader_66(s, t1557, t1558, t1559, t1560, t1561, l4, l4);
+                                    shader_66(s, t1557, t1558, t1559, t1560, t1561, int(0u), int(0u));
                                     int t1562 = int(shader_load_byte(s, uint(l4) + 2062u) | (shader_load_byte(s, uint(l4) + 2063u) << 8u));
                                     l16 = t1562;
                                     int t1563 = int(shader_load_byte(s, uint(l4) + 2056u) | (shader_load_byte(s, uint(l4) + 2057u) << 8u));
@@ -51880,13 +51880,13 @@
                                     l19 = t1567;
                                     int t1568 = int(uint(l4) + 2040u);
                                     float t1569 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t1568, t1569, l19, l18, l4, l4);
+                                    shader_49(s, t1568, t1569, l19, l18, int(0u), int(0u));
                                     int t1570 = int(uint(l4) + 2024u);
                                     float t1571 = as_type<float>(shader_load_stack(s, uint(l4) + 2040u));
                                     float t1572 = as_type<float>(shader_load_stack(s, uint(l4) + 2044u));
                                     float t1573 = as_type<float>(shader_load_stack(s, uint(l4) + 2048u));
                                     float t1574 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t1570, t1571, t1572, t1573, t1574, l4, l4);
+                                    shader_44(s, t1570, t1571, t1572, t1573, t1574, int(0u), int(0u));
                                     float t1575 = as_type<float>(shader_load_stack(s, uint(l4) + 2036u));
                                     l21 = t1575;
                                     float t1576 = as_type<float>(shader_load_stack(s, uint(l4) + 2032u));
@@ -52067,7 +52067,7 @@
                                     long t1629 = long(ulong(l33) >> 32u);
                                     int t1630 = int(uint(ulong(t1629)));
                                     float t1631 = float(as_type<half>(ushort(t1630)));
-                                    shader_49(s, t1617, t1626, t1628, t1631, l4, l4);
+                                    shader_49(s, t1617, t1626, t1628, t1631, int(0u), int(0u));
                                     int t1632 = int(uint(l4) + 2456u);
                                     float t1633 = as_type<float>(shader_load_stack(s, uint(l4) + 2472u));
                                     float t1634 = as_type<float>(shader_load_stack(s, uint(l4) + 2476u));
@@ -52075,7 +52075,7 @@
                                     long t1636 = long(ulong(l33) >> 48u);
                                     int t1637 = int(uint(ulong(t1636)));
                                     float t1638 = float(as_type<half>(ushort(t1637)));
-                                    shader_44(s, t1632, t1633, t1634, t1635, t1638, l4, l4);
+                                    shader_44(s, t1632, t1633, t1634, t1635, t1638, int(0u), int(0u));
                                     float t1639 = as_type<float>(shader_load_stack(s, uint(l4) + 2468u));
                                     l38 = t1639;
                                     float t1640 = as_type<float>(shader_load_stack(s, uint(l4) + 2464u));
@@ -52244,31 +52244,31 @@
                                             long t1720 = long(ulong(t1718) ^ ulong(t1719));
                                             float t1721 = float(t1720);
                                             float t1722 = t1715 + t1721;
-                                            shader_57(s, t1678, s.r16, l24, l25, l26, l27, t1707, t1722, l4, l4);
+                                            shader_57(s, t1678, s.r16, l24, l25, l26, l27, t1707, t1722, int(0u), int(0u));
                                             float t1723 = as_type<float>(shader_load_stack(s, uint(l4) + 2444u));
                                             l40 = t1723;
                                             int t1724 = int(uint(l4) + 2416u);
                                             float t1725 = as_type<float>(shader_load_stack(s, uint(l4) + 2432u));
                                             float t1726 = as_type<float>(shader_load_stack(s, uint(l4) + 2436u));
                                             float t1727 = as_type<float>(shader_load_stack(s, uint(l4) + 2440u));
-                                            shader_49(s, t1724, t1725, t1726, t1727, l4, l4);
+                                            shader_49(s, t1724, t1725, t1726, t1727, int(0u), int(0u));
                                             int t1728 = int(uint(l4) + 2400u);
                                             float t1729 = as_type<float>(shader_load_stack(s, uint(l4) + 2416u));
                                             float t1730 = as_type<float>(shader_load_stack(s, uint(l4) + 2420u));
                                             float t1731 = as_type<float>(shader_load_stack(s, uint(l4) + 2424u));
-                                            shader_44(s, t1728, t1729, t1730, t1731, l40, l4, l4);
+                                            shader_44(s, t1728, t1729, t1730, t1731, l40, int(0u), int(0u));
                                             int t1732 = int(uint(l4) + 2384u);
                                             float t1733 = as_type<float>(shader_load_stack(s, uint(l4) + 2400u));
                                             float t1734 = as_type<float>(shader_load_stack(s, uint(l4) + 2404u));
                                             float t1735 = as_type<float>(shader_load_stack(s, uint(l4) + 2408u));
                                             float t1736 = as_type<float>(shader_load_stack(s, uint(l4) + 2412u));
-                                            shader_45(s, t1732, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t1733, t1734, t1735, t1736, l4, l4);
+                                            shader_45(s, t1732, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t1733, t1734, t1735, t1736, int(0u), int(0u));
                                             int t1737 = int(uint(l4) + 2376u);
                                             float t1738 = as_type<float>(shader_load_stack(s, uint(l4) + 2384u));
                                             float t1739 = as_type<float>(shader_load_stack(s, uint(l4) + 2388u));
                                             float t1740 = as_type<float>(shader_load_stack(s, uint(l4) + 2392u));
                                             float t1741 = as_type<float>(shader_load_stack(s, uint(l4) + 2396u));
-                                            shader_66(s, t1737, t1738, t1739, t1740, t1741, l4, l4);
+                                            shader_66(s, t1737, t1738, t1739, t1740, t1741, int(0u), int(0u));
                                             int t1742 = int(shader_load_byte(s, uint(l4) + 2382u) | (shader_load_byte(s, uint(l4) + 2383u) << 8u));
                                             l16 = t1742;
                                             int t1743 = int(shader_load_byte(s, uint(l4) + 2376u) | (shader_load_byte(s, uint(l4) + 2377u) << 8u));
@@ -52282,13 +52282,13 @@
                                             l41 = t1747;
                                             int t1748 = int(uint(l4) + 2360u);
                                             float t1749 = float(as_type<half>(ushort(l1)));
-                                            shader_49(s, t1748, t1749, l41, l40, l4, l4);
+                                            shader_49(s, t1748, t1749, l41, l40, int(0u), int(0u));
                                             int t1750 = int(uint(l4) + 2344u);
                                             float t1751 = as_type<float>(shader_load_stack(s, uint(l4) + 2360u));
                                             float t1752 = as_type<float>(shader_load_stack(s, uint(l4) + 2364u));
                                             float t1753 = as_type<float>(shader_load_stack(s, uint(l4) + 2368u));
                                             float t1754 = float(as_type<half>(ushort(l16)));
-                                            shader_44(s, t1750, t1751, t1752, t1753, t1754, l4, l4);
+                                            shader_44(s, t1750, t1751, t1752, t1753, t1754, int(0u), int(0u));
                                             float t1755 = as_type<float>(shader_load_stack(s, uint(l4) + 2356u));
                                             l43 = t1755;
                                             float t1756 = as_type<float>(shader_load_stack(s, uint(l4) + 2352u));
@@ -52305,13 +52305,13 @@
                                             break;
                                         }
                                         int t1759 = int(uint(l4) + 2328u);
-                                        shader_45(s, t1759, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, l4, l4);
+                                        shader_45(s, t1759, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, int(0u), int(0u));
                                         int t1760 = int(uint(l4) + 2320u);
                                         float t1761 = as_type<float>(shader_load_stack(s, uint(l4) + 2328u));
                                         float t1762 = as_type<float>(shader_load_stack(s, uint(l4) + 2332u));
                                         float t1763 = as_type<float>(shader_load_stack(s, uint(l4) + 2336u));
                                         float t1764 = as_type<float>(shader_load_stack(s, uint(l4) + 2340u));
-                                        shader_66(s, t1760, t1761, t1762, t1763, t1764, l4, l4);
+                                        shader_66(s, t1760, t1761, t1762, t1763, t1764, int(0u), int(0u));
                                         int t1765 = int(shader_load_byte(s, uint(l4) + 2326u) | (shader_load_byte(s, uint(l4) + 2327u) << 8u));
                                         l16 = t1765;
                                         int t1766 = int(shader_load_byte(s, uint(l4) + 2320u) | (shader_load_byte(s, uint(l4) + 2321u) << 8u));
@@ -52325,13 +52325,13 @@
                                         l36 = t1770;
                                         int t1771 = int(uint(l4) + 2304u);
                                         float t1772 = float(as_type<half>(ushort(l1)));
-                                        shader_49(s, t1771, t1772, l36, l32, l4, l4);
+                                        shader_49(s, t1771, t1772, l36, l32, int(0u), int(0u));
                                         int t1773 = int(uint(l4) + 2288u);
                                         float t1774 = as_type<float>(shader_load_stack(s, uint(l4) + 2304u));
                                         float t1775 = as_type<float>(shader_load_stack(s, uint(l4) + 2308u));
                                         float t1776 = as_type<float>(shader_load_stack(s, uint(l4) + 2312u));
                                         float t1777 = float(as_type<half>(ushort(l16)));
-                                        shader_44(s, t1773, t1774, t1775, t1776, t1777, l4, l4);
+                                        shader_44(s, t1773, t1774, t1775, t1776, t1777, int(0u), int(0u));
                                         float t1778 = as_type<float>(shader_load_stack(s, uint(l4) + 2300u));
                                         l38 = t1778;
                                         float t1779 = as_type<float>(shader_load_stack(s, uint(l4) + 2296u));
@@ -52416,10 +52416,10 @@
                                     float t1832 = l40 / l42;
                                     long t1833 = long(as_type<ulong>(((constant uint2 *)s.c4)[148u]));
                                     long t1834 = long(as_type<ulong>(((constant uint2 *)s.c4)[149u]));
-                                    float t1835 = shader_69(s, t1823, t1832, t1833, t1834, l4, l4);
+                                    float t1835 = shader_69(s, t1823, t1832, t1833, t1834, int(0u), int(0u));
                                     float t1836 = as_type<float>(l28);
                                     float t1837 = t1835 * t1836;
-                                    shader_59(s, t1799, l32, l36, l37, l38, t1837, l4, l4);
+                                    shader_59(s, t1799, l32, l36, l37, l38, t1837, int(0u), int(0u));
                                     float t1838 = as_type<float>(shader_load_stack(s, uint(l4) + 2284u));
                                     l32 = t1838;
                                     float t1839 = as_type<float>(shader_load_stack(s, uint(l4) + 2280u));
@@ -52446,10 +52446,10 @@
                                         float t1850 = l40 / l41;
                                         long t1851 = long(as_type<ulong>(((constant uint2 *)s.c4)[150u]));
                                         long t1852 = long(as_type<ulong>(((constant uint2 *)s.c4)[151u]));
-                                        float t1853 = shader_69(s, t1849, t1850, t1851, t1852, l4, l4);
+                                        float t1853 = shader_69(s, t1849, t1850, t1851, t1852, int(0u), int(0u));
                                         float t1854 = as_type<float>(l15);
                                         float t1855 = t1853 * t1854;
-                                        shader_59(s, t1847, l38, l37, l36, l32, t1855, l4, l4);
+                                        shader_59(s, t1847, l38, l37, l36, l32, t1855, int(0u), int(0u));
                                         float t1856 = as_type<float>(shader_load_stack(s, uint(l4) + 2268u));
                                         l32 = t1856;
                                         float t1857 = as_type<float>(shader_load_stack(s, uint(l4) + 2264u));
@@ -52475,10 +52475,10 @@
                                         float t1868 = l40 / l41;
                                         long t1869 = long(as_type<ulong>(((constant uint2 *)s.c4)[152u]));
                                         long t1870 = long(as_type<ulong>(((constant uint2 *)s.c4)[153u]));
-                                        float t1871 = shader_69(s, t1867, t1868, t1869, t1870, l4, l4);
+                                        float t1871 = shader_69(s, t1867, t1868, t1869, t1870, int(0u), int(0u));
                                         float t1872 = as_type<float>(l15);
                                         float t1873 = t1871 * t1872;
-                                        shader_59(s, t1865, l38, l37, l36, l32, t1873, l4, l4);
+                                        shader_59(s, t1865, l38, l37, l36, l32, t1873, int(0u), int(0u));
                                         float t1874 = as_type<float>(shader_load_stack(s, uint(l4) + 2252u));
                                         l32 = t1874;
                                         float t1875 = as_type<float>(shader_load_stack(s, uint(l4) + 2248u));
@@ -52504,10 +52504,10 @@
                                         float t1886 = l40 / l41;
                                         long t1887 = long(as_type<ulong>(((constant uint2 *)s.c4)[154u]));
                                         long t1888 = long(as_type<ulong>(((constant uint2 *)s.c4)[155u]));
-                                        float t1889 = shader_69(s, t1885, t1886, t1887, t1888, l4, l4);
+                                        float t1889 = shader_69(s, t1885, t1886, t1887, t1888, int(0u), int(0u));
                                         float t1890 = as_type<float>(l1);
                                         float t1891 = t1889 * t1890;
-                                        shader_59(s, t1883, l38, l37, l36, l32, t1891, l4, l4);
+                                        shader_59(s, t1883, l38, l37, l36, l32, t1891, int(0u), int(0u));
                                         float t1892 = as_type<float>(shader_load_stack(s, uint(l4) + 2236u));
                                         l32 = t1892;
                                         float t1893 = as_type<float>(shader_load_stack(s, uint(l4) + 2232u));
@@ -52521,7 +52521,7 @@
                                         break;
                                     }
                                     int t1896 = int(uint(l4) + 2216u);
-                                    shader_66(s, t1896, l38, l37, l36, l32, l4, l4);
+                                    shader_66(s, t1896, l38, l37, l36, l32, int(0u), int(0u));
                                     int t1897 = int(shader_load_byte(s, uint(l4) + 2222u) | (shader_load_byte(s, uint(l4) + 2223u) << 8u));
                                     l16 = t1897;
                                     int t1898 = int(shader_load_byte(s, uint(l4) + 2216u) | (shader_load_byte(s, uint(l4) + 2217u) << 8u));
@@ -52535,13 +52535,13 @@
                                     l36 = t1902;
                                     int t1903 = int(uint(l4) + 2200u);
                                     float t1904 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t1903, t1904, l36, l32, l4, l4);
+                                    shader_49(s, t1903, t1904, l36, l32, int(0u), int(0u));
                                     int t1905 = int(uint(l4) + 2184u);
                                     float t1906 = as_type<float>(shader_load_stack(s, uint(l4) + 2200u));
                                     float t1907 = as_type<float>(shader_load_stack(s, uint(l4) + 2204u));
                                     float t1908 = as_type<float>(shader_load_stack(s, uint(l4) + 2208u));
                                     float t1909 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t1905, t1906, t1907, t1908, t1909, l4, l4);
+                                    shader_44(s, t1905, t1906, t1907, t1908, t1909, int(0u), int(0u));
                                     float t1910 = as_type<float>(shader_load_stack(s, uint(l4) + 2196u));
                                     l38 = t1910;
                                     float t1911 = as_type<float>(shader_load_stack(s, uint(l4) + 2192u));
@@ -52560,13 +52560,13 @@
                                 int t1914 = int(uint(l4) + 2168u);
                                 int t1915 = int(uint(l17) << 8u);
                                 int t1916 = int(uint(t1915) | uint(l22));
-                                shader_48(s, t1914, l32, l36, l37, l38, l18, l19, l20, l21, t1916, l39, l4, l4);
+                                shader_48(s, t1914, l32, l36, l37, l38, l18, l19, l20, l21, t1916, l39, int(0u), int(0u));
                                 int t1917 = int(uint(l4) + 2160u);
                                 float t1918 = as_type<float>(shader_load_stack(s, uint(l4) + 2168u));
                                 float t1919 = as_type<float>(shader_load_stack(s, uint(l4) + 2172u));
                                 float t1920 = as_type<float>(shader_load_stack(s, uint(l4) + 2176u));
                                 float t1921 = as_type<float>(shader_load_stack(s, uint(l4) + 2180u));
-                                shader_66(s, t1917, t1918, t1919, t1920, t1921, l4, l4);
+                                shader_66(s, t1917, t1918, t1919, t1920, t1921, int(0u), int(0u));
                                 int t1922 = int(shader_load_byte(s, uint(l4) + 2166u) | (shader_load_byte(s, uint(l4) + 2167u) << 8u));
                                 l16 = t1922;
                                 int t1923 = int(shader_load_byte(s, uint(l4) + 2160u) | (shader_load_byte(s, uint(l4) + 2161u) << 8u));
@@ -52580,13 +52580,13 @@
                                 l19 = t1927;
                                 int t1928 = int(uint(l4) + 2144u);
                                 float t1929 = float(as_type<half>(ushort(l1)));
-                                shader_49(s, t1928, t1929, l19, l18, l4, l4);
+                                shader_49(s, t1928, t1929, l19, l18, int(0u), int(0u));
                                 int t1930 = int(uint(l4) + 2128u);
                                 float t1931 = as_type<float>(shader_load_stack(s, uint(l4) + 2144u));
                                 float t1932 = as_type<float>(shader_load_stack(s, uint(l4) + 2148u));
                                 float t1933 = as_type<float>(shader_load_stack(s, uint(l4) + 2152u));
                                 float t1934 = float(as_type<half>(ushort(l16)));
-                                shader_44(s, t1930, t1931, t1932, t1933, t1934, l4, l4);
+                                shader_44(s, t1930, t1931, t1932, t1933, t1934, int(0u), int(0u));
                                 float t1935 = as_type<float>(shader_load_stack(s, uint(l4) + 2140u));
                                 l21 = t1935;
                                 float t1936 = as_type<float>(shader_load_stack(s, uint(l4) + 2136u));
@@ -52734,31 +52734,31 @@
                                     long t2017 = long(ulong(t2015) ^ ulong(t2016));
                                     float t2018 = float(t2017);
                                     float t2019 = t2012 + t2018;
-                                    shader_57(s, t1975, s.r9, l22, l23, l24, l25, t2004, t2019, l4, l4);
+                                    shader_57(s, t1975, s.r9, l22, l23, l24, l25, t2004, t2019, int(0u), int(0u));
                                     float t2020 = as_type<float>(shader_load_stack(s, uint(l4) + 1660u));
                                     l36 = t2020;
                                     int t2021 = int(uint(l4) + 1632u);
                                     float t2022 = as_type<float>(shader_load_stack(s, uint(l4) + 1648u));
                                     float t2023 = as_type<float>(shader_load_stack(s, uint(l4) + 1652u));
                                     float t2024 = as_type<float>(shader_load_stack(s, uint(l4) + 1656u));
-                                    shader_49(s, t2021, t2022, t2023, t2024, l4, l4);
+                                    shader_49(s, t2021, t2022, t2023, t2024, int(0u), int(0u));
                                     int t2025 = int(uint(l4) + 1616u);
                                     float t2026 = as_type<float>(shader_load_stack(s, uint(l4) + 1632u));
                                     float t2027 = as_type<float>(shader_load_stack(s, uint(l4) + 1636u));
                                     float t2028 = as_type<float>(shader_load_stack(s, uint(l4) + 1640u));
-                                    shader_44(s, t2025, t2026, t2027, t2028, l36, l4, l4);
+                                    shader_44(s, t2025, t2026, t2027, t2028, l36, int(0u), int(0u));
                                     int t2029 = int(uint(l4) + 1600u);
                                     float t2030 = as_type<float>(shader_load_stack(s, uint(l4) + 1616u));
                                     float t2031 = as_type<float>(shader_load_stack(s, uint(l4) + 1620u));
                                     float t2032 = as_type<float>(shader_load_stack(s, uint(l4) + 1624u));
                                     float t2033 = as_type<float>(shader_load_stack(s, uint(l4) + 1628u));
-                                    shader_45(s, t2029, l18, l19, l20, l21, int(3u), int(0u), l32, t2030, t2031, t2032, t2033, l4, l4);
+                                    shader_45(s, t2029, l18, l19, l20, l21, int(3u), int(0u), l32, t2030, t2031, t2032, t2033, int(0u), int(0u));
                                     int t2034 = int(uint(l4) + 1592u);
                                     float t2035 = as_type<float>(shader_load_stack(s, uint(l4) + 1600u));
                                     float t2036 = as_type<float>(shader_load_stack(s, uint(l4) + 1604u));
                                     float t2037 = as_type<float>(shader_load_stack(s, uint(l4) + 1608u));
                                     float t2038 = as_type<float>(shader_load_stack(s, uint(l4) + 1612u));
-                                    shader_66(s, t2034, t2035, t2036, t2037, t2038, l4, l4);
+                                    shader_66(s, t2034, t2035, t2036, t2037, t2038, int(0u), int(0u));
                                     int t2039 = int(shader_load_byte(s, uint(l4) + 1598u) | (shader_load_byte(s, uint(l4) + 1599u) << 8u));
                                     l16 = t2039;
                                     int t2040 = int(shader_load_byte(s, uint(l4) + 1592u) | (shader_load_byte(s, uint(l4) + 1593u) << 8u));
@@ -52772,13 +52772,13 @@
                                     l19 = t2044;
                                     int t2045 = int(uint(l4) + 1576u);
                                     float t2046 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t2045, t2046, l19, l18, l4, l4);
+                                    shader_49(s, t2045, t2046, l19, l18, int(0u), int(0u));
                                     int t2047 = int(uint(l4) + 1560u);
                                     float t2048 = as_type<float>(shader_load_stack(s, uint(l4) + 1576u));
                                     float t2049 = as_type<float>(shader_load_stack(s, uint(l4) + 1580u));
                                     float t2050 = as_type<float>(shader_load_stack(s, uint(l4) + 1584u));
                                     float t2051 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t2047, t2048, t2049, t2050, t2051, l4, l4);
+                                    shader_44(s, t2047, t2048, t2049, t2050, t2051, int(0u), int(0u));
                                     float t2052 = as_type<float>(shader_load_stack(s, uint(l4) + 1572u));
                                     l21 = t2052;
                                     float t2053 = as_type<float>(shader_load_stack(s, uint(l4) + 1568u));
@@ -52959,7 +52959,7 @@
                                     long t2106 = long(ulong(l33) >> 32u);
                                     int t2107 = int(uint(ulong(t2106)));
                                     float t2108 = float(as_type<half>(ushort(t2107)));
-                                    shader_49(s, t2094, t2103, t2105, t2108, l4, l4);
+                                    shader_49(s, t2094, t2103, t2105, t2108, int(0u), int(0u));
                                     int t2109 = int(uint(l4) + 1992u);
                                     float t2110 = as_type<float>(shader_load_stack(s, uint(l4) + 2008u));
                                     float t2111 = as_type<float>(shader_load_stack(s, uint(l4) + 2012u));
@@ -52967,7 +52967,7 @@
                                     long t2113 = long(ulong(l33) >> 48u);
                                     int t2114 = int(uint(ulong(t2113)));
                                     float t2115 = float(as_type<half>(ushort(t2114)));
-                                    shader_44(s, t2109, t2110, t2111, t2112, t2115, l4, l4);
+                                    shader_44(s, t2109, t2110, t2111, t2112, t2115, int(0u), int(0u));
                                     float t2116 = as_type<float>(shader_load_stack(s, uint(l4) + 2004u));
                                     l38 = t2116;
                                     float t2117 = as_type<float>(shader_load_stack(s, uint(l4) + 2000u));
@@ -53136,31 +53136,31 @@
                                             long t2197 = long(ulong(t2195) ^ ulong(t2196));
                                             float t2198 = float(t2197);
                                             float t2199 = t2192 + t2198;
-                                            shader_57(s, t2155, s.r17, l24, l25, l26, l27, t2184, t2199, l4, l4);
+                                            shader_57(s, t2155, s.r17, l24, l25, l26, l27, t2184, t2199, int(0u), int(0u));
                                             float t2200 = as_type<float>(shader_load_stack(s, uint(l4) + 1980u));
                                             l40 = t2200;
                                             int t2201 = int(uint(l4) + 1952u);
                                             float t2202 = as_type<float>(shader_load_stack(s, uint(l4) + 1968u));
                                             float t2203 = as_type<float>(shader_load_stack(s, uint(l4) + 1972u));
                                             float t2204 = as_type<float>(shader_load_stack(s, uint(l4) + 1976u));
-                                            shader_49(s, t2201, t2202, t2203, t2204, l4, l4);
+                                            shader_49(s, t2201, t2202, t2203, t2204, int(0u), int(0u));
                                             int t2205 = int(uint(l4) + 1936u);
                                             float t2206 = as_type<float>(shader_load_stack(s, uint(l4) + 1952u));
                                             float t2207 = as_type<float>(shader_load_stack(s, uint(l4) + 1956u));
                                             float t2208 = as_type<float>(shader_load_stack(s, uint(l4) + 1960u));
-                                            shader_44(s, t2205, t2206, t2207, t2208, l40, l4, l4);
+                                            shader_44(s, t2205, t2206, t2207, t2208, l40, int(0u), int(0u));
                                             int t2209 = int(uint(l4) + 1920u);
                                             float t2210 = as_type<float>(shader_load_stack(s, uint(l4) + 1936u));
                                             float t2211 = as_type<float>(shader_load_stack(s, uint(l4) + 1940u));
                                             float t2212 = as_type<float>(shader_load_stack(s, uint(l4) + 1944u));
                                             float t2213 = as_type<float>(shader_load_stack(s, uint(l4) + 1948u));
-                                            shader_45(s, t2209, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t2210, t2211, t2212, t2213, l4, l4);
+                                            shader_45(s, t2209, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t2210, t2211, t2212, t2213, int(0u), int(0u));
                                             int t2214 = int(uint(l4) + 1912u);
                                             float t2215 = as_type<float>(shader_load_stack(s, uint(l4) + 1920u));
                                             float t2216 = as_type<float>(shader_load_stack(s, uint(l4) + 1924u));
                                             float t2217 = as_type<float>(shader_load_stack(s, uint(l4) + 1928u));
                                             float t2218 = as_type<float>(shader_load_stack(s, uint(l4) + 1932u));
-                                            shader_66(s, t2214, t2215, t2216, t2217, t2218, l4, l4);
+                                            shader_66(s, t2214, t2215, t2216, t2217, t2218, int(0u), int(0u));
                                             int t2219 = int(shader_load_byte(s, uint(l4) + 1918u) | (shader_load_byte(s, uint(l4) + 1919u) << 8u));
                                             l16 = t2219;
                                             int t2220 = int(shader_load_byte(s, uint(l4) + 1912u) | (shader_load_byte(s, uint(l4) + 1913u) << 8u));
@@ -53174,13 +53174,13 @@
                                             l41 = t2224;
                                             int t2225 = int(uint(l4) + 1896u);
                                             float t2226 = float(as_type<half>(ushort(l1)));
-                                            shader_49(s, t2225, t2226, l41, l40, l4, l4);
+                                            shader_49(s, t2225, t2226, l41, l40, int(0u), int(0u));
                                             int t2227 = int(uint(l4) + 1880u);
                                             float t2228 = as_type<float>(shader_load_stack(s, uint(l4) + 1896u));
                                             float t2229 = as_type<float>(shader_load_stack(s, uint(l4) + 1900u));
                                             float t2230 = as_type<float>(shader_load_stack(s, uint(l4) + 1904u));
                                             float t2231 = float(as_type<half>(ushort(l16)));
-                                            shader_44(s, t2227, t2228, t2229, t2230, t2231, l4, l4);
+                                            shader_44(s, t2227, t2228, t2229, t2230, t2231, int(0u), int(0u));
                                             float t2232 = as_type<float>(shader_load_stack(s, uint(l4) + 1892u));
                                             l43 = t2232;
                                             float t2233 = as_type<float>(shader_load_stack(s, uint(l4) + 1888u));
@@ -53197,13 +53197,13 @@
                                             break;
                                         }
                                         int t2236 = int(uint(l4) + 1864u);
-                                        shader_45(s, t2236, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, l4, l4);
+                                        shader_45(s, t2236, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, int(0u), int(0u));
                                         int t2237 = int(uint(l4) + 1856u);
                                         float t2238 = as_type<float>(shader_load_stack(s, uint(l4) + 1864u));
                                         float t2239 = as_type<float>(shader_load_stack(s, uint(l4) + 1868u));
                                         float t2240 = as_type<float>(shader_load_stack(s, uint(l4) + 1872u));
                                         float t2241 = as_type<float>(shader_load_stack(s, uint(l4) + 1876u));
-                                        shader_66(s, t2237, t2238, t2239, t2240, t2241, l4, l4);
+                                        shader_66(s, t2237, t2238, t2239, t2240, t2241, int(0u), int(0u));
                                         int t2242 = int(shader_load_byte(s, uint(l4) + 1862u) | (shader_load_byte(s, uint(l4) + 1863u) << 8u));
                                         l16 = t2242;
                                         int t2243 = int(shader_load_byte(s, uint(l4) + 1856u) | (shader_load_byte(s, uint(l4) + 1857u) << 8u));
@@ -53217,13 +53217,13 @@
                                         l36 = t2247;
                                         int t2248 = int(uint(l4) + 1840u);
                                         float t2249 = float(as_type<half>(ushort(l1)));
-                                        shader_49(s, t2248, t2249, l36, l32, l4, l4);
+                                        shader_49(s, t2248, t2249, l36, l32, int(0u), int(0u));
                                         int t2250 = int(uint(l4) + 1824u);
                                         float t2251 = as_type<float>(shader_load_stack(s, uint(l4) + 1840u));
                                         float t2252 = as_type<float>(shader_load_stack(s, uint(l4) + 1844u));
                                         float t2253 = as_type<float>(shader_load_stack(s, uint(l4) + 1848u));
                                         float t2254 = float(as_type<half>(ushort(l16)));
-                                        shader_44(s, t2250, t2251, t2252, t2253, t2254, l4, l4);
+                                        shader_44(s, t2250, t2251, t2252, t2253, t2254, int(0u), int(0u));
                                         float t2255 = as_type<float>(shader_load_stack(s, uint(l4) + 1836u));
                                         l38 = t2255;
                                         float t2256 = as_type<float>(shader_load_stack(s, uint(l4) + 1832u));
@@ -53308,10 +53308,10 @@
                                     float t2309 = l40 / l42;
                                     long t2310 = long(as_type<ulong>(((constant uint2 *)s.c4)[188u]));
                                     long t2311 = long(as_type<ulong>(((constant uint2 *)s.c4)[189u]));
-                                    float t2312 = shader_69(s, t2300, t2309, t2310, t2311, l4, l4);
+                                    float t2312 = shader_69(s, t2300, t2309, t2310, t2311, int(0u), int(0u));
                                     float t2313 = as_type<float>(l28);
                                     float t2314 = t2312 * t2313;
-                                    shader_59(s, t2276, l32, l36, l37, l38, t2314, l4, l4);
+                                    shader_59(s, t2276, l32, l36, l37, l38, t2314, int(0u), int(0u));
                                     float t2315 = as_type<float>(shader_load_stack(s, uint(l4) + 1820u));
                                     l32 = t2315;
                                     float t2316 = as_type<float>(shader_load_stack(s, uint(l4) + 1816u));
@@ -53338,10 +53338,10 @@
                                         float t2327 = l40 / l41;
                                         long t2328 = long(as_type<ulong>(((constant uint2 *)s.c4)[190u]));
                                         long t2329 = long(as_type<ulong>(((constant uint2 *)s.c4)[191u]));
-                                        float t2330 = shader_69(s, t2326, t2327, t2328, t2329, l4, l4);
+                                        float t2330 = shader_69(s, t2326, t2327, t2328, t2329, int(0u), int(0u));
                                         float t2331 = as_type<float>(l15);
                                         float t2332 = t2330 * t2331;
-                                        shader_59(s, t2324, l38, l37, l36, l32, t2332, l4, l4);
+                                        shader_59(s, t2324, l38, l37, l36, l32, t2332, int(0u), int(0u));
                                         float t2333 = as_type<float>(shader_load_stack(s, uint(l4) + 1804u));
                                         l32 = t2333;
                                         float t2334 = as_type<float>(shader_load_stack(s, uint(l4) + 1800u));
@@ -53367,10 +53367,10 @@
                                         float t2345 = l40 / l41;
                                         long t2346 = long(as_type<ulong>(((constant uint2 *)s.c4)[192u]));
                                         long t2347 = long(as_type<ulong>(((constant uint2 *)s.c4)[193u]));
-                                        float t2348 = shader_69(s, t2344, t2345, t2346, t2347, l4, l4);
+                                        float t2348 = shader_69(s, t2344, t2345, t2346, t2347, int(0u), int(0u));
                                         float t2349 = as_type<float>(l15);
                                         float t2350 = t2348 * t2349;
-                                        shader_59(s, t2342, l38, l37, l36, l32, t2350, l4, l4);
+                                        shader_59(s, t2342, l38, l37, l36, l32, t2350, int(0u), int(0u));
                                         float t2351 = as_type<float>(shader_load_stack(s, uint(l4) + 1788u));
                                         l32 = t2351;
                                         float t2352 = as_type<float>(shader_load_stack(s, uint(l4) + 1784u));
@@ -53396,10 +53396,10 @@
                                         float t2363 = l40 / l41;
                                         long t2364 = long(as_type<ulong>(((constant uint2 *)s.c4)[194u]));
                                         long t2365 = long(as_type<ulong>(((constant uint2 *)s.c4)[195u]));
-                                        float t2366 = shader_69(s, t2362, t2363, t2364, t2365, l4, l4);
+                                        float t2366 = shader_69(s, t2362, t2363, t2364, t2365, int(0u), int(0u));
                                         float t2367 = as_type<float>(l1);
                                         float t2368 = t2366 * t2367;
-                                        shader_59(s, t2360, l38, l37, l36, l32, t2368, l4, l4);
+                                        shader_59(s, t2360, l38, l37, l36, l32, t2368, int(0u), int(0u));
                                         float t2369 = as_type<float>(shader_load_stack(s, uint(l4) + 1772u));
                                         l32 = t2369;
                                         float t2370 = as_type<float>(shader_load_stack(s, uint(l4) + 1768u));
@@ -53413,7 +53413,7 @@
                                         break;
                                     }
                                     int t2373 = int(uint(l4) + 1752u);
-                                    shader_66(s, t2373, l38, l37, l36, l32, l4, l4);
+                                    shader_66(s, t2373, l38, l37, l36, l32, int(0u), int(0u));
                                     int t2374 = int(shader_load_byte(s, uint(l4) + 1758u) | (shader_load_byte(s, uint(l4) + 1759u) << 8u));
                                     l16 = t2374;
                                     int t2375 = int(shader_load_byte(s, uint(l4) + 1752u) | (shader_load_byte(s, uint(l4) + 1753u) << 8u));
@@ -53427,13 +53427,13 @@
                                     l36 = t2379;
                                     int t2380 = int(uint(l4) + 1736u);
                                     float t2381 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t2380, t2381, l36, l32, l4, l4);
+                                    shader_49(s, t2380, t2381, l36, l32, int(0u), int(0u));
                                     int t2382 = int(uint(l4) + 1720u);
                                     float t2383 = as_type<float>(shader_load_stack(s, uint(l4) + 1736u));
                                     float t2384 = as_type<float>(shader_load_stack(s, uint(l4) + 1740u));
                                     float t2385 = as_type<float>(shader_load_stack(s, uint(l4) + 1744u));
                                     float t2386 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t2382, t2383, t2384, t2385, t2386, l4, l4);
+                                    shader_44(s, t2382, t2383, t2384, t2385, t2386, int(0u), int(0u));
                                     float t2387 = as_type<float>(shader_load_stack(s, uint(l4) + 1732u));
                                     l38 = t2387;
                                     float t2388 = as_type<float>(shader_load_stack(s, uint(l4) + 1728u));
@@ -53452,13 +53452,13 @@
                                 int t2391 = int(uint(l4) + 1704u);
                                 int t2392 = int(uint(l17) << 8u);
                                 int t2393 = int(uint(t2392) | uint(l22));
-                                shader_48(s, t2391, l32, l36, l37, l38, l18, l19, l20, l21, t2393, l39, l4, l4);
+                                shader_48(s, t2391, l32, l36, l37, l38, l18, l19, l20, l21, t2393, l39, int(0u), int(0u));
                                 int t2394 = int(uint(l4) + 1696u);
                                 float t2395 = as_type<float>(shader_load_stack(s, uint(l4) + 1704u));
                                 float t2396 = as_type<float>(shader_load_stack(s, uint(l4) + 1708u));
                                 float t2397 = as_type<float>(shader_load_stack(s, uint(l4) + 1712u));
                                 float t2398 = as_type<float>(shader_load_stack(s, uint(l4) + 1716u));
-                                shader_66(s, t2394, t2395, t2396, t2397, t2398, l4, l4);
+                                shader_66(s, t2394, t2395, t2396, t2397, t2398, int(0u), int(0u));
                                 int t2399 = int(shader_load_byte(s, uint(l4) + 1702u) | (shader_load_byte(s, uint(l4) + 1703u) << 8u));
                                 l16 = t2399;
                                 int t2400 = int(shader_load_byte(s, uint(l4) + 1696u) | (shader_load_byte(s, uint(l4) + 1697u) << 8u));
@@ -53472,13 +53472,13 @@
                                 l19 = t2404;
                                 int t2405 = int(uint(l4) + 1680u);
                                 float t2406 = float(as_type<half>(ushort(l1)));
-                                shader_49(s, t2405, t2406, l19, l18, l4, l4);
+                                shader_49(s, t2405, t2406, l19, l18, int(0u), int(0u));
                                 int t2407 = int(uint(l4) + 1664u);
                                 float t2408 = as_type<float>(shader_load_stack(s, uint(l4) + 1680u));
                                 float t2409 = as_type<float>(shader_load_stack(s, uint(l4) + 1684u));
                                 float t2410 = as_type<float>(shader_load_stack(s, uint(l4) + 1688u));
                                 float t2411 = float(as_type<half>(ushort(l16)));
-                                shader_44(s, t2407, t2408, t2409, t2410, t2411, l4, l4);
+                                shader_44(s, t2407, t2408, t2409, t2410, t2411, int(0u), int(0u));
                                 float t2412 = as_type<float>(shader_load_stack(s, uint(l4) + 1676u));
                                 l21 = t2412;
                                 float t2413 = as_type<float>(shader_load_stack(s, uint(l4) + 1672u));
@@ -53626,31 +53626,31 @@
                                     long t2494 = long(ulong(t2492) ^ ulong(t2493));
                                     float t2495 = float(t2494);
                                     float t2496 = t2489 + t2495;
-                                    shader_57(s, t2452, s.r10, l22, l23, l24, l25, t2481, t2496, l4, l4);
+                                    shader_57(s, t2452, s.r10, l22, l23, l24, l25, t2481, t2496, int(0u), int(0u));
                                     float t2497 = as_type<float>(shader_load_stack(s, uint(l4) + 1196u));
                                     l36 = t2497;
                                     int t2498 = int(uint(l4) + 1168u);
                                     float t2499 = as_type<float>(shader_load_stack(s, uint(l4) + 1184u));
                                     float t2500 = as_type<float>(shader_load_stack(s, uint(l4) + 1188u));
                                     float t2501 = as_type<float>(shader_load_stack(s, uint(l4) + 1192u));
-                                    shader_49(s, t2498, t2499, t2500, t2501, l4, l4);
+                                    shader_49(s, t2498, t2499, t2500, t2501, int(0u), int(0u));
                                     int t2502 = int(uint(l4) + 1152u);
                                     float t2503 = as_type<float>(shader_load_stack(s, uint(l4) + 1168u));
                                     float t2504 = as_type<float>(shader_load_stack(s, uint(l4) + 1172u));
                                     float t2505 = as_type<float>(shader_load_stack(s, uint(l4) + 1176u));
-                                    shader_44(s, t2502, t2503, t2504, t2505, l36, l4, l4);
+                                    shader_44(s, t2502, t2503, t2504, t2505, l36, int(0u), int(0u));
                                     int t2506 = int(uint(l4) + 1136u);
                                     float t2507 = as_type<float>(shader_load_stack(s, uint(l4) + 1152u));
                                     float t2508 = as_type<float>(shader_load_stack(s, uint(l4) + 1156u));
                                     float t2509 = as_type<float>(shader_load_stack(s, uint(l4) + 1160u));
                                     float t2510 = as_type<float>(shader_load_stack(s, uint(l4) + 1164u));
-                                    shader_45(s, t2506, l18, l19, l20, l21, int(3u), int(0u), l32, t2507, t2508, t2509, t2510, l4, l4);
+                                    shader_45(s, t2506, l18, l19, l20, l21, int(3u), int(0u), l32, t2507, t2508, t2509, t2510, int(0u), int(0u));
                                     int t2511 = int(uint(l4) + 1128u);
                                     float t2512 = as_type<float>(shader_load_stack(s, uint(l4) + 1136u));
                                     float t2513 = as_type<float>(shader_load_stack(s, uint(l4) + 1140u));
                                     float t2514 = as_type<float>(shader_load_stack(s, uint(l4) + 1144u));
                                     float t2515 = as_type<float>(shader_load_stack(s, uint(l4) + 1148u));
-                                    shader_66(s, t2511, t2512, t2513, t2514, t2515, l4, l4);
+                                    shader_66(s, t2511, t2512, t2513, t2514, t2515, int(0u), int(0u));
                                     int t2516 = int(shader_load_byte(s, uint(l4) + 1134u) | (shader_load_byte(s, uint(l4) + 1135u) << 8u));
                                     l16 = t2516;
                                     int t2517 = int(shader_load_byte(s, uint(l4) + 1128u) | (shader_load_byte(s, uint(l4) + 1129u) << 8u));
@@ -53664,13 +53664,13 @@
                                     l19 = t2521;
                                     int t2522 = int(uint(l4) + 1112u);
                                     float t2523 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t2522, t2523, l19, l18, l4, l4);
+                                    shader_49(s, t2522, t2523, l19, l18, int(0u), int(0u));
                                     int t2524 = int(uint(l4) + 1096u);
                                     float t2525 = as_type<float>(shader_load_stack(s, uint(l4) + 1112u));
                                     float t2526 = as_type<float>(shader_load_stack(s, uint(l4) + 1116u));
                                     float t2527 = as_type<float>(shader_load_stack(s, uint(l4) + 1120u));
                                     float t2528 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t2524, t2525, t2526, t2527, t2528, l4, l4);
+                                    shader_44(s, t2524, t2525, t2526, t2527, t2528, int(0u), int(0u));
                                     float t2529 = as_type<float>(shader_load_stack(s, uint(l4) + 1108u));
                                     l21 = t2529;
                                     float t2530 = as_type<float>(shader_load_stack(s, uint(l4) + 1104u));
@@ -53851,7 +53851,7 @@
                                     long t2583 = long(ulong(l33) >> 32u);
                                     int t2584 = int(uint(ulong(t2583)));
                                     float t2585 = float(as_type<half>(ushort(t2584)));
-                                    shader_49(s, t2571, t2580, t2582, t2585, l4, l4);
+                                    shader_49(s, t2571, t2580, t2582, t2585, int(0u), int(0u));
                                     int t2586 = int(uint(l4) + 1528u);
                                     float t2587 = as_type<float>(shader_load_stack(s, uint(l4) + 1544u));
                                     float t2588 = as_type<float>(shader_load_stack(s, uint(l4) + 1548u));
@@ -53859,7 +53859,7 @@
                                     long t2590 = long(ulong(l33) >> 48u);
                                     int t2591 = int(uint(ulong(t2590)));
                                     float t2592 = float(as_type<half>(ushort(t2591)));
-                                    shader_44(s, t2586, t2587, t2588, t2589, t2592, l4, l4);
+                                    shader_44(s, t2586, t2587, t2588, t2589, t2592, int(0u), int(0u));
                                     float t2593 = as_type<float>(shader_load_stack(s, uint(l4) + 1540u));
                                     l38 = t2593;
                                     float t2594 = as_type<float>(shader_load_stack(s, uint(l4) + 1536u));
@@ -54028,31 +54028,31 @@
                                             long t2674 = long(ulong(t2672) ^ ulong(t2673));
                                             float t2675 = float(t2674);
                                             float t2676 = t2669 + t2675;
-                                            shader_57(s, t2632, s.r18, l24, l25, l26, l27, t2661, t2676, l4, l4);
+                                            shader_57(s, t2632, s.r18, l24, l25, l26, l27, t2661, t2676, int(0u), int(0u));
                                             float t2677 = as_type<float>(shader_load_stack(s, uint(l4) + 1516u));
                                             l40 = t2677;
                                             int t2678 = int(uint(l4) + 1488u);
                                             float t2679 = as_type<float>(shader_load_stack(s, uint(l4) + 1504u));
                                             float t2680 = as_type<float>(shader_load_stack(s, uint(l4) + 1508u));
                                             float t2681 = as_type<float>(shader_load_stack(s, uint(l4) + 1512u));
-                                            shader_49(s, t2678, t2679, t2680, t2681, l4, l4);
+                                            shader_49(s, t2678, t2679, t2680, t2681, int(0u), int(0u));
                                             int t2682 = int(uint(l4) + 1472u);
                                             float t2683 = as_type<float>(shader_load_stack(s, uint(l4) + 1488u));
                                             float t2684 = as_type<float>(shader_load_stack(s, uint(l4) + 1492u));
                                             float t2685 = as_type<float>(shader_load_stack(s, uint(l4) + 1496u));
-                                            shader_44(s, t2682, t2683, t2684, t2685, l40, l4, l4);
+                                            shader_44(s, t2682, t2683, t2684, t2685, l40, int(0u), int(0u));
                                             int t2686 = int(uint(l4) + 1456u);
                                             float t2687 = as_type<float>(shader_load_stack(s, uint(l4) + 1472u));
                                             float t2688 = as_type<float>(shader_load_stack(s, uint(l4) + 1476u));
                                             float t2689 = as_type<float>(shader_load_stack(s, uint(l4) + 1480u));
                                             float t2690 = as_type<float>(shader_load_stack(s, uint(l4) + 1484u));
-                                            shader_45(s, t2686, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t2687, t2688, t2689, t2690, l4, l4);
+                                            shader_45(s, t2686, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t2687, t2688, t2689, t2690, int(0u), int(0u));
                                             int t2691 = int(uint(l4) + 1448u);
                                             float t2692 = as_type<float>(shader_load_stack(s, uint(l4) + 1456u));
                                             float t2693 = as_type<float>(shader_load_stack(s, uint(l4) + 1460u));
                                             float t2694 = as_type<float>(shader_load_stack(s, uint(l4) + 1464u));
                                             float t2695 = as_type<float>(shader_load_stack(s, uint(l4) + 1468u));
-                                            shader_66(s, t2691, t2692, t2693, t2694, t2695, l4, l4);
+                                            shader_66(s, t2691, t2692, t2693, t2694, t2695, int(0u), int(0u));
                                             int t2696 = int(shader_load_byte(s, uint(l4) + 1454u) | (shader_load_byte(s, uint(l4) + 1455u) << 8u));
                                             l16 = t2696;
                                             int t2697 = int(shader_load_byte(s, uint(l4) + 1448u) | (shader_load_byte(s, uint(l4) + 1449u) << 8u));
@@ -54066,13 +54066,13 @@
                                             l41 = t2701;
                                             int t2702 = int(uint(l4) + 1432u);
                                             float t2703 = float(as_type<half>(ushort(l1)));
-                                            shader_49(s, t2702, t2703, l41, l40, l4, l4);
+                                            shader_49(s, t2702, t2703, l41, l40, int(0u), int(0u));
                                             int t2704 = int(uint(l4) + 1416u);
                                             float t2705 = as_type<float>(shader_load_stack(s, uint(l4) + 1432u));
                                             float t2706 = as_type<float>(shader_load_stack(s, uint(l4) + 1436u));
                                             float t2707 = as_type<float>(shader_load_stack(s, uint(l4) + 1440u));
                                             float t2708 = float(as_type<half>(ushort(l16)));
-                                            shader_44(s, t2704, t2705, t2706, t2707, t2708, l4, l4);
+                                            shader_44(s, t2704, t2705, t2706, t2707, t2708, int(0u), int(0u));
                                             float t2709 = as_type<float>(shader_load_stack(s, uint(l4) + 1428u));
                                             l43 = t2709;
                                             float t2710 = as_type<float>(shader_load_stack(s, uint(l4) + 1424u));
@@ -54089,13 +54089,13 @@
                                             break;
                                         }
                                         int t2713 = int(uint(l4) + 1400u);
-                                        shader_45(s, t2713, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, l4, l4);
+                                        shader_45(s, t2713, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, int(0u), int(0u));
                                         int t2714 = int(uint(l4) + 1392u);
                                         float t2715 = as_type<float>(shader_load_stack(s, uint(l4) + 1400u));
                                         float t2716 = as_type<float>(shader_load_stack(s, uint(l4) + 1404u));
                                         float t2717 = as_type<float>(shader_load_stack(s, uint(l4) + 1408u));
                                         float t2718 = as_type<float>(shader_load_stack(s, uint(l4) + 1412u));
-                                        shader_66(s, t2714, t2715, t2716, t2717, t2718, l4, l4);
+                                        shader_66(s, t2714, t2715, t2716, t2717, t2718, int(0u), int(0u));
                                         int t2719 = int(shader_load_byte(s, uint(l4) + 1398u) | (shader_load_byte(s, uint(l4) + 1399u) << 8u));
                                         l16 = t2719;
                                         int t2720 = int(shader_load_byte(s, uint(l4) + 1392u) | (shader_load_byte(s, uint(l4) + 1393u) << 8u));
@@ -54109,13 +54109,13 @@
                                         l36 = t2724;
                                         int t2725 = int(uint(l4) + 1376u);
                                         float t2726 = float(as_type<half>(ushort(l1)));
-                                        shader_49(s, t2725, t2726, l36, l32, l4, l4);
+                                        shader_49(s, t2725, t2726, l36, l32, int(0u), int(0u));
                                         int t2727 = int(uint(l4) + 1360u);
                                         float t2728 = as_type<float>(shader_load_stack(s, uint(l4) + 1376u));
                                         float t2729 = as_type<float>(shader_load_stack(s, uint(l4) + 1380u));
                                         float t2730 = as_type<float>(shader_load_stack(s, uint(l4) + 1384u));
                                         float t2731 = float(as_type<half>(ushort(l16)));
-                                        shader_44(s, t2727, t2728, t2729, t2730, t2731, l4, l4);
+                                        shader_44(s, t2727, t2728, t2729, t2730, t2731, int(0u), int(0u));
                                         float t2732 = as_type<float>(shader_load_stack(s, uint(l4) + 1372u));
                                         l38 = t2732;
                                         float t2733 = as_type<float>(shader_load_stack(s, uint(l4) + 1368u));
@@ -54200,10 +54200,10 @@
                                     float t2786 = l40 / l42;
                                     long t2787 = long(as_type<ulong>(((constant uint2 *)s.c4)[228u]));
                                     long t2788 = long(as_type<ulong>(((constant uint2 *)s.c4)[229u]));
-                                    float t2789 = shader_69(s, t2777, t2786, t2787, t2788, l4, l4);
+                                    float t2789 = shader_69(s, t2777, t2786, t2787, t2788, int(0u), int(0u));
                                     float t2790 = as_type<float>(l28);
                                     float t2791 = t2789 * t2790;
-                                    shader_59(s, t2753, l32, l36, l37, l38, t2791, l4, l4);
+                                    shader_59(s, t2753, l32, l36, l37, l38, t2791, int(0u), int(0u));
                                     float t2792 = as_type<float>(shader_load_stack(s, uint(l4) + 1356u));
                                     l32 = t2792;
                                     float t2793 = as_type<float>(shader_load_stack(s, uint(l4) + 1352u));
@@ -54230,10 +54230,10 @@
                                         float t2804 = l40 / l41;
                                         long t2805 = long(as_type<ulong>(((constant uint2 *)s.c4)[230u]));
                                         long t2806 = long(as_type<ulong>(((constant uint2 *)s.c4)[231u]));
-                                        float t2807 = shader_69(s, t2803, t2804, t2805, t2806, l4, l4);
+                                        float t2807 = shader_69(s, t2803, t2804, t2805, t2806, int(0u), int(0u));
                                         float t2808 = as_type<float>(l15);
                                         float t2809 = t2807 * t2808;
-                                        shader_59(s, t2801, l38, l37, l36, l32, t2809, l4, l4);
+                                        shader_59(s, t2801, l38, l37, l36, l32, t2809, int(0u), int(0u));
                                         float t2810 = as_type<float>(shader_load_stack(s, uint(l4) + 1340u));
                                         l32 = t2810;
                                         float t2811 = as_type<float>(shader_load_stack(s, uint(l4) + 1336u));
@@ -54259,10 +54259,10 @@
                                         float t2822 = l40 / l41;
                                         long t2823 = long(as_type<ulong>(((constant uint2 *)s.c4)[232u]));
                                         long t2824 = long(as_type<ulong>(((constant uint2 *)s.c4)[233u]));
-                                        float t2825 = shader_69(s, t2821, t2822, t2823, t2824, l4, l4);
+                                        float t2825 = shader_69(s, t2821, t2822, t2823, t2824, int(0u), int(0u));
                                         float t2826 = as_type<float>(l15);
                                         float t2827 = t2825 * t2826;
-                                        shader_59(s, t2819, l38, l37, l36, l32, t2827, l4, l4);
+                                        shader_59(s, t2819, l38, l37, l36, l32, t2827, int(0u), int(0u));
                                         float t2828 = as_type<float>(shader_load_stack(s, uint(l4) + 1324u));
                                         l32 = t2828;
                                         float t2829 = as_type<float>(shader_load_stack(s, uint(l4) + 1320u));
@@ -54288,10 +54288,10 @@
                                         float t2840 = l40 / l41;
                                         long t2841 = long(as_type<ulong>(((constant uint2 *)s.c4)[234u]));
                                         long t2842 = long(as_type<ulong>(((constant uint2 *)s.c4)[235u]));
-                                        float t2843 = shader_69(s, t2839, t2840, t2841, t2842, l4, l4);
+                                        float t2843 = shader_69(s, t2839, t2840, t2841, t2842, int(0u), int(0u));
                                         float t2844 = as_type<float>(l1);
                                         float t2845 = t2843 * t2844;
-                                        shader_59(s, t2837, l38, l37, l36, l32, t2845, l4, l4);
+                                        shader_59(s, t2837, l38, l37, l36, l32, t2845, int(0u), int(0u));
                                         float t2846 = as_type<float>(shader_load_stack(s, uint(l4) + 1308u));
                                         l32 = t2846;
                                         float t2847 = as_type<float>(shader_load_stack(s, uint(l4) + 1304u));
@@ -54305,7 +54305,7 @@
                                         break;
                                     }
                                     int t2850 = int(uint(l4) + 1288u);
-                                    shader_66(s, t2850, l38, l37, l36, l32, l4, l4);
+                                    shader_66(s, t2850, l38, l37, l36, l32, int(0u), int(0u));
                                     int t2851 = int(shader_load_byte(s, uint(l4) + 1294u) | (shader_load_byte(s, uint(l4) + 1295u) << 8u));
                                     l16 = t2851;
                                     int t2852 = int(shader_load_byte(s, uint(l4) + 1288u) | (shader_load_byte(s, uint(l4) + 1289u) << 8u));
@@ -54319,13 +54319,13 @@
                                     l36 = t2856;
                                     int t2857 = int(uint(l4) + 1272u);
                                     float t2858 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t2857, t2858, l36, l32, l4, l4);
+                                    shader_49(s, t2857, t2858, l36, l32, int(0u), int(0u));
                                     int t2859 = int(uint(l4) + 1256u);
                                     float t2860 = as_type<float>(shader_load_stack(s, uint(l4) + 1272u));
                                     float t2861 = as_type<float>(shader_load_stack(s, uint(l4) + 1276u));
                                     float t2862 = as_type<float>(shader_load_stack(s, uint(l4) + 1280u));
                                     float t2863 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t2859, t2860, t2861, t2862, t2863, l4, l4);
+                                    shader_44(s, t2859, t2860, t2861, t2862, t2863, int(0u), int(0u));
                                     float t2864 = as_type<float>(shader_load_stack(s, uint(l4) + 1268u));
                                     l38 = t2864;
                                     float t2865 = as_type<float>(shader_load_stack(s, uint(l4) + 1264u));
@@ -54344,13 +54344,13 @@
                                 int t2868 = int(uint(l4) + 1240u);
                                 int t2869 = int(uint(l17) << 8u);
                                 int t2870 = int(uint(t2869) | uint(l22));
-                                shader_48(s, t2868, l32, l36, l37, l38, l18, l19, l20, l21, t2870, l39, l4, l4);
+                                shader_48(s, t2868, l32, l36, l37, l38, l18, l19, l20, l21, t2870, l39, int(0u), int(0u));
                                 int t2871 = int(uint(l4) + 1232u);
                                 float t2872 = as_type<float>(shader_load_stack(s, uint(l4) + 1240u));
                                 float t2873 = as_type<float>(shader_load_stack(s, uint(l4) + 1244u));
                                 float t2874 = as_type<float>(shader_load_stack(s, uint(l4) + 1248u));
                                 float t2875 = as_type<float>(shader_load_stack(s, uint(l4) + 1252u));
-                                shader_66(s, t2871, t2872, t2873, t2874, t2875, l4, l4);
+                                shader_66(s, t2871, t2872, t2873, t2874, t2875, int(0u), int(0u));
                                 int t2876 = int(shader_load_byte(s, uint(l4) + 1238u) | (shader_load_byte(s, uint(l4) + 1239u) << 8u));
                                 l16 = t2876;
                                 int t2877 = int(shader_load_byte(s, uint(l4) + 1232u) | (shader_load_byte(s, uint(l4) + 1233u) << 8u));
@@ -54364,13 +54364,13 @@
                                 l19 = t2881;
                                 int t2882 = int(uint(l4) + 1216u);
                                 float t2883 = float(as_type<half>(ushort(l1)));
-                                shader_49(s, t2882, t2883, l19, l18, l4, l4);
+                                shader_49(s, t2882, t2883, l19, l18, int(0u), int(0u));
                                 int t2884 = int(uint(l4) + 1200u);
                                 float t2885 = as_type<float>(shader_load_stack(s, uint(l4) + 1216u));
                                 float t2886 = as_type<float>(shader_load_stack(s, uint(l4) + 1220u));
                                 float t2887 = as_type<float>(shader_load_stack(s, uint(l4) + 1224u));
                                 float t2888 = float(as_type<half>(ushort(l16)));
-                                shader_44(s, t2884, t2885, t2886, t2887, t2888, l4, l4);
+                                shader_44(s, t2884, t2885, t2886, t2887, t2888, int(0u), int(0u));
                                 float t2889 = as_type<float>(shader_load_stack(s, uint(l4) + 1212u));
                                 l21 = t2889;
                                 float t2890 = as_type<float>(shader_load_stack(s, uint(l4) + 1208u));
@@ -54518,31 +54518,31 @@
                                     long t2971 = long(ulong(t2969) ^ ulong(t2970));
                                     float t2972 = float(t2971);
                                     float t2973 = t2966 + t2972;
-                                    shader_57(s, t2929, s.r11, l22, l23, l24, l25, t2958, t2973, l4, l4);
+                                    shader_57(s, t2929, s.r11, l22, l23, l24, l25, t2958, t2973, int(0u), int(0u));
                                     float t2974 = as_type<float>(shader_load_stack(s, uint(l4) + 732u));
                                     l36 = t2974;
                                     int t2975 = int(uint(l4) + 704u);
                                     float t2976 = as_type<float>(shader_load_stack(s, uint(l4) + 720u));
                                     float t2977 = as_type<float>(shader_load_stack(s, uint(l4) + 724u));
                                     float t2978 = as_type<float>(shader_load_stack(s, uint(l4) + 728u));
-                                    shader_49(s, t2975, t2976, t2977, t2978, l4, l4);
+                                    shader_49(s, t2975, t2976, t2977, t2978, int(0u), int(0u));
                                     int t2979 = int(uint(l4) + 688u);
                                     float t2980 = as_type<float>(shader_load_stack(s, uint(l4) + 704u));
                                     float t2981 = as_type<float>(shader_load_stack(s, uint(l4) + 708u));
                                     float t2982 = as_type<float>(shader_load_stack(s, uint(l4) + 712u));
-                                    shader_44(s, t2979, t2980, t2981, t2982, l36, l4, l4);
+                                    shader_44(s, t2979, t2980, t2981, t2982, l36, int(0u), int(0u));
                                     int t2983 = int(uint(l4) + 672u);
                                     float t2984 = as_type<float>(shader_load_stack(s, uint(l4) + 688u));
                                     float t2985 = as_type<float>(shader_load_stack(s, uint(l4) + 692u));
                                     float t2986 = as_type<float>(shader_load_stack(s, uint(l4) + 696u));
                                     float t2987 = as_type<float>(shader_load_stack(s, uint(l4) + 700u));
-                                    shader_45(s, t2983, l18, l19, l20, l21, int(3u), int(0u), l32, t2984, t2985, t2986, t2987, l4, l4);
+                                    shader_45(s, t2983, l18, l19, l20, l21, int(3u), int(0u), l32, t2984, t2985, t2986, t2987, int(0u), int(0u));
                                     int t2988 = int(uint(l4) + 664u);
                                     float t2989 = as_type<float>(shader_load_stack(s, uint(l4) + 672u));
                                     float t2990 = as_type<float>(shader_load_stack(s, uint(l4) + 676u));
                                     float t2991 = as_type<float>(shader_load_stack(s, uint(l4) + 680u));
                                     float t2992 = as_type<float>(shader_load_stack(s, uint(l4) + 684u));
-                                    shader_66(s, t2988, t2989, t2990, t2991, t2992, l4, l4);
+                                    shader_66(s, t2988, t2989, t2990, t2991, t2992, int(0u), int(0u));
                                     int t2993 = int(shader_load_byte(s, uint(l4) + 670u) | (shader_load_byte(s, uint(l4) + 671u) << 8u));
                                     l16 = t2993;
                                     int t2994 = int(shader_load_byte(s, uint(l4) + 664u) | (shader_load_byte(s, uint(l4) + 665u) << 8u));
@@ -54556,13 +54556,13 @@
                                     l19 = t2998;
                                     int t2999 = int(uint(l4) + 648u);
                                     float t3000 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t2999, t3000, l19, l18, l4, l4);
+                                    shader_49(s, t2999, t3000, l19, l18, int(0u), int(0u));
                                     int t3001 = int(uint(l4) + 632u);
                                     float t3002 = as_type<float>(shader_load_stack(s, uint(l4) + 648u));
                                     float t3003 = as_type<float>(shader_load_stack(s, uint(l4) + 652u));
                                     float t3004 = as_type<float>(shader_load_stack(s, uint(l4) + 656u));
                                     float t3005 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t3001, t3002, t3003, t3004, t3005, l4, l4);
+                                    shader_44(s, t3001, t3002, t3003, t3004, t3005, int(0u), int(0u));
                                     float t3006 = as_type<float>(shader_load_stack(s, uint(l4) + 644u));
                                     l21 = t3006;
                                     float t3007 = as_type<float>(shader_load_stack(s, uint(l4) + 640u));
@@ -54743,7 +54743,7 @@
                                     long t3060 = long(ulong(l33) >> 32u);
                                     int t3061 = int(uint(ulong(t3060)));
                                     float t3062 = float(as_type<half>(ushort(t3061)));
-                                    shader_49(s, t3048, t3057, t3059, t3062, l4, l4);
+                                    shader_49(s, t3048, t3057, t3059, t3062, int(0u), int(0u));
                                     int t3063 = int(uint(l4) + 1064u);
                                     float t3064 = as_type<float>(shader_load_stack(s, uint(l4) + 1080u));
                                     float t3065 = as_type<float>(shader_load_stack(s, uint(l4) + 1084u));
@@ -54751,7 +54751,7 @@
                                     long t3067 = long(ulong(l33) >> 48u);
                                     int t3068 = int(uint(ulong(t3067)));
                                     float t3069 = float(as_type<half>(ushort(t3068)));
-                                    shader_44(s, t3063, t3064, t3065, t3066, t3069, l4, l4);
+                                    shader_44(s, t3063, t3064, t3065, t3066, t3069, int(0u), int(0u));
                                     float t3070 = as_type<float>(shader_load_stack(s, uint(l4) + 1076u));
                                     l38 = t3070;
                                     float t3071 = as_type<float>(shader_load_stack(s, uint(l4) + 1072u));
@@ -54920,31 +54920,31 @@
                                             long t3151 = long(ulong(t3149) ^ ulong(t3150));
                                             float t3152 = float(t3151);
                                             float t3153 = t3146 + t3152;
-                                            shader_57(s, t3109, s.r19, l24, l25, l26, l27, t3138, t3153, l4, l4);
+                                            shader_57(s, t3109, s.r19, l24, l25, l26, l27, t3138, t3153, int(0u), int(0u));
                                             float t3154 = as_type<float>(shader_load_stack(s, uint(l4) + 1052u));
                                             l40 = t3154;
                                             int t3155 = int(uint(l4) + 1024u);
                                             float t3156 = as_type<float>(shader_load_stack(s, uint(l4) + 1040u));
                                             float t3157 = as_type<float>(shader_load_stack(s, uint(l4) + 1044u));
                                             float t3158 = as_type<float>(shader_load_stack(s, uint(l4) + 1048u));
-                                            shader_49(s, t3155, t3156, t3157, t3158, l4, l4);
+                                            shader_49(s, t3155, t3156, t3157, t3158, int(0u), int(0u));
                                             int t3159 = int(uint(l4) + 1008u);
                                             float t3160 = as_type<float>(shader_load_stack(s, uint(l4) + 1024u));
                                             float t3161 = as_type<float>(shader_load_stack(s, uint(l4) + 1028u));
                                             float t3162 = as_type<float>(shader_load_stack(s, uint(l4) + 1032u));
-                                            shader_44(s, t3159, t3160, t3161, t3162, l40, l4, l4);
+                                            shader_44(s, t3159, t3160, t3161, t3162, l40, int(0u), int(0u));
                                             int t3163 = int(uint(l4) + 992u);
                                             float t3164 = as_type<float>(shader_load_stack(s, uint(l4) + 1008u));
                                             float t3165 = as_type<float>(shader_load_stack(s, uint(l4) + 1012u));
                                             float t3166 = as_type<float>(shader_load_stack(s, uint(l4) + 1016u));
                                             float t3167 = as_type<float>(shader_load_stack(s, uint(l4) + 1020u));
-                                            shader_45(s, t3163, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t3164, t3165, t3166, t3167, l4, l4);
+                                            shader_45(s, t3163, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t3164, t3165, t3166, t3167, int(0u), int(0u));
                                             int t3168 = int(uint(l4) + 984u);
                                             float t3169 = as_type<float>(shader_load_stack(s, uint(l4) + 992u));
                                             float t3170 = as_type<float>(shader_load_stack(s, uint(l4) + 996u));
                                             float t3171 = as_type<float>(shader_load_stack(s, uint(l4) + 1000u));
                                             float t3172 = as_type<float>(shader_load_stack(s, uint(l4) + 1004u));
-                                            shader_66(s, t3168, t3169, t3170, t3171, t3172, l4, l4);
+                                            shader_66(s, t3168, t3169, t3170, t3171, t3172, int(0u), int(0u));
                                             int t3173 = int(shader_load_byte(s, uint(l4) + 990u) | (shader_load_byte(s, uint(l4) + 991u) << 8u));
                                             l16 = t3173;
                                             int t3174 = int(shader_load_byte(s, uint(l4) + 984u) | (shader_load_byte(s, uint(l4) + 985u) << 8u));
@@ -54958,13 +54958,13 @@
                                             l41 = t3178;
                                             int t3179 = int(uint(l4) + 968u);
                                             float t3180 = float(as_type<half>(ushort(l1)));
-                                            shader_49(s, t3179, t3180, l41, l40, l4, l4);
+                                            shader_49(s, t3179, t3180, l41, l40, int(0u), int(0u));
                                             int t3181 = int(uint(l4) + 952u);
                                             float t3182 = as_type<float>(shader_load_stack(s, uint(l4) + 968u));
                                             float t3183 = as_type<float>(shader_load_stack(s, uint(l4) + 972u));
                                             float t3184 = as_type<float>(shader_load_stack(s, uint(l4) + 976u));
                                             float t3185 = float(as_type<half>(ushort(l16)));
-                                            shader_44(s, t3181, t3182, t3183, t3184, t3185, l4, l4);
+                                            shader_44(s, t3181, t3182, t3183, t3184, t3185, int(0u), int(0u));
                                             float t3186 = as_type<float>(shader_load_stack(s, uint(l4) + 964u));
                                             l43 = t3186;
                                             float t3187 = as_type<float>(shader_load_stack(s, uint(l4) + 960u));
@@ -54981,13 +54981,13 @@
                                             break;
                                         }
                                         int t3190 = int(uint(l4) + 936u);
-                                        shader_45(s, t3190, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, l4, l4);
+                                        shader_45(s, t3190, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, int(0u), int(0u));
                                         int t3191 = int(uint(l4) + 928u);
                                         float t3192 = as_type<float>(shader_load_stack(s, uint(l4) + 936u));
                                         float t3193 = as_type<float>(shader_load_stack(s, uint(l4) + 940u));
                                         float t3194 = as_type<float>(shader_load_stack(s, uint(l4) + 944u));
                                         float t3195 = as_type<float>(shader_load_stack(s, uint(l4) + 948u));
-                                        shader_66(s, t3191, t3192, t3193, t3194, t3195, l4, l4);
+                                        shader_66(s, t3191, t3192, t3193, t3194, t3195, int(0u), int(0u));
                                         int t3196 = int(shader_load_byte(s, uint(l4) + 934u) | (shader_load_byte(s, uint(l4) + 935u) << 8u));
                                         l16 = t3196;
                                         int t3197 = int(shader_load_byte(s, uint(l4) + 928u) | (shader_load_byte(s, uint(l4) + 929u) << 8u));
@@ -55001,13 +55001,13 @@
                                         l36 = t3201;
                                         int t3202 = int(uint(l4) + 912u);
                                         float t3203 = float(as_type<half>(ushort(l1)));
-                                        shader_49(s, t3202, t3203, l36, l32, l4, l4);
+                                        shader_49(s, t3202, t3203, l36, l32, int(0u), int(0u));
                                         int t3204 = int(uint(l4) + 896u);
                                         float t3205 = as_type<float>(shader_load_stack(s, uint(l4) + 912u));
                                         float t3206 = as_type<float>(shader_load_stack(s, uint(l4) + 916u));
                                         float t3207 = as_type<float>(shader_load_stack(s, uint(l4) + 920u));
                                         float t3208 = float(as_type<half>(ushort(l16)));
-                                        shader_44(s, t3204, t3205, t3206, t3207, t3208, l4, l4);
+                                        shader_44(s, t3204, t3205, t3206, t3207, t3208, int(0u), int(0u));
                                         float t3209 = as_type<float>(shader_load_stack(s, uint(l4) + 908u));
                                         l38 = t3209;
                                         float t3210 = as_type<float>(shader_load_stack(s, uint(l4) + 904u));
@@ -55092,10 +55092,10 @@
                                     float t3263 = l40 / l42;
                                     long t3264 = long(as_type<ulong>(((constant uint2 *)s.c4)[268u]));
                                     long t3265 = long(as_type<ulong>(((constant uint2 *)s.c4)[269u]));
-                                    float t3266 = shader_69(s, t3254, t3263, t3264, t3265, l4, l4);
+                                    float t3266 = shader_69(s, t3254, t3263, t3264, t3265, int(0u), int(0u));
                                     float t3267 = as_type<float>(l28);
                                     float t3268 = t3266 * t3267;
-                                    shader_59(s, t3230, l32, l36, l37, l38, t3268, l4, l4);
+                                    shader_59(s, t3230, l32, l36, l37, l38, t3268, int(0u), int(0u));
                                     float t3269 = as_type<float>(shader_load_stack(s, uint(l4) + 892u));
                                     l32 = t3269;
                                     float t3270 = as_type<float>(shader_load_stack(s, uint(l4) + 888u));
@@ -55122,10 +55122,10 @@
                                         float t3281 = l40 / l41;
                                         long t3282 = long(as_type<ulong>(((constant uint2 *)s.c4)[270u]));
                                         long t3283 = long(as_type<ulong>(((constant uint2 *)s.c4)[271u]));
-                                        float t3284 = shader_69(s, t3280, t3281, t3282, t3283, l4, l4);
+                                        float t3284 = shader_69(s, t3280, t3281, t3282, t3283, int(0u), int(0u));
                                         float t3285 = as_type<float>(l15);
                                         float t3286 = t3284 * t3285;
-                                        shader_59(s, t3278, l38, l37, l36, l32, t3286, l4, l4);
+                                        shader_59(s, t3278, l38, l37, l36, l32, t3286, int(0u), int(0u));
                                         float t3287 = as_type<float>(shader_load_stack(s, uint(l4) + 876u));
                                         l32 = t3287;
                                         float t3288 = as_type<float>(shader_load_stack(s, uint(l4) + 872u));
@@ -55151,10 +55151,10 @@
                                         float t3299 = l40 / l41;
                                         long t3300 = long(as_type<ulong>(((constant uint2 *)s.c4)[272u]));
                                         long t3301 = long(as_type<ulong>(((constant uint2 *)s.c4)[273u]));
-                                        float t3302 = shader_69(s, t3298, t3299, t3300, t3301, l4, l4);
+                                        float t3302 = shader_69(s, t3298, t3299, t3300, t3301, int(0u), int(0u));
                                         float t3303 = as_type<float>(l15);
                                         float t3304 = t3302 * t3303;
-                                        shader_59(s, t3296, l38, l37, l36, l32, t3304, l4, l4);
+                                        shader_59(s, t3296, l38, l37, l36, l32, t3304, int(0u), int(0u));
                                         float t3305 = as_type<float>(shader_load_stack(s, uint(l4) + 860u));
                                         l32 = t3305;
                                         float t3306 = as_type<float>(shader_load_stack(s, uint(l4) + 856u));
@@ -55180,10 +55180,10 @@
                                         float t3317 = l40 / l41;
                                         long t3318 = long(as_type<ulong>(((constant uint2 *)s.c4)[274u]));
                                         long t3319 = long(as_type<ulong>(((constant uint2 *)s.c4)[275u]));
-                                        float t3320 = shader_69(s, t3316, t3317, t3318, t3319, l4, l4);
+                                        float t3320 = shader_69(s, t3316, t3317, t3318, t3319, int(0u), int(0u));
                                         float t3321 = as_type<float>(l1);
                                         float t3322 = t3320 * t3321;
-                                        shader_59(s, t3314, l38, l37, l36, l32, t3322, l4, l4);
+                                        shader_59(s, t3314, l38, l37, l36, l32, t3322, int(0u), int(0u));
                                         float t3323 = as_type<float>(shader_load_stack(s, uint(l4) + 844u));
                                         l32 = t3323;
                                         float t3324 = as_type<float>(shader_load_stack(s, uint(l4) + 840u));
@@ -55197,7 +55197,7 @@
                                         break;
                                     }
                                     int t3327 = int(uint(l4) + 824u);
-                                    shader_66(s, t3327, l38, l37, l36, l32, l4, l4);
+                                    shader_66(s, t3327, l38, l37, l36, l32, int(0u), int(0u));
                                     int t3328 = int(shader_load_byte(s, uint(l4) + 830u) | (shader_load_byte(s, uint(l4) + 831u) << 8u));
                                     l16 = t3328;
                                     int t3329 = int(shader_load_byte(s, uint(l4) + 824u) | (shader_load_byte(s, uint(l4) + 825u) << 8u));
@@ -55211,13 +55211,13 @@
                                     l36 = t3333;
                                     int t3334 = int(uint(l4) + 808u);
                                     float t3335 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t3334, t3335, l36, l32, l4, l4);
+                                    shader_49(s, t3334, t3335, l36, l32, int(0u), int(0u));
                                     int t3336 = int(uint(l4) + 792u);
                                     float t3337 = as_type<float>(shader_load_stack(s, uint(l4) + 808u));
                                     float t3338 = as_type<float>(shader_load_stack(s, uint(l4) + 812u));
                                     float t3339 = as_type<float>(shader_load_stack(s, uint(l4) + 816u));
                                     float t3340 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t3336, t3337, t3338, t3339, t3340, l4, l4);
+                                    shader_44(s, t3336, t3337, t3338, t3339, t3340, int(0u), int(0u));
                                     float t3341 = as_type<float>(shader_load_stack(s, uint(l4) + 804u));
                                     l38 = t3341;
                                     float t3342 = as_type<float>(shader_load_stack(s, uint(l4) + 800u));
@@ -55236,13 +55236,13 @@
                                 int t3345 = int(uint(l4) + 776u);
                                 int t3346 = int(uint(l17) << 8u);
                                 int t3347 = int(uint(t3346) | uint(l22));
-                                shader_48(s, t3345, l32, l36, l37, l38, l18, l19, l20, l21, t3347, l39, l4, l4);
+                                shader_48(s, t3345, l32, l36, l37, l38, l18, l19, l20, l21, t3347, l39, int(0u), int(0u));
                                 int t3348 = int(uint(l4) + 768u);
                                 float t3349 = as_type<float>(shader_load_stack(s, uint(l4) + 776u));
                                 float t3350 = as_type<float>(shader_load_stack(s, uint(l4) + 780u));
                                 float t3351 = as_type<float>(shader_load_stack(s, uint(l4) + 784u));
                                 float t3352 = as_type<float>(shader_load_stack(s, uint(l4) + 788u));
-                                shader_66(s, t3348, t3349, t3350, t3351, t3352, l4, l4);
+                                shader_66(s, t3348, t3349, t3350, t3351, t3352, int(0u), int(0u));
                                 int t3353 = int(shader_load_byte(s, uint(l4) + 774u) | (shader_load_byte(s, uint(l4) + 775u) << 8u));
                                 l16 = t3353;
                                 int t3354 = int(shader_load_byte(s, uint(l4) + 768u) | (shader_load_byte(s, uint(l4) + 769u) << 8u));
@@ -55256,13 +55256,13 @@
                                 l19 = t3358;
                                 int t3359 = int(uint(l4) + 752u);
                                 float t3360 = float(as_type<half>(ushort(l1)));
-                                shader_49(s, t3359, t3360, l19, l18, l4, l4);
+                                shader_49(s, t3359, t3360, l19, l18, int(0u), int(0u));
                                 int t3361 = int(uint(l4) + 736u);
                                 float t3362 = as_type<float>(shader_load_stack(s, uint(l4) + 752u));
                                 float t3363 = as_type<float>(shader_load_stack(s, uint(l4) + 756u));
                                 float t3364 = as_type<float>(shader_load_stack(s, uint(l4) + 760u));
                                 float t3365 = float(as_type<half>(ushort(l16)));
-                                shader_44(s, t3361, t3362, t3363, t3364, t3365, l4, l4);
+                                shader_44(s, t3361, t3362, t3363, t3364, t3365, int(0u), int(0u));
                                 float t3366 = as_type<float>(shader_load_stack(s, uint(l4) + 748u));
                                 l21 = t3366;
                                 float t3367 = as_type<float>(shader_load_stack(s, uint(l4) + 744u));
@@ -55409,31 +55409,31 @@
                                 long t3448 = long(ulong(t3446) ^ ulong(t3447));
                                 float t3449 = float(t3448);
                                 float t3450 = t3443 + t3449;
-                                shader_57(s, t3406, s.r12, l5, l22, l23, l24, t3435, t3450, l4, l4);
+                                shader_57(s, t3406, s.r12, l5, l22, l23, l24, t3435, t3450, int(0u), int(0u));
                                 float t3451 = as_type<float>(shader_load_stack(s, uint(l4) + 268u));
                                 l36 = t3451;
                                 int t3452 = int(uint(l4) + 240u);
                                 float t3453 = as_type<float>(shader_load_stack(s, uint(l4) + 256u));
                                 float t3454 = as_type<float>(shader_load_stack(s, uint(l4) + 260u));
                                 float t3455 = as_type<float>(shader_load_stack(s, uint(l4) + 264u));
-                                shader_49(s, t3452, t3453, t3454, t3455, l4, l4);
+                                shader_49(s, t3452, t3453, t3454, t3455, int(0u), int(0u));
                                 int t3456 = int(uint(l4) + 224u);
                                 float t3457 = as_type<float>(shader_load_stack(s, uint(l4) + 240u));
                                 float t3458 = as_type<float>(shader_load_stack(s, uint(l4) + 244u));
                                 float t3459 = as_type<float>(shader_load_stack(s, uint(l4) + 248u));
-                                shader_44(s, t3456, t3457, t3458, t3459, l36, l4, l4);
+                                shader_44(s, t3456, t3457, t3458, t3459, l36, int(0u), int(0u));
                                 int t3460 = int(uint(l4) + 208u);
                                 float t3461 = as_type<float>(shader_load_stack(s, uint(l4) + 224u));
                                 float t3462 = as_type<float>(shader_load_stack(s, uint(l4) + 228u));
                                 float t3463 = as_type<float>(shader_load_stack(s, uint(l4) + 232u));
                                 float t3464 = as_type<float>(shader_load_stack(s, uint(l4) + 236u));
-                                shader_45(s, t3460, l18, l19, l20, l21, int(3u), int(0u), l32, t3461, t3462, t3463, t3464, l4, l4);
+                                shader_45(s, t3460, l18, l19, l20, l21, int(3u), int(0u), l32, t3461, t3462, t3463, t3464, int(0u), int(0u));
                                 int t3465 = int(uint(l4) + 200u);
                                 float t3466 = as_type<float>(shader_load_stack(s, uint(l4) + 208u));
                                 float t3467 = as_type<float>(shader_load_stack(s, uint(l4) + 212u));
                                 float t3468 = as_type<float>(shader_load_stack(s, uint(l4) + 216u));
                                 float t3469 = as_type<float>(shader_load_stack(s, uint(l4) + 220u));
-                                shader_66(s, t3465, t3466, t3467, t3468, t3469, l4, l4);
+                                shader_66(s, t3465, t3466, t3467, t3468, t3469, int(0u), int(0u));
                                 int t3470 = int(shader_load_byte(s, uint(l4) + 206u) | (shader_load_byte(s, uint(l4) + 207u) << 8u));
                                 l16 = t3470;
                                 int t3471 = int(shader_load_byte(s, uint(l4) + 200u) | (shader_load_byte(s, uint(l4) + 201u) << 8u));
@@ -55447,13 +55447,13 @@
                                 l19 = t3475;
                                 int t3476 = int(uint(l4) + 184u);
                                 float t3477 = float(as_type<half>(ushort(l1)));
-                                shader_49(s, t3476, t3477, l19, l18, l4, l4);
+                                shader_49(s, t3476, t3477, l19, l18, int(0u), int(0u));
                                 int t3478 = int(uint(l4) + 168u);
                                 float t3479 = as_type<float>(shader_load_stack(s, uint(l4) + 184u));
                                 float t3480 = as_type<float>(shader_load_stack(s, uint(l4) + 188u));
                                 float t3481 = as_type<float>(shader_load_stack(s, uint(l4) + 192u));
                                 float t3482 = float(as_type<half>(ushort(l16)));
-                                shader_44(s, t3478, t3479, t3480, t3481, t3482, l4, l4);
+                                shader_44(s, t3478, t3479, t3480, t3481, t3482, int(0u), int(0u));
                                 float t3483 = as_type<float>(shader_load_stack(s, uint(l4) + 180u));
                                 l21 = t3483;
                                 float t3484 = as_type<float>(shader_load_stack(s, uint(l4) + 176u));
@@ -55634,7 +55634,7 @@
                                 long t3537 = long(ulong(l33) >> 32u);
                                 int t3538 = int(uint(ulong(t3537)));
                                 float t3539 = float(as_type<half>(ushort(t3538)));
-                                shader_49(s, t3525, t3534, t3536, t3539, l4, l4);
+                                shader_49(s, t3525, t3534, t3536, t3539, int(0u), int(0u));
                                 int t3540 = int(uint(l4) + 600u);
                                 float t3541 = as_type<float>(shader_load_stack(s, uint(l4) + 616u));
                                 float t3542 = as_type<float>(shader_load_stack(s, uint(l4) + 620u));
@@ -55642,7 +55642,7 @@
                                 long t3544 = long(ulong(l33) >> 48u);
                                 int t3545 = int(uint(ulong(t3544)));
                                 float t3546 = float(as_type<half>(ushort(t3545)));
-                                shader_44(s, t3540, t3541, t3542, t3543, t3546, l4, l4);
+                                shader_44(s, t3540, t3541, t3542, t3543, t3546, int(0u), int(0u));
                                 float t3547 = as_type<float>(shader_load_stack(s, uint(l4) + 612u));
                                 l38 = t3547;
                                 float t3548 = as_type<float>(shader_load_stack(s, uint(l4) + 608u));
@@ -55811,31 +55811,31 @@
                                         long t3628 = long(ulong(t3626) ^ ulong(t3627));
                                         float t3629 = float(t3628);
                                         float t3630 = t3623 + t3629;
-                                        shader_57(s, t3586, s.r20, l23, l24, l25, l26, t3615, t3630, l4, l4);
+                                        shader_57(s, t3586, s.r20, l23, l24, l25, l26, t3615, t3630, int(0u), int(0u));
                                         float t3631 = as_type<float>(shader_load_stack(s, uint(l4) + 588u));
                                         l40 = t3631;
                                         int t3632 = int(uint(l4) + 560u);
                                         float t3633 = as_type<float>(shader_load_stack(s, uint(l4) + 576u));
                                         float t3634 = as_type<float>(shader_load_stack(s, uint(l4) + 580u));
                                         float t3635 = as_type<float>(shader_load_stack(s, uint(l4) + 584u));
-                                        shader_49(s, t3632, t3633, t3634, t3635, l4, l4);
+                                        shader_49(s, t3632, t3633, t3634, t3635, int(0u), int(0u));
                                         int t3636 = int(uint(l4) + 544u);
                                         float t3637 = as_type<float>(shader_load_stack(s, uint(l4) + 560u));
                                         float t3638 = as_type<float>(shader_load_stack(s, uint(l4) + 564u));
                                         float t3639 = as_type<float>(shader_load_stack(s, uint(l4) + 568u));
-                                        shader_44(s, t3636, t3637, t3638, t3639, l40, l4, l4);
+                                        shader_44(s, t3636, t3637, t3638, t3639, l40, int(0u), int(0u));
                                         int t3640 = int(uint(l4) + 528u);
                                         float t3641 = as_type<float>(shader_load_stack(s, uint(l4) + 544u));
                                         float t3642 = as_type<float>(shader_load_stack(s, uint(l4) + 548u));
                                         float t3643 = as_type<float>(shader_load_stack(s, uint(l4) + 552u));
                                         float t3644 = as_type<float>(shader_load_stack(s, uint(l4) + 556u));
-                                        shader_45(s, t3640, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t3641, t3642, t3643, t3644, l4, l4);
+                                        shader_45(s, t3640, as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), as_type<float>(0u), int(3u), int(0u), l44, t3641, t3642, t3643, t3644, int(0u), int(0u));
                                         int t3645 = int(uint(l4) + 520u);
                                         float t3646 = as_type<float>(shader_load_stack(s, uint(l4) + 528u));
                                         float t3647 = as_type<float>(shader_load_stack(s, uint(l4) + 532u));
                                         float t3648 = as_type<float>(shader_load_stack(s, uint(l4) + 536u));
                                         float t3649 = as_type<float>(shader_load_stack(s, uint(l4) + 540u));
-                                        shader_66(s, t3645, t3646, t3647, t3648, t3649, l4, l4);
+                                        shader_66(s, t3645, t3646, t3647, t3648, t3649, int(0u), int(0u));
                                         int t3650 = int(shader_load_byte(s, uint(l4) + 526u) | (shader_load_byte(s, uint(l4) + 527u) << 8u));
                                         l16 = t3650;
                                         int t3651 = int(shader_load_byte(s, uint(l4) + 520u) | (shader_load_byte(s, uint(l4) + 521u) << 8u));
@@ -55849,13 +55849,13 @@
                                         l41 = t3655;
                                         int t3656 = int(uint(l4) + 504u);
                                         float t3657 = float(as_type<half>(ushort(l1)));
-                                        shader_49(s, t3656, t3657, l41, l40, l4, l4);
+                                        shader_49(s, t3656, t3657, l41, l40, int(0u), int(0u));
                                         int t3658 = int(uint(l4) + 488u);
                                         float t3659 = as_type<float>(shader_load_stack(s, uint(l4) + 504u));
                                         float t3660 = as_type<float>(shader_load_stack(s, uint(l4) + 508u));
                                         float t3661 = as_type<float>(shader_load_stack(s, uint(l4) + 512u));
                                         float t3662 = float(as_type<half>(ushort(l16)));
-                                        shader_44(s, t3658, t3659, t3660, t3661, t3662, l4, l4);
+                                        shader_44(s, t3658, t3659, t3660, t3661, t3662, int(0u), int(0u));
                                         float t3663 = as_type<float>(shader_load_stack(s, uint(l4) + 500u));
                                         l43 = t3663;
                                         float t3664 = as_type<float>(shader_load_stack(s, uint(l4) + 496u));
@@ -55872,13 +55872,13 @@
                                         break;
                                     }
                                     int t3667 = int(uint(l4) + 472u);
-                                    shader_45(s, t3667, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, l4, l4);
+                                    shader_45(s, t3667, l32, l36, l37, l38, int(6u), int(0u), as_type<float>(1065353216u), l40, l41, l42, l43, int(0u), int(0u));
                                     int t3668 = int(uint(l4) + 464u);
                                     float t3669 = as_type<float>(shader_load_stack(s, uint(l4) + 472u));
                                     float t3670 = as_type<float>(shader_load_stack(s, uint(l4) + 476u));
                                     float t3671 = as_type<float>(shader_load_stack(s, uint(l4) + 480u));
                                     float t3672 = as_type<float>(shader_load_stack(s, uint(l4) + 484u));
-                                    shader_66(s, t3668, t3669, t3670, t3671, t3672, l4, l4);
+                                    shader_66(s, t3668, t3669, t3670, t3671, t3672, int(0u), int(0u));
                                     int t3673 = int(shader_load_byte(s, uint(l4) + 470u) | (shader_load_byte(s, uint(l4) + 471u) << 8u));
                                     l16 = t3673;
                                     int t3674 = int(shader_load_byte(s, uint(l4) + 464u) | (shader_load_byte(s, uint(l4) + 465u) << 8u));
@@ -55892,13 +55892,13 @@
                                     l36 = t3678;
                                     int t3679 = int(uint(l4) + 448u);
                                     float t3680 = float(as_type<half>(ushort(l1)));
-                                    shader_49(s, t3679, t3680, l36, l32, l4, l4);
+                                    shader_49(s, t3679, t3680, l36, l32, int(0u), int(0u));
                                     int t3681 = int(uint(l4) + 432u);
                                     float t3682 = as_type<float>(shader_load_stack(s, uint(l4) + 448u));
                                     float t3683 = as_type<float>(shader_load_stack(s, uint(l4) + 452u));
                                     float t3684 = as_type<float>(shader_load_stack(s, uint(l4) + 456u));
                                     float t3685 = float(as_type<half>(ushort(l16)));
-                                    shader_44(s, t3681, t3682, t3683, t3684, t3685, l4, l4);
+                                    shader_44(s, t3681, t3682, t3683, t3684, t3685, int(0u), int(0u));
                                     float t3686 = as_type<float>(shader_load_stack(s, uint(l4) + 444u));
                                     l38 = t3686;
                                     float t3687 = as_type<float>(shader_load_stack(s, uint(l4) + 440u));
@@ -55983,10 +55983,10 @@
                                 float t3740 = l40 / l42;
                                 long t3741 = long(as_type<ulong>(((constant uint2 *)s.c4)[308u]));
                                 long t3742 = long(as_type<ulong>(((constant uint2 *)s.c4)[309u]));
-                                float t3743 = shader_69(s, t3731, t3740, t3741, t3742, l4, l4);
+                                float t3743 = shader_69(s, t3731, t3740, t3741, t3742, int(0u), int(0u));
                                 float t3744 = as_type<float>(l27);
                                 float t3745 = t3743 * t3744;
-                                shader_59(s, t3707, l32, l36, l37, l38, t3745, l4, l4);
+                                shader_59(s, t3707, l32, l36, l37, l38, t3745, int(0u), int(0u));
                                 float t3746 = as_type<float>(shader_load_stack(s, uint(l4) + 428u));
                                 l32 = t3746;
                                 float t3747 = as_type<float>(shader_load_stack(s, uint(l4) + 424u));
@@ -56013,10 +56013,10 @@
                                     float t3758 = l40 / l41;
                                     long t3759 = long(as_type<ulong>(((constant uint2 *)s.c4)[310u]));
                                     long t3760 = long(as_type<ulong>(((constant uint2 *)s.c4)[311u]));
-                                    float t3761 = shader_69(s, t3757, t3758, t3759, t3760, l4, l4);
+                                    float t3761 = shader_69(s, t3757, t3758, t3759, t3760, int(0u), int(0u));
                                     float t3762 = as_type<float>(l15);
                                     float t3763 = t3761 * t3762;
-                                    shader_59(s, t3755, l38, l37, l36, l32, t3763, l4, l4);
+                                    shader_59(s, t3755, l38, l37, l36, l32, t3763, int(0u), int(0u));
                                     float t3764 = as_type<float>(shader_load_stack(s, uint(l4) + 412u));
                                     l32 = t3764;
                                     float t3765 = as_type<float>(shader_load_stack(s, uint(l4) + 408u));
@@ -56042,10 +56042,10 @@
                                     float t3776 = l40 / l41;
                                     long t3777 = long(as_type<ulong>(((constant uint2 *)s.c4)[312u]));
                                     long t3778 = long(as_type<ulong>(((constant uint2 *)s.c4)[313u]));
-                                    float t3779 = shader_69(s, t3775, t3776, t3777, t3778, l4, l4);
+                                    float t3779 = shader_69(s, t3775, t3776, t3777, t3778, int(0u), int(0u));
                                     float t3780 = as_type<float>(l15);
                                     float t3781 = t3779 * t3780;
-                                    shader_59(s, t3773, l38, l37, l36, l32, t3781, l4, l4);
+                                    shader_59(s, t3773, l38, l37, l36, l32, t3781, int(0u), int(0u));
                                     float t3782 = as_type<float>(shader_load_stack(s, uint(l4) + 396u));
                                     l32 = t3782;
                                     float t3783 = as_type<float>(shader_load_stack(s, uint(l4) + 392u));
@@ -56071,10 +56071,10 @@
                                     float t3794 = l40 / l41;
                                     long t3795 = long(as_type<ulong>(((constant uint2 *)s.c4)[314u]));
                                     long t3796 = long(as_type<ulong>(((constant uint2 *)s.c4)[315u]));
-                                    float t3797 = shader_69(s, t3793, t3794, t3795, t3796, l4, l4);
+                                    float t3797 = shader_69(s, t3793, t3794, t3795, t3796, int(0u), int(0u));
                                     float t3798 = as_type<float>(l1);
                                     float t3799 = t3797 * t3798;
-                                    shader_59(s, t3791, l38, l37, l36, l32, t3799, l4, l4);
+                                    shader_59(s, t3791, l38, l37, l36, l32, t3799, int(0u), int(0u));
                                     float t3800 = as_type<float>(shader_load_stack(s, uint(l4) + 380u));
                                     l32 = t3800;
                                     float t3801 = as_type<float>(shader_load_stack(s, uint(l4) + 376u));
@@ -56088,7 +56088,7 @@
                                     break;
                                 }
                                 int t3804 = int(uint(l4) + 360u);
-                                shader_66(s, t3804, l38, l37, l36, l32, l4, l4);
+                                shader_66(s, t3804, l38, l37, l36, l32, int(0u), int(0u));
                                 int t3805 = int(shader_load_byte(s, uint(l4) + 366u) | (shader_load_byte(s, uint(l4) + 367u) << 8u));
                                 l16 = t3805;
                                 int t3806 = int(shader_load_byte(s, uint(l4) + 360u) | (shader_load_byte(s, uint(l4) + 361u) << 8u));
@@ -56102,13 +56102,13 @@
                                 l36 = t3810;
                                 int t3811 = int(uint(l4) + 344u);
                                 float t3812 = float(as_type<half>(ushort(l1)));
-                                shader_49(s, t3811, t3812, l36, l32, l4, l4);
+                                shader_49(s, t3811, t3812, l36, l32, int(0u), int(0u));
                                 int t3813 = int(uint(l4) + 328u);
                                 float t3814 = as_type<float>(shader_load_stack(s, uint(l4) + 344u));
                                 float t3815 = as_type<float>(shader_load_stack(s, uint(l4) + 348u));
                                 float t3816 = as_type<float>(shader_load_stack(s, uint(l4) + 352u));
                                 float t3817 = float(as_type<half>(ushort(l16)));
-                                shader_44(s, t3813, t3814, t3815, t3816, t3817, l4, l4);
+                                shader_44(s, t3813, t3814, t3815, t3816, t3817, int(0u), int(0u));
                                 float t3818 = as_type<float>(shader_load_stack(s, uint(l4) + 340u));
                                 l38 = t3818;
                                 float t3819 = as_type<float>(shader_load_stack(s, uint(l4) + 336u));
@@ -56127,13 +56127,13 @@
                             int t3822 = int(uint(l4) + 312u);
                             int t3823 = int(uint(l17) << 8u);
                             int t3824 = int(uint(t3823) | uint(l5));
-                            shader_48(s, t3822, l32, l36, l37, l38, l18, l19, l20, l21, t3824, l39, l4, l4);
+                            shader_48(s, t3822, l32, l36, l37, l38, l18, l19, l20, l21, t3824, l39, int(0u), int(0u));
                             int t3825 = int(uint(l4) + 304u);
                             float t3826 = as_type<float>(shader_load_stack(s, uint(l4) + 312u));
                             float t3827 = as_type<float>(shader_load_stack(s, uint(l4) + 316u));
                             float t3828 = as_type<float>(shader_load_stack(s, uint(l4) + 320u));
                             float t3829 = as_type<float>(shader_load_stack(s, uint(l4) + 324u));
-                            shader_66(s, t3825, t3826, t3827, t3828, t3829, l4, l4);
+                            shader_66(s, t3825, t3826, t3827, t3828, t3829, int(0u), int(0u));
                             int t3830 = int(shader_load_byte(s, uint(l4) + 310u) | (shader_load_byte(s, uint(l4) + 311u) << 8u));
                             l16 = t3830;
                             int t3831 = int(shader_load_byte(s, uint(l4) + 304u) | (shader_load_byte(s, uint(l4) + 305u) << 8u));
@@ -56147,13 +56147,13 @@
                             l19 = t3835;
                             int t3836 = int(uint(l4) + 288u);
                             float t3837 = float(as_type<half>(ushort(l1)));
-                            shader_49(s, t3836, t3837, l19, l18, l4, l4);
+                            shader_49(s, t3836, t3837, l19, l18, int(0u), int(0u));
                             int t3838 = int(uint(l4) + 272u);
                             float t3839 = as_type<float>(shader_load_stack(s, uint(l4) + 288u));
                             float t3840 = as_type<float>(shader_load_stack(s, uint(l4) + 292u));
                             float t3841 = as_type<float>(shader_load_stack(s, uint(l4) + 296u));
                             float t3842 = float(as_type<half>(ushort(l16)));
-                            shader_44(s, t3838, t3839, t3840, t3841, t3842, l4, l4);
+                            shader_44(s, t3838, t3839, t3840, t3841, t3842, int(0u), int(0u));
                             float t3843 = as_type<float>(shader_load_stack(s, uint(l4) + 284u));
                             l21 = t3843;
                             float t3844 = as_type<float>(shader_load_stack(s, uint(l4) + 280u));
@@ -56241,10 +56241,10 @@
                         float t3897 = l32 / l37;
                         long t3898 = long(as_type<ulong>(((constant uint2 *)s.c3)[28u]));
                         long t3899 = long(as_type<ulong>(((constant uint2 *)s.c3)[29u]));
-                        float t3900 = shader_69(s, t3888, t3897, t3898, t3899, l4, l4);
+                        float t3900 = shader_69(s, t3888, t3897, t3898, t3899, int(0u), int(0u));
                         float t3901 = as_type<float>(l25);
                         float t3902 = t3900 * t3901;
-                        shader_59(s, t3864, l18, l19, l20, l21, t3902, l4, l4);
+                        shader_59(s, t3864, l18, l19, l20, l21, t3902, int(0u), int(0u));
                         float t3903 = as_type<float>(shader_load_stack(s, uint(l4) + 164u));
                         l18 = t3903;
                         float t3904 = as_type<float>(shader_load_stack(s, uint(l4) + 160u));
@@ -56271,10 +56271,10 @@
                             float t3915 = l32 / l36;
                             long t3916 = long(as_type<ulong>(((constant uint2 *)s.c3)[30u]));
                             long t3917 = long(as_type<ulong>(((constant uint2 *)s.c3)[31u]));
-                            float t3918 = shader_69(s, t3914, t3915, t3916, t3917, l4, l4);
+                            float t3918 = shader_69(s, t3914, t3915, t3916, t3917, int(0u), int(0u));
                             float t3919 = as_type<float>(l15);
                             float t3920 = t3918 * t3919;
-                            shader_59(s, t3912, l21, l20, l19, l18, t3920, l4, l4);
+                            shader_59(s, t3912, l21, l20, l19, l18, t3920, int(0u), int(0u));
                             float t3921 = as_type<float>(shader_load_stack(s, uint(l4) + 148u));
                             l18 = t3921;
                             float t3922 = as_type<float>(shader_load_stack(s, uint(l4) + 144u));
@@ -56300,10 +56300,10 @@
                             float t3933 = l32 / l36;
                             long t3934 = long(as_type<ulong>(((constant uint2 *)s.c3)[32u]));
                             long t3935 = long(as_type<ulong>(((constant uint2 *)s.c3)[33u]));
-                            float t3936 = shader_69(s, t3932, t3933, t3934, t3935, l4, l4);
+                            float t3936 = shader_69(s, t3932, t3933, t3934, t3935, int(0u), int(0u));
                             float t3937 = as_type<float>(l15);
                             float t3938 = t3936 * t3937;
-                            shader_59(s, t3930, l21, l20, l19, l18, t3938, l4, l4);
+                            shader_59(s, t3930, l21, l20, l19, l18, t3938, int(0u), int(0u));
                             float t3939 = as_type<float>(shader_load_stack(s, uint(l4) + 132u));
                             l18 = t3939;
                             float t3940 = as_type<float>(shader_load_stack(s, uint(l4) + 128u));
@@ -56329,10 +56329,10 @@
                             float t3951 = l32 / l36;
                             long t3952 = long(as_type<ulong>(((constant uint2 *)s.c3)[34u]));
                             long t3953 = long(as_type<ulong>(((constant uint2 *)s.c3)[35u]));
-                            float t3954 = shader_69(s, t3950, t3951, t3952, t3953, l4, l4);
+                            float t3954 = shader_69(s, t3950, t3951, t3952, t3953, int(0u), int(0u));
                             float t3955 = as_type<float>(l1);
                             float t3956 = t3954 * t3955;
-                            shader_59(s, t3948, l21, l20, l19, l18, t3956, l4, l4);
+                            shader_59(s, t3948, l21, l20, l19, l18, t3956, int(0u), int(0u));
                             float t3957 = as_type<float>(shader_load_stack(s, uint(l4) + 116u));
                             l18 = t3957;
                             float t3958 = as_type<float>(shader_load_stack(s, uint(l4) + 112u));
@@ -56346,7 +56346,7 @@
                             break;
                         }
                         int t3961 = int(uint(l4) + 96u);
-                        shader_66(s, t3961, l21, l20, l19, l18, l4, l4);
+                        shader_66(s, t3961, l21, l20, l19, l18, int(0u), int(0u));
                         int t3962 = int(shader_load_byte(s, uint(l4) + 102u) | (shader_load_byte(s, uint(l4) + 103u) << 8u));
                         l16 = t3962;
                         int t3963 = int(shader_load_byte(s, uint(l4) + 96u) | (shader_load_byte(s, uint(l4) + 97u) << 8u));
@@ -56360,13 +56360,13 @@
                         l19 = t3967;
                         int t3968 = int(uint(l4) + 80u);
                         float t3969 = float(as_type<half>(ushort(l1)));
-                        shader_49(s, t3968, t3969, l19, l18, l4, l4);
+                        shader_49(s, t3968, t3969, l19, l18, int(0u), int(0u));
                         int t3970 = int(uint(l4) + 64u);
                         float t3971 = as_type<float>(shader_load_stack(s, uint(l4) + 80u));
                         float t3972 = as_type<float>(shader_load_stack(s, uint(l4) + 84u));
                         float t3973 = as_type<float>(shader_load_stack(s, uint(l4) + 88u));
                         float t3974 = float(as_type<half>(ushort(l16)));
-                        shader_44(s, t3970, t3971, t3972, t3973, t3974, l4, l4);
+                        shader_44(s, t3970, t3971, t3972, t3973, t3974, int(0u), int(0u));
                         float t3975 = as_type<float>(shader_load_stack(s, uint(l4) + 76u));
                         l21 = t3975;
                         float t3976 = as_type<float>(shader_load_stack(s, uint(l4) + 72u));
@@ -56446,7 +56446,7 @@
                     long t4012 = long(ulong(l33) >> 32u);
                     int t4013 = int(uint(ulong(t4012)));
                     float t4014 = float(as_type<half>(ushort(t4013)));
-                    shader_49(s, t4000, t4009, t4011, t4014, l4, l4);
+                    shader_49(s, t4000, t4009, t4011, t4014, int(0u), int(0u));
                     int t4015 = int(uint(l4) + 32u);
                     float t4016 = as_type<float>(shader_load_stack(s, uint(l4) + 48u));
                     float t4017 = as_type<float>(shader_load_stack(s, uint(l4) + 52u));
@@ -56454,7 +56454,7 @@
                     long t4019 = long(ulong(l33) >> 48u);
                     int t4020 = int(uint(ulong(t4019)));
                     float t4021 = float(as_type<half>(ushort(t4020)));
-                    shader_44(s, t4015, t4016, t4017, t4018, t4021, l4, l4);
+                    shader_44(s, t4015, t4016, t4017, t4018, t4021, int(0u), int(0u));
                     int t4022 = int(uint(l4) + 16u);
                     float t4023 = as_type<float>(shader_load_stack(s, uint(l4) + 32u));
                     l36 = t4023;
@@ -56466,7 +56466,7 @@
                     l39 = t4026;
                     int t4027 = int(uint(l16) << 8u);
                     int t4028 = int(uint(t4027) | uint(l17));
-                    shader_48(s, t4022, l18, l19, l20, l21, l36, l37, l38, l39, t4028, l32, l4, l4);
+                    shader_48(s, t4022, l18, l19, l20, l21, l36, l37, l38, l39, t4028, l32, int(0u), int(0u));
                     float t4029 = as_type<float>(shader_load_stack(s, uint(l4) + 28u));
                     l18 = t4029;
                     float t4030 = as_type<float>(shader_load_stack(s, uint(l4) + 24u));
@@ -56538,7 +56538,7 @@
                             target = 0u;
                         }
                         int t4059 = int(uint(l4) + 8u);
-                        shader_66(s, t4059, l21, l20, l19, l18, l4, l4);
+                        shader_66(s, t4059, l21, l20, l19, l18, int(0u), int(0u));
                         long t4060 = long(ulong(shader_load_stack(s, uint(l4) + 8u)) | (ulong(shader_load_stack(s, uint(l4) + 12u)) << 32u));
                         ((device uint2 *)s.w0)[uint(l7) >> 3u] = as_type<uint2>(ulong(t4060));
                         target = 1u;
@@ -56547,7 +56547,7 @@
                     if (target != 0u) {
                         break;
                     }
-                    shader_66(s, l4, l21, l20, l19, l18, l4, l4);
+                    shader_66(s, l4, l21, l20, l19, l18, int(0u), int(0u));
                     long t4061 = long(ulong(shader_load_stack(s, uint(l4))) | (ulong(shader_load_stack(s, uint(l4) + 4u)) << 32u));
                     ((device uint2 *)s.w0)[uint(l7) >> 3u] = as_type<uint2>(ulong(t4061));
                 } while (false);
@@ -56559,7 +56559,7 @@
             }
 
             static __attribute__((always_inline)) void shader_100_2_3_4(thread Shader_State & s, int l0, int l1) {
-                shader_101_2_3_4(s, l0, l1, l1, l1);
+                shader_101_2_3_4(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_130_3(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -56720,7 +56720,7 @@
             }
 
             static __attribute__((always_inline)) void shader_129_3(thread Shader_State & s, int l0, int l1) {
-                shader_130_3(s, l0, l1, l1, l1);
+                shader_130_3(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_132_1_3_4_5(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -56898,7 +56898,7 @@
                     l31 = t82;
                     int t83 = int(l31 >= as_type<float>(3464495104u));
                     float t84 = (t83 != 0u) ? l31 : as_type<float>(3464495104u);
-                    int t85 = shader_118(s, t79, t84, l0, l0);
+                    int t85 = shader_118(s, t79, t84, int(0u), int(0u));
                     do {
                         do {
                             int t86 = int(shader_load_byte(s, uint(l4) + 12u));
@@ -56915,7 +56915,7 @@
                             l32 = t91;
                             int t92 = int(l32 >= as_type<float>(3464495104u));
                             float t93 = (t92 != 0u) ? l32 : as_type<float>(3464495104u);
-                            int t94 = shader_118(s, l4, t93, l0, l0);
+                            int t94 = shader_118(s, l4, t93, int(0u), int(0u));
                             do {
                                 int t95 = int(shader_load_byte(s, uint(l4) + 4u));
                                 int t96 = int(t95 == int(1u));
@@ -57541,7 +57541,7 @@
             }
 
             static __attribute__((always_inline)) void shader_131_1_3_4_5(thread Shader_State & s, int l0, int l1) {
-                shader_132_1_3_4_5(s, l0, l1, l1, l1);
+                shader_132_1_3_4_5(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_177(thread Shader_State & s, float l0, float l1, int l2, int l3) {
@@ -57726,7 +57726,7 @@
                             l0 = t80;
                             int t81 = int(l0 >= as_type<float>(3464495104u));
                             float t82 = (t81 != 0u) ? l0 : as_type<float>(3464495104u);
-                            int t83 = shader_118(s, t69, t82, l4, l4);
+                            int t83 = shader_118(s, t69, t82, int(0u), int(0u));
                             int t84 = int(shader_load_byte(s, uint(l4) + 12u));
                             int t85 = int(t84 == int(1u));
                             if (t85 != 0u) {
@@ -57752,7 +57752,7 @@
                             l0 = t97;
                             int t98 = int(l0 >= as_type<float>(3464495104u));
                             float t99 = (t98 != 0u) ? l0 : as_type<float>(3464495104u);
-                            int t100 = shader_118(s, l4, t99, l4, l4);
+                            int t100 = shader_118(s, l4, t99, int(0u), int(0u));
                             int t101 = int(shader_load_byte(s, uint(l4) + 4u));
                             int t102 = int(t101 == int(1u));
                             if (t102 != 0u) {
@@ -58020,7 +58020,7 @@
 
             static __attribute__((always_inline)) void shader_176(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_177(s, l0, l1, l2, l2);
+                shader_177(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_151(thread Shader_State & s, float l0, float l1, int l2, int l3) {
@@ -58067,7 +58067,7 @@
 
             static __attribute__((always_inline)) void shader_150(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_151(s, l0, l1, l2, l2);
+                shader_151(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_107_1_3_4(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -58298,7 +58298,7 @@
             }
 
             static __attribute__((always_inline)) void shader_106_1_3_4(thread Shader_State & s, int l0, int l1) {
-                shader_107_1_3_4(s, l0, l1, l1, l1);
+                shader_107_1_3_4(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_126_1_8(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -58584,7 +58584,7 @@
                                                 shader_store_stack(s, uint(l4) + 556u, uint(l8));
                                                 int t141 = int(uint(l4) + 96u);
                                                 int t142 = int(uint(l4) + 556u);
-                                                shader_62(s, t141, t142, l5, l5);
+                                                shader_62(s, t141, t142, int(0u), int(0u));
                                                 do {
                                                     int t143 = int(int(96u) == 0u);
                                                     l5 = t143;
@@ -58763,7 +58763,7 @@
                                                 } while (false);
                                                 int t228 = int(uint(l4) + 288u);
                                                 int t229 = int(uint(l4) + 460u);
-                                                shader_65(s, t228, l24, l23, t229, l5);
+                                                shader_65(s, t228, l24, l23, t229, int(0u));
                                                 int t230 = int(shader_load_byte(s, uint(l4) + 304u));
                                                 int t231 = int(t230 == int(1u));
                                                 if (t231 != 0u) {
@@ -58977,7 +58977,7 @@
                                                 shader_store_stack(s, uint(l4) + 428u, uint(l12));
                                                 shader_store_stack(s, uint(l4) + 424u, uint(l8));
                                                 int t306 = int(uint(l4) + 424u);
-                                                shader_62(s, l4, t306, l5, l5);
+                                                shader_62(s, l4, t306, int(0u), int(0u));
                                                 do {
                                                     int t307 = int(int(96u) == 0u);
                                                     l5 = t307;
@@ -59164,7 +59164,7 @@
                                                 }
                                                 int t391 = int(uint(l4) + 308u);
                                                 int t392 = int(uint(l4) + 328u);
-                                                shader_65(s, t391, l24, l23, t392, l5);
+                                                shader_65(s, t391, l24, l23, t392, int(0u));
                                                 int t393 = int(shader_load_byte(s, uint(l4) + 324u));
                                                 int t394 = int(t393 == int(1u));
                                                 if (t394 != 0u) {
@@ -59292,7 +59292,7 @@
             }
 
             static __attribute__((always_inline)) void shader_125_1_8(thread Shader_State & s, int l0, int l1) {
-                shader_126_1_8(s, l0, l1, l1, l1);
+                shader_126_1_8(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_173(thread Shader_State & s, float l0, float l1, int l2, int l3) {
@@ -59588,7 +59588,7 @@
 
             static __attribute__((always_inline)) void shader_172(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_173(s, l0, l1, l2, l2);
+                shader_173(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_122_1(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -59930,7 +59930,7 @@
                                 shader_store_stack(s, uint(l4) + 476u, uint(l13));
                                 int t122 = int(uint(l4) + 16u);
                                 int t123 = int(uint(l4) + 476u);
-                                shader_62(s, t122, t123, l0, l0);
+                                shader_62(s, t122, t123, int(0u), int(0u));
                                 do {
                                     int t124 = int(int(96u) == 0u);
                                     l0 = t124;
@@ -60121,7 +60121,7 @@
                                     float t218 = t217 * as_type<float>(1048576000u);
                                     float t219 = t218 + l20;
                                     int t220 = int(uint(l4) + 380u);
-                                    shader_65(s, t209, t214, t219, t220, l0);
+                                    shader_65(s, t209, t214, t219, t220, int(0u));
                                     do {
                                         int t221 = int(shader_load_byte(s, uint(l4) + 224u));
                                         int t222 = int(t221 == int(1u));
@@ -60430,7 +60430,7 @@
                                     shader_store_stack(s, uint(l4) + 344u, uint(l13));
                                     int t338 = int(uint(l4) + 112u);
                                     int t339 = int(uint(l4) + 344u);
-                                    shader_62(s, t338, t339, l0, l0);
+                                    shader_62(s, t338, t339, int(0u), int(0u));
                                     do {
                                         int t340 = int(int(96u) == 0u);
                                         l13 = t340;
@@ -60648,7 +60648,7 @@
                                         }
                                         int t447 = int(uint(l4) + 228u);
                                         int t448 = int(uint(l4) + 248u);
-                                        shader_65(s, t447, l43, l42, t448, l0);
+                                        shader_65(s, t447, l43, l42, t448, int(0u));
                                         int t449 = int(shader_load_byte(s, uint(l4) + 244u));
                                         int t450 = int(t449 == int(1u));
                                         if (t450 != 0u) {
@@ -61025,7 +61025,7 @@
                                     if (target != 0u) {
                                         break;
                                     }
-                                    shader_58(s, l4, s.r6, s.r7, s.r8, l1, l13, l44, l0, l0);
+                                    shader_58(s, l4, s.r6, s.r7, s.r8, l1, l13, l44, int(0u), int(0u));
                                     float t598 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                                     l42 = t598;
                                     float t599 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -61328,7 +61328,7 @@
             }
 
             static __attribute__((always_inline)) void shader_121_1(thread Shader_State & s, int l0, int l1) {
-                shader_122_1(s, l0, l1, l1, l1);
+                shader_122_1(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_87_1_2_4_5_7_8_9(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -61588,7 +61588,7 @@
                     l39 = t86;
                     int t87 = int(uint(l5) << 8u);
                     int t88 = int(uint(t87) | uint(l6));
-                    shader_48(s, l4, l31, l32, l33, l34, l35, l37, l38, l39, t88, l30, l4, l4);
+                    shader_48(s, l4, l31, l32, l33, l34, l35, l37, l38, l39, t88, l30, int(0u), int(0u));
                     float t89 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                     l31 = t89;
                     float t90 = as_type<float>(shader_load_stack(s, uint(l4) + 8u));
@@ -61714,7 +61714,7 @@
             }
 
             static __attribute__((always_inline)) void shader_86_1_2_4_5_7_8_9(thread Shader_State & s, int l0, int l1) {
-                shader_87_1_2_4_5_7_8_9(s, l0, l1, l1, l1);
+                shader_87_1_2_4_5_7_8_9(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_155(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -62156,7 +62156,7 @@
             }
 
             static __attribute__((always_inline)) void shader_154(thread Shader_State & s, int l0, int l1) {
-                shader_155(s, l0, l1, l1, l1);
+                shader_155(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_159(thread Shader_State & s, float l0, float l1, int l2, int l3) {
@@ -62357,7 +62357,7 @@
 
             static __attribute__((always_inline)) void shader_158(thread Shader_State & s, float l0, float l1) {
                 int l2 = int(0u);
-                shader_159(s, l0, l1, l2, l2);
+                shader_159(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_39(thread Shader_State & s, int l0, float l1, float l2, float l3, float l4, float l5, float l6, int l7, int l8) {
@@ -62538,7 +62538,7 @@
                     long t18 = long(ulong(l7) >> 48u);
                     int t19 = int(uint(ulong(t18)));
                     float t20 = float(as_type<half>(ushort(t19)));
-                    shader_39(s, l3, t7, t8, t12, t14, t17, t20, l3, l3);
+                    shader_39(s, l3, t7, t8, t12, t14, t17, t20, int(0u), int(0u));
                     float t21 = as_type<float>(shader_load_stack(s, uint(l3)));
                     int t22 = int(uint(as_type<ushort>(half(t21))));
                     l4 = t22;
@@ -62569,7 +62569,7 @@
             }
 
             static __attribute__((always_inline)) void shader_104_1_2(thread Shader_State & s, int l0, int l1) {
-                shader_105_1_2(s, l0, l0, l0);
+                shader_105_1_2(s, l0, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_117_1_3_4_5(thread Shader_State & s, int l0, int l1, int l2, int l3) {
@@ -62722,7 +62722,7 @@
                                             float t43 = l18 - t42;
                                             float t44 = as_type<float>(l16);
                                             float t45 = l17 - t44;
-                                            shader_57(s, t41, s.r0, l5, l6, l7, l8, t43, t45, l4, l4);
+                                            shader_57(s, t41, s.r0, l5, l6, l7, l8, t43, t45, int(0u), int(0u));
                                             float t46 = as_type<float>(shader_load_stack(s, uint(l4) + 32u));
                                             l19 = t46;
                                             float t47 = as_type<float>(shader_load_stack(s, uint(l4) + 44u));
@@ -62741,7 +62741,7 @@
                                             int t58 = int(s.c5[3u]);
                                             float t59 = as_type<float>(t58);
                                             float t60 = l17 - t59;
-                                            shader_57(s, t55, s.r0, l5, l6, l7, l8, t57, t60, l4, l4);
+                                            shader_57(s, t55, s.r0, l5, l6, l7, l8, t57, t60, int(0u), int(0u));
                                             float t61 = as_type<float>(shader_load_stack(s, uint(l4) + 20u));
                                             l21 = t61;
                                             float t62 = as_type<float>(shader_load_stack(s, uint(l4) + 28u));
@@ -62760,7 +62760,7 @@
                                             float t72 = l18 - t71;
                                             float t73 = as_type<float>(l16);
                                             float t74 = l17 - t73;
-                                            shader_57(s, l4, s.r0, l5, l6, l7, l8, t72, t74, l4, l4);
+                                            shader_57(s, l4, s.r0, l5, l6, l7, l8, t72, t74, int(0u), int(0u));
                                             float t75 = as_type<float>(shader_load_stack(s, uint(l4) + 12u));
                                             l23 = t75;
                                             int t76 = int(l22 <= l23);
@@ -62876,7 +62876,7 @@
                                                 float t114 = t113 + l25;
                                                 float t115 = l28 * l23;
                                                 float t116 = t115 + l27;
-                                                shader_57(s, t107, s.r0, l5, l6, l7, l8, t114, t116, l4, l4);
+                                                shader_57(s, t107, s.r0, l5, l6, l7, l8, t114, t116, int(0u), int(0u));
                                                 float t117 = as_type<float>(shader_load_stack(s, uint(l4) + 60u));
                                                 float t118 = l22 + t117;
                                                 l22 = t118;
@@ -62978,7 +62978,7 @@
                                             float t149 = t148 + l27;
                                             float t150 = l25 * l19;
                                             float t151 = t150 + l24;
-                                            shader_57(s, t147, s.r0, l5, l6, l7, l8, t149, t151, l4, l4);
+                                            shader_57(s, t147, s.r0, l5, l6, l7, l8, t149, t151, int(0u), int(0u));
                                             float t152 = l20 + l19;
                                             l20 = t152;
                                             float t153 = as_type<float>(shader_load_stack(s, uint(l4) + 76u));
@@ -63156,7 +63156,7 @@
                                     float t255 = t252 + t254;
                                     float t256 = as_type<float>(l15);
                                     float t257 = t255 + t256;
-                                    shader_57(s, t235, s.r0, l5, l6, l7, l8, t249, t257, l4, l4);
+                                    shader_57(s, t235, s.r0, l5, l6, l7, l8, t249, t257, int(0u), int(0u));
                                     float t258 = as_type<float>(shader_load_stack(s, uint(l4) + 108u));
                                     l22 = t258;
                                     float t259 = as_type<float>(shader_load_stack(s, uint(l4) + 104u));
@@ -63172,7 +63172,7 @@
                                     break;
                                 }
                                 int t262 = int(uint(l4) + 80u);
-                                shader_57(s, t262, s.r0, l5, l6, l7, l8, l18, l17, l4, l4);
+                                shader_57(s, t262, s.r0, l5, l6, l7, l8, l18, l17, int(0u), int(0u));
                                 float t263 = as_type<float>(shader_load_stack(s, uint(l4) + 92u));
                                 l22 = t263;
                                 float t264 = as_type<float>(shader_load_stack(s, uint(l4) + 88u));
@@ -63582,7 +63582,7 @@
                                                     break;
                                                 }
                                                 int t456 = int(uint(l4) + 136u);
-                                                int t457 = shader_118(s, t456, l20, l4, l4);
+                                                int t457 = shader_118(s, t456, l20, int(0u), int(0u));
                                                 int t458 = int(shader_load_byte(s, uint(l4) + 140u));
                                                 int t459 = int(t458 == int(1u));
                                                 if (t459 != 0u) {
@@ -63592,7 +63592,7 @@
                                                 int t460 = int(shader_load_stack(s, uint(l4) + 136u));
                                                 l16 = t460;
                                                 int t461 = int(uint(l4) + 136u);
-                                                int t462 = shader_118(s, t461, l28, l4, l4);
+                                                int t462 = shader_118(s, t461, l28, int(0u), int(0u));
                                                 do {
                                                     do {
                                                         int t463 = int(shader_load_byte(s, uint(l4) + 140u));
@@ -63772,7 +63772,7 @@
                                     break;
                                 }
                                 int t508 = int(uint(l4) + 112u);
-                                shader_57(s, t508, s.r0, l5, l6, l7, l8, l18, l17, l4, l4);
+                                shader_57(s, t508, s.r0, l5, l6, l7, l8, l18, l17, int(0u), int(0u));
                                 float t509 = as_type<float>(shader_load_stack(s, uint(l4) + 124u));
                                 l22 = t509;
                                 float t510 = as_type<float>(shader_load_stack(s, uint(l4) + 120u));
@@ -64259,7 +64259,7 @@
             }
 
             static __attribute__((always_inline)) void shader_116_1_3_4_5(thread Shader_State & s, int l0, int l1) {
-                shader_117_1_3_4_5(s, l0, l1, l1, l1);
+                shader_117_1_3_4_5(s, l0, l1, int(0u), int(0u));
             }
 
             static __attribute__((always_inline)) void shader_149(thread Shader_State & s, int l0, int l1, int l2) {
@@ -64278,7 +64278,7 @@
             }
 
             static __attribute__((always_inline)) void shader_148(thread Shader_State & s, int l0, int l1) {
-                shader_149(s, l0, l0, l0);
+                shader_149(s, l0, int(0u), int(0u));
             }
 
             struct Shader_Taken_brush {

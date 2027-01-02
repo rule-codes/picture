@@ -8,7 +8,7 @@ struct `Metal Tests` {}
     import Picture
     import Picture_CPU
     import Picture_Drawing
-    import Picture_Metal
+    @testable import Picture_Metal
     import Picture_Test_Support
     import Numeric
     import Synchronization
@@ -118,7 +118,16 @@ struct `Metal Tests` {}
         }
 
         @Test
-        func `Where there is a physical GPU the kernels compile, so no test here passes by finding no renderer`() {
+        func `The kernels compile on every machine, a virtual one too, and one without Metal fails here`() throws {
+            let device = try #require(MTLCreateSystemDefaultDevice(), "no Metal device, so nothing here compiled the kernels")
+            let options = MTLCompileOptions()
+            options.mathMode = .relaxed
+            let library = try device.makeLibrary(source: `Generated kernels`.text, options: options)
+            #expect(Set(Picture.Renderer.Metal.Device.names).isSubset(of: library.functionNames), "\(device.name)")
+        }
+
+        @Test
+        func `Where there is a physical GPU there is a renderer, so no test here passes by finding none`() {
             guard let device = MTLCreateSystemDefaultDevice(), !device.name.contains("Paravirtual") else { return }
             #expect(Picture.Renderer.metal != nil, "\(device.name)")
         }
