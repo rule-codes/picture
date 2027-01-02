@@ -19,20 +19,22 @@ extension Painter.Solids {
     func next(root: Int32, least: Float, _ ray: Refraction.Trace<Float>.Ray) -> Refraction.Trace<Float>.Surface? {
         let origin = ray.origin
         let direction = ray.direction
-        let inverse = Vector<3, Float>([1 / direction[0], 1 / direction[1], 1 / direction[2]])
+        let reciprocal = Vector<3, Float>([1 / direction[0], 1 / direction[1], 1 / direction[2]])
         var u: Float = 0
         var v: Float = 0
         var triangle: Int32 = -1
         let reach = Bounding.Hierarchy<Float>.walk(
             from: Ordinal(UInt(clamping: Int(root))),
             origin: origin,
-            inverse: inverse,
+            reciprocal: reciprocal,
             box: { Bounding.Box(lower: Self.triple(nodes[2 &* Int32(truncatingIfNeeded: $0)]), upper: Self.triple(nodes[2 &* Int32(truncatingIfNeeded: $0) &+ 1])) },
             node: { index in
                 let place = Int32(truncatingIfNeeded: index)
-                return (Int(Painter.whole(nodes[2 &* place].w)), Int(Painter.whole(nodes[2 &* place &+ 1].w)))
+                let link = Int(Painter.whole(nodes[2 &* place].w))
+                let count = Int(Painter.whole(nodes[2 &* place &+ 1].w))
+                return count > 0 ? .leaf(link..<link &+ count) : .branch(far: link)
             },
-            hit: { position, reach in
+            hit: { position, limit in
                 let number = Int32(truncatingIfNeeded: position)
                 guard number != ray.from else { return nil }
                 let a = corner(number, 0)
@@ -48,7 +50,7 @@ extension Painter.Solids {
                 let second = direction.dot(q) / determinant
                 guard second >= -1e-5, first + second <= 1.00001 else { return nil }
                 let t = aside.dot(q) / determinant
-                guard t > least, t < reach else { return nil }
+                guard t > least, t < limit else { return nil }
                 u = first
                 v = second
                 triangle = number

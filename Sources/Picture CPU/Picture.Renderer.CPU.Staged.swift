@@ -155,10 +155,14 @@
                 let base = nodes.count / 2
                 let first = solids.count / 6
                 for node in solid.hierarchy.nodes {
-                    let link = node.count > 0 ? first &+ node.first : base &+ node.second
+                    let (link, count) =
+                        switch node.content {
+                        case .leaf(let positions): (first &+ positions.lowerBound, positions.count)
+                        case .branch(let far): (base &+ far, 0)
+                        }
                     let slack = Float(size) * 1e-6
                     let lower = row(node.box.lower - centre, Float(link)) - SIMD4(slack, slack, slack, 0)
-                    let upper = row(node.box.upper - centre, Float(node.count)) + SIMD4(slack, slack, slack, 0)
+                    let upper = row(node.box.upper - centre, Float(count)) + SIMD4(slack, slack, slack, 0)
                     nodes.append(lower)
                     nodes.append(upper)
                 }
