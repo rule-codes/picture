@@ -15,7 +15,6 @@ extension `Picture CPU Tests` {
 
     extension `Picture CPU Tests`.`A cache keeps what fits it, under what it was drawn from` {
         typealias Tests = `Picture CPU Tests`
-        typealias Failure = Tests.`A drawing's own failure reaches whoever drew it unchanged, and nothing is kept for it`
         typealias Cache = Picture.Renderer.CPU.Cache
 
         static func drawing(_ image: Picture.Image) throws -> Cache.Key {
@@ -63,9 +62,15 @@ extension `Picture CPU Tests` {
         #if Drawing
             @Test(.hang)
             func `A picture that fits is kept though one it holds does not`() async throws {
-                let supply = Failure.Supply()
+                let supply = Tests.`A drawing's own failure reaches whoever drew it unchanged, and nothing is kept for it`.Supply()
                 supply.state.withLock { $0.failing = false }
-                let picture: Picture = [.image(Failure.scene(supply), in: Failure.rectangle, scale: 0.25)]
+                let picture: Picture = [
+                    .image(
+                        Tests.`A drawing's own failure reaches whoever drew it unchanged, and nothing is kept for it`.scene(supply),
+                        in: Tests.`A drawing's own failure reaches whoever drew it unchanged, and nothing is kept for it`.rectangle,
+                        scale: 0.25
+                    )
+                ]
                 let drawing = Picture.Drawing.cpu(keeping: 20)
                 var counts: [Int] = []
                 for _ in 0..<3 {
