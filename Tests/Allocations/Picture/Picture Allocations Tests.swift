@@ -445,7 +445,7 @@
             name: ISO.`14496`.`22`.NameTable(format: 0, nameRecords: [], strings: [:]),
             post: ISO.`14496`.`22`.PostTable(version: ISO.`14496`.`22`.Fixed(integer: 3, fraction: 0), italicAngle: 0, underlinePosition: -100, underlineThickness: 50, isFixedPitch: false),
             loca: ISO.`14496`.`22`.LocaTable(offsets: [0, 29]),
-            glyf: ISO.`14496`.`22`.GlyfTable(data: Self.handOutline.map { Byte(bitPattern: $0) }, tableOffset: 0)
+            glyf: ISO.`14496`.`22`.GlyfTable(data: [Byte](bitPatterns: Self.handOutline), tableOffset: 0)
         )
         static let handText: Typesetting.Text? = {
             do {

@@ -121,7 +121,7 @@ enum `Picture PNG Tests` {}
                 height: Cardinal(UInt(clamping: height)),
                 colorType: colorType,
                 bitDepth: Cardinal(UInt(clamping: bitDepth)),
-                rawPixels: bytes.map { Byte($0) },
+                rawPixels: [Byte](bitPatterns: bytes),
                 palette: palette,
                 cicp: cicp,
                 sRGB: sRGB,
@@ -146,7 +146,7 @@ enum `Picture PNG Tests` {}
         }
 
         static func row(_ pixels: [Pixel]) throws(Raster<Pixel>.Error) -> Raster<Pixel> {
-            try Raster(width: Cardinal(UInt(pixels.count)), height: 1, pixels: pixels)
+            try Raster(width: Cardinal(counting: pixels), height: 1, pixels: pixels)
         }
     }
 

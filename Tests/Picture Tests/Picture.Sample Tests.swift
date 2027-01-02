@@ -7,7 +7,7 @@ struct `Picture.Sample Tests` {
     typealias Tests = `Picture Tests`
 
     static func raster(_ pixels: [Picture.Pixel]) throws -> Raster<Picture.Pixel> {
-        try Raster(width: Cardinal(UInt(pixels.count)), height: 1, pixels: pixels)
+        try Raster(width: Cardinal(counting: pixels), height: 1, pixels: pixels)
     }
 
     @Test
