@@ -7,7 +7,7 @@
     import Tagged
 
     extension Picture.Coder {
-        @frozen public struct Writer: Sendable {
+        @frozen public struct Writer {
             public var bytes: [Byte]
 
             @usableFromInline var hasher: NIST.FIPS.`180`.SHA256.Hasher?
@@ -86,7 +86,7 @@
         }
 
         public mutating func write<Value: Picture.Coder.Coded>(_ values: [Value]) throws(Picture.Coder.Error) {
-            count(Cardinal(UInt(values.count)))
+            count(Cardinal(counting: values))
             for value in values { try value.write(into: &self) }
         }
 

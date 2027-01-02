@@ -2,7 +2,7 @@
     public import Picture
 
     extension Picture.Coder {
-        public enum Error: Swift.Error, Sendable, Hashable {
+        public enum Error: Swift.Error, Hashable {
             case ended
 
             case unknown(case: UInt8, of: Swift.String)

@@ -6,7 +6,7 @@
     import Tagged
 
     extension Picture.Coder {
-        @frozen public struct Reader: Sendable {
+        @frozen public struct Reader {
             public var bytes: ArraySlice<Byte>
 
             var drawings: [Swift.String: any Drawing.Type] = [Picture.Image.Part.kind: Picture.Image.Part.self]

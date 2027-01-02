@@ -1,5 +1,5 @@
 extension Picture.Renderer.Error {
-    public struct Device: Swift.Error, Sendable, Hashable {
+    public struct Device: Swift.Error, Hashable {
         public let call: String
 
         public let reason: String?

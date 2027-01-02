@@ -2,7 +2,7 @@ public import Cardinal
 public import Vector
 
 extension Picture {
-    @frozen public struct Smear: Sendable, Hashable {
+    @frozen public struct Smear: Hashable {
         public var transform: Picture.Transform
 
         public var samples: Cardinal
