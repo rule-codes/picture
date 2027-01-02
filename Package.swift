@@ -250,6 +250,8 @@ let package = Package(
                 .target(name: "Picture"),
                 .target(name: "Picture Coder"),
                 .target(name: "Picture Sample"),
+                .target(name: "Picture Drawing"),
+                .product(name: "Byte Test Support", package: "byte"),
                 .product(name: "IETF RFC 9923 Test Support", package: "ietf-rfc-9923"),
             ],
             path: "Tests/Support"
@@ -281,6 +283,7 @@ let package = Package(
             name: "Picture CPU Tests",
             dependencies: [
                 .target(name: "Picture"),
+                .target(name: "Picture Test Support"),
                 .target(name: "Picture CPU"),
                 .target(name: "Picture Drawing"),
                 .target(name: "Picture Dependency"),
