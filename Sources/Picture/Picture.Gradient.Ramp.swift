@@ -28,7 +28,7 @@ extension Picture.Gradient {
             }
             self.bounds = bounds
             self.reciprocals = reciprocals
-            self.pixels = stops.map(\.color.pixel)
+            self.pixels = stops.map({ $0.color.pixel })
         }
     }
 }
