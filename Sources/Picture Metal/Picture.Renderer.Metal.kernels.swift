@@ -84,8 +84,8 @@
             };
 
             static inline uint shader_load(thread Shader_State & s, uint at) {
-                if ((at - 63968u) < 4016u) {
-                    return s.memory[(at - 63968u) >> 2u];
+                if ((at - 63952u) < 4016u) {
+                    return s.memory[(at - 63952u) >> 2u];
                 }
                 return 0u;
             }
@@ -95,12 +95,12 @@
             }
 
             static inline uint shader_load_stack(thread Shader_State & s, uint at) {
-                return s.memory[(at - 63968u) >> 2u];
+                return s.memory[(at - 63952u) >> 2u];
             }
 
             static inline void shader_store(thread Shader_State & s, uint at, uint value) {
-                if ((at - 63968u) < 4016u) {
-                    s.memory[(at - 63968u) >> 2u] = value;
+                if ((at - 63952u) < 4016u) {
+                    s.memory[(at - 63952u) >> 2u] = value;
                 }
             }
 
@@ -109,7 +109,7 @@
             }
 
             static inline void shader_store_stack(thread Shader_State & s, uint at, uint value) {
-                s.memory[(at - 63968u) >> 2u] = value;
+                s.memory[(at - 63952u) >> 2u] = value;
             }
 
             static __attribute__((always_inline)) void shader_58(thread Shader_State & s, int l0, device const uint * l1, device const uint * l2, device const uint * l3, int l4, int l5, float l6, int l7, int l8) {
@@ -64292,7 +64292,7 @@
                 uint memory[4];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(63984u);
+                s.g0 = int(63968u);
                 s.r1 = b1;
                 s.r2 = b2;
                 s.r4 = b4;
@@ -64317,7 +64317,7 @@
                 uint memory[4];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(63984u);
+                s.g0 = int(63968u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c5 = b5;
@@ -64338,7 +64338,7 @@
 
             kernel void chain(device const uint * b0 [[buffer(0)]], device uint * b1 [[buffer(1)]], constant uint * b2 [[buffer(2)]], device const uint * b3 [[buffer(3)]], device const uint * b4 [[buffer(4)]], constant uint * b5 [[buffer(5)]], constant uint * b6 [[buffer(6)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c2 = b2;
                 s.c5 = b5;
                 s.c6 = b6;
@@ -64351,7 +64351,7 @@
 
             kernel void columns(device const uint * b0 [[buffer(0)]], device uint * b1 [[buffer(1)]], constant uint * b2 [[buffer(2)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c2 = b2;
                 s.r0 = b0;
                 s.w1 = b1;
@@ -64362,7 +64362,7 @@
                 uint memory[40];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64128u);
+                s.g0 = int(64112u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c4 = b4;
@@ -64378,7 +64378,7 @@
 
             kernel void copy(device uint * b0 [[buffer(0)]], constant uint * b1 [[buffer(1)]], device const uint * b2 [[buffer(2)]], constant uint * b3 [[buffer(3)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c1 = b1;
                 s.c3 = b3;
                 s.r2 = b2;
@@ -64388,7 +64388,7 @@
 
             kernel void cover(device const uint * b0 [[buffer(0)]], constant uint * b1 [[buffer(1)]], device uint * b2 [[buffer(2)]], device uint * b3 [[buffer(3)]], device const uint * b4 [[buffer(4)]], device const uint * b5 [[buffer(5)]], uint2 id [[thread_position_in_grid]], uint lane [[thread_index_in_simdgroup]], uint lanes [[threads_per_simdgroup]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c1 = b1;
                 s.r0 = b0;
                 s.r2 = b2;
@@ -64405,7 +64405,7 @@
                 uint memory[44];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64144u);
+                s.g0 = int(64128u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c4 = b4;
@@ -64434,7 +64434,7 @@
                 uint memory[24];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64064u);
+                s.g0 = int(64048u);
                 s.c1 = b1;
                 s.c3 = b3;
                 s.c4 = b4;
@@ -64463,7 +64463,7 @@
                 uint memory[20];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64048u);
+                s.g0 = int(64032u);
                 s.r0 = b0;
                 s.r1 = b1;
                 s.r2 = b2;
@@ -64484,7 +64484,7 @@
 
             kernel void encode(device const uint * b0 [[buffer(0)]], device uint * b1 [[buffer(1)]], device const uint * b2 [[buffer(2)]], constant uint * b3 [[buffer(3)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c3 = b3;
                 s.r0 = b0;
                 s.r2 = b2;
@@ -64494,7 +64494,7 @@
 
             kernel void encoding(device uint * b0 [[buffer(0)]], device const uint * b1 [[buffer(1)]], constant uint * b2 [[buffer(2)]], texture2d<float> t0 [[texture(1)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c2 = b2;
                 s.r1 = b1;
                 s.w0 = b0;
@@ -64504,7 +64504,7 @@
 
             kernel void flood(device uint * b0 [[buffer(0)]], constant uint * b1 [[buffer(1)]], constant uint * b2 [[buffer(2)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.w0 = b0;
@@ -64515,7 +64515,7 @@
                 uint memory[100];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64368u);
+                s.g0 = int(64352u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c7 = b7;
@@ -64532,7 +64532,7 @@
 
             kernel void frosted(device const uint * b0 [[buffer(0)]], constant uint * b1 [[buffer(1)]], device uint * b2 [[buffer(2)]], constant uint * b3 [[buffer(3)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c1 = b1;
                 s.c3 = b3;
                 s.r0 = b0;
@@ -64549,7 +64549,7 @@
                 uint memory[836];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(67312u);
+                s.g0 = int(67296u);
                 s.c1 = b1;
                 s.r0 = b0;
                 s.r2 = b2;
@@ -64585,7 +64585,7 @@
                 uint memory[12];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64016u);
+                s.g0 = int(64000u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c3 = b3;
@@ -64597,7 +64597,7 @@
                 uint memory[56];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64192u);
+                s.g0 = int(64176u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c3 = b3;
@@ -64620,7 +64620,7 @@
                 uint memory[16];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64032u);
+                s.g0 = int(64016u);
                 s.r0 = b0;
                 s.r1 = b1;
                 s.r2 = b2;
@@ -64644,7 +64644,7 @@
                 uint memory[40];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64128u);
+                s.g0 = int(64112u);
                 s.r0 = b0;
                 s.r1 = b1;
                 s.r2 = b2;
@@ -64660,7 +64660,7 @@
 
             kernel void grow(device const uint * b0 [[buffer(0)]], constant uint * b1 [[buffer(1)]], constant uint * b2 [[buffer(2)]], device uint * b3 [[buffer(3)]], constant uint * b4 [[buffer(4)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c4 = b4;
@@ -64673,7 +64673,7 @@
                 uint memory[8];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64000u);
+                s.g0 = int(63984u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c5 = b5;
@@ -64700,7 +64700,7 @@
 
             fragment float4 fragment_layered(Shader_Taken_layered taken [[stage_in]], device const uint * b1 [[buffer(1)]], device const uint * b4 [[buffer(4)]], device const uint * b5 [[buffer(5)]], device const uint * b6 [[buffer(6)]], device const uint * b7 [[buffer(7)]], device const uint * b8 [[buffer(8)]], texture2d<float> t0 [[texture(1)]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.r1 = b1;
                 s.r4 = b4;
                 s.r5 = b5;
@@ -64717,7 +64717,7 @@
 
             kernel void lit(device uint * b0 [[buffer(0)]], constant uint * b1 [[buffer(1)]], device const uint * b2 [[buffer(2)]], device const uint * b3 [[buffer(3)]], device const uint * b4 [[buffer(4)]], device const uint * b5 [[buffer(5)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c1 = b1;
                 s.r0 = b0;
                 s.r2 = b2;
@@ -64730,7 +64730,7 @@
 
             kernel void lower(device uint * b0 [[buffer(0)]], constant uint * b1 [[buffer(1)]], texture2d<float> t0 [[texture(1)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c1 = b1;
                 s.w0 = b0;
                 s.t0 = t0;
@@ -64741,7 +64741,7 @@
                 uint memory[4];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(63984u);
+                s.g0 = int(63968u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c5 = b5;
@@ -64764,7 +64764,7 @@
                 uint memory[504];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(65984u);
+                s.g0 = int(65968u);
                 s.c1 = b1;
                 s.c3 = b3;
                 s.c4 = b4;
@@ -64790,7 +64790,7 @@
                 uint memory[8];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64000u);
+                s.g0 = int(63984u);
                 s.c1 = b1;
                 s.c3 = b3;
                 s.c4 = b4;
@@ -64812,7 +64812,7 @@
 
             vertex Shader_Handed_patch vertex_patch(uint corner [[vertex_id]], uint instance [[instance_id]], device const uint * b0 [[buffer(0)]], device const uint * b1 [[buffer(1)]], device const uint * b2 [[buffer(2)]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.r0 = b0;
                 s.r1 = b1;
                 s.r2 = b2;
@@ -64834,7 +64834,7 @@
 
             fragment float4 fragment_patched(Shader_Taken_patched taken [[stage_in]], device const uint * b3 [[buffer(3)]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.r3 = b3;
                 s.v0 = taken.v0;
                 s.v1 = taken.v1;
@@ -64847,7 +64847,7 @@
                 uint memory[8];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64000u);
+                s.g0 = int(63984u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c5 = b5;
@@ -64867,7 +64867,7 @@
                 uint memory[44];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64144u);
+                s.g0 = int(64128u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c4 = b4;
@@ -64887,7 +64887,7 @@
 
             kernel void present(device const uint * b0 [[buffer(0)]], device const uint * b1 [[buffer(1)]], constant uint * b2 [[buffer(2)]], uint2 id [[thread_position_in_grid]], texture2d<float, access::write> surface [[texture(0)]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c2 = b2;
                 s.r0 = b0;
                 s.r1 = b1;
@@ -64904,7 +64904,7 @@
 
             fragment float4 fragment_presented(Shader_Taken_presented taken [[stage_in]], device const uint * b0 [[buffer(0)]], texture2d<float> t0 [[texture(1)]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.r0 = b0;
                 s.t0 = t0;
                 s.v0 = taken.v0;
@@ -64925,7 +64925,7 @@
                 uint memory[4];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(63984u);
+                s.g0 = int(63968u);
                 s.r1 = b1;
                 s.r2 = b2;
                 s.r4 = b4;
@@ -64947,7 +64947,7 @@
 
             kernel void projected(device uint * b0 [[buffer(0)]], constant uint * b1 [[buffer(1)]], constant uint * b2 [[buffer(2)]], device const uint * b3 [[buffer(3)]], device const uint * b4 [[buffer(4)]], constant uint * b5 [[buffer(5)]], constant uint * b6 [[buffer(6)]], device const uint * b7 [[buffer(7)]], constant uint * b8 [[buffer(8)]], constant uint * b9 [[buffer(9)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c5 = b5;
@@ -64964,7 +64964,7 @@
 
             kernel void raise(device const uint * b0 [[buffer(0)]], constant uint * b1 [[buffer(1)]], texture2d<float, access::write> u0 [[texture(1)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c1 = b1;
                 s.r0 = b0;
                 s.u0 = u0;
@@ -64975,7 +64975,7 @@
                 uint memory[1004];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(67984u);
+                s.g0 = int(67968u);
                 s.c2 = b2;
                 s.c3 = b3;
                 s.c4 = b4;
@@ -65011,7 +65011,7 @@
 
             kernel void rows(device const uint * b0 [[buffer(0)]], device const uint * b1 [[buffer(1)]], device uint * b2 [[buffer(2)]], constant uint * b3 [[buffer(3)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c3 = b3;
                 s.r0 = b0;
                 s.r1 = b1;
@@ -65023,7 +65023,7 @@
                 uint memory[4];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(63984u);
+                s.g0 = int(63968u);
                 s.c1 = b1;
                 s.c3 = b3;
                 s.c4 = b4;
@@ -65046,7 +65046,7 @@
                 uint memory[4];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(63984u);
+                s.g0 = int(63968u);
                 s.r0 = b0;
                 s.r1 = b1;
                 s.t0 = t0;
@@ -65067,7 +65067,7 @@
 
             fragment float4 fragment_shown(Shader_Taken_shown taken [[stage_in]], device const uint * b0 [[buffer(0)]], texture2d<float> t0 [[texture(1)]], sampler between [[sampler(0)]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.r0 = b0;
                 s.t0 = t0;
                 s.between = between;
@@ -65080,7 +65080,7 @@
 
             kernel void shrink(device const uint * b0 [[buffer(0)]], constant uint * b1 [[buffer(1)]], device uint * b2 [[buffer(2)]], constant uint * b3 [[buffer(3)]], constant uint * b4 [[buffer(4)]], uint2 id [[thread_position_in_grid]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.c1 = b1;
                 s.c3 = b3;
                 s.c4 = b4;
@@ -65093,7 +65093,7 @@
                 uint memory[172];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64656u);
+                s.g0 = int(64640u);
                 s.c1 = b1;
                 s.c8 = b8;
                 s.r2 = b2;
@@ -65115,7 +65115,7 @@
 
             fragment float4 fragment_spread(Shader_Taken_spread taken [[stage_in]], device const uint * b0 [[buffer(0)]], device const uint * b1 [[buffer(1)]], device const uint * b2 [[buffer(2)]], device const uint * b3 [[buffer(3)]], device const uint * b4 [[buffer(4)]], texture2d<float> t0 [[texture(1)]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.r0 = b0;
                 s.r1 = b1;
                 s.r2 = b2;
@@ -65135,7 +65135,7 @@
                 uint memory[152];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64576u);
+                s.g0 = int(64560u);
                 s.c1 = b1;
                 s.r0 = b0;
                 s.r2 = b2;
@@ -65156,7 +65156,7 @@
                 uint memory[40];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64128u);
+                s.g0 = int(64112u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.c4 = b4;
@@ -65180,7 +65180,7 @@
 
             vertex Shader_Handed_sweep vertex_sweep(uint corner [[vertex_id]], uint instance [[instance_id]], device const uint * b0 [[buffer(0)]], device const uint * b1 [[buffer(1)]], device const uint * b2 [[buffer(2)]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.r0 = b0;
                 s.r1 = b1;
                 s.r2 = b2;
@@ -65202,7 +65202,7 @@
 
             fragment float4 fragment_swept(Shader_Taken_swept taken [[stage_in]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 s.v0 = taken.v0;
                 s.v1 = taken.v1;
                 s.f2 = taken.f2;
@@ -65214,7 +65214,7 @@
                 uint memory[4];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(63984u);
+                s.g0 = int(63968u);
                 s.c1 = b1;
                 s.c2 = b2;
                 s.r0 = b0;
@@ -65226,7 +65226,7 @@
                 uint memory[40];
                 Shader_State s;
                 s.memory = memory;
-                s.g0 = int(64128u);
+                s.g0 = int(64112u);
                 s.c1 = b1;
                 s.c3 = b3;
                 s.c4 = b4;
@@ -65245,7 +65245,7 @@
 
             vertex Shader_Handed_whole vertex_whole(uint corner [[vertex_id]], uint instance [[instance_id]]) {
                 Shader_State s;
-                s.g0 = int(63968u);
+                s.g0 = int(63952u);
                 shader_148(s, int(corner), int(instance));
                 Shader_Handed_whole handed;
                 handed.position = s.position;

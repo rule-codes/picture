@@ -33,8 +33,8 @@
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67968u) < 16u) {
-                        shader_memory[(at - 67968u) >> 2u] = value;
+                    if ((at - 67952u) < 16u) {
+                        shader_memory[(at - 67952u) >> 2u] = value;
                     }
                 }
 
@@ -76,7 +76,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67968u) >> 2u];
+                    return shader_memory[(at - 67952u) >> 2u];
                 }
 
                 fn shader_58(p0: i32, l1: u32, l2: u32, l3: u32, p4: i32, p5: i32, p6: f32, p7: i32, p8: i32) {
@@ -772,7 +772,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_162_1_2_5_6_7_8_12_13(i32(id.x), i32(id.y));
                 }
 
@@ -1164,7 +1164,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_102_2_5_6(i32(id.x), i32(id.y));
                 }
 
@@ -1384,7 +1384,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_127_2(i32(id.x), i32(id.y));
                 }
 
@@ -1404,8 +1404,8 @@
                 var<private> shader_g0: i32;
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67824u) < 160u) {
-                        shader_memory[(at - 67824u) >> 2u] = value;
+                    if ((at - 67808u) < 160u) {
+                        shader_memory[(at - 67808u) >> 2u] = value;
                     }
                 }
 
@@ -1436,7 +1436,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67824u) >> 2u];
+                    return shader_memory[(at - 67808u) >> 2u];
                 }
 
                 fn shader_46(p0: i32, p1: f32, p2: f32, p3: i32, p4: i32, p5: i32) {
@@ -3068,7 +3068,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_84_1_2_4_6_7_8(i32(id.x), i32(id.y));
                 }
 
@@ -3178,7 +3178,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_90_1_3(i32(id.x), i32(id.y));
                 }
 
@@ -3864,7 +3864,7 @@
                     if (id.x != 0u) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_114_1(i32(id.x), i32(id.y));
                 }
 
@@ -3904,15 +3904,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67808u) < 176u) {
-                        return shader_memory[(at - 67808u) >> 2u];
+                    if ((at - 67792u) < 176u) {
+                        return shader_memory[(at - 67792u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67808u) < 176u) {
-                        shader_memory[(at - 67808u) >> 2u] = value;
+                    if ((at - 67792u) < 176u) {
+                        shader_memory[(at - 67792u) >> 2u] = value;
                     }
                 }
 
@@ -3991,7 +3991,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67808u) >> 2u];
+                    return shader_memory[(at - 67792u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -3999,7 +3999,7 @@
                 }
 
                 fn shader_store_stack(at: u32, value: u32) {
-                    shader_memory[(at - 67808u) >> 2u] = value;
+                    shader_memory[(at - 67792u) >> 2u] = value;
                 }
 
                 fn shader_46(p0: i32, p1: f32, p2: f32, p3: i32, p4: i32, p5: i32) {
@@ -7658,7 +7658,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_82_1_2_4_6_7_8_9_10_11_12_13_14_15_18_19(i32(id.x), i32(id.y));
                 }
 
@@ -7698,15 +7698,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67888u) < 96u) {
-                        return shader_memory[(at - 67888u) >> 2u];
+                    if ((at - 67872u) < 96u) {
+                        return shader_memory[(at - 67872u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67888u) < 96u) {
-                        shader_memory[(at - 67888u) >> 2u] = value;
+                    if ((at - 67872u) < 96u) {
+                        shader_memory[(at - 67872u) >> 2u] = value;
                     }
                 }
 
@@ -7785,7 +7785,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67888u) >> 2u];
+                    return shader_memory[(at - 67872u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -7793,7 +7793,7 @@
                 }
 
                 fn shader_store_stack(at: u32, value: u32) {
-                    shader_memory[(at - 67888u) >> 2u] = value;
+                    shader_memory[(at - 67872u) >> 2u] = value;
                 }
 
                 fn shader_184(p0: i32, p1: i32, p2: i32) -> vec2<u32> {
@@ -9927,7 +9927,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_80_1_3_4_5_6_7_8_9_12_13(i32(id.x), i32(id.y));
                 }
 
@@ -10259,7 +10259,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_110_3(i32(id.x), i32(id.y));
                 }
 
@@ -10586,7 +10586,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_178_2(i32(id.x), i32(id.y));
                 }
 
@@ -10677,7 +10677,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_92_1_2(i32(id.x), i32(id.y));
                 }
 
@@ -10717,15 +10717,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67584u) < 400u) {
-                        return shader_memory[(at - 67584u) >> 2u];
+                    if ((at - 67568u) < 400u) {
+                        return shader_memory[(at - 67568u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67584u) < 400u) {
-                        shader_memory[(at - 67584u) >> 2u] = value;
+                    if ((at - 67568u) < 400u) {
+                        shader_memory[(at - 67568u) >> 2u] = value;
                     }
                 }
 
@@ -10804,7 +10804,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67584u) >> 2u];
+                    return shader_memory[(at - 67568u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -14432,7 +14432,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_98_1_2_7_8_9(i32(id.x), i32(id.y));
                 }
 
@@ -14472,8 +14472,8 @@
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67968u) < 16u) {
-                        shader_memory[(at - 67968u) >> 2u] = value;
+                    if ((at - 67952u) < 16u) {
+                        shader_memory[(at - 67952u) >> 2u] = value;
                     }
                 }
 
@@ -14493,7 +14493,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67968u) >> 2u];
+                    return shader_memory[(at - 67952u) >> 2u];
                 }
 
                 fn shader_58(p0: i32, l1: u32, l2: u32, l3: u32, p4: i32, p5: i32, p6: f32, p7: i32, p8: i32) {
@@ -15229,7 +15229,7 @@
 
                 @fragment
                 fn fragment_brush(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -15281,8 +15281,8 @@
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67904u) < 80u) {
-                        shader_memory[(at - 67904u) >> 2u] = value;
+                    if ((at - 67888u) < 80u) {
+                        shader_memory[(at - 67888u) >> 2u] = value;
                     }
                 }
 
@@ -15357,11 +15357,11 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67904u) >> 2u];
+                    return shader_memory[(at - 67888u) >> 2u];
                 }
 
                 fn shader_store_stack(at: u32, value: u32) {
-                    shader_memory[(at - 67904u) >> 2u] = value;
+                    shader_memory[(at - 67888u) >> 2u] = value;
                 }
 
                 fn shader_68(p0: i32, p1: vec2<u32>, p2: vec2<u32>, p3: vec2<u32>, p4: vec2<u32>, p5: i32, p6: i32) {
@@ -16322,7 +16322,7 @@
 
                 @fragment
                 fn fragment_drift(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -16360,13 +16360,13 @@
                 var<private> shader_g0: i32;
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67920u) < 64u) {
-                        shader_memory[(at - 67920u) >> 2u] = value;
+                    if ((at - 67904u) < 64u) {
+                        shader_memory[(at - 67904u) >> 2u] = value;
                     }
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67920u) >> 2u];
+                    return shader_memory[(at - 67904u) >> 2u];
                 }
 
                 fn shader_59(p0: i32, p1: f32, p2: f32, p3: f32, p4: f32, p5: f32, p6: i32, p7: i32) {
@@ -16647,7 +16647,7 @@
 
                 @fragment
                 fn fragment_grained(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -16699,15 +16699,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67824u) < 160u) {
-                        return shader_memory[(at - 67824u) >> 2u];
+                    if ((at - 67808u) < 160u) {
+                        return shader_memory[(at - 67808u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67824u) < 160u) {
-                        shader_memory[(at - 67824u) >> 2u] = value;
+                    if ((at - 67808u) < 160u) {
+                        shader_memory[(at - 67808u) >> 2u] = value;
                     }
                 }
 
@@ -16782,7 +16782,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67824u) >> 2u];
+                    return shader_memory[(at - 67808u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -17443,7 +17443,7 @@
 
                 @fragment
                 fn fragment_grit(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -17784,7 +17784,7 @@
 
                 @fragment
                 fn fragment_layered(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -17873,7 +17873,7 @@
 
                 @fragment
                 fn fragment_patched(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -18223,7 +18223,7 @@
 
                 @fragment
                 fn fragment_presented(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -18269,15 +18269,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67968u) < 16u) {
-                        return shader_memory[(at - 67968u) >> 2u];
+                    if ((at - 67952u) < 16u) {
+                        return shader_memory[(at - 67952u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67968u) < 16u) {
-                        shader_memory[(at - 67968u) >> 2u] = value;
+                    if ((at - 67952u) < 16u) {
+                        shader_memory[(at - 67952u) >> 2u] = value;
                     }
                 }
 
@@ -18301,7 +18301,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67968u) >> 2u];
+                    return shader_memory[(at - 67952u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -19859,7 +19859,7 @@
 
                 @fragment
                 fn fragment_print(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -19905,15 +19905,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67968u) < 16u) {
-                        return shader_memory[(at - 67968u) >> 2u];
+                    if ((at - 67952u) < 16u) {
+                        return shader_memory[(at - 67952u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67968u) < 16u) {
-                        shader_memory[(at - 67968u) >> 2u] = value;
+                    if ((at - 67952u) < 16u) {
+                        shader_memory[(at - 67952u) >> 2u] = value;
                     }
                 }
 
@@ -19933,7 +19933,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67968u) >> 2u];
+                    return shader_memory[(at - 67952u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -21073,7 +21073,7 @@
 
                 @fragment
                 fn fragment_shifted(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -21163,7 +21163,7 @@
 
                 @fragment
                 fn fragment_shown(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -21510,7 +21510,7 @@
 
                 @fragment
                 fn fragment_spread(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -21754,7 +21754,7 @@
 
                 @fragment
                 fn fragment_swept(@builtin(position) at: vec4<f32>, @location(0) v0: vec4<f32>, @location(1) v1: vec4<f32>, @location(2) @interpolate(flat) f2: vec4<u32>) -> @location(0) vec4<f32> {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_v0 = v0;
                     shader_v1 = v1;
                     shader_f2 = f2;
@@ -22029,7 +22029,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_133_1_3(i32(id.x), i32(id.y));
                 }
 
@@ -22067,15 +22067,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 64640u) < 3344u) {
-                        return shader_memory[(at - 64640u) >> 2u];
+                    if ((at - 64624u) < 3344u) {
+                        return shader_memory[(at - 64624u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 64640u) < 3344u) {
-                        shader_memory[(at - 64640u) >> 2u] = value;
+                    if ((at - 64624u) < 3344u) {
+                        shader_memory[(at - 64624u) >> 2u] = value;
                     }
                 }
 
@@ -22118,7 +22118,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 64640u) >> 2u];
+                    return shader_memory[(at - 64624u) >> 2u];
                 }
 
                 fn shader_round(a: f32) -> f32 {
@@ -22131,7 +22131,7 @@
                 }
 
                 fn shader_store_stack(at: u32, value: u32) {
-                    shader_memory[(at - 64640u) >> 2u] = value;
+                    shader_memory[(at - 64624u) >> 2u] = value;
                 }
 
                 fn shader_46(p0: i32, p1: f32, p2: f32, p3: i32, p4: i32, p5: i32) {
@@ -43857,7 +43857,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_135_1(i32(id.x), i32(id.y));
                 }
 
@@ -43885,8 +43885,8 @@
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67936u) < 48u) {
-                        shader_memory[(at - 67936u) >> 2u] = value;
+                    if ((at - 67920u) < 48u) {
+                        shader_memory[(at - 67920u) >> 2u] = value;
                     }
                 }
 
@@ -43940,7 +43940,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67936u) >> 2u];
+                    return shader_memory[(at - 67920u) >> 2u];
                 }
 
                 fn shader_68(p0: i32, p1: vec2<u32>, p2: vec2<u32>, p3: vec2<u32>, p4: vec2<u32>, p5: i32, p6: i32) {
@@ -44275,7 +44275,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_78_1_2_3(i32(id.x), i32(id.y));
                 }
 
@@ -44315,15 +44315,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67760u) < 224u) {
-                        return shader_memory[(at - 67760u) >> 2u];
+                    if ((at - 67744u) < 224u) {
+                        return shader_memory[(at - 67744u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67760u) < 224u) {
-                        shader_memory[(at - 67760u) >> 2u] = value;
+                    if ((at - 67744u) < 224u) {
+                        shader_memory[(at - 67744u) >> 2u] = value;
                     }
                 }
 
@@ -44398,7 +44398,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67760u) >> 2u];
+                    return shader_memory[(at - 67744u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -45123,7 +45123,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_76_1_2_3_4_5_6(i32(id.x), i32(id.y));
                 }
 
@@ -45679,7 +45679,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_108_1_2_4(i32(id.x), i32(id.y));
                 }
 
@@ -45711,15 +45711,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67952u) < 32u) {
-                        return shader_memory[(at - 67952u) >> 2u];
+                    if ((at - 67936u) < 32u) {
+                        return shader_memory[(at - 67936u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67952u) < 32u) {
-                        shader_memory[(at - 67952u) >> 2u] = value;
+                    if ((at - 67936u) < 32u) {
+                        shader_memory[(at - 67936u) >> 2u] = value;
                     }
                 }
 
@@ -45765,7 +45765,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67952u) >> 2u];
+                    return shader_memory[(at - 67936u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -47387,7 +47387,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_164_1_2_5_6_8_9_10_11_12(i32(id.x), i32(id.y));
                 }
 
@@ -47914,7 +47914,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_123_1(i32(id.x), i32(id.y));
                 }
 
@@ -48021,7 +48021,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_146_1(i32(id.x), i32(id.y));
                 }
 
@@ -48049,8 +48049,8 @@
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67968u) < 16u) {
-                        shader_memory[(at - 67968u) >> 2u] = value;
+                    if ((at - 67952u) < 16u) {
+                        shader_memory[(at - 67952u) >> 2u] = value;
                     }
                 }
 
@@ -48092,7 +48092,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67968u) >> 2u];
+                    return shader_memory[(at - 67952u) >> 2u];
                 }
 
                 fn shader_58(p0: i32, l1: u32, l2: u32, l3: u32, p4: i32, p5: i32, p6: f32, p7: i32, p8: i32) {
@@ -48661,7 +48661,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_94_1_2_5_6_7_8(i32(id.x), i32(id.y));
                 }
 
@@ -48693,15 +48693,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 65968u) < 2016u) {
-                        return shader_memory[(at - 65968u) >> 2u];
+                    if ((at - 65952u) < 2016u) {
+                        return shader_memory[(at - 65952u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 65968u) < 2016u) {
-                        shader_memory[(at - 65968u) >> 2u] = value;
+                    if ((at - 65952u) < 2016u) {
+                        shader_memory[(at - 65952u) >> 2u] = value;
                     }
                 }
 
@@ -48744,7 +48744,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 65968u) >> 2u];
+                    return shader_memory[(at - 65952u) >> 2u];
                 }
 
                 fn shader_round(a: f32) -> f32 {
@@ -48757,7 +48757,7 @@
                 }
 
                 fn shader_store_stack(at: u32, value: u32) {
-                    shader_memory[(at - 65968u) >> 2u] = value;
+                    shader_memory[(at - 65952u) >> 2u] = value;
                 }
 
                 fn shader_46(p0: i32, p1: f32, p2: f32, p3: i32, p4: i32, p5: i32) {
@@ -65157,7 +65157,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_142_1_3_4_12_13(i32(id.x), i32(id.y));
                 }
 
@@ -65187,8 +65187,8 @@
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67952u) < 32u) {
-                        shader_memory[(at - 67952u) >> 2u] = value;
+                    if ((at - 67936u) < 32u) {
+                        shader_memory[(at - 67936u) >> 2u] = value;
                     }
                 }
 
@@ -65234,7 +65234,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67952u) >> 2u];
+                    return shader_memory[(at - 67936u) >> 2u];
                 }
 
                 fn shader_55(p0: i32, p1: f32, p2: f32, p3: f32, p4: f32, p5: f32, p6: f32, p7: f32, p8: i32, p9: i32) {
@@ -66853,7 +66853,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_140_1_3_4_5(i32(id.x), i32(id.y));
                 }
 
@@ -66881,15 +66881,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67952u) < 32u) {
-                        return shader_memory[(at - 67952u) >> 2u];
+                    if ((at - 67936u) < 32u) {
+                        return shader_memory[(at - 67936u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67952u) < 32u) {
-                        shader_memory[(at - 67952u) >> 2u] = value;
+                    if ((at - 67936u) < 32u) {
+                        shader_memory[(at - 67936u) >> 2u] = value;
                     }
                 }
 
@@ -66935,7 +66935,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67952u) >> 2u];
+                    return shader_memory[(at - 67936u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -68432,7 +68432,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_96_1_2_5_6_8_9_10(i32(id.x), i32(id.y));
                 }
 
@@ -68460,15 +68460,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67808u) < 176u) {
-                        return shader_memory[(at - 67808u) >> 2u];
+                    if ((at - 67792u) < 176u) {
+                        return shader_memory[(at - 67792u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67808u) < 176u) {
-                        shader_memory[(at - 67808u) >> 2u] = value;
+                    if ((at - 67792u) < 176u) {
+                        shader_memory[(at - 67792u) >> 2u] = value;
                     }
                 }
 
@@ -68514,7 +68514,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67808u) >> 2u];
+                    return shader_memory[(at - 67792u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -71402,7 +71402,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_88_1_2_4_7_8_9_10_11_12(i32(id.x), i32(id.y));
                 }
 
@@ -71749,7 +71749,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_112_2(i32(id.x), i32(id.y));
                 }
 
@@ -73791,7 +73791,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_119_1_2_5_6_8_9(i32(id.x), i32(id.y));
                 }
 
@@ -73883,7 +73883,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_144_1(i32(id.x), i32(id.y));
                 }
 
@@ -73923,15 +73923,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 63968u) < 4016u) {
-                        return shader_memory[(at - 63968u) >> 2u];
+                    if ((at - 63952u) < 4016u) {
+                        return shader_memory[(at - 63952u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 63968u) < 4016u) {
-                        shader_memory[(at - 63968u) >> 2u] = value;
+                    if ((at - 63952u) < 4016u) {
+                        shader_memory[(at - 63952u) >> 2u] = value;
                     }
                 }
 
@@ -74010,7 +74010,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 63968u) >> 2u];
+                    return shader_memory[(at - 63952u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -84830,7 +84830,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_100_2_3_4(i32(id.x), i32(id.y));
                 }
 
@@ -85025,7 +85025,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_129_3(i32(id.x), i32(id.y));
                 }
 
@@ -85053,15 +85053,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67968u) < 16u) {
-                        return shader_memory[(at - 67968u) >> 2u];
+                    if ((at - 67952u) < 16u) {
+                        return shader_memory[(at - 67952u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67968u) < 16u) {
-                        shader_memory[(at - 67968u) >> 2u] = value;
+                    if ((at - 67952u) < 16u) {
+                        shader_memory[(at - 67952u) >> 2u] = value;
                     }
                 }
 
@@ -85107,7 +85107,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67968u) >> 2u];
+                    return shader_memory[(at - 67952u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -86610,7 +86610,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_131_1_3_4_5(i32(id.x), i32(id.y));
                 }
 
@@ -86916,7 +86916,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_106_1_3_4(i32(id.x), i32(id.y));
                 }
 
@@ -86944,15 +86944,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67296u) < 688u) {
-                        return shader_memory[(at - 67296u) >> 2u];
+                    if ((at - 67280u) < 688u) {
+                        return shader_memory[(at - 67280u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67296u) < 688u) {
-                        shader_memory[(at - 67296u) >> 2u] = value;
+                    if ((at - 67280u) < 688u) {
+                        shader_memory[(at - 67280u) >> 2u] = value;
                     }
                 }
 
@@ -86980,7 +86980,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67296u) >> 2u];
+                    return shader_memory[(at - 67280u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -86988,7 +86988,7 @@
                 }
 
                 fn shader_store_stack(at: u32, value: u32) {
-                    shader_memory[(at - 67296u) >> 2u] = value;
+                    shader_memory[(at - 67280u) >> 2u] = value;
                 }
 
                 fn shader_42(p0: i32) -> i32 {
@@ -88823,7 +88823,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_125_1_8(i32(id.x), i32(id.y));
                 }
 
@@ -88855,15 +88855,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67376u) < 608u) {
-                        return shader_memory[(at - 67376u) >> 2u];
+                    if ((at - 67360u) < 608u) {
+                        return shader_memory[(at - 67360u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67376u) < 608u) {
-                        shader_memory[(at - 67376u) >> 2u] = value;
+                    if ((at - 67360u) < 608u) {
+                        shader_memory[(at - 67360u) >> 2u] = value;
                     }
                 }
 
@@ -88917,7 +88917,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67376u) >> 2u];
+                    return shader_memory[(at - 67360u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -88925,7 +88925,7 @@
                 }
 
                 fn shader_store_stack(at: u32, value: u32) {
-                    shader_memory[(at - 67376u) >> 2u] = value;
+                    shader_memory[(at - 67360u) >> 2u] = value;
                 }
 
                 fn shader_58(p0: i32, l1: u32, l2: u32, l3: u32, p4: i32, p5: i32, p6: f32, p7: i32, p8: i32) {
@@ -91734,7 +91734,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_121_1(i32(id.x), i32(id.y));
                 }
 
@@ -91754,8 +91754,8 @@
                 var<private> shader_g0: i32;
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67824u) < 160u) {
-                        shader_memory[(at - 67824u) >> 2u] = value;
+                    if ((at - 67808u) < 160u) {
+                        shader_memory[(at - 67808u) >> 2u] = value;
                     }
                 }
 
@@ -91786,7 +91786,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67824u) >> 2u];
+                    return shader_memory[(at - 67808u) >> 2u];
                 }
 
                 fn shader_46(p0: i32, p1: f32, p2: f32, p3: i32, p4: i32, p5: i32) {
@@ -93446,7 +93446,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_86_1_2_4_5_7_8_9(i32(id.x), i32(id.y));
                 }
 
@@ -93466,8 +93466,8 @@
                 var<private> shader_g0: i32;
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67968u) < 16u) {
-                        shader_memory[(at - 67968u) >> 2u] = value;
+                    if ((at - 67952u) < 16u) {
+                        shader_memory[(at - 67952u) >> 2u] = value;
                     }
                 }
 
@@ -93498,7 +93498,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67968u) >> 2u];
+                    return shader_memory[(at - 67952u) >> 2u];
                 }
 
                 fn shader_39(p0: i32, p1: f32, p2: f32, p3: f32, p4: f32, p5: f32, p6: f32, p7: i32, p8: i32) {
@@ -93741,7 +93741,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_104_1_2(i32(id.x), i32(id.y));
                 }
 
@@ -93928,7 +93928,7 @@
 
                 @vertex
                 fn vertex_patch(@builtin(vertex_index) corner: u32, @builtin(instance_index) instance: u32) -> Shader_Handed {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_156(i32(corner), i32(instance));
                     return Shader_Handed(shader_position, shader_v0, shader_v1, shader_f2);
                 }
@@ -94448,7 +94448,7 @@
 
                 @vertex
                 fn vertex_sweep(@builtin(vertex_index) corner: u32, @builtin(instance_index) instance: u32) -> Shader_Handed {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_154(i32(corner), i32(instance));
                     return Shader_Handed(shader_position, shader_v0, shader_v1, shader_f2);
                 }
@@ -94511,7 +94511,7 @@
 
                 @vertex
                 fn vertex_whole(@builtin(vertex_index) corner: u32, @builtin(instance_index) instance: u32) -> Shader_Handed {
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_148(i32(corner), i32(instance));
                     return Shader_Handed(shader_position, shader_v0, shader_v1, shader_f2);
                 }
@@ -94540,15 +94540,15 @@
                 }
 
                 fn shader_load(at: u32) -> u32 {
-                    if ((at - 67824u) < 160u) {
-                        return shader_memory[(at - 67824u) >> 2u];
+                    if ((at - 67808u) < 160u) {
+                        return shader_memory[(at - 67808u) >> 2u];
                     }
                     return 0u;
                 }
 
                 fn shader_store(at: u32, value: u32) {
-                    if ((at - 67824u) < 160u) {
-                        shader_memory[(at - 67824u) >> 2u] = value;
+                    if ((at - 67808u) < 160u) {
+                        shader_memory[(at - 67808u) >> 2u] = value;
                     }
                 }
 
@@ -94594,7 +94594,7 @@
                 }
 
                 fn shader_load_stack(at: u32) -> u32 {
-                    return shader_memory[(at - 67824u) >> 2u];
+                    return shader_memory[(at - 67808u) >> 2u];
                 }
 
                 fn shader_store_byte(at: u32, value: u32) {
@@ -97487,7 +97487,7 @@
                     if ((id.x >= dispatch.grid.x) || (id.y >= dispatch.grid.y)) {
                         return;
                     }
-                    shader_g0 = 67984i;
+                    shader_g0 = 67968i;
                     shader_116_1_3_4_5(i32(id.x), i32(id.y));
                 }
 
